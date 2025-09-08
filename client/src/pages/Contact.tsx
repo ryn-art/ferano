@@ -54,18 +54,18 @@ export default function Contact() {
       icon: MapPin,
       title: "Visit Our Showroom",
       details: [
-        "123 Memorial Drive",
-        "Johannesburg, Gauteng 2000",
-        "South Africa"
+        "7 Bantjes Road, City Deep",
+        "Johannesburg, South Africa",
+        "By appointment preferred"
       ]
     },
     {
       icon: Phone,
       title: "Call Us",
       details: [
-        "+27 11 123 4567",
-        "+27 11 123 4568 (After Hours)",
-        "Available 7 days a week"
+        "078 095 5187",
+        "Available 7 days a week",
+        "Professional consultation"
       ]
     },
     {
@@ -289,7 +289,7 @@ export default function Contact() {
                     <div className="text-center">
                       <MapPin className="text-primary mx-auto mb-2" size={48} />
                       <p className="text-muted-foreground">Interactive Map</p>
-                      <p className="text-sm text-muted-foreground">123 Memorial Drive, Johannesburg</p>
+                      <p className="text-sm text-muted-foreground">7 Bantjes Road, City Deep, Johannesburg</p>
                     </div>
                   </div>
                   
@@ -297,14 +297,14 @@ export default function Contact() {
                     <div className="flex items-center gap-3">
                       <MapPin className="text-primary flex-shrink-0" size={20} />
                       <div>
-                        <p className="font-medium text-foreground">123 Memorial Drive</p>
-                        <p className="text-muted-foreground text-sm">Johannesburg, Gauteng 2000</p>
+                        <p className="font-medium text-foreground">7 Bantjes Road, City Deep</p>
+                        <p className="text-muted-foreground text-sm">Johannesburg, South Africa</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="text-primary flex-shrink-0" size={20} />
                       <div>
-                        <p className="font-medium text-foreground">+27 11 123 4567</p>
+                        <p className="font-medium text-foreground">078 095 5187</p>
                         <p className="text-muted-foreground text-sm">Call for appointment</p>
                       </div>
                     </div>
@@ -332,7 +332,7 @@ export default function Contact() {
                     <Phone className="flex-shrink-0" size={20} />
                     <div>
                       <p className="font-medium">24/7 Emergency Line</p>
-                      <p className="text-lg font-bold">+27 82 123 4567</p>
+                      <p className="text-lg font-bold">078 095 5187</p>
                     </div>
                   </div>
                 </CardContent>

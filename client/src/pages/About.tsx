@@ -232,9 +232,9 @@ export default function About() {
             that honors your loved one's memory. Contact us for a consultation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:+27111234567" className="inline-block">
+            <a href="tel:+27780955187" className="inline-block">
               <button className="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-md font-medium transition-colors" data-testid="button-call-now">
-                Call Us: +27 11 123 4567
+                Call Us: 078 095 5187
               </button>
             </a>
             <a href="mailto:info@elitememorials.co.za" className="inline-block">

@@ -75,7 +75,7 @@ export default function Footer() {
             <div className="space-y-3 text-granite-300">
               <div className="flex items-center space-x-2">
                 <Phone className="text-primary" size={16} />
-                <span data-testid="text-phone">+27 11 123 4567</span>
+                <span data-testid="text-phone">078 095 5187</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="text-primary" size={16} />
@@ -84,8 +84,8 @@ export default function Footer() {
               <div className="flex items-start space-x-2">
                 <MapPin className="text-primary mt-1" size={16} />
                 <span data-testid="text-address">
-                  123 Memorial Drive<br />
-                  Johannesburg, Gauteng 2000
+                  7 Bantjes Road, City Deep<br />
+                  Johannesburg, South Africa
                 </span>
               </div>
             </div>

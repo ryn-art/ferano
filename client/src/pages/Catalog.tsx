@@ -286,13 +286,13 @@ export default function Catalog() {
             >
               Get Expert Help
             </Button>
-            <a href="tel:+27111234567" className="inline-block">
+            <a href="tel:+27780955187" className="inline-block">
               <Button 
                 variant="outline" 
                 className="border-white text-white hover:bg-white hover:text-primary px-8 py-3"
                 data-testid="button-call-now"
               >
-                Call: +27 11 123 4567
+                Call: 078 095 5187
               </Button>
             </a>
           </div>
