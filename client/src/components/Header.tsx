@@ -9,7 +9,8 @@ import {
 
 export default function Header() {
   const navItems = [
-    { href: "/", label: "Designs" },
+    { href: "/", label: "Home" },
+    { href: "/catalog", label: "Designs" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
@@ -34,9 +35,9 @@ export default function Header() {
           <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href} data-testid={`link-${item.label.toLowerCase()}`}>
-                <a className="text-foreground hover:text-primary transition-colors">
+                <span className="text-foreground hover:text-primary transition-colors cursor-pointer">
                   {item.label}
-                </a>
+                </span>
               </Link>
             ))}
           </nav>
@@ -52,9 +53,9 @@ export default function Header() {
               <nav className="flex flex-col space-y-6 mt-8">
                 {navItems.map((item) => (
                   <Link key={item.href} href={item.href} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
-                    <a className="text-foreground hover:text-primary transition-colors text-lg">
+                    <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
                       {item.label}
-                    </a>
+                    </span>
                   </Link>
                 ))}
               </nav>
