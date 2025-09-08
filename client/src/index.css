@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(210, 20%, 98%);
+  --foreground: hsl(215, 25%, 27%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(215, 25%, 27%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(215, 25%, 27%);
+  --primary: hsl(43, 74%, 49%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(215, 25%, 27%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 13%, 65%);
+  --accent: hsl(210, 40%, 94%);
+  --accent-foreground: hsl(215, 25%, 27%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(43, 74%, 49%);
+  --chart-1: hsl(43, 74%, 49%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(210, 40%, 96%);
+  --sidebar-foreground: hsl(215, 25%, 27%);
+  --sidebar-primary: hsl(43, 74%, 49%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(210, 40%, 94%);
+  --sidebar-accent-foreground: hsl(215, 25%, 27%);
+  --sidebar-border: hsl(214, 32%, 91%);
+  --sidebar-ring: hsl(43, 74%, 49%);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: Menlo, monospace;
+  --radius: 8px;
+  --granite-50: hsl(210, 20%, 98%);
+  --granite-100: hsl(210, 20%, 95%);
+  --granite-200: hsl(210, 16%, 88%);
+  --granite-300: hsl(210, 14%, 75%);
+  --granite-400: hsl(210, 12%, 62%);
+  --granite-500: hsl(210, 10%, 50%);
+  --granite-600: hsl(210, 12%, 40%);
+  --granite-700: hsl(210, 15%, 32%);
+  --granite-800: hsl(210, 18%, 25%);
+  --granite-900: hsl(215, 25%, 18%);
+  --gold-400: hsl(43, 74%, 66%);
+  --gold-500: hsl(43, 74%, 49%);
+  --gold-600: hsl(43, 74%, 40%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(200, 7%, 91%);
+  --card: hsl(228, 10%, 10%);
+  --card-foreground: hsl(0, 0%, 85%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(200, 7%, 91%);
+  --primary: hsl(43, 74%, 49%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(215, 25%, 18%);
+  --secondary-foreground: hsl(200, 7%, 91%);
+  --muted: hsl(0, 0%, 9%);
+  --muted-foreground: hsl(210, 3%, 46%);
+  --accent: hsl(205, 70%, 8%);
+  --accent-foreground: hsl(43, 74%, 49%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(210, 5%, 15%);
+  --input: hsl(207, 28%, 18%);
+  --ring: hsl(43, 74%, 49%);
+  --granite-50: hsl(215, 25%, 18%);
+  --granite-100: hsl(210, 18%, 25%);
+  --granite-200: hsl(210, 15%, 32%);
+  --granite-300: hsl(210, 12%, 40%);
+  --granite-400: hsl(210, 10%, 50%);
+  --granite-500: hsl(210, 12%, 62%);
+  --granite-600: hsl(210, 14%, 75%);
+  --granite-700: hsl(210, 16%, 88%);
+  --granite-800: hsl(210, 20%, 95%);
+  --granite-900: hsl(210, 20%, 98%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .design-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--granite-300) var(--granite-100);
+  }
+
+  .design-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .design-scroll::-webkit-scrollbar-track {
+    background: var(--granite-100);
+    border-radius: 4px;
+  }
+
+  .design-scroll::-webkit-scrollbar-thumb {
+    background: var(--granite-300);
+    border-radius: 4px;
+  }
+
+  .design-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--granite-400);
+  }
+
+  .price-animation {
+    transition: all 0.3s ease;
+  }
+}

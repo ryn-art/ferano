@@ -1,0 +1,377 @@
+import { useState, useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { Shield } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { formatPrice, type PricingBreakdown } from "@/lib/pricing";
+import { type TombstoneDesign, type Customizations, type CustomerDetails, type MemorialDetails, type DeliveryDetails } from "@shared/schema";
+
+export default function OrderSummary() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "card">("bank-transfer");
+  
+  // Load data from sessionStorage
+  const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
+  const [customizations, setCustomizations] = useState<Customizations | null>(null);
+  const [pricing, setPricing] = useState<PricingBreakdown | null>(null);
+  const [customerDetails, setCustomerDetails] = useState<CustomerDetails | null>(null);
+  const [memorialDetails, setMemorialDetails] = useState<MemorialDetails | null>(null);
+  const [deliveryDetails, setDeliveryDetails] = useState<DeliveryDetails | null>(null);
+
+  useEffect(() => {
+    // Load all data from sessionStorage
+    const design = sessionStorage.getItem('selectedDesign');
+    const custom = sessionStorage.getItem('customizations');
+    const price = sessionStorage.getItem('pricing');
+    const customer = sessionStorage.getItem('customerDetails');
+    const memorial = sessionStorage.getItem('memorialDetails');
+    const delivery = sessionStorage.getItem('deliveryDetails');
+
+    if (design) setSelectedDesign(JSON.parse(design));
+    if (custom) setCustomizations(JSON.parse(custom));
+    if (price) setPricing(JSON.parse(price));
+    if (customer) setCustomerDetails(JSON.parse(customer));
+    if (memorial) setMemorialDetails(JSON.parse(memorial));
+    if (delivery) setDeliveryDetails(JSON.parse(delivery));
+  }, []);
+
+  const createOrderMutation = useMutation({
+    mutationFn: async (orderData: any) => {
+      return await apiRequest("POST", "/api/orders", orderData);
+    },
+    onSuccess: async (response) => {
+      const order = await response.json();
+      toast({
+        title: "Order Confirmed!",
+        description: `Your order #${order.id} has been submitted successfully. We'll contact you within 24 hours to confirm details.`,
+      });
+      
+      // Clear sessionStorage
+      sessionStorage.removeItem('selectedDesign');
+      sessionStorage.removeItem('customizations');
+      sessionStorage.removeItem('pricing');
+      sessionStorage.removeItem('customerDetails');
+      sessionStorage.removeItem('memorialDetails');
+      sessionStorage.removeItem('deliveryDetails');
+      
+      // Redirect to home page
+      setTimeout(() => setLocation('/'), 2000);
+    },
+    onError: (error) => {
+      toast({
+        title: "Order Failed",
+        description: "There was an error processing your order. Please try again.",
+        variant: "destructive",
+      });
+      console.error("Order creation failed:", error);
+    },
+  });
+
+  const confirmOrder = () => {
+    if (!selectedDesign || !customizations || !pricing || !customerDetails || !memorialDetails || !deliveryDetails) {
+      toast({
+        title: "Missing Information",
+        description: "Please complete all previous steps before confirming your order.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const orderData = {
+      designId: selectedDesign.id,
+      customerDetails,
+      memorialDetails,
+      deliveryDetails,
+      customizations,
+      pricing,
+      paymentMethod,
+      status: "pending",
+    };
+
+    createOrderMutation.mutate(orderData);
+  };
+
+  if (!selectedDesign || !customizations || !pricing || !customerDetails || !memorialDetails || !deliveryDetails) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-muted-foreground mb-4">Order information is incomplete.</p>
+          <Button onClick={() => setLocation('/')} data-testid="button-start-over">
+            Start Over
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const selectedCustomizations = Object.entries(customizations)
+    .filter(([, value]) => value)
+    .map(([key]) => key);
+
+  return (
+    <div className="min-h-screen bg-granite-50 py-16">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-order-summary-title">
+            Order Summary
+          </h3>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Please review your order details before confirming. Once confirmed, production will begin within 2-3 business days.
+          </p>
+        </div>
+
+        <div className="max-w-4xl mx-auto">
+          <div className="grid lg:grid-cols-3 gap-8">
+            
+            {/* Order Details */}
+            <div className="lg:col-span-2 space-y-6">
+              
+              {/* Selected Design */}
+              <Card className="bg-card shadow-lg">
+                <CardContent className="p-6">
+                  <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-selected-design-title">
+                    Selected Design
+                  </h4>
+                  <div className="flex gap-4">
+                    <img 
+                      src={selectedDesign.imageUrl}
+                      alt={`${selectedDesign.name} for order summary`}
+                      className="w-24 h-18 object-cover rounded-lg"
+                      data-testid="img-order-design"
+                    />
+                    <div className="flex-1">
+                      <h5 className="font-semibold text-foreground" data-testid="text-order-design-name">
+                        {selectedDesign.name}
+                      </h5>
+                      <p className="text-sm text-muted-foreground" data-testid="text-order-design-code">
+                        Design Code: {selectedDesign.id}
+                      </p>
+                      <p className="text-sm text-muted-foreground mt-1" data-testid="text-order-design-description">
+                        {selectedDesign.description}
+                      </p>
+                    </div>
+                    <span className="font-semibold text-primary" data-testid="text-order-design-price">
+                      {formatPrice(selectedDesign.basePrice)}
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Customizations */}
+              {selectedCustomizations.length > 0 && (
+                <Card className="bg-card shadow-lg">
+                  <CardContent className="p-6">
+                    <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-customizations-title">
+                      Customizations
+                    </h4>
+                    <div className="space-y-3">
+                      {customizations.engravedName && (
+                        <div className="flex justify-between items-center" data-testid="customization-engraved-name">
+                          <span className="text-foreground">Engraved Name on Base</span>
+                          <span className="font-semibold text-primary">{formatPrice(pricing.engravedNamePrice)}</span>
+                        </div>
+                      )}
+                      {customizations.engravedPillars && (
+                        <div className="flex justify-between items-center" data-testid="customization-engraved-pillars">
+                          <span className="text-foreground">Engraved Pillars</span>
+                          <span className="font-semibold text-primary">{formatPrice(pricing.engravedPillarsPrice)}</span>
+                        </div>
+                      )}
+                      {customizations.polishedBack && (
+                        <div className="flex justify-between items-center" data-testid="customization-polished-back">
+                          <span className="text-foreground">Polished Back</span>
+                          <span className="font-semibold text-primary">{formatPrice(pricing.polishedBackPrice)}</span>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Customer Information */}
+              <Card className="bg-card shadow-lg">
+                <CardContent className="p-6">
+                  <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-customer-info-title">
+                    Customer Information
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6 text-sm">
+                    <div>
+                      <h5 className="font-medium text-foreground mb-2">Contact Details</h5>
+                      <p className="text-muted-foreground" data-testid="text-customer-name">
+                        {customerDetails.firstName} {customerDetails.lastName}
+                      </p>
+                      <p className="text-muted-foreground" data-testid="text-customer-email">
+                        {customerDetails.email}
+                      </p>
+                      <p className="text-muted-foreground" data-testid="text-customer-phone">
+                        {customerDetails.phone}
+                      </p>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-foreground mb-2">Memorial Details</h5>
+                      <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
+                        {memorialDetails.deceasedName}
+                      </p>
+                      <p className="text-muted-foreground" data-testid="text-memorial-dates">
+                        {memorialDetails.dates}
+                      </p>
+                      {memorialDetails.inscription && (
+                        <p className="text-muted-foreground" data-testid="text-memorial-inscription">
+                          "{memorialDetails.inscription}"
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Delivery Information */}
+              <Card className="bg-card shadow-lg">
+                <CardContent className="p-6">
+                  <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-delivery-info-title">
+                    Delivery Information
+                  </h4>
+                  <div className="text-sm space-y-2">
+                    <p className="text-foreground font-medium" data-testid="text-delivery-address">
+                      {deliveryDetails.address}
+                    </p>
+                    <p className="text-muted-foreground" data-testid="text-delivery-city-province">
+                      {deliveryDetails.city}, {deliveryDetails.province} {deliveryDetails.postalCode}
+                    </p>
+                    <p className="text-muted-foreground">
+                      <span className="font-medium">Delivery Fee:</span> {formatPrice(pricing.deliveryPrice)}
+                    </p>
+                    <p className="text-muted-foreground">
+                      <span className="font-medium">Estimated Delivery:</span> 14-21 business days
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Order Total & Payment */}
+            <div className="lg:col-span-1">
+              <Card className="bg-card shadow-lg sticky top-6">
+                <CardContent className="p-6">
+                  <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-order-total-title">
+                    Order Total
+                  </h4>
+                  
+                  <div className="space-y-3 mb-6">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Design ({selectedDesign.id})</span>
+                      <span className="text-foreground" data-testid="text-total-design-price">
+                        {formatPrice(pricing.basePrice)}
+                      </span>
+                    </div>
+                    {customizations.engravedName && (
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Engraved Name</span>
+                        <span className="text-foreground" data-testid="text-total-engraved-name">
+                          {formatPrice(pricing.engravedNamePrice)}
+                        </span>
+                      </div>
+                    )}
+                    {customizations.engravedPillars && (
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Engraved Pillars</span>
+                        <span className="text-foreground" data-testid="text-total-engraved-pillars">
+                          {formatPrice(pricing.engravedPillarsPrice)}
+                        </span>
+                      </div>
+                    )}
+                    {customizations.polishedBack && (
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Polished Back</span>
+                        <span className="text-foreground" data-testid="text-total-polished-back">
+                          {formatPrice(pricing.polishedBackPrice)}
+                        </span>
+                      </div>
+                    )}
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Delivery</span>
+                      <span className="text-foreground" data-testid="text-total-delivery">
+                        {formatPrice(pricing.deliveryPrice)}
+                      </span>
+                    </div>
+                    <hr className="border-border" />
+                    <div className="flex justify-between text-lg font-semibold">
+                      <span className="text-foreground">Total</span>
+                      <span className="text-primary" data-testid="text-grand-total">
+                        {formatPrice(pricing.totalPrice)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Payment Options */}
+                  <div className="mb-6">
+                    <h5 className="font-semibold text-foreground mb-3" data-testid="text-payment-method-title">
+                      Payment Method
+                    </h5>
+                    <RadioGroup value={paymentMethod} onValueChange={(value: "bank-transfer" | "card") => setPaymentMethod(value)}>
+                      <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
+                        <RadioGroupItem value="bank-transfer" id="bank-transfer" data-testid="radio-bank-transfer" />
+                        <Label htmlFor="bank-transfer" className="flex-1 cursor-pointer">
+                          <div className="font-medium text-foreground">Bank Transfer</div>
+                          <div className="text-sm text-muted-foreground">Direct bank deposit (Recommended)</div>
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
+                        <RadioGroupItem value="card" id="card" data-testid="radio-card" />
+                        <Label htmlFor="card" className="flex-1 cursor-pointer">
+                          <div className="font-medium text-foreground">Credit/Debit Card</div>
+                          <div className="text-sm text-muted-foreground">Secure online payment</div>
+                        </Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="space-y-3">
+                    <Button 
+                      onClick={confirmOrder}
+                      disabled={createOrderMutation.isPending}
+                      className="w-full bg-primary hover:bg-gold-600 text-primary-foreground"
+                      data-testid="button-confirm-order"
+                    >
+                      {createOrderMutation.isPending ? "Processing..." : "Confirm Order"}
+                    </Button>
+                    <Button 
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => setLocation('/customer-details')}
+                      data-testid="button-edit-order"
+                    >
+                      Edit Order
+                    </Button>
+                  </div>
+
+                  {/* Security Notice */}
+                  <div className="mt-6 p-4 bg-muted rounded-lg">
+                    <div className="flex items-start space-x-2">
+                      <Shield className="text-primary mt-0.5" size={16} />
+                      <div className="text-sm">
+                        <p className="font-medium text-foreground mb-1" data-testid="text-security-title">
+                          Secure Order Processing
+                        </p>
+                        <p className="text-muted-foreground" data-testid="text-security-description">
+                          Your order is protected by SSL encryption and our satisfaction guarantee.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
