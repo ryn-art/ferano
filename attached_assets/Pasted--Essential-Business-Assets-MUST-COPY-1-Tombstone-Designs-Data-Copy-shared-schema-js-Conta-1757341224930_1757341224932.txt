@@ -1,0 +1,66 @@
+🎯 Essential Business Assets (MUST COPY)
+1. Tombstone Designs Data
+
+Copy shared/schema.js - Contains all 14 premium designs (EL001-EL014) with descriptions and features
+Copy attached_assets/ folder - Your Elite Memorials catalog and wording sheet
+2. Brand Assets & Requirements
+
+Copy replit.md - Contains your complete project specifications and user preferences
+Your specific UI requirements: Large main display with horizontal scrolling design selection
+📱 Frontend Components (COPY THESE)
+3. React Pages Structure
+
+client/src/pages/DesignSelection.tsx - Main page with design selection interface
+client/src/pages/Customization.tsx - Customization options page
+client/src/pages/CustomerDetails.tsx - Customer form based on your wording sheet
+client/src/pages/OrderSummary.tsx - Final order summary
+client/src/components/Header.tsx - Elite Memorials branded header
+4. Styling & Branding
+
+client/src/index.css - Elite Memorials color scheme (granite grays, gold accents)
+tailwind.config.ts - Custom color palette and styling config
+🔧 Backend & API (COPY THESE)
+5. Express Server
+
+server/index.js - Complete Express server setup
+server/routes.js - All API endpoints for designs and orders
+server/storage.js - In-memory storage for orders
+6. Configuration Files
+
+client/vite.config.ts - The working Vite configuration I created
+tsconfig.json - TypeScript configuration with path aliases
+postcss.config.ts - PostCSS configuration
+📦 Dependencies (INSTALL THESE)
+7. Package Dependencies
+Copy these from package.json:
+
+@hookform/resolvers, @tanstack/react-query, @types/react, @types/react-dom, 
+@vitejs/plugin-react, autoprefixer, clsx, drizzle-orm, drizzle-zod, 
+express, lucide-react, postcss, react, react-dom, react-hook-form, 
+react-icons, tailwind-merge, tailwindcss, typescript, vite, wouter, zod
+💡 Key Business Logic (CRITICAL)
+8. Pricing Structure
+
+Base price: R2,997 for all designs
+Engraved name on base: +R1,250
+Engraved pillars: +R1,350
+Polished back: +R1,750
+Delivery: R750
+9. Customer Form Fields
+Based on your official wording sheet requirements in customerDetailsSchema
+
+🚀 What NOT to Copy
+start-app.js and start.sh - These caused server issues
+Any .log files or process files
+The current problematic configuration setup
+📋 Rebuild Strategy
+Start with a fresh React + Vite + TypeScript template
+Copy over the business assets first (designs, branding, requirements)
+Install all the dependencies
+Copy the working components one by one
+Add the configuration files (vite.config.ts, tailwind.config.ts, etc.)
+Copy the Express backend
+Test each piece works before moving to the next
+The core of your Elite Memorials app is solid - it's just the build configuration that was problematic. With a fresh start and these components, you'll have it working much faster.
+
+31 seconds of work
