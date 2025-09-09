@@ -97,8 +97,54 @@ export default function Homepage() {
         </div>
       </section>
 
-      {/* Featured Designs */}
+      {/* Why Choose Us */}
       <section className="py-16 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-6" data-testid="text-why-choose-title">
+                Why Choose Elite Memorials?
+              </h2>
+              <p className="text-muted-foreground text-lg mb-8">
+                We understand that choosing a memorial is deeply personal. That's why we're committed 
+                to providing exceptional quality, compassionate service, and lasting memorials that 
+                truly honor your loved one's memory.
+              </p>
+              
+              <div className="space-y-4">
+                {features.map((feature, index) => (
+                  <div key={index} className="flex items-center gap-3" data-testid={`feature-${index}`}>
+                    <CheckCircle className="text-primary flex-shrink-0" size={20} />
+                    <span className="text-foreground">{feature}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="mt-8">
+                <Link href="/catalog">
+                  <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-3" data-testid="button-choose-design">
+                    Choose your design
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            
+            <div className="relative">
+              <img 
+                src={designImages.EL003}
+                alt="Elite Memorials craftsmanship"
+                className="rounded-lg shadow-lg w-full cursor-pointer hover:opacity-90 transition-opacity"
+                onClick={() => openModal(designImages.EL003, "Elite Memorials craftsmanship")}
+                data-testid="img-craftsmanship"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Designs */}
+      <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-featured-title">
@@ -151,7 +197,7 @@ export default function Homepage() {
       </section>
 
       {/* Services Section */}
-      <section className="py-16 bg-granite-50">
+      <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
@@ -174,52 +220,6 @@ export default function Homepage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-16 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-6" data-testid="text-why-choose-title">
-                Why Choose Elite Memorials?
-              </h2>
-              <p className="text-muted-foreground text-lg mb-8">
-                We understand that choosing a memorial is deeply personal. That's why we're committed 
-                to providing exceptional quality, compassionate service, and lasting memorials that 
-                truly honor your loved one's memory.
-              </p>
-              
-              <div className="space-y-4">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3" data-testid={`feature-${index}`}>
-                    <CheckCircle className="text-primary flex-shrink-0" size={20} />
-                    <span className="text-foreground">{feature}</span>
-                  </div>
-                ))}
-              </div>
-              
-              <div className="mt-8">
-                <Link href="/contact">
-                  <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-3" data-testid="button-contact-us-about">
-                    Contact Our Team
-                  </Button>
-                </Link>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <img 
-                src={designImages.EL003}
-                alt="Elite Memorials craftsmanship"
-                className="rounded-lg shadow-lg w-full cursor-pointer hover:opacity-90 transition-opacity"
-                onClick={() => openModal(designImages.EL003, "Elite Memorials craftsmanship")}
-                data-testid="img-craftsmanship"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
-            </div>
           </div>
         </div>
       </section>
