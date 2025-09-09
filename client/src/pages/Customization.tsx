@@ -194,7 +194,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <Input
                         id="coupon-code"
                         type="text"
-                        placeholder="Enter coupon code (e.g., avbobelite)"
+                        placeholder="Insert coupon code here"
                         value={customizations.couponCode || ''}
                         onChange={(e) => handleCouponChange(e.target.value)}
                         className="flex-1"
