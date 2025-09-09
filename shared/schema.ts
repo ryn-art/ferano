@@ -42,6 +42,7 @@ export const orders = pgTable("orders", {
     engravedName: boolean;
     engravedPillars: boolean;
     polishedBack: boolean;
+    couponCode?: string;
   }>().notNull(),
   pricing: json("pricing").$type<{
     basePrice: number;
@@ -49,6 +50,7 @@ export const orders = pgTable("orders", {
     engravedPillarsPrice: number;
     polishedBackPrice: number;
     deliveryPrice: number;
+    couponDiscount: number;
     totalPrice: number;
   }>().notNull(),
   status: text("status").notNull().default("pending"), // pending, confirmed, in_production, shipped, completed
@@ -83,6 +85,7 @@ export const customizationsSchema = z.object({
   engravedName: z.boolean().default(false),
   engravedPillars: z.boolean().default(false),
   polishedBack: z.boolean().default(false),
+  couponCode: z.string().optional(),
 });
 
 export const insertOrderSchema = createInsertSchema(orders).omit({
