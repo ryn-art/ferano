@@ -114,7 +114,7 @@ export type DeliveryDetails = z.infer<typeof deliveryDetailsSchema>;
 export type Customizations = z.infer<typeof customizationsSchema>;
 export type OrderSummary = z.infer<typeof orderSummarySchema>;
 
-// Premium Tombstone Designs Data (EL001-EL014) - Based on Official Elite Memorials Catalog
+// Premium Tombstone Designs Data (EL001-EL014) - Exact Match to Elite Memorials Official Catalog
 export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [
   {
     id: "EL001",
