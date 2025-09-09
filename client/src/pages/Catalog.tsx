@@ -135,19 +135,14 @@ export default function Catalog() {
                       {design.description}
                     </p>
                     
-                    {/* Design Features */}
+                    {/* Design Features - Show All Features */}
                     <div className="mb-4">
                       <div className="flex flex-wrap gap-1">
-                        {design.features.slice(0, 2).map((feature, index) => (
+                        {design.features.map((feature, index) => (
                           <Badge key={index} variant="secondary" className="text-xs">
                             {feature}
                           </Badge>
                         ))}
-                        {design.features.length > 2 && (
-                          <Badge variant="secondary" className="text-xs">
-                            +{design.features.length - 2} more
-                          </Badge>
-                        )}
                       </div>
                     </div>
                     
