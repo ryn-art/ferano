@@ -10,22 +10,10 @@ import { formatPrice } from "@/lib/pricing";
 
 export default function Catalog() {
   const [, setLocation] = useLocation();
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
   });
-
-  const filteredDesigns = selectedCategory === "all" 
-    ? designs 
-    : designs.filter(design => design.category === selectedCategory);
-
-  const categories = [
-    { id: "all", label: "All Designs" },
-    { id: "traditional", label: "Traditional" },
-    { id: "modern", label: "Modern" },
-    { id: "custom", label: "Custom" },
-  ];
 
   const scrollDesigns = (direction: "left" | "right") => {
     const container = document.querySelector('.design-scroll');
@@ -98,27 +86,6 @@ export default function Catalog() {
             </p>
           </div>
 
-          {/* Category Filter */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex bg-muted rounded-lg p-1">
-              {categories.map((category) => (
-                <Button
-                  key={category.id}
-                  variant={selectedCategory === category.id ? "default" : "ghost"}
-                  className={`px-6 py-2 rounded-md ${
-                    selectedCategory === category.id 
-                      ? "bg-primary text-primary-foreground" 
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  onClick={() => setSelectedCategory(category.id)}
-                  data-testid={`button-category-${category.id}`}
-                >
-                  {category.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-
           {/* Design Gallery */}
           <div className="relative">
             <div 
@@ -126,7 +93,7 @@ export default function Catalog() {
               style={{ scrollSnapType: "x mandatory" }}
               data-testid="design-gallery"
             >
-              {filteredDesigns.map((design) => (
+              {designs.map((design) => (
                 <Card 
                   key={design.id}
                   className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow"

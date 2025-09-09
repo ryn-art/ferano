@@ -1,26 +1,11 @@
 import { Church, Facebook, Instagram, Twitter, Phone, Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
-  const services = [
-    "Custom Tombstones",
-    "Memorial Plaques",
-    "Engraving Services",
-    "Installation",
-    "Restoration"
-  ];
-
-  const support = [
-    "Design Consultation",
-    "Order Status",
-    "Care Instructions",
-    "Warranty",
-    "FAQ"
-  ];
 
   return (
     <footer className="bg-granite-800 text-granite-100 py-12" data-testid="footer">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
@@ -39,34 +24,6 @@ export default function Footer() {
               <Instagram className="text-granite-300 hover:text-primary cursor-pointer" size={20} data-testid="link-instagram" />
               <Twitter className="text-granite-300 hover:text-primary cursor-pointer" size={20} data-testid="link-twitter" />
             </div>
-          </div>
-          
-          {/* Services */}
-          <div>
-            <h4 className="font-semibold mb-4" data-testid="text-services-title">Our Services</h4>
-            <ul className="space-y-2 text-granite-300">
-              {services.map((service, index) => (
-                <li key={index}>
-                  <a href="#" className="hover:text-primary transition-colors" data-testid={`link-service-${index}`}>
-                    {service}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
-          {/* Support */}
-          <div>
-            <h4 className="font-semibold mb-4" data-testid="text-support-title">Support</h4>
-            <ul className="space-y-2 text-granite-300">
-              {support.map((item, index) => (
-                <li key={index}>
-                  <a href="#" className="hover:text-primary transition-colors" data-testid={`link-support-${index}`}>
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
           
           {/* Contact */}
