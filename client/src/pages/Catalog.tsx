@@ -110,7 +110,7 @@ export default function Catalog() {
                     <img 
                       src={designImages[design.imageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
-                      className="w-full h-64 object-cover rounded-t-xl"
+                      className="w-full h-48 object-contain bg-granite-50 rounded-t-xl"
                       data-testid={`img-design-${design.id}`}
                     />
                     <Badge 

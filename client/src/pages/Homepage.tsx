@@ -126,7 +126,7 @@ export default function Homepage() {
                   <img 
                     src={design.imageUrl}
                     alt={design.name}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300"
                   />
                   <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
                     {design.id}
