@@ -80,14 +80,19 @@ export default function Catalog() {
             <h2 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-collection-title">
               Premium Design Collection
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
               Each design in our collection represents years of craftsmanship and attention to detail. 
               Browse our complete range of premium tombstone designs.
             </p>
+            <div className="flex items-center justify-center gap-4 text-muted-foreground">
+              <ChevronLeft size={24} className="text-primary" />
+              <span className="text-lg font-medium">Use arrows to browse designs</span>
+              <ChevronRight size={24} className="text-primary" />
+            </div>
           </div>
 
           {/* Design Gallery */}
-          <div className="relative">
+          <div className="relative px-20">
             <div 
               className="flex overflow-x-auto design-scroll pb-4 gap-6" 
               style={{ scrollSnapType: "x mandatory" }}
@@ -166,24 +171,22 @@ export default function Catalog() {
               ))}
             </div>
 
-            {/* Navigation Arrows */}
+            {/* Navigation Arrows - Prominent and Large */}
             <Button
-              variant="outline"
-              size="icon"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-card border border-border shadow-lg hover:shadow-xl"
+              variant="default"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 bg-primary hover:bg-gold-600 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
               onClick={() => scrollDesigns("left")}
               data-testid="button-scroll-left"
             >
-              <ChevronLeft className="text-muted-foreground" />
+              <ChevronLeft size={32} className="text-primary-foreground" />
             </Button>
             <Button
-              variant="outline"
-              size="icon"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-card border border-border shadow-lg hover:shadow-xl"
+              variant="default"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 bg-primary hover:bg-gold-600 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
               onClick={() => scrollDesigns("right")}
               data-testid="button-scroll-right"
             >
-              <ChevronRight className="text-muted-foreground" />
+              <ChevronRight size={32} className="text-primary-foreground" />
             </Button>
           </div>
         </div>
