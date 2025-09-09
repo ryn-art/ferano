@@ -4,6 +4,8 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { designImages, type DesignId } from "@/assets/designImages";
@@ -18,6 +20,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
     engravedName: false,
     engravedPillars: false,
     polishedBack: false,
+    couponCode: '',
   });
 
   const { data: design } = useQuery<TombstoneDesign>({
@@ -37,6 +40,13 @@ export default function Customization({ designId }: CustomizationPageProps) {
     setCustomizations(prev => ({
       ...prev,
       [field]: checked,
+    }));
+  };
+
+  const handleCouponChange = (value: string) => {
+    setCustomizations(prev => ({
+      ...prev,
+      couponCode: value,
     }));
   };
 
@@ -172,6 +182,34 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     </span>
                   </div>
 
+                  {/* Coupon Code Section */}
+                  <div className="p-4 border border-border rounded-lg bg-accent/50">
+                    <Label htmlFor="coupon-code" className="text-sm font-medium text-foreground mb-2 block">
+                      Coupon Code
+                    </Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="coupon-code"
+                        type="text"
+                        placeholder="Enter coupon code (e.g., avbobelite)"
+                        value={customizations.couponCode || ''}
+                        onChange={(e) => handleCouponChange(e.target.value)}
+                        className="flex-1"
+                        data-testid="input-coupon-code"
+                      />
+                    </div>
+                    {customizations.couponCode?.toLowerCase() === 'avbobelite' && (
+                      <p className="text-sm text-green-600 mt-2 font-medium" data-testid="text-coupon-success">
+                        ✓ Coupon applied! R2,997 discount
+                      </p>
+                    )}
+                    {customizations.couponCode && customizations.couponCode.toLowerCase() !== 'avbobelite' && customizations.couponCode.length > 0 && (
+                      <p className="text-sm text-red-600 mt-2" data-testid="text-coupon-error">
+                        Invalid coupon code
+                      </p>
+                    )}
+                  </div>
+
                   {/* Price Summary */}
                   <div className="bg-muted rounded-lg p-4 price-animation">
                     <div className="flex justify-between items-center mb-2">
@@ -210,6 +248,14 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         {formatPrice(pricing.deliveryPrice)}
                       </span>
                     </div>
+                    {pricing.couponDiscount > 0 && (
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-green-600">Coupon Discount</span>
+                        <span className="text-green-600 font-medium" data-testid="text-summary-coupon-discount">
+                          -{formatPrice(pricing.couponDiscount)}
+                        </span>
+                      </div>
+                    )}
                     <hr className="border-border my-2" />
                     <div className="flex justify-between items-center">
                       <span className="font-semibold text-foreground">Total</span>
