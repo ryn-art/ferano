@@ -3,26 +3,27 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, Heart, Shield, Clock, Users, Award, CheckCircle } from "lucide-react";
+import { designImages } from "@/assets/designImages";
 
 export default function Homepage() {
   const featuredDesigns = [
     {
       id: "EL001",
-      name: "Classic Heritage",
-      imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      name: "Classic Elegance",
+      imageUrl: designImages.EL001,
       category: "Traditional"
     },
     {
       id: "EL002", 
-      name: "Modern Elegance",
-      imageUrl: "https://images.unsplash.com/photo-1573855619003-97b4799dcd8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      category: "Modern"
+      name: "African Legacy",
+      imageUrl: designImages.EL002,
+      category: "Traditional"
     },
     {
       id: "EL014",
-      name: "Infinite Memory", 
-      imageUrl: "https://images.unsplash.com/photo-1578068319437-88c0066fa2e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      category: "Custom"
+      name: "Garden of Memory", 
+      imageUrl: designImages.EL014,
+      category: "Modern"
     }
   ];
 
@@ -80,9 +81,9 @@ export default function Homepage() {
                   <ChevronRight className="ml-2" size={20} />
                 </Button>
               </Link>
-              <Link href="/about">
-                <Button variant="outline" className="border-border hover:bg-accent text-foreground px-8 py-4 text-lg" data-testid="button-learn-more">
-                  Learn About Us
+              <Link href="/contact">
+                <Button variant="outline" className="border-border hover:bg-accent text-foreground px-8 py-4 text-lg" data-testid="button-contact-us">
+                  Contact Us
                 </Button>
               </Link>
             </div>
@@ -210,9 +211,9 @@ export default function Homepage() {
               </div>
               
               <div className="mt-8">
-                <Link href="/about">
-                  <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-3" data-testid="button-learn-more-about">
-                    Learn More About Us
+                <Link href="/contact">
+                  <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-3" data-testid="button-contact-us-about">
+                    Contact Our Team
                   </Button>
                 </Link>
               </div>
@@ -220,7 +221,7 @@ export default function Homepage() {
             
             <div className="relative">
               <img 
-                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                src={designImages.EL003}
                 alt="Elite Memorials craftsmanship"
                 className="rounded-lg shadow-lg w-full"
                 data-testid="img-craftsmanship"
