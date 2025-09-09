@@ -2,33 +2,47 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Heart, Shield, Clock, Users, Award, CheckCircle } from "lucide-react";
+import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
+import { useState } from "react";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
+  const [currentDesignIndex, setCurrentDesignIndex] = useState(0);
 
-  const featuredDesigns = [
-    {
-      id: "EL001",
-      name: "Classic Elegance",
-      imageUrl: designImages.EL001,
-      category: "Traditional"
-    },
-    {
-      id: "EL002", 
-      name: "African Legacy",
-      imageUrl: designImages.EL002,
-      category: "Traditional"
-    },
-    {
-      id: "EL014",
-      name: "Garden of Memory", 
-      imageUrl: designImages.EL014,
-      category: "Modern"
-    }
+  const allDesigns = [
+    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Traditional" },
+    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Traditional" },
+    { id: "EL003", name: "Eternal Rest", imageUrl: designImages.EL003, category: "Traditional" },
+    { id: "EL004", name: "Sacred Heart", imageUrl: designImages.EL004, category: "Traditional" },
+    { id: "EL005", name: "Divine Grace", imageUrl: designImages.EL005, category: "Traditional" },
+    { id: "EL006", name: "Memorial Cross", imageUrl: designImages.EL006, category: "Traditional" },
+    { id: "EL007", name: "Angel's Wing", imageUrl: designImages.EL007, category: "Modern" },
+    { id: "EL008", name: "Rose Garden", imageUrl: designImages.EL008, category: "Modern" },
+    { id: "EL009", name: "Peaceful Rest", imageUrl: designImages.EL009, category: "Modern" },
+    { id: "EL010", name: "Heritage Stone", imageUrl: designImages.EL010, category: "Traditional" },
+    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Traditional" },
+    { id: "EL012", name: "Beloved Memory", imageUrl: designImages.EL012, category: "Modern" },
+    { id: "EL013", name: "Family Legacy", imageUrl: designImages.EL013, category: "Modern" },
+    { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern" }
   ];
+
+  const featuredDesigns = allDesigns.slice(currentDesignIndex, currentDesignIndex + 3);
+
+  const nextDesigns = () => {
+    setCurrentDesignIndex((prev) => {
+      const next = prev + 3;
+      return next >= allDesigns.length ? 0 : next;
+    });
+  };
+
+  const prevDesigns = () => {
+    setCurrentDesignIndex((prev) => {
+      const previous = prev - 3;
+      return previous < 0 ? Math.max(0, allDesigns.length - 3) : previous;
+    });
+  };
 
   const services = [
     {
@@ -155,34 +169,73 @@ export default function Homepage() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {featuredDesigns.map((design) => (
-              <Card key={design.id} className="group hover:shadow-lg transition-shadow duration-300" data-testid={`card-featured-${design.id}`}>
-                <div className="relative overflow-hidden rounded-t-lg">
-                  <img 
-                    src={design.imageUrl}
-                    alt={design.name}
-                    className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
-                    onClick={() => openModal(design.imageUrl, design.name)}
-                  />
-                  <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
-                    {design.id}
-                  </Badge>
-                  <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
-                    {design.category}
-                  </Badge>
-                </div>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
-                  <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
-                  <Link href="/catalog">
-                    <Button variant="outline" className="w-full" data-testid={`button-view-${design.id}`}>
-                      View Design
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="relative">
+            {/* Navigation Arrows */}
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white shadow-lg"
+              onClick={prevDesigns}
+              data-testid="button-prev-designs"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white shadow-lg"
+              onClick={nextDesigns}
+              data-testid="button-next-designs"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+            
+            <div className="grid md:grid-cols-3 gap-8 mb-8">
+              {featuredDesigns.map((design) => (
+                <Card key={design.id} className="group hover:shadow-lg transition-shadow duration-300" data-testid={`card-featured-${design.id}`}>
+                  <div className="relative overflow-hidden rounded-t-lg">
+                    <img 
+                      src={design.imageUrl}
+                      alt={design.name}
+                      className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                      onClick={() => openModal(design.imageUrl, design.name)}
+                    />
+                    <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
+                      {design.id}
+                    </Badge>
+                    <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
+                      {design.category}
+                    </Badge>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
+                    <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
+                    <Link href="/catalog">
+                      <Button variant="outline" className="w-full" data-testid={`button-view-${design.id}`}>
+                        View Design
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            
+            {/* Dots Indicator */}
+            <div className="flex justify-center gap-2 mb-4">
+              {Array.from({ length: Math.ceil(allDesigns.length / 3) }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentDesignIndex(index * 3)}
+                  className={`w-2 h-2 rounded-full transition-colors ${
+                    Math.floor(currentDesignIndex / 3) === index
+                      ? 'bg-primary'
+                      : 'bg-muted-foreground/30'
+                  }`}
+                  data-testid={`dot-indicator-${index}`}
+                />
+              ))}
+            </div>
           </div>
           
           <div className="text-center">
