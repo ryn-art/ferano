@@ -74,19 +74,6 @@ export default function Homepage() {
               that celebrate the lives of your loved ones. Our premium collection combines traditional 
               craftsmanship with modern design to create lasting tributes.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Link href="/catalog">
-                <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-8 py-4 text-lg" data-testid="button-view-catalog">
-                  View Our Catalog
-                  <ChevronRight className="ml-2" size={20} />
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button variant="outline" className="border-border hover:bg-accent text-foreground px-8 py-4 text-lg" data-testid="button-contact-us">
-                  Contact Us
-                </Button>
-              </Link>
-            </div>
             
             {/* Trust Indicators */}
             <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-muted-foreground">
