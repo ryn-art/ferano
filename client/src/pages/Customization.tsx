@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
+import { designImages, type DesignId } from "@/assets/designImages";
 
 interface CustomizationPageProps {
   designId: string;
@@ -79,7 +80,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   Selected Design
                 </h4>
                 <img 
-                  src={design.imageUrl}
+                  src={designImages[design.imageUrl as DesignId]}
                   alt={`${design.name} for customization`}
                   className="w-full h-64 object-cover rounded-lg mb-4"
                   data-testid="img-selected-design"

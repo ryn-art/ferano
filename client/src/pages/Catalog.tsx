@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
+import { designImages, type DesignId } from "@/assets/designImages";
 
 export default function Catalog() {
   const [, setLocation] = useLocation();
@@ -107,7 +108,7 @@ export default function Catalog() {
                 >
                   <div className="relative">
                     <img 
-                      src={design.imageUrl}
+                      src={designImages[design.imageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
                       className="w-full h-64 object-cover rounded-t-xl"
                       data-testid={`img-design-${design.id}`}
