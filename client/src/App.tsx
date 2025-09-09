@@ -7,7 +7,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Homepage from "@/pages/Homepage";
 import Catalog from "@/pages/Catalog";
-import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Customization from "@/pages/Customization";
 import CustomerDetails from "@/pages/CustomerDetails";
@@ -19,7 +18,6 @@ function Router() {
     <Switch>
       <Route path="/" component={Homepage} />
       <Route path="/catalog" component={Catalog} />
-      <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/customize/:designId">
         {(params) => <Customization designId={params.designId} />}
