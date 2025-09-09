@@ -4,8 +4,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, Heart, Shield, Clock, Users, Award, CheckCircle } from "lucide-react";
 import { designImages } from "@/assets/designImages";
+import { ImageModal, useImageModal } from "@/components/ImageModal";
 
 export default function Homepage() {
+  const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
+
   const featuredDesigns = [
     {
       id: "EL001",
@@ -113,7 +116,8 @@ export default function Homepage() {
                   <img 
                     src={design.imageUrl}
                     alt={design.name}
-                    className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                    onClick={() => openModal(design.imageUrl, design.name)}
                   />
                   <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
                     {design.id}
@@ -210,7 +214,8 @@ export default function Homepage() {
               <img 
                 src={designImages.EL003}
                 alt="Elite Memorials craftsmanship"
-                className="rounded-lg shadow-lg w-full"
+                className="rounded-lg shadow-lg w-full cursor-pointer hover:opacity-90 transition-opacity"
+                onClick={() => openModal(designImages.EL003, "Elite Memorials craftsmanship")}
                 data-testid="img-craftsmanship"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
@@ -244,6 +249,13 @@ export default function Homepage() {
           </div>
         </div>
       </section>
+
+      <ImageModal
+        src={imageSrc}
+        alt={imageAlt}
+        isOpen={isOpen}
+        onClose={closeModal}
+      />
     </div>
   );
 }

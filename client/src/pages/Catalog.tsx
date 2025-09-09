@@ -8,9 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
 import { designImages, type DesignId } from "@/assets/designImages";
+import { ImageModal, useImageModal } from "@/components/ImageModal";
 
 export default function Catalog() {
   const [, setLocation] = useLocation();
+  const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
@@ -110,7 +112,8 @@ export default function Catalog() {
                     <img 
                       src={designImages[design.imageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
-                      className="w-full h-48 object-contain bg-granite-50 rounded-t-xl"
+                      className="w-full h-48 object-contain bg-granite-50 rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                      onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} tombstone design`)}
                       data-testid={`img-design-${design.id}`}
                     />
                     <Badge 
@@ -264,6 +267,13 @@ export default function Catalog() {
           </div>
         </div>
       </section>
+
+      <ImageModal
+        src={imageSrc}
+        alt={imageAlt}
+        isOpen={isOpen}
+        onClose={closeModal}
+      />
     </div>
   );
 }

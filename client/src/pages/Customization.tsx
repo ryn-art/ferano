@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { designImages, type DesignId } from "@/assets/designImages";
+import { ImageModal, useImageModal } from "@/components/ImageModal";
 
 interface CustomizationPageProps {
   designId: string;
@@ -16,6 +17,7 @@ interface CustomizationPageProps {
 
 export default function Customization({ designId }: CustomizationPageProps) {
   const [, setLocation] = useLocation();
+  const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const [customizations, setCustomizations] = useState<Customizations>({
     engravedName: false,
     engravedPillars: false,
@@ -92,7 +94,8 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 <img 
                   src={designImages[design.imageUrl as DesignId]}
                   alt={`${design.name} for customization`}
-                  className="w-full h-64 object-cover rounded-lg mb-4"
+                  className="w-full h-64 object-cover rounded-lg mb-4 cursor-pointer hover:opacity-90 transition-opacity"
+                  onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} for customization`)}
                   data-testid="img-selected-design"
                 />
                 <div className="flex items-center justify-between">
@@ -288,6 +291,13 @@ export default function Customization({ designId }: CustomizationPageProps) {
           </div>
         </div>
       </div>
+
+      <ImageModal
+        src={imageSrc}
+        alt={imageAlt}
+        isOpen={isOpen}
+        onClose={closeModal}
+      />
     </div>
   );
 }
