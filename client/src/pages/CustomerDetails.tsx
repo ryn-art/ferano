@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocation } from "wouter";
+import { useState, useEffect } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,6 +21,8 @@ import {
   memorialDetailsSchema, 
   deliveryDetailsSchema 
 } from "@shared/schema";
+import { designImages, type DesignId } from "@/assets/designImages";
+import { type TombstoneDesign } from "@shared/schema";
 
 const fullFormSchema = z.object({
   customerDetails: customerDetailsSchema,
@@ -46,6 +49,7 @@ const provinces = [
 
 export default function CustomerDetails() {
   const [, setLocation] = useLocation();
+  const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
 
   const form = useForm<FormData>({
     resolver: zodResolver(fullFormSchema),
@@ -71,6 +75,17 @@ export default function CustomerDetails() {
       termsAccepted: false,
     },
   });
+
+  // Watch memorial details for real-time preview
+  const memorialDetails = form.watch("memorialDetails");
+
+  useEffect(() => {
+    // Load selected design from sessionStorage
+    const design = sessionStorage.getItem('selectedDesign');
+    if (design) {
+      setSelectedDesign(JSON.parse(design));
+    }
+  }, []);
 
   const onSubmit = (data: FormData) => {
     // Store customer details for order summary
@@ -172,65 +187,141 @@ export default function CustomerDetails() {
               </CardContent>
             </Card>
 
-            {/* Memorial Information */}
-            <Card className="bg-granite-50">
-              <CardContent className="p-6">
-                <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-memorial-info-title">
-                  Memorial Information
-                </h4>
-                <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <Label htmlFor="deceasedName" className="text-sm font-medium text-foreground mb-2">
-                        Name of Deceased *
-                      </Label>
-                      <Input
-                        id="deceasedName"
-                        {...form.register("memorialDetails.deceasedName")}
-                        placeholder="Full name for memorial"
-                        data-testid="input-deceased-name"
-                      />
-                      {form.formState.errors.memorialDetails?.deceasedName && (
-                        <p className="text-destructive text-sm mt-1" data-testid="error-deceased-name">
-                          {form.formState.errors.memorialDetails.deceasedName.message}
-                        </p>
-                      )}
+            {/* Memorial Information & Preview */}
+            <div className="grid lg:grid-cols-2 gap-8">
+              {/* Memorial Information Form */}
+              <Card className="bg-granite-50">
+                <CardContent className="p-6">
+                  <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-memorial-info-title">
+                    Memorial Information
+                  </h4>
+                  <div className="space-y-6">
+                    <div className="grid gap-6">
+                      <div>
+                        <Label htmlFor="deceasedName" className="text-sm font-medium text-foreground mb-2">
+                          Name of Deceased *
+                        </Label>
+                        <Input
+                          id="deceasedName"
+                          {...form.register("memorialDetails.deceasedName")}
+                          placeholder="Full name for memorial"
+                          data-testid="input-deceased-name"
+                        />
+                        {form.formState.errors.memorialDetails?.deceasedName && (
+                          <p className="text-destructive text-sm mt-1" data-testid="error-deceased-name">
+                            {form.formState.errors.memorialDetails.deceasedName.message}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <Label htmlFor="dates" className="text-sm font-medium text-foreground mb-2">
+                          Dates *
+                        </Label>
+                        <Input
+                          id="dates"
+                          {...form.register("memorialDetails.dates")}
+                          placeholder="e.g., 1950 - 2024"
+                          data-testid="input-dates"
+                        />
+                        {form.formState.errors.memorialDetails?.dates && (
+                          <p className="text-destructive text-sm mt-1" data-testid="error-dates">
+                            {form.formState.errors.memorialDetails.dates.message}
+                          </p>
+                        )}
+                      </div>
                     </div>
                     <div>
-                      <Label htmlFor="dates" className="text-sm font-medium text-foreground mb-2">
-                        Dates *
+                      <Label htmlFor="inscription" className="text-sm font-medium text-foreground mb-2">
+                        Memorial Inscription
                       </Label>
-                      <Input
-                        id="dates"
-                        {...form.register("memorialDetails.dates")}
-                        placeholder="e.g., 1950 - 2024"
-                        data-testid="input-dates"
+                      <Textarea
+                        id="inscription"
+                        rows={4}
+                        {...form.register("memorialDetails.inscription")}
+                        placeholder="Enter memorial text, quotes, or special messages..."
+                        data-testid="textarea-inscription"
                       />
-                      {form.formState.errors.memorialDetails?.dates && (
-                        <p className="text-destructive text-sm mt-1" data-testid="error-dates">
-                          {form.formState.errors.memorialDetails.dates.message}
-                        </p>
-                      )}
+                      <p className="text-sm text-muted-foreground mt-2">
+                        Maximum 200 characters recommended for optimal display
+                      </p>
                     </div>
                   </div>
-                  <div>
-                    <Label htmlFor="inscription" className="text-sm font-medium text-foreground mb-2">
-                      Memorial Inscription
-                    </Label>
-                    <Textarea
-                      id="inscription"
-                      rows={4}
-                      {...form.register("memorialDetails.inscription")}
-                      placeholder="Enter memorial text, quotes, or special messages..."
-                      data-testid="textarea-inscription"
-                    />
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Maximum 200 characters recommended for optimal display
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+
+              {/* Design Preview */}
+              {selectedDesign && (
+                <Card className="bg-granite-50">
+                  <CardContent className="p-6">
+                    <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-preview-title">
+                      Memorial Preview
+                    </h4>
+                    <div className="relative bg-white rounded-lg p-4 shadow-inner">
+                      <div className="relative w-full h-80 flex items-center justify-center">
+                        {/* Tombstone Image */}
+                        <img 
+                          src={designImages[selectedDesign.imageUrl as DesignId]}
+                          alt={`${selectedDesign.name} preview`}
+                          className="w-full h-full object-contain"
+                          data-testid="img-memorial-preview"
+                        />
+                        
+                        {/* Text Overlay */}
+                        <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-8">
+                          {memorialDetails.deceasedName && (
+                            <div 
+                              className="font-serif font-bold text-gray-800 mb-2 leading-tight"
+                              style={{ 
+                                fontSize: Math.max(14, Math.min(24, 300 / Math.max(memorialDetails.deceasedName.length, 10))),
+                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
+                              }}
+                              data-testid="text-preview-name"
+                            >
+                              {memorialDetails.deceasedName}
+                            </div>
+                          )}
+                          
+                          {memorialDetails.dates && (
+                            <div 
+                              className="font-serif text-gray-700 mb-3 leading-tight"
+                              style={{ 
+                                fontSize: Math.max(12, Math.min(18, 200 / Math.max(memorialDetails.dates.length, 8))),
+                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
+                              }}
+                              data-testid="text-preview-dates"
+                            >
+                              {memorialDetails.dates}
+                            </div>
+                          )}
+                          
+                          {memorialDetails.inscription && (
+                            <div 
+                              className="font-serif text-gray-600 leading-tight"
+                              style={{ 
+                                fontSize: Math.max(10, Math.min(14, 150 / Math.max(memorialDetails.inscription.length, 15))),
+                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
+                              }}
+                              data-testid="text-preview-inscription"
+                            >
+                              {memorialDetails.inscription}
+                            </div>
+                          )}
+                          
+                          {!memorialDetails.deceasedName && !memorialDetails.dates && !memorialDetails.inscription && (
+                            <div className="text-gray-400 text-sm italic" data-testid="text-preview-placeholder">
+                              Enter memorial details to see preview
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-4 text-center">
+                        Preview shows approximate text placement. Actual engraving may vary.
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
 
             {/* Delivery Information */}
             <Card className="bg-granite-50">
