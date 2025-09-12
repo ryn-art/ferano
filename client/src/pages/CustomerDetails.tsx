@@ -100,93 +100,15 @@ export default function CustomerDetails() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customer-details-title">
-            Customer Details
+            Design Preview
           </h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Please provide the following information to complete your order. All fields marked with * are required.
+            Enter memorial details to see how your tombstone will look with personalized text.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            
-            {/* Personal Information */}
-            <Card className="bg-granite-50">
-              <CardContent className="p-6">
-                <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-personal-info-title">
-                  Personal Information
-                </h4>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <Label htmlFor="firstName" className="text-sm font-medium text-foreground mb-2">
-                      First Name *
-                    </Label>
-                    <Input
-                      id="firstName"
-                      {...form.register("customerDetails.firstName")}
-                      placeholder="Enter first name"
-                      data-testid="input-first-name"
-                    />
-                    {form.formState.errors.customerDetails?.firstName && (
-                      <p className="text-destructive text-sm mt-1" data-testid="error-first-name">
-                        {form.formState.errors.customerDetails.firstName.message}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <Label htmlFor="lastName" className="text-sm font-medium text-foreground mb-2">
-                      Last Name *
-                    </Label>
-                    <Input
-                      id="lastName"
-                      {...form.register("customerDetails.lastName")}
-                      placeholder="Enter last name"
-                      data-testid="input-last-name"
-                    />
-                    {form.formState.errors.customerDetails?.lastName && (
-                      <p className="text-destructive text-sm mt-1" data-testid="error-last-name">
-                        {form.formState.errors.customerDetails.lastName.message}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <Label htmlFor="email" className="text-sm font-medium text-foreground mb-2">
-                      Email Address *
-                    </Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      {...form.register("customerDetails.email")}
-                      placeholder="example@email.com"
-                      data-testid="input-email"
-                    />
-                    {form.formState.errors.customerDetails?.email && (
-                      <p className="text-destructive text-sm mt-1" data-testid="error-email">
-                        {form.formState.errors.customerDetails.email.message}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <Label htmlFor="phone" className="text-sm font-medium text-foreground mb-2">
-                      Phone Number *
-                    </Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      {...form.register("customerDetails.phone")}
-                      placeholder="+27 XX XXX XXXX"
-                      data-testid="input-phone"
-                    />
-                    {form.formState.errors.customerDetails?.phone && (
-                      <p className="text-destructive text-sm mt-1" data-testid="error-phone">
-                        {form.formState.errors.customerDetails.phone.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
             {/* Memorial Information & Preview */}
             <div className="grid lg:grid-cols-2 gap-8">
               {/* Memorial Information Form */}
