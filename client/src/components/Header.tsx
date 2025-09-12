@@ -24,7 +24,7 @@ export default function Header() {
               <img 
                 src={avbobLogo} 
                 alt="AVBOB Logo" 
-                className="w-16 h-12 object-contain"
+                className="w-24 h-16 object-contain"
               />
               <div>
                 <h1 className="text-2xl font-bold text-foreground font-serif">Elite Memorials</h1>

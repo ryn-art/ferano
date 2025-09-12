@@ -98,6 +98,17 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} for customization`)}
                   data-testid="img-selected-design"
                 />
+                <div className="text-center mb-4">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} for customization`)}
+                    className="text-primary border-primary hover:bg-primary hover:text-white"
+                    data-testid="button-click-to-enlarge"
+                  >
+                    Click to Enlarge
+                  </Button>
+                </div>
                 <div className="flex items-center justify-between">
                   <div>
                     <h5 className="font-semibold text-foreground" data-testid="text-design-name">
