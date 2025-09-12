@@ -337,7 +337,7 @@ export default function OrderSummary() {
                     <Button 
                       onClick={confirmOrder}
                       disabled={createOrderMutation.isPending}
-                      className="w-full bg-primary hover:bg-gold-600 text-primary-foreground"
+                      className="w-full bg-primary hover:bg-green-700 text-primary-foreground"
                       data-testid="button-confirm-order"
                     >
                       {createOrderMutation.isPending ? "Processing..." : "Confirm Order"}

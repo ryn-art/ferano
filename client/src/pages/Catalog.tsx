@@ -59,7 +59,7 @@ export default function Catalog() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               onClick={() => document.getElementById('designs')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-primary hover:bg-gold-600 text-primary-foreground px-8 py-3"
+              className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3"
               data-testid="button-view-designs"
             >
               Browse Designs
@@ -159,7 +159,7 @@ export default function Catalog() {
                       </div>
                       <Button 
                         onClick={() => selectDesign(design.id)}
-                        className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-2"
+                        className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
                         data-testid={`button-select-${design.id}`}
                       >
                         Select Design
@@ -173,7 +173,7 @@ export default function Catalog() {
             {/* Navigation Arrows - Prominent and Large */}
             <Button
               variant="default"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 bg-primary hover:bg-gold-600 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
               onClick={() => scrollDesigns("left")}
               data-testid="button-scroll-left"
             >
@@ -181,7 +181,7 @@ export default function Catalog() {
             </Button>
             <Button
               variant="default"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 bg-primary hover:bg-gold-600 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
               onClick={() => scrollDesigns("right")}
               data-testid="button-scroll-right"
             >

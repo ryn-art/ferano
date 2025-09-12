@@ -68,7 +68,7 @@ export default function DesignSelection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               onClick={() => document.getElementById('designs')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-primary hover:bg-gold-600 text-primary-foreground px-8 py-3"
+              className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3"
               data-testid="button-view-designs"
             >
               View Our Designs
@@ -167,7 +167,7 @@ export default function DesignSelection() {
                       </span>
                       <Button 
                         onClick={() => selectDesign(design.id)}
-                        className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-2"
+                        className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
                         data-testid={`button-select-${design.id}`}
                       >
                         Select Design

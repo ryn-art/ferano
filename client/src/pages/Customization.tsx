@@ -278,7 +278,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       Back to Designs
                     </Button>
                     <Button 
-                      className="flex-1 bg-primary hover:bg-gold-600 text-primary-foreground"
+                      className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
                       onClick={proceedToCustomerDetails}
                       data-testid="button-proceed-to-details"
                     >

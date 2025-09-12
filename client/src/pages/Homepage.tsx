@@ -136,7 +136,7 @@ export default function Homepage() {
               
               <div className="mt-8">
                 <Link href="/catalog">
-                  <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-6 py-3" data-testid="button-choose-design">
+                  <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-3" data-testid="button-choose-design">
                     Choose your design
                   </Button>
                 </Link>
@@ -240,7 +240,7 @@ export default function Homepage() {
           
           <div className="text-center">
             <Link href="/catalog">
-              <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-8 py-3" data-testid="button-view-all-designs">
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3" data-testid="button-view-all-designs">
                 View All 14 Designs
                 <ChevronRight className="ml-2" size={18} />
               </Button>
@@ -289,7 +289,7 @@ export default function Homepage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/catalog">
-              <Button className="bg-primary hover:bg-gold-600 text-primary-foreground px-8 py-3" data-testid="button-start-design">
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3" data-testid="button-start-design">
                 Start Designing
                 <ChevronRight className="ml-2" size={18} />
               </Button>

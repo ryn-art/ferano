@@ -366,7 +366,7 @@ export default function CustomerDetails() {
               </Button>
               <Button 
                 type="submit"
-                className="flex-1 bg-primary hover:bg-gold-600 text-primary-foreground"
+                className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
                 data-testid="button-review-order"
               >
                 Review Order

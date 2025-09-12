@@ -252,7 +252,7 @@ export default function Contact() {
                   <Button 
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-primary hover:bg-gold-600 text-primary-foreground py-3"
+                    className="w-full bg-primary hover:bg-green-700 text-primary-foreground py-3"
                     data-testid="button-send-message"
                   >
                     {isSubmitting ? (
