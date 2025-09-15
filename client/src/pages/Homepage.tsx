@@ -6,6 +6,7 @@ import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCir
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
+import problemImage from "@assets/image_1757940290662.png";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
@@ -125,47 +126,88 @@ export default function Homepage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
+      {/* Problem & Solution Section */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-6" data-testid="text-why-choose-title">
-                Why Choose Elite Memorials?
-              </h2>
-              <p className="text-muted-foreground text-lg mb-8">
-                We understand that choosing a memorial is deeply personal. That's why we're committed 
-                to providing exceptional quality, compassionate service, and lasting memorials that 
-                truly honor your loved one's memory.
-              </p>
-              
-              <div className="space-y-4">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3" data-testid={`feature-${index}`}>
-                    <CheckCircle className="text-primary flex-shrink-0" size={20} />
-                    <span className="text-foreground">{feature}</span>
-                  </div>
-                ))}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-problem-solution-title">
+              Finding the right tombstone is overwhelming
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              We simplify the process for your peace of mind.
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            {/* Problem Side */}
+            <div className="text-center">
+              <h3 className="text-2xl font-semibold text-foreground mb-6" data-testid="text-problem-title">
+                Problem
+              </h3>
+              <div className="mb-6">
+                <img 
+                  src={problemImage}
+                  alt="Multiple tombstone choices creating confusion"
+                  className="rounded-lg shadow-lg w-full max-w-md mx-auto"
+                  data-testid="img-problem"
+                />
               </div>
-              
-              <div className="mt-8">
-                <Link href="/catalog">
-                  <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-3" data-testid="button-choose-design">
-                    Choose your design
-                  </Button>
-                </Link>
+              <div className="space-y-4 text-left max-w-md mx-auto">
+                <div className="flex items-start gap-3" data-testid="problem-item-1">
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
+                  <span className="text-foreground">Too many choices and high prices</span>
+                </div>
+                <div className="flex items-start gap-3" data-testid="problem-item-2">
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
+                  <span className="text-foreground">Arranging delivery is difficult</span>
+                </div>
+                <div className="flex items-start gap-3" data-testid="problem-item-3">
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
+                  <span className="text-foreground">Unclear installation guidance</span>
+                </div>
+                <div className="flex items-start gap-3" data-testid="problem-item-4">
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
+                  <span className="text-foreground">Cash payouts don't lead to memorials</span>
+                </div>
               </div>
             </div>
             
-            <div className="relative">
-              <img 
-                src={designImages.EL003}
-                alt="Elite Memorials craftsmanship"
-                className="rounded-lg shadow-lg w-full cursor-pointer hover:opacity-90 transition-opacity"
-                onClick={() => openModal(designImages.EL003, "Elite Memorials craftsmanship")}
-                data-testid="img-craftsmanship"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
+            {/* Solution Side */}
+            <div className="text-center">
+              <h3 className="text-2xl font-semibold text-primary mb-6" data-testid="text-solution-title">
+                Solution
+              </h3>
+              <div className="mb-6">
+                <div className="bg-granite-100 rounded-lg shadow-lg p-8 max-w-md mx-auto">
+                  <div className="bg-white rounded-lg p-6 shadow-inner">
+                    <div className="w-full h-32 bg-gradient-to-br from-granite-200 to-granite-300 rounded-lg flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="w-16 h-20 bg-granite-600 rounded-sm mx-auto mb-2"></div>
+                        <p className="text-xs text-muted-foreground">Order Online</p>
+                      </div>
+                    </div>
+                    <div className="mt-4 w-full h-3 bg-primary rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-4 text-left max-w-md mx-auto">
+                <div className="flex items-start gap-3" data-testid="solution-item-1">
+                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                  <span className="text-foreground">Order online or at the funeral parlour</span>
+                </div>
+                <div className="flex items-start gap-3" data-testid="solution-item-2">
+                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                  <span className="text-foreground">Tombstone delivered to your door</span>
+                </div>
+                <div className="flex items-start gap-3" data-testid="solution-item-3">
+                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                  <span className="text-foreground">Straightforward, step-by-step instructions</span>
+                </div>
+                <div className="flex items-start gap-3" data-testid="solution-item-4">
+                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                  <span className="text-foreground">Full memorial for your loved one</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
