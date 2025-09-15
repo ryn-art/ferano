@@ -171,64 +171,15 @@ export default function CustomerDetails() {
                     </h4>
                     <div className="relative bg-white rounded-lg p-4 shadow-inner">
                       <div className="relative w-full h-80 flex items-center justify-center">
-                        {/* Tombstone Image */}
                         <img 
                           src={designImages[selectedDesign.imageUrl as DesignId]}
                           alt={`${selectedDesign.name} preview`}
                           className="w-full h-full object-contain"
                           data-testid="img-memorial-preview"
                         />
-                        
-                        {/* Text Overlay */}
-                        <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-8">
-                          {memorialDetails.deceasedName && (
-                            <div 
-                              className="font-serif font-bold text-gray-800 mb-2 leading-tight"
-                              style={{ 
-                                fontSize: Math.max(14, Math.min(24, 300 / Math.max(memorialDetails.deceasedName.length, 10))),
-                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
-                              }}
-                              data-testid="text-preview-name"
-                            >
-                              {memorialDetails.deceasedName}
-                            </div>
-                          )}
-                          
-                          {memorialDetails.dates && (
-                            <div 
-                              className="font-serif text-gray-700 mb-3 leading-tight"
-                              style={{ 
-                                fontSize: Math.max(12, Math.min(18, 200 / Math.max(memorialDetails.dates.length, 8))),
-                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
-                              }}
-                              data-testid="text-preview-dates"
-                            >
-                              {memorialDetails.dates}
-                            </div>
-                          )}
-                          
-                          {memorialDetails.inscription && (
-                            <div 
-                              className="font-serif text-gray-600 leading-tight"
-                              style={{ 
-                                fontSize: Math.max(10, Math.min(14, 150 / Math.max(memorialDetails.inscription.length, 15))),
-                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
-                              }}
-                              data-testid="text-preview-inscription"
-                            >
-                              {memorialDetails.inscription}
-                            </div>
-                          )}
-                          
-                          {!memorialDetails.deceasedName && !memorialDetails.dates && !memorialDetails.inscription && (
-                            <div className="text-gray-400 text-sm italic" data-testid="text-preview-placeholder">
-                              Enter memorial details to see preview
-                            </div>
-                          )}
-                        </div>
                       </div>
                       <p className="text-xs text-muted-foreground mt-4 text-center">
-                        Preview shows approximate text placement. Actual engraving may vary.
+                        Selected design: {selectedDesign.name}
                       </p>
                     </div>
                   </CardContent>
