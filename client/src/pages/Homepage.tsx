@@ -172,9 +172,8 @@ export default function Homepage() {
           <div className="relative">
             {/* Navigation Arrows */}
             <Button
-              variant="outline"
               size="icon"
-              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white shadow-lg w-8 h-8 md:w-10 md:h-10"
+              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
               onClick={prevDesigns}
               data-testid="button-prev-designs"
             >
@@ -182,9 +181,8 @@ export default function Homepage() {
             </Button>
             
             <Button
-              variant="outline"
               size="icon"
-              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white shadow-lg w-8 h-8 md:w-10 md:h-10"
+              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
               onClick={nextDesigns}
               data-testid="button-next-designs"
             >
@@ -212,7 +210,7 @@ export default function Homepage() {
                     <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
                     <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
                     <Link href="/catalog">
-                      <Button variant="outline" className="w-full" data-testid={`button-view-${design.id}`}>
+                      <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full" data-testid={`button-view-${design.id}`}>
                         View Design
                       </Button>
                     </Link>
