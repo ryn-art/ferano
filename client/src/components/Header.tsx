@@ -27,7 +27,7 @@ export default function Header() {
                 className="w-24 h-16 object-contain"
               />
               <div>
-                <h1 className="text-2xl font-bold text-foreground font-serif">Elite Memorials</h1>
+                <h1 className="text-2xl font-bold text-foreground font-serif">Deliver to Your Door Memorials</h1>
                 <p className="text-sm text-muted-foreground">Premium Tombstone Designs</p>
               </div>
             </div>
