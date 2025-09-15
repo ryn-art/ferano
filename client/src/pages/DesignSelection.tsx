@@ -128,8 +128,8 @@ export default function DesignSelection() {
               {filteredDesigns.map((design) => (
                 <Card 
                   key={design.id}
-                  className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow"
-                  style={{ scrollSnapAlign: "start" }}
+                  className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                  style={{ scrollSnapAlign: "start", minHeight: "520px" }}
                   data-testid={`card-design-${design.id}`}
                 >
                   <div className="relative">
@@ -154,17 +154,28 @@ export default function DesignSelection() {
                       <Heart className="text-muted-foreground hover:text-primary" />
                     </Button>
                   </div>
-                  <CardContent className="p-6">
-                    <h4 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
-                      {design.name}
-                    </h4>
-                    <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
-                      {design.description}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
-                        {formatPrice(design.basePrice)}
-                      </span>
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <div className="flex-grow">
+                      <h4 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
+                        {design.name}
+                      </h4>
+                      <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
+                        {design.description}
+                      </p>
+                      
+                      {/* Empty space to match Catalog features section */}
+                      <div className="mb-4">
+                        <div className="min-h-[2rem]"></div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mt-auto">
+                      <div>
+                        <span className="text-sm text-muted-foreground">Starting from</span>
+                        <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
+                          {formatPrice(design.basePrice)}
+                        </div>
+                      </div>
                       <Button 
                         onClick={() => selectDesign(design.id)}
                         className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
