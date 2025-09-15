@@ -82,30 +82,44 @@ export default function Homepage() {
       <section className="bg-gradient-to-b from-granite-50 via-background to-granite-50 py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground font-serif mb-6">
-              Honoring Lives with 
-              <span className="text-primary"> Timeless Elegance</span>
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              For over 25 years, Elite Memorials has been crafting beautiful, dignified memorials 
-              that celebrate the lives of your loved ones. Our premium collection combines traditional 
-              craftsmanship with modern design to create lasting tributes.
+            {/* Trust Rating */}
+            <div className="flex justify-center items-center gap-1 mb-4">
+              {[...Array(5)].map((_, i) => (
+                <span key={i} className="text-yellow-400 text-2xl">⭐</span>
+              ))}
+            </div>
+            <p className="text-lg text-muted-foreground mb-6">
+              Trusted by thousands of families across South Africa
             </p>
             
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <Award className="text-primary" size={20} />
-                <span>25+ Years Experience</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield className="text-primary" size={20} />
-                <span>Lifetime Warranty</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="text-primary" size={20} />
-                <span>1000+ Families Served</span>
-              </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground font-serif mb-6">
+              A beautiful granite memorial
+              <span className="text-primary"> delivered to your door</span>
+            </h1>
+            <p className="text-xl text-muted-foreground mb-6 max-w-3xl mx-auto leading-relaxed">
+              Honour your loved one with a lasting tribute in just 7–10 days – simple, 
+              affordable, and stress-free.
+            </p>
+            <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
+              Choose a design, add details, and receive everything you need to 
+              install it yourself. Prefer help? We can install it for you at additional fee.
+            </p>
+            
+            {/* Call to Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Link href="/catalog">
+                <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3" data-testid="button-start-order">
+                  Start Your Order
+                </Button>
+              </Link>
+              <Button 
+                variant="outline" 
+                className="border-border hover:bg-accent text-foreground px-8 py-3"
+                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                data-testid="button-learn-how"
+              >
+                Learn How It Works
+              </Button>
             </div>
           </div>
         </div>
