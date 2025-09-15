@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { formatPrice, type PricingBreakdown } from "@/lib/pricing";
-import { type TombstoneDesign, type Customizations, type CustomerDetails, type MemorialDetails, type DeliveryDetails } from "@shared/schema";
+import { type TombstoneDesign, type Customizations, type MemorialDetails, type DeliveryDetails } from "@shared/schema";
 
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
@@ -20,7 +20,6 @@ export default function OrderSummary() {
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
   const [customizations, setCustomizations] = useState<Customizations | null>(null);
   const [pricing, setPricing] = useState<PricingBreakdown | null>(null);
-  const [customerDetails, setCustomerDetails] = useState<CustomerDetails | null>(null);
   const [memorialDetails, setMemorialDetails] = useState<MemorialDetails | null>(null);
   const [deliveryDetails, setDeliveryDetails] = useState<DeliveryDetails | null>(null);
 
@@ -29,14 +28,12 @@ export default function OrderSummary() {
     const design = sessionStorage.getItem('selectedDesign');
     const custom = sessionStorage.getItem('customizations');
     const price = sessionStorage.getItem('pricing');
-    const customer = sessionStorage.getItem('customerDetails');
     const memorial = sessionStorage.getItem('memorialDetails');
     const delivery = sessionStorage.getItem('deliveryDetails');
 
     if (design) setSelectedDesign(JSON.parse(design));
     if (custom) setCustomizations(JSON.parse(custom));
     if (price) setPricing(JSON.parse(price));
-    if (customer) setCustomerDetails(JSON.parse(customer));
     if (memorial) setMemorialDetails(JSON.parse(memorial));
     if (delivery) setDeliveryDetails(JSON.parse(delivery));
   }, []);
@@ -56,7 +53,6 @@ export default function OrderSummary() {
       sessionStorage.removeItem('selectedDesign');
       sessionStorage.removeItem('customizations');
       sessionStorage.removeItem('pricing');
-      sessionStorage.removeItem('customerDetails');
       sessionStorage.removeItem('memorialDetails');
       sessionStorage.removeItem('deliveryDetails');
       
@@ -74,7 +70,7 @@ export default function OrderSummary() {
   });
 
   const confirmOrder = () => {
-    if (!selectedDesign || !customizations || !pricing || !customerDetails || !memorialDetails || !deliveryDetails) {
+    if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails) {
       toast({
         title: "Missing Information",
         description: "Please complete all previous steps before confirming your order.",
@@ -85,7 +81,6 @@ export default function OrderSummary() {
 
     const orderData = {
       designId: selectedDesign.id,
-      customerDetails,
       memorialDetails,
       deliveryDetails,
       customizations,
@@ -97,7 +92,7 @@ export default function OrderSummary() {
     createOrderMutation.mutate(orderData);
   };
 
-  if (!selectedDesign || !customizations || !pricing || !customerDetails || !memorialDetails || !deliveryDetails) {
+  if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -194,39 +189,24 @@ export default function OrderSummary() {
                 </Card>
               )}
 
-              {/* Customer Information */}
+              {/* Memorial Information */}
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">
-                  <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-customer-info-title">
-                    Customer Information
+                  <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-memorial-info-title">
+                    Memorial Information
                   </h4>
-                  <div className="grid md:grid-cols-2 gap-6 text-sm">
-                    <div>
-                      <h5 className="font-medium text-foreground mb-2">Contact Details</h5>
-                      <p className="text-muted-foreground" data-testid="text-customer-name">
-                        {customerDetails.firstName} {customerDetails.lastName}
+                  <div className="text-sm space-y-2">
+                    <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
+                      <span className="font-medium text-foreground">Name:</span> {memorialDetails.deceasedName}
+                    </p>
+                    <p className="text-muted-foreground" data-testid="text-memorial-dates">
+                      <span className="font-medium text-foreground">Dates:</span> {memorialDetails.dates}
+                    </p>
+                    {memorialDetails.inscription && (
+                      <p className="text-muted-foreground" data-testid="text-memorial-inscription">
+                        <span className="font-medium text-foreground">Inscription:</span> "{memorialDetails.inscription}"
                       </p>
-                      <p className="text-muted-foreground" data-testid="text-customer-email">
-                        {customerDetails.email}
-                      </p>
-                      <p className="text-muted-foreground" data-testid="text-customer-phone">
-                        {customerDetails.phone}
-                      </p>
-                    </div>
-                    <div>
-                      <h5 className="font-medium text-foreground mb-2">Memorial Details</h5>
-                      <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
-                        {memorialDetails.deceasedName}
-                      </p>
-                      <p className="text-muted-foreground" data-testid="text-memorial-dates">
-                        {memorialDetails.dates}
-                      </p>
-                      {memorialDetails.inscription && (
-                        <p className="text-muted-foreground" data-testid="text-memorial-inscription">
-                          "{memorialDetails.inscription}"
-                        </p>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>

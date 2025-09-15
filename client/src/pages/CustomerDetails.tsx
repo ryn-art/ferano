@@ -17,7 +17,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { 
-  customerDetailsSchema, 
   memorialDetailsSchema, 
   deliveryDetailsSchema 
 } from "@shared/schema";
@@ -25,7 +24,6 @@ import { designImages, type DesignId } from "@/assets/designImages";
 import { type TombstoneDesign } from "@shared/schema";
 
 const fullFormSchema = z.object({
-  customerDetails: customerDetailsSchema,
   memorialDetails: memorialDetailsSchema,
   deliveryDetails: deliveryDetailsSchema,
   termsAccepted: z.boolean().refine(val => val === true, {
@@ -54,12 +52,6 @@ export default function CustomerDetails() {
   const form = useForm<FormData>({
     resolver: zodResolver(fullFormSchema),
     defaultValues: {
-      customerDetails: {
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-      },
       memorialDetails: {
         deceasedName: "",
         dates: "",
@@ -88,8 +80,7 @@ export default function CustomerDetails() {
   }, []);
 
   const onSubmit = (data: FormData) => {
-    // Store customer details for order summary
-    sessionStorage.setItem('customerDetails', JSON.stringify(data.customerDetails));
+    // Store form details for order summary
     sessionStorage.setItem('memorialDetails', JSON.stringify(data.memorialDetails));
     sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
     setLocation('/order-summary');
