@@ -181,7 +181,7 @@ export default function Catalog() {
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
-                    src="@assets/generated_images/Engraved_name_tombstone_base_c16198d3.png"
+                    src="@assets/image_1758030741988.png"
                     alt="Engraved name on base customization"
                     className="w-full h-40 object-cover rounded-lg mx-auto"
                     data-testid="img-engraved-name"
