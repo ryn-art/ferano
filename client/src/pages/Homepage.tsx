@@ -6,7 +6,6 @@ import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCir
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
-import problemImage from "@assets/image_1758005546600.png";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
@@ -145,12 +144,24 @@ export default function Homepage() {
                 Problem
               </h3>
               <div className="max-w-xs mx-auto">
-                <img 
-                  src={problemImage}
-                  alt="Multiple tombstone choices showing overwhelming options"
-                  className="rounded-lg shadow-lg w-full"
-                  data-testid="img-problem"
-                />
+                <div className="bg-gradient-to-br from-granite-100 to-granite-200 rounded-lg shadow-lg p-6" data-testid="img-problem">
+                  <div className="grid grid-cols-4 gap-3 mb-4">
+                    {/* Various tombstone shapes representing overwhelming choices */}
+                    <div className="h-12 bg-granite-700 rounded-t-lg"></div>
+                    <div className="h-12 bg-granite-600 rounded-full"></div>
+                    <div className="h-12 bg-granite-800 clip-path-triangle"></div>
+                    <div className="h-12 bg-granite-500 rounded-sm"></div>
+                    <div className="h-12 bg-granite-600 rounded-lg"></div>
+                    <div className="h-12 bg-granite-700 rounded-t-full"></div>
+                    <div className="h-12 bg-granite-800 rounded-sm"></div>
+                    <div className="h-12 bg-granite-500 rounded-full"></div>
+                    <div className="h-12 bg-granite-700 rounded-lg"></div>
+                    <div className="h-12 bg-granite-600 rounded-sm"></div>
+                    <div className="h-12 bg-granite-800 rounded-t-lg"></div>
+                    <div className="h-12 bg-granite-500 rounded-full"></div>
+                  </div>
+                  <p className="text-xs text-muted-foreground text-center">Too many choices and high prices</p>
+                </div>
               </div>
             </div>
             <div className="text-center">
