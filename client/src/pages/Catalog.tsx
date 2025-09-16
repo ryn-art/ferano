@@ -188,7 +188,7 @@ export default function Catalog() {
                   <img 
                     src={EngravedNameImage}
                     alt="Engraved name on base customization"
-                    className="w-full h-40 object-cover rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
                     data-testid="img-engraved-name"
                   />
                 </div>
@@ -212,7 +212,7 @@ export default function Catalog() {
                   <img 
                     src={EngravedPillarsImage}
                     alt="Engraved pillars customization"
-                    className="w-full h-40 object-cover rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
                     data-testid="img-engraved-pillars"
                   />
                 </div>
@@ -236,7 +236,7 @@ export default function Catalog() {
                   <img 
                     src={PolishedBackImage}
                     alt="Polished back and sides customization"
-                    className="w-full h-40 object-cover rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
                     data-testid="img-polished-back"
                   />
                 </div>
@@ -256,7 +256,7 @@ export default function Catalog() {
             <Card className="text-center group hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <div className="w-full h-40 bg-gradient-to-br from-primary/10 to-primary/20 rounded-lg mx-auto flex items-center justify-center">
+                  <div className="w-full h-48 bg-gradient-to-br from-primary/10 to-primary/20 rounded-lg mx-auto flex items-center justify-center">
                     <div className="text-center">
                       <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
                         <span className="text-primary-foreground text-2xl">🔧</span>
