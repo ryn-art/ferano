@@ -449,28 +449,31 @@ export default function Homepage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-16 bg-gradient-to-r from-granite-800 to-granite-700 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold font-serif mb-4" data-testid="text-cta-title">
-            Ready to Create a Lasting Memorial?
+      <section className="py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold font-serif mb-8" data-testid="text-cta-title">
+            Create a lasting tribute today.
           </h2>
-          <p className="text-granite-200 text-lg mb-8 max-w-2xl mx-auto">
-            Our team is here to guide you through every step of creating a beautiful memorial 
-            that celebrates your loved one's life and legacy.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
             <Link href="/catalog">
-              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3" data-testid="button-start-design">
-                Start Designing
-                <ChevronRight className="ml-2" size={18} />
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-10 py-4 text-lg font-semibold" data-testid="button-start-order">
+                Start Your Order
+                <ChevronRight className="ml-2" size={20} />
               </Button>
             </Link>
-            <Link href="/contact">
-              <Button variant="outline" className="border-white text-white hover:bg-white hover:text-granite-800 px-8 py-3" data-testid="button-contact-us">
-                Contact Us
-              </Button>
-            </Link>
+            <Button 
+              variant="outline" 
+              className="border-white text-white hover:bg-white hover:text-granite-800 px-10 py-4 text-lg font-semibold" 
+              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+              data-testid="button-learn-how-works"
+            >
+              Learn How It Works
+            </Button>
           </div>
+          <p className="text-granite-200 text-lg max-w-xl mx-auto">
+            Call us or visit your nearest funeral parlour partner.
+          </p>
         </div>
       </section>
 
