@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem } from "lucide-react";
+import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
@@ -364,6 +364,43 @@ export default function Homepage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
+              How It Works
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="text-center" data-testid="step-1">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Grid3x3 className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Choose a design</h3>
+              <p className="text-muted-foreground">Select from our catalogue of memorial styles.</p>
+            </div>
+            
+            <div className="text-center" data-testid="step-2">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Edit className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Personalise & order</h3>
+              <p className="text-muted-foreground">Add details, apply your policy coupon, and confirm your order.</p>
+            </div>
+            
+            <div className="text-center" data-testid="step-3">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Package className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Receive & install</h3>
+              <p className="text-muted-foreground">Delivered in 7–10 days with full instructions (DIY or professional installation option).</p>
+            </div>
           </div>
         </div>
       </section>
