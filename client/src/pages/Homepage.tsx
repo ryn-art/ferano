@@ -118,7 +118,7 @@ export default function Homepage() {
               Honour your loved one with a lasting tribute in just 7–10 days – simple, 
               affordable, and stress-free.
             </p>
-            <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto font-normal">
               Choose a design, add details, and receive everything you need to 
               install it yourself. Prefer help? We can install it for you at additional fee.
             </p>
@@ -142,7 +142,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Featured Designs */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
@@ -232,7 +231,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Problem & Solution Section */}
       <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
@@ -345,7 +343,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Built to Make It Easy Section */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
@@ -373,7 +370,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* How It Works Section */}
       <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
@@ -410,7 +406,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Testimonials and Case Studies Section */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
@@ -453,7 +448,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* FAQ Section */}
       <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
@@ -517,7 +511,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Call to Action */}
       <section className="py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-black/20"></div>
@@ -538,7 +531,6 @@ export default function Homepage() {
           </p>
         </div>
       </section>
-
       <ImageModal
         src={imageSrc}
         alt={imageAlt}
