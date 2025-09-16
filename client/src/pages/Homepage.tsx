@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle } from "lucide-react";
+import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
@@ -176,8 +176,11 @@ export default function Homepage() {
             
             {/* Pair 1 */}
             <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div className="text-left" data-testid="problem-item-1">
-                <p className="text-foreground">Cash payouts get spent elsewhere, leaving no memorial.</p>
+              <div className="flex items-start gap-3 text-left" data-testid="problem-item-1">
+                <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <X className="text-red-600" size={14} />
+                </div>
+                <span className="text-foreground">Cash payouts get spent elsewhere, leaving no memorial.</span>
               </div>
               <div className="flex items-start gap-3" data-testid="solution-item-1">
                 <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
@@ -187,8 +190,11 @@ export default function Homepage() {
             
             {/* Pair 2 */}
             <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div className="text-left" data-testid="problem-item-2">
-                <p className="text-foreground">Organising a tombstone feels overwhelming during grief.</p>
+              <div className="flex items-start gap-3 text-left" data-testid="problem-item-2">
+                <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <X className="text-red-600" size={14} />
+                </div>
+                <span className="text-foreground">Organising a tombstone feels overwhelming during grief.</span>
               </div>
               <div className="flex items-start gap-3" data-testid="solution-item-2">
                 <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
@@ -198,8 +204,11 @@ export default function Homepage() {
             
             {/* Pair 3 */}
             <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div className="text-left" data-testid="problem-item-3">
-                <p className="text-foreground">Traditional tombstones take months to complete.</p>
+              <div className="flex items-start gap-3 text-left" data-testid="problem-item-3">
+                <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <X className="text-red-600" size={14} />
+                </div>
+                <span className="text-foreground">Traditional tombstones take months to complete.</span>
               </div>
               <div className="flex items-start gap-3" data-testid="solution-item-3">
                 <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
@@ -209,8 +218,11 @@ export default function Homepage() {
             
             {/* Pair 4 */}
             <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div className="text-left" data-testid="problem-item-4">
-                <p className="text-foreground">Families worry installation is too hard or costly.</p>
+              <div className="flex items-start gap-3 text-left" data-testid="problem-item-4">
+                <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <X className="text-red-600" size={14} />
+                </div>
+                <span className="text-foreground">Families worry installation is too hard or costly.</span>
               </div>
               <div className="flex items-start gap-3" data-testid="solution-item-4">
                 <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
