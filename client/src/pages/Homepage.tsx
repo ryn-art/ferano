@@ -144,7 +144,7 @@ export default function Homepage() {
       </section>
 
       {/* Featured Designs */}
-      <section className="py-16 bg-granite-50">
+      <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-featured-title">
@@ -234,7 +234,7 @@ export default function Homepage() {
       </section>
 
       {/* Problem & Solution Section */}
-      <section className="py-16 bg-card">
+      <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-problem-solution-title">
@@ -347,7 +347,7 @@ export default function Homepage() {
       </section>
 
       {/* Built to Make It Easy Section */}
-      <section className="py-16 bg-card">
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
@@ -375,7 +375,7 @@ export default function Homepage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 bg-background">
+      <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
@@ -412,7 +412,7 @@ export default function Homepage() {
       </section>
 
       {/* Testimonials and Case Studies Section */}
-      <section className="py-16 bg-card">
+      <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">
