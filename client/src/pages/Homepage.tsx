@@ -6,6 +6,7 @@ import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCir
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
+import problemImage from "@assets/image_1758005546600.png";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
@@ -140,9 +141,17 @@ export default function Homepage() {
           {/* Column Headers */}
           <div className="grid lg:grid-cols-2 gap-12 mb-8">
             <div className="text-center">
-              <h3 className="text-2xl font-semibold text-foreground" data-testid="text-problem-title">
+              <h3 className="text-2xl font-semibold text-foreground mb-4" data-testid="text-problem-title">
                 Problem
               </h3>
+              <div className="max-w-xs mx-auto">
+                <img 
+                  src={problemImage}
+                  alt="Multiple tombstone choices showing overwhelming options"
+                  className="rounded-lg shadow-lg w-full"
+                  data-testid="img-problem"
+                />
+              </div>
             </div>
             <div className="text-center">
               <h3 className="text-2xl font-semibold text-primary" data-testid="text-solution-title">
