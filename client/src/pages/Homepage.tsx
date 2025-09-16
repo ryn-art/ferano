@@ -7,6 +7,7 @@ import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
 import problemImage from "@assets/image_1758013400606.png";
+import solutionImage from "@assets/ChatGPT Image Sep 16, 2025, 12_03_26 PM_1758017025129.png";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
@@ -158,9 +159,21 @@ export default function Homepage() {
               </div>
             </div>
             <div className="text-center">
-              <h3 className="text-2xl font-semibold text-primary" data-testid="text-solution-title">
+              <h3 className="text-2xl font-semibold text-primary mb-4" data-testid="text-solution-title">
                 Solution
               </h3>
+              <div className="max-w-sm mx-auto">
+                <div className="rounded-lg shadow-lg overflow-hidden" data-testid="img-solution">
+                  <img 
+                    src={solutionImage} 
+                    alt="Beautiful personalized memorial stone with photo and elegant floral design"
+                    className="w-full h-48 object-cover"
+                  />
+                  <div className="bg-gradient-to-br from-primary/10 to-primary/20 p-3">
+                    <p className="text-xs text-muted-foreground text-center">Beautiful, personalized memorials delivered to your door</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           
