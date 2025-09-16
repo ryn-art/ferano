@@ -6,6 +6,7 @@ import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCir
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
+import problemImage from "@assets/image_1758013400606.png";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
@@ -143,24 +144,16 @@ export default function Homepage() {
               <h3 className="text-2xl font-semibold text-foreground mb-4" data-testid="text-problem-title">
                 Problem
               </h3>
-              <div className="max-w-xs mx-auto">
-                <div className="bg-gradient-to-br from-granite-100 to-granite-200 rounded-lg shadow-lg p-6" data-testid="img-problem">
-                  <div className="grid grid-cols-4 gap-3 mb-4">
-                    {/* Various tombstone shapes representing overwhelming choices */}
-                    <div className="h-12 bg-granite-700 rounded-t-lg"></div>
-                    <div className="h-12 bg-granite-600 rounded-full"></div>
-                    <div className="h-12 bg-granite-800 clip-path-triangle"></div>
-                    <div className="h-12 bg-granite-500 rounded-sm"></div>
-                    <div className="h-12 bg-granite-600 rounded-lg"></div>
-                    <div className="h-12 bg-granite-700 rounded-t-full"></div>
-                    <div className="h-12 bg-granite-800 rounded-sm"></div>
-                    <div className="h-12 bg-granite-500 rounded-full"></div>
-                    <div className="h-12 bg-granite-700 rounded-lg"></div>
-                    <div className="h-12 bg-granite-600 rounded-sm"></div>
-                    <div className="h-12 bg-granite-800 rounded-t-lg"></div>
-                    <div className="h-12 bg-granite-500 rounded-full"></div>
+              <div className="max-w-sm mx-auto">
+                <div className="rounded-lg shadow-lg overflow-hidden" data-testid="img-problem">
+                  <img 
+                    src={problemImage} 
+                    alt="Cemetery with many different tombstone styles showing overwhelming choices"
+                    className="w-full h-48 object-cover"
+                  />
+                  <div className="bg-gradient-to-br from-granite-100 to-granite-200 p-3">
+                    <p className="text-xs text-muted-foreground text-center">Too many choices and high prices</p>
                   </div>
-                  <p className="text-xs text-muted-foreground text-center">Too many choices and high prices</p>
                 </div>
               </div>
             </div>
