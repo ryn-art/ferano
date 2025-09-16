@@ -271,34 +271,34 @@ export default function Catalog() {
               </CardContent>
             </Card>
 
-            {/* Photo Plaque */}
+            {/* Professional Installation */}
             <Card className="bg-card border border-border shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="p-0">
                 <div className="relative">
                   <img 
-                    src="@assets/generated_images/Photo_plaque_memorial_customization_8db3c51b.png"
-                    alt="Photo plaque customization"
+                    src="@assets/generated_images/Professional_installation_tombstone_service_a7b2c4e8.png"
+                    alt="Professional installation service"
                     className="w-full h-48 object-cover rounded-t-lg"
-                    data-testid="img-photo-plaque"
+                    data-testid="img-professional-installation"
                   />
                 </div>
                 <div className="p-6">
                   <div className="bg-primary text-primary-foreground text-center py-2 px-4 rounded mb-4">
-                    <h3 className="font-bold text-sm" data-testid="text-photo-plaque-title">
-                      FULL COLOUR PHOTO PLAQUE
+                    <h3 className="font-bold text-sm" data-testid="text-professional-installation-title">
+                      PROFESSIONAL INSTALLATION
                     </h3>
                   </div>
-                  <p className="text-center font-semibold text-foreground mb-3" data-testid="text-photo-plaque-cost">
-                    Additional cost of <span className="text-primary">R1 500</span>
+                  <p className="text-center font-semibold text-foreground mb-3" data-testid="text-professional-installation-cost">
+                    Additional cost of <span className="text-primary">R1 950</span>
                   </p>
                   <div className="space-y-2 text-sm text-muted-foreground">
                     <p className="flex items-start gap-2">
                       <span className="text-primary">▶</span>
-                      <span>Vibrant full-colour ceramic photo plaque</span>
+                      <span>Professional installation by qualified technicians</span>
                     </p>
                     <p className="flex items-start gap-2">
                       <span className="text-primary">▶</span>
-                      <span>Weather-resistant and fade-proof</span>
+                      <span>Available within 150km from JHB and 150km from Durban</span>
                     </p>
                   </div>
                 </div>
