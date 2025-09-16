@@ -532,14 +532,6 @@ export default function Homepage() {
                 <ChevronRight className="ml-2" size={20} />
               </Button>
             </Link>
-            <Button 
-              variant="outline" 
-              className="border-white text-white hover:bg-white hover:text-granite-800 px-10 py-4 text-lg font-semibold" 
-              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
-              data-testid="button-learn-how-works"
-            >
-              Learn How It Works
-            </Button>
           </div>
           <p className="text-granite-200 text-lg max-w-xl mx-auto">
             Call us or visit your nearest funeral parlour partner.
