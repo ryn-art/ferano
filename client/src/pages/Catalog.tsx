@@ -14,6 +14,7 @@ import { ImageModal, useImageModal } from "@/components/ImageModal";
 import EngravedNameImage from '@assets/image_1758030741988.png';
 import EngravedPillarsImage from '@assets/image_1758030809291.png';
 import PolishedBackImage from '@assets/image_1758030839926.png';
+import InstallationImage from '@assets/installation_image.png';
 
 export default function Catalog() {
   const [, setLocation] = useLocation();
@@ -256,14 +257,12 @@ export default function Catalog() {
             <Card className="text-center group hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <div className="w-full h-48 bg-gradient-to-br from-primary/10 to-primary/20 rounded-lg mx-auto flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
-                        <span className="text-primary-foreground text-2xl">🔧</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground">Professional Installation</p>
-                    </div>
-                  </div>
+                  <img 
+                    src={InstallationImage}
+                    alt="Professional memorial installation service"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    data-testid="img-professional-installation"
+                  />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-professional-installation-title">
                   Professional Installation
