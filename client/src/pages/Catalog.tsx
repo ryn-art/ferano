@@ -46,43 +46,13 @@ export default function Catalog() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-granite-50 to-background py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6">
-            Memorial Design <span className="text-primary">Catalog</span>
-          </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Explore our complete collection of 14 premium tombstone designs, each crafted with the utmost care and attention to detail. 
-            From traditional to contemporary styles, find the perfect memorial to honor your loved one.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button 
-              onClick={() => document.getElementById('designs')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3"
-              data-testid="button-view-designs"
-            >
-              Browse Designs
-            </Button>
-            <Button 
-              variant="outline" 
-              className="border-border hover:bg-accent text-foreground px-8 py-3"
-              onClick={() => setLocation('/contact')}
-              data-testid="button-get-consultation"
-            >
-              Get Consultation
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Design Selection */}
-      <section id="designs" className="py-16 bg-card">
+      {/* Premium Design Collection Hero */}
+      <section className="bg-gradient-to-b from-granite-50 to-background py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-collection-title">
-              Premium Design Collection
-            </h2>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
+              Premium Design <span className="text-primary">Collection</span>
+            </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
               Each design in our collection represents years of craftsmanship and attention to detail. 
               Browse our complete range of premium tombstone designs.
