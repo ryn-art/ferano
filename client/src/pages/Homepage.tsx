@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package } from "lucide-react";
+import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
@@ -401,6 +401,49 @@ export default function Homepage() {
               <h3 className="text-xl font-semibold text-foreground mb-3">Receive & install</h3>
               <p className="text-muted-foreground">Delivered in 7–10 days with full instructions (DIY or professional installation option).</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials and Case Studies Section */}
+      <section className="py-16 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">
+              Testimonials and Case Studies
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <Card className="p-6 text-center" data-testid="testimonial-1">
+              <CardContent className="p-0">
+                <Quote className="text-primary mx-auto mb-4" size={32} />
+                <p className="text-muted-foreground mb-4 italic">
+                  "Ordering was simple and the instructions made installation easy. Delivered in a week — just in time."
+                </p>
+                <p className="text-foreground font-semibold">— Nomsa M.</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="p-6 text-center" data-testid="testimonial-2">
+              <CardContent className="p-0">
+                <Quote className="text-primary mx-auto mb-4" size={32} />
+                <p className="text-muted-foreground mb-4 italic">
+                  "Our family could set it up together — very meaningful. The guidance video made it simple."
+                </p>
+                <p className="text-foreground font-semibold">— Peter K.</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="p-6 text-center" data-testid="testimonial-3">
+              <CardContent className="p-0">
+                <Quote className="text-primary mx-auto mb-4" size={32} />
+                <p className="text-muted-foreground mb-4 italic">
+                  "Beautiful granite and design. The coupon code made it stress-free to apply my policy payout."
+                </p>
+                <p className="text-foreground font-semibold">— Thandi D.</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
