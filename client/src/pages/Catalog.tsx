@@ -205,7 +205,7 @@ export default function Catalog() {
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
-                    src="@assets/generated_images/Engraved_pillars_tombstone_design_d383e7ad.png"
+                    src="@assets/image_1758030809291.png"
                     alt="Engraved pillars customization"
                     className="w-full h-40 object-cover rounded-lg mx-auto"
                     data-testid="img-engraved-pillars"
