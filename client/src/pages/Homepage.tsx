@@ -143,6 +143,96 @@ export default function Homepage() {
         </div>
       </section>
 
+      {/* Featured Designs */}
+      <section className="py-16 bg-granite-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-featured-title">
+              Featured Memorial Designs
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Discover our most popular memorial designs, each crafted with precision and respect
+            </p>
+          </div>
+          
+          <div className="relative">
+            {/* Navigation Arrows */}
+            <Button
+              size="icon"
+              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
+              onClick={prevDesigns}
+              data-testid="button-prev-designs"
+            >
+              <ChevronLeft className="h-3 w-3 md:h-4 md:w-4" />
+            </Button>
+            
+            <Button
+              size="icon"
+              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
+              onClick={nextDesigns}
+              data-testid="button-next-designs"
+            >
+              <ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
+            </Button>
+            
+            <div className="grid md:grid-cols-3 gap-8 mb-8">
+              {featuredDesigns.map((design) => (
+                <Card key={design.id} className="group hover:shadow-lg transition-shadow duration-300" data-testid={`card-featured-${design.id}`}>
+                  <div className="relative overflow-hidden rounded-t-lg">
+                    <img 
+                      src={design.imageUrl}
+                      alt={design.name}
+                      className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                      onClick={() => openModal(design.imageUrl, design.name)}
+                    />
+                    <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
+                      {design.id}
+                    </Badge>
+                    <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
+                      {design.category}
+                    </Badge>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
+                    <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
+                    <Link href="/catalog">
+                      <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full" data-testid={`button-view-${design.id}`}>
+                        View Design
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            
+            {/* Dots Indicator */}
+            <div className="flex justify-center gap-2 mb-4">
+              {Array.from({ length: Math.ceil(allDesigns.length / 3) }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentDesignIndex(index * 3)}
+                  className={`w-2 h-2 rounded-full transition-colors ${
+                    Math.floor(currentDesignIndex / 3) === index
+                      ? 'bg-primary'
+                      : 'bg-muted-foreground/30'
+                  }`}
+                  data-testid={`dot-indicator-${index}`}
+                />
+              ))}
+            </div>
+          </div>
+          
+          <div className="text-center">
+            <Link href="/catalog">
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3" data-testid="button-view-all-designs">
+                View All 14 Designs
+                <ChevronRight className="ml-2" size={18} />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Problem & Solution Section */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
@@ -252,96 +342,6 @@ export default function Homepage() {
               </div>
             </div>
             
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Designs */}
-      <section className="py-16 bg-granite-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-featured-title">
-              Featured Memorial Designs
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Discover our most popular memorial designs, each crafted with precision and respect
-            </p>
-          </div>
-          
-          <div className="relative">
-            {/* Navigation Arrows */}
-            <Button
-              size="icon"
-              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
-              onClick={prevDesigns}
-              data-testid="button-prev-designs"
-            >
-              <ChevronLeft className="h-3 w-3 md:h-4 md:w-4" />
-            </Button>
-            
-            <Button
-              size="icon"
-              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
-              onClick={nextDesigns}
-              data-testid="button-next-designs"
-            >
-              <ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
-            </Button>
-            
-            <div className="grid md:grid-cols-3 gap-8 mb-8">
-              {featuredDesigns.map((design) => (
-                <Card key={design.id} className="group hover:shadow-lg transition-shadow duration-300" data-testid={`card-featured-${design.id}`}>
-                  <div className="relative overflow-hidden rounded-t-lg">
-                    <img 
-                      src={design.imageUrl}
-                      alt={design.name}
-                      className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
-                      onClick={() => openModal(design.imageUrl, design.name)}
-                    />
-                    <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
-                      {design.id}
-                    </Badge>
-                    <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
-                      {design.category}
-                    </Badge>
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
-                    <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
-                    <Link href="/catalog">
-                      <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full" data-testid={`button-view-${design.id}`}>
-                        View Design
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            
-            {/* Dots Indicator */}
-            <div className="flex justify-center gap-2 mb-4">
-              {Array.from({ length: Math.ceil(allDesigns.length / 3) }).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentDesignIndex(index * 3)}
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    Math.floor(currentDesignIndex / 3) === index
-                      ? 'bg-primary'
-                      : 'bg-muted-foreground/30'
-                  }`}
-                  data-testid={`dot-indicator-${index}`}
-                />
-              ))}
-            </div>
-          </div>
-          
-          <div className="text-center">
-            <Link href="/catalog">
-              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3" data-testid="button-view-all-designs">
-                View All 14 Designs
-                <ChevronRight className="ml-2" size={18} />
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
