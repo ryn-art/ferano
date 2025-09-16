@@ -2,6 +2,12 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
@@ -444,6 +450,70 @@ export default function Homepage() {
                 <p className="text-foreground font-semibold">— Thandi D.</p>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
+              FAQ Section
+            </h2>
+          </div>
+          
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="w-full" data-testid="faq-accordion">
+              <AccordionItem value="granite" data-testid="faq-granite">
+                <AccordionTrigger className="text-left">Is it real granite?</AccordionTrigger>
+                <AccordionContent>
+                  Yes, we use premium Rustenburg granite.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="delivery" data-testid="faq-delivery">
+                <AccordionTrigger className="text-left">How long does delivery take?</AccordionTrigger>
+                <AccordionContent>
+                  7–10 days nationwide.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="installation" data-testid="faq-installation">
+                <AccordionTrigger className="text-left">How difficult is installation?</AccordionTrigger>
+                <AccordionContent>
+                  Very simple with our included guide and video.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="customization" data-testid="faq-customization">
+                <AccordionTrigger className="text-left">Can I add a photo or engraving?</AccordionTrigger>
+                <AccordionContent>
+                  Yes, we offer high-definition UV photo plaques and gold/silver engraving.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="policy" data-testid="faq-policy">
+                <AccordionTrigger className="text-left">How does the policy payout work?</AccordionTrigger>
+                <AccordionContent>
+                  You receive a coupon code equal to your benefit, applied at checkout.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="delivery-area" data-testid="faq-delivery-area">
+                <AccordionTrigger className="text-left">Do you deliver everywhere?</AccordionTrigger>
+                <AccordionContent>
+                  Yes — we deliver nationwide, with small surcharges for farms or townships.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="professional-install" data-testid="faq-professional-install">
+                <AccordionTrigger className="text-left">Can you install it for me?</AccordionTrigger>
+                <AccordionContent>
+                  Yes, professional installation is available at a fee.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
       </section>
