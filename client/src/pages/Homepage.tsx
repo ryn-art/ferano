@@ -137,77 +137,67 @@ export default function Homepage() {
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            {/* Problem Side */}
+          {/* Column Headers */}
+          <div className="grid lg:grid-cols-2 gap-12 mb-8">
             <div className="text-center">
-              <h3 className="text-2xl font-semibold text-foreground mb-6" data-testid="text-problem-title">
+              <h3 className="text-2xl font-semibold text-foreground" data-testid="text-problem-title">
                 Problem
               </h3>
-              <div className="mb-6">
-                <div className="bg-granite-100 rounded-lg p-6 max-w-sm mx-auto">
-                  <div className="grid grid-cols-3 gap-2 mb-4">
-                    {[...Array(9)].map((_, i) => (
-                      <div key={i} className="h-16 bg-granite-600 rounded-sm opacity-70"></div>
-                    ))}
-                  </div>
-                  <p className="text-xs text-muted-foreground text-center">Too many choices and high prices</p>
-                </div>
+            </div>
+            <div className="text-center">
+              <h3 className="text-2xl font-semibold text-primary" data-testid="text-solution-title">
+                Solution
+              </h3>
+            </div>
+          </div>
+          
+          {/* Problem-Solution Pairs */}
+          <div className="space-y-8 max-w-6xl mx-auto">
+            
+            {/* Pair 1 */}
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div className="text-left" data-testid="problem-item-1">
+                <p className="text-foreground">Cash payouts get spent elsewhere, leaving no memorial.</p>
               </div>
-              <div className="space-y-4 text-left max-w-md mx-auto">
-                <div className="flex items-start gap-3" data-testid="problem-item-1">
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">Cash payouts get spent elsewhere, leaving no memorial.</span>
-                </div>
-                <div className="flex items-start gap-3" data-testid="problem-item-2">
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">Organising a tombstone feels overwhelming during grief.</span>
-                </div>
-                <div className="flex items-start gap-3" data-testid="problem-item-3">
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">Traditional tombstones take months to complete.</span>
-                </div>
-                <div className="flex items-start gap-3" data-testid="problem-item-4">
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">Families worry installation is too hard or costly.</span>
-                </div>
+              <div className="flex items-start gap-3" data-testid="solution-item-1">
+                <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                <span className="text-foreground">We turn your payout into a ready-to-install tombstone.</span>
               </div>
             </div>
             
-            {/* Solution Side */}
-            <div className="text-center">
-              <h3 className="text-2xl font-semibold text-primary mb-6" data-testid="text-solution-title">
-                Solution
-              </h3>
-              <div className="mb-6">
-                <div className="bg-granite-100 rounded-lg p-6 max-w-sm mx-auto">
-                  <div className="bg-white rounded-lg p-4 shadow-inner">
-                    <div className="w-full h-20 bg-gradient-to-br from-granite-200 to-granite-300 rounded-lg flex items-center justify-center mb-3">
-                      <div className="w-12 h-16 bg-granite-600 rounded-sm"></div>
-                    </div>
-                    <p className="text-xs text-muted-foreground mb-2">Order Online</p>
-                    <div className="w-full h-2 bg-primary rounded-full"></div>
-                  </div>
-                </div>
+            {/* Pair 2 */}
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div className="text-left" data-testid="problem-item-2">
+                <p className="text-foreground">Organising a tombstone feels overwhelming during grief.</p>
               </div>
-              <div className="space-y-4 text-left max-w-md mx-auto">
-                <div className="flex items-start gap-3" data-testid="solution-item-1">
-                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
-                  <span className="text-foreground">We turn your payout into a ready-to-install tombstone.</span>
-                </div>
-                <div className="flex items-start gap-3" data-testid="solution-item-2">
-                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
-                  <span className="text-foreground">Order online or in-branch in minutes — we handle the rest.</span>
-                </div>
-                <div className="flex items-start gap-3" data-testid="solution-item-3">
-                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
-                  <span className="text-foreground">Our DIY memorials arrive in 7–10 days.</span>
-                </div>
-                <div className="flex items-start gap-3" data-testid="solution-item-4">
-                  <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
-                  <span className="text-foreground">Simple guide and video included — or choose pro installation.</span>
-                </div>
+              <div className="flex items-start gap-3" data-testid="solution-item-2">
+                <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                <span className="text-foreground">Order online or in-branch in minutes — we handle the rest.</span>
               </div>
             </div>
+            
+            {/* Pair 3 */}
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div className="text-left" data-testid="problem-item-3">
+                <p className="text-foreground">Traditional tombstones take months to complete.</p>
+              </div>
+              <div className="flex items-start gap-3" data-testid="solution-item-3">
+                <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                <span className="text-foreground">Our DIY memorials arrive in 7–10 days.</span>
+              </div>
+            </div>
+            
+            {/* Pair 4 */}
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div className="text-left" data-testid="problem-item-4">
+                <p className="text-foreground">Families worry installation is too hard or costly.</p>
+              </div>
+              <div className="flex items-start gap-3" data-testid="solution-item-4">
+                <CheckCircle className="text-primary flex-shrink-0 mt-1" size={16} />
+                <span className="text-foreground">Simple guide and video included — or choose pro installation.</span>
+              </div>
+            </div>
+            
           </div>
         </div>
       </section>
