@@ -163,48 +163,147 @@ export default function Catalog() {
         </div>
       </section>
 
-      {/* Design Information */}
+      {/* Upgrades & Customization */}
       <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-6" data-testid="text-customization-title">
-                Personalization Options
-              </h2>
-              <p className="text-muted-foreground text-lg mb-6">
-                Every memorial can be personalized with our premium customization options to create 
-                a unique tribute that reflects your loved one's personality and legacy.
-              </p>
-              
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full"></div>
-                  <span className="text-foreground"><strong>Engraved Name on Base</strong> - Professional engraving service (+R1,250)</span>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-bold text-primary font-serif mb-4" data-testid="text-customization-title">
+              UPGRADES & CUSTOMIZATION
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Engraved Name on Base */}
+            <Card className="bg-card border border-border shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="p-0">
+                <div className="relative">
+                  <img 
+                    src="@assets/generated_images/Engraved_name_tombstone_base_c16198d3.png"
+                    alt="Engraved name on base customization"
+                    className="w-full h-48 object-cover rounded-t-lg"
+                    data-testid="img-engraved-name"
+                  />
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full"></div>
-                  <span className="text-foreground"><strong>Engraved Pillars</strong> - Decorative pillar engraving (+R1,350)</span>
+                <div className="p-6">
+                  <div className="bg-primary text-primary-foreground text-center py-2 px-4 rounded mb-4">
+                    <h3 className="font-bold text-sm" data-testid="text-engraved-name-title">
+                      ENGRAVED NAME ON BASE
+                    </h3>
+                  </div>
+                  <p className="text-center font-semibold text-foreground mb-3" data-testid="text-engraved-name-cost">
+                    Additional cost of <span className="text-primary">R1 250</span>
+                  </p>
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Engraved on the front of the base</span>
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Choose between white, gold or silver</span>
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full"></div>
-                  <span className="text-foreground"><strong>Polished Back</strong> - Premium polished finish (+R1,750)</span>
+              </CardContent>
+            </Card>
+
+            {/* Engraved Pillars */}
+            <Card className="bg-card border border-border shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="p-0">
+                <div className="relative">
+                  <img 
+                    src="@assets/generated_images/Engraved_pillars_tombstone_design_d383e7ad.png"
+                    alt="Engraved pillars customization"
+                    className="w-full h-48 object-cover rounded-t-lg"
+                    data-testid="img-engraved-pillars"
+                  />
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full"></div>
-                  <span className="text-foreground"><strong>Free Delivery</strong> - Professional installation included (R750)</span>
+                <div className="p-6">
+                  <div className="bg-primary text-primary-foreground text-center py-2 px-4 rounded mb-4">
+                    <h3 className="font-bold text-sm" data-testid="text-engraved-pillars-title">
+                      ENGRAVED PILLARS
+                    </h3>
+                  </div>
+                  <p className="text-center font-semibold text-foreground mb-3" data-testid="text-engraved-pillars-cost">
+                    Additional cost of <span className="text-primary">R1 350</span>
+                  </p>
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Gold / silver Engraving on both side pillars (ONLY)</span>
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Standard design</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                alt="Memorial customization options"
-                className="rounded-lg shadow-lg w-full"
-                data-testid="img-customization"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
-            </div>
+              </CardContent>
+            </Card>
+
+            {/* Polish Back and Sides */}
+            <Card className="bg-card border border-border shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="p-0">
+                <div className="relative">
+                  <img 
+                    src="@assets/generated_images/Polished_tombstone_back_sides_78a48e5c.png"
+                    alt="Polished back and sides customization"
+                    className="w-full h-48 object-cover rounded-t-lg"
+                    data-testid="img-polished-back"
+                  />
+                </div>
+                <div className="p-6">
+                  <div className="bg-primary text-primary-foreground text-center py-2 px-4 rounded mb-4">
+                    <h3 className="font-bold text-sm" data-testid="text-polished-back-title">
+                      POLISH BACK AND SIDES OF TOMBSTONE
+                    </h3>
+                  </div>
+                  <p className="text-center font-semibold text-foreground mb-3" data-testid="text-polished-back-cost">
+                    Additional cost of <span className="text-primary">R1 750</span>
+                  </p>
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Includes back and sides of the head, pillars and base.</span>
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Photo Plaque */}
+            <Card className="bg-card border border-border shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="p-0">
+                <div className="relative">
+                  <img 
+                    src="@assets/generated_images/Photo_plaque_memorial_customization_8db3c51b.png"
+                    alt="Photo plaque customization"
+                    className="w-full h-48 object-cover rounded-t-lg"
+                    data-testid="img-photo-plaque"
+                  />
+                </div>
+                <div className="p-6">
+                  <div className="bg-primary text-primary-foreground text-center py-2 px-4 rounded mb-4">
+                    <h3 className="font-bold text-sm" data-testid="text-photo-plaque-title">
+                      FULL COLOUR PHOTO PLAQUE
+                    </h3>
+                  </div>
+                  <p className="text-center font-semibold text-foreground mb-3" data-testid="text-photo-plaque-cost">
+                    Additional cost of <span className="text-primary">R1 500</span>
+                  </p>
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Vibrant full-colour ceramic photo plaque</span>
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <span className="text-primary">▶</span>
+                      <span>Weather-resistant and fade-proof</span>
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
