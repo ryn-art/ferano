@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X } from "lucide-react";
+import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
@@ -48,24 +48,34 @@ export default function Homepage() {
 
   const services = [
     {
-      icon: Heart,
-      title: "Custom Memorial Design",
-      description: "Personalized tombstones crafted with care and attention to detail"
+      icon: Gem,
+      title: "Premium Granite Memorials",
+      description: "Crafted from real Rustenburg granite, so your tribute stays strong and beautiful for years."
     },
     {
-      icon: Shield,
-      title: "Premium Materials",
-      description: "Only the finest granite and materials for lasting memorials"
+      icon: Palette,
+      title: "Personalisation Options",
+      description: "Add names, dates, messages, or even a vibrant full-colour photo plaque."
     },
     {
-      icon: Clock,
-      title: "Expert Craftsmanship",
-      description: "Over 25 years of experience in memorial artistry"
+      icon: Truck,
+      title: "Fast Delivery",
+      description: "Nationwide delivery within 7–10 days, so your memorial is ready when it matters most."
     },
     {
-      icon: Users,
-      title: "Family Support",
-      description: "Compassionate guidance through the design process"
+      icon: Wrench,
+      title: "Easy Installation",
+      description: "Every package includes materials, a step-by-step guide, and a video tutorial — simple and stress-free."
+    },
+    {
+      icon: UserCheck,
+      title: "Optional Installation",
+      description: "Prefer help? Choose professional installation for an additional fee."
+    },
+    {
+      icon: CreditCard,
+      title: "Policy Integration",
+      description: "Apply your funeral policy payout directly with a unique coupon code — only pay extra if you add upgrades."
     }
   ];
 
@@ -330,19 +340,19 @@ export default function Homepage() {
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Built to Make It Easy Section */}
       <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
-              Our Services
+              Built to Make It Easy
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Comprehensive memorial services designed to honor your loved ones with dignity and respect
+              Smart solutions designed so every family can honour their loved one quickly, affordably, and without stress.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <Card key={index} className="text-center group hover:shadow-lg transition-shadow" data-testid={`card-service-${index}`}>
                 <CardContent className="p-6">
