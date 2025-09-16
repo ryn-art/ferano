@@ -10,6 +10,11 @@ import { formatPrice } from "@/lib/pricing";
 import { designImages, type DesignId } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 
+// Import customization images
+import EngravedNameImage from '@assets/image_1758030741988.png';
+import EngravedPillarsImage from '@assets/image_1758030809291.png';
+import PolishedBackImage from '@assets/image_1758030839926.png';
+
 export default function Catalog() {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
@@ -181,7 +186,7 @@ export default function Catalog() {
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
-                    src="@assets/image_1758030741988.png"
+                    src={EngravedNameImage}
                     alt="Engraved name on base customization"
                     className="w-full h-40 object-cover rounded-lg mx-auto"
                     data-testid="img-engraved-name"
@@ -205,7 +210,7 @@ export default function Catalog() {
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
-                    src="@assets/image_1758030809291.png"
+                    src={EngravedPillarsImage}
                     alt="Engraved pillars customization"
                     className="w-full h-40 object-cover rounded-lg mx-auto"
                     data-testid="img-engraved-pillars"
@@ -229,7 +234,7 @@ export default function Catalog() {
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
-                    src="@assets/image_1758030839926.png"
+                    src={PolishedBackImage}
                     alt="Polished back and sides customization"
                     className="w-full h-40 object-cover rounded-lg mx-auto"
                     data-testid="img-polished-back"
@@ -251,12 +256,14 @@ export default function Catalog() {
             <Card className="text-center group hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <img 
-                    src="@assets/generated_images/Professional_installation_tombstone_service_a7b2c4e8.png"
-                    alt="Professional installation service"
-                    className="w-full h-40 object-cover rounded-lg mx-auto"
-                    data-testid="img-professional-installation"
-                  />
+                  <div className="w-full h-40 bg-gradient-to-br from-primary/10 to-primary/20 rounded-lg mx-auto flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span className="text-primary-foreground text-2xl">🔧</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground">Professional Installation</p>
+                    </div>
+                  </div>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-professional-installation-title">
                   Professional Installation
