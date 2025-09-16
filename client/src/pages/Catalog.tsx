@@ -229,7 +229,7 @@ export default function Catalog() {
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
-                    src="@assets/generated_images/Polished_tombstone_back_sides_78a48e5c.png"
+                    src="@assets/image_1758030839926.png"
                     alt="Polished back and sides customization"
                     className="w-full h-40 object-cover rounded-lg mx-auto"
                     data-testid="img-polished-back"
