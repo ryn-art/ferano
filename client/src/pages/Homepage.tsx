@@ -126,7 +126,7 @@ export default function Homepage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-granite-50 via-background to-granite-50 py-20">
+      <section className="bg-gradient-to-b from-granite-50 via-background to-granite-50 py-10 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             {/* Trust Rating */}
@@ -139,15 +139,15 @@ export default function Homepage() {
               Trusted by thousands of families across South Africa
             </p>
             
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground font-serif mb-6">
+            <h1 className="text-3xl md:text-5xl font-bold text-foreground font-serif mb-6">
               A beautiful granite memorial
               <span className="text-primary"> delivered to your door</span>
             </h1>
-            <p className="text-xl text-muted-foreground mb-6 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base md:text-lg text-muted-foreground mb-6 max-w-3xl mx-auto leading-relaxed">
               Honour your loved one with a lasting tribute in just 7–10 days – simple, 
               affordable, and stress-free.
             </p>
-            <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto font-normal">
+            <p className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto font-normal">
               Choose a design, add details, and receive everything you need to 
               install it yourself. Prefer help? We can install it for you at additional fee.
             </p>
@@ -541,7 +541,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Call to Action */}
-      <section className="py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
+      <section className="py-10 md:py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold font-serif mb-8" data-testid="text-cta-title">
