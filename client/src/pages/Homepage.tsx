@@ -359,13 +359,87 @@ export default function Homepage() {
             </p>
           </div>
           
-          {/* Problems vs Solutions Image */}
-          <div className="flex justify-center">
+          {/* Mobile: Text Lists (base and sm breakpoints) */}
+          <div className="block md:hidden">
+            <div className="space-y-12 max-w-2xl mx-auto">
+              {/* Problems Section */}
+              <div>
+                <h3 className="text-2xl font-bold text-foreground text-center mb-8" data-testid="text-problems-title">
+                  The Problems
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-1">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Cash payouts get spent elsewhere, leaving no memorial</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-2">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Organising a tombstone feels overwhelming during grief</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-3">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Traditional tombstones take months to complete</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Families worry installation is too hard or costly</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Solutions Section */}
+              <div>
+                <h3 className="text-2xl font-bold text-foreground text-center mb-8" data-testid="text-solutions-title">
+                  Our Solutions
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-1">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">We turn your payout into a ready-to-install tombstone</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-2">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Order online or in-branch in minutes — we handle the rest</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-3">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Our DIY memorials arrive in 7–10 days</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Simple guide & video included — or choose pro installation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: Problems vs Solutions Image (md+ breakpoints) */}
+          <div className="hidden md:flex justify-center">
             <div className="max-w-4xl mx-auto">
               <img 
                 src={problemsSolutionsImage} 
-                alt="Problems vs Solutions comparison showing tombstone challenges and our solutions"
+                alt="Problems vs Solutions comparison: Problems include cash payouts getting spent elsewhere, overwhelming organization during grief, months-long traditional processes, and installation worries. Solutions include turning payouts into ready tombstones, quick online ordering, 7-10 day delivery, and simple installation guides."
                 className="w-full h-auto rounded-lg shadow-lg"
+                loading="lazy"
+                decoding="async"
+                sizes="(min-width: 768px) 100vw, 0px"
                 data-testid="img-problems-solutions"
               />
             </div>
