@@ -155,13 +155,13 @@ export default function Homepage() {
             {/* Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/catalog">
-                <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-10 py-4 text-lg font-semibold" data-testid="button-start-order">
+                <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
                   Start Your Order
                 </Button>
               </Link>
               <Button 
                 variant="outline" 
-                className="border-border hover:bg-accent text-foreground px-10 py-4 text-lg font-semibold"
+                className="border-border hover:bg-accent text-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold"
                 onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
                 data-testid="button-learn-how"
               >
@@ -242,7 +242,7 @@ export default function Homepage() {
                       <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
                       <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
                       <Link href="/catalog">
-                        <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-10 py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
+                        <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
                           View Design
                         </Button>
                       </Link>
@@ -281,7 +281,7 @@ export default function Homepage() {
                     <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
                     <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
                     <Link href="/catalog">
-                      <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-10 py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
+                      <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
                         View Design
                       </Button>
                     </Link>
@@ -339,7 +339,7 @@ export default function Homepage() {
           
           <div className="text-center">
             <Link href="/catalog">
-              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-10 py-4 text-lg font-semibold" data-testid="button-view-all-designs">
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-view-all-designs">
                 View All 14 Designs
                 <ChevronRight className="ml-2" size={20} />
               </Button>
@@ -549,7 +549,7 @@ export default function Homepage() {
           </h2>
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
             <Link href="/catalog">
-              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-10 py-4 text-lg font-semibold" data-testid="button-start-order">
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
                 Start Your Order
                 <ChevronRight className="ml-2" size={20} />
               </Button>
