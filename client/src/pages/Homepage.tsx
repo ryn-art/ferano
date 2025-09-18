@@ -11,12 +11,23 @@ import {
 import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
 import { designImages } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import problemsSolutionsImage from "@assets/problems_solutions_image.png";
 
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const [currentDesignIndex, setCurrentDesignIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const allDesigns = [
     { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Traditional" },
@@ -35,20 +46,39 @@ export default function Homepage() {
     { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern" }
   ];
 
-  const featuredDesigns = allDesigns.slice(currentDesignIndex, currentDesignIndex + 3);
+  const itemsPerPage = isMobile ? 1 : 3;
+  // On mobile show all designs for scrolling, on desktop use pagination  
+  const featuredDesigns = isMobile ? allDesigns : allDesigns.slice(currentDesignIndex, currentDesignIndex + itemsPerPage);
+  const totalPages = Math.ceil(allDesigns.length / itemsPerPage);
 
   const nextDesigns = () => {
     setCurrentDesignIndex((prev) => {
-      const next = prev + 3;
+      const next = prev + itemsPerPage;
       return next >= allDesigns.length ? 0 : next;
     });
   };
 
   const prevDesigns = () => {
     setCurrentDesignIndex((prev) => {
-      const previous = prev - 3;
-      return previous < 0 ? Math.max(0, allDesigns.length - 3) : previous;
+      const previous = prev - itemsPerPage;
+      return previous < 0 ? Math.max(0, allDesigns.length - itemsPerPage) : previous;
     });
+  };
+
+  const goToPage = (pageIndex: number) => {
+    setCurrentDesignIndex(pageIndex * itemsPerPage);
+  };
+
+  const goToItem = (itemIndex: number) => {
+    // For mobile, scroll to specific item
+    const container = document.querySelector('.mobile-carousel-container');
+    if (container && isMobile) {
+      const cardWidth = 320 + 16; // card width + gap
+      container.scrollTo({
+        left: itemIndex * cardWidth,
+        behavior: 'smooth'
+      });
+    }
   };
 
   const services = [
@@ -154,34 +184,91 @@ export default function Homepage() {
           </div>
           
           <div className="relative">
-            {/* Navigation Arrows */}
+            {/* Desktop Navigation Arrows */}
             <Button
               size="icon"
-              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
+              className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 items-center justify-center"
               onClick={prevDesigns}
+              aria-label="Previous designs"
               data-testid="button-prev-designs"
             >
-              <ChevronLeft className="h-3 w-3 md:h-4 md:w-4" />
+              <ChevronLeft className="h-5 w-5" />
             </Button>
             
             <Button
               size="icon"
-              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-8 h-8 md:w-10 md:h-10"
+              className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 items-center justify-center"
               onClick={nextDesigns}
+              aria-label="Next designs"
               data-testid="button-next-designs"
             >
-              <ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
+              <ChevronRight className="h-5 w-5" />
             </Button>
             
-            <div className="grid md:grid-cols-3 gap-8 mb-8">
+            {/* Mobile: Horizontal Scrolling Container */}
+            <div 
+              className="mobile-carousel-container md:hidden overflow-x-auto scrollbar-hide mb-8"
+              style={{
+                scrollSnapType: 'x mandatory',
+                scrollBehavior: 'smooth'
+              }}
+            >
+              <div className="flex gap-4 px-4">
+                {featuredDesigns.map((design) => (
+                  <Card 
+                    key={design.id} 
+                    className="group hover:shadow-lg transition-shadow duration-300 flex-shrink-0 w-80" 
+                    style={{ scrollSnapAlign: 'start' }}
+                    data-testid={`card-featured-${design.id}`}
+                  >
+                    <div className="relative overflow-hidden rounded-t-lg">
+                      <img 
+                        src={design.imageUrl}
+                        alt={design.name}
+                        className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        onClick={() => openModal(design.imageUrl, design.name)}
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                      <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
+                        {design.id}
+                      </Badge>
+                      <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
+                        {design.category}
+                      </Badge>
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
+                      <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
+                      <Link href="/catalog">
+                        <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-10 py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
+                          View Design
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop: Grid Layout with Pagination */}
+            <div className="hidden md:grid md:grid-cols-3 gap-8 mb-8">
               {featuredDesigns.map((design) => (
-                <Card key={design.id} className="group hover:shadow-lg transition-shadow duration-300" data-testid={`card-featured-${design.id}`}>
+                <Card 
+                  key={design.id} 
+                  className="group hover:shadow-lg transition-shadow duration-300" 
+                  data-testid={`card-featured-${design.id}`}
+                >
                   <div className="relative overflow-hidden rounded-t-lg">
                     <img 
                       src={design.imageUrl}
                       alt={design.name}
                       className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
                       onClick={() => openModal(design.imageUrl, design.name)}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
                       {design.id}
@@ -203,19 +290,49 @@ export default function Homepage() {
               ))}
             </div>
             
-            {/* Dots Indicator */}
-            <div className="flex justify-center gap-2 mb-4">
-              {Array.from({ length: Math.ceil(allDesigns.length / 3) }).map((_, index) => (
+            
+            {/* Mobile: All Design Dots for Horizontal Scroll */}
+            <div className="md:hidden flex justify-center flex-wrap gap-2 mb-4" role="tablist" aria-label="Design navigation - swipe to browse">
+              {allDesigns.map((_, index) => (
                 <button
                   key={index}
-                  onClick={() => setCurrentDesignIndex(index * 3)}
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    Math.floor(currentDesignIndex / 3) === index
+                  onClick={() => goToItem(index)}
+                  className={`w-11 h-11 rounded-full transition-colors flex items-center justify-center ${
+                    index === 0 ? 'bg-primary' : 'bg-muted-foreground/30'
+                  }`}
+                  aria-label={`View ${allDesigns[index].name}`}
+                  role="tab"
+                  data-testid={`mobile-dot-indicator-${index}`}
+                >
+                  <span className={`w-2 h-2 rounded-full ${
+                    index === 0 ? 'bg-primary-foreground' : 'bg-current'
+                  }`} />
+                </button>
+              ))}
+            </div>
+            
+            {/* Desktop: Page Dots for Grid Pagination */}
+            <div className="hidden md:flex justify-center gap-2 mb-4" role="tablist" aria-label="Design carousel navigation">
+              {Array.from({ length: totalPages }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goToPage(index)}
+                  className={`w-8 h-8 rounded-full transition-colors flex items-center justify-center ${
+                    Math.floor(currentDesignIndex / itemsPerPage) === index
                       ? 'bg-primary'
                       : 'bg-muted-foreground/30'
                   }`}
+                  aria-label={`Go to page ${index + 1}`}
+                  role="tab"
+                  aria-selected={Math.floor(currentDesignIndex / itemsPerPage) === index}
                   data-testid={`dot-indicator-${index}`}
-                />
+                >
+                  <span className={`w-2 h-2 rounded-full ${
+                    Math.floor(currentDesignIndex / itemsPerPage) === index
+                      ? 'bg-primary-foreground'
+                      : 'bg-current'
+                  }`} />
+                </button>
               ))}
             </div>
           </div>

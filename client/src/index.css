@@ -123,4 +123,14 @@
   .price-animation {
     transition: all 0.3s ease;
   }
+
+  /* Hide scrollbars for mobile carousel */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari, Opera */
+  }
 }
