@@ -57,11 +57,10 @@ export default function Catalog() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
-              Premium Design <span className="text-primary">Collection</span>
+              Premium Memorial Design <span className="text-primary">Collection</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
-              Each design in our collection represents years of craftsmanship and attention to detail. 
-              Browse our complete range of premium tombstone designs.
+              Explore timeless designs, ready to be personalised and delivered within days.
             </p>
             <div className="flex items-center justify-center gap-4 text-muted-foreground">
               <ChevronLeft size={24} className="text-primary" />
