@@ -21,7 +21,7 @@ import problemsSolutionsImage from "@assets/problems_solutions_image.png";
 import EngravedNameImage from '@assets/image_1758030741988.png';
 import EngravedPillarsImage from '@assets/image_1758030809291.png';
 import PolishedBackImage from '@assets/image_1758030839926.png';
-import InstallationImage from '@assets/installation_image.png';
+import InstallationImage from '@assets/ChatGPT Image Sep 22, 2025, 03_21_32 PM_1758547348014.png';
 
 export default function Homepage() {
   const [, setLocation] = useLocation();
