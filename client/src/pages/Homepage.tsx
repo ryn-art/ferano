@@ -46,6 +46,8 @@ export default function Homepage() {
 
   const selectDesign = (designId: string) => {
     setLocation(`/customize/${designId}`);
+    // Scroll to top of the destination page
+    window.scrollTo(0, 0);
   };
 
 
