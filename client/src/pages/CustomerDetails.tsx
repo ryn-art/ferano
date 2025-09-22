@@ -68,6 +68,7 @@ export default function CustomerDetails() {
       },
       termsAccepted: false,
     },
+    mode: "onChange"
   });
 
   // Watch memorial details for real-time preview

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { MapPin, Loader2 } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface LocationInputProps {
   onAddressChange: (address: string) => void;
@@ -29,7 +30,10 @@ export default function LocationInput({
   const [isDetectingLocation, setIsDetectingLocation] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [autocomplete, setAutocomplete] = useState<google.maps.places.Autocomplete | null>(null);
+  const [map, setMap] = useState<google.maps.Map | null>(null);
+  const [marker, setMarker] = useState<google.maps.Marker | null>(null);
   const addressInputRef = useRef<HTMLTextAreaElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const loadGoogleMaps = async () => {
@@ -42,6 +46,27 @@ export default function LocationInput({
 
         await loader.load();
         setMapLoaded(true);
+        
+        // Initialize map
+        if (mapRef.current) {
+          const mapInstance = new google.maps.Map(mapRef.current, {
+            center: { lat: -25.7479, lng: 28.2293 }, // Pretoria, South Africa
+            zoom: 10,
+            styles: [
+              {
+                featureType: 'all',
+                elementType: 'geometry.fill',
+                stylers: [{ color: '#f5f5f5' }]
+              },
+              {
+                featureType: 'road',
+                elementType: 'geometry',
+                stylers: [{ color: '#ffffff' }]
+              }
+            ]
+          });
+          setMap(mapInstance);
+        }
       } catch (error) {
         console.error('Error loading Google Maps:', error);
       }
@@ -64,6 +89,24 @@ export default function LocationInput({
         const place = autocompleteInstance.getPlace();
         if (place.formatted_address) {
           onAddressChange(place.formatted_address);
+          
+          // Update map view
+          if (map && place.geometry?.location) {
+            map.setCenter(place.geometry.location);
+            map.setZoom(15);
+            
+            // Add or update marker
+            if (marker) {
+              marker.setMap(null);
+            }
+            
+            const newMarker = new google.maps.Marker({
+              position: place.geometry.location,
+              map: map,
+              title: place.formatted_address
+            });
+            setMarker(newMarker);
+          }
           
           // Extract components
           place.address_components?.forEach((component: any) => {
@@ -112,6 +155,25 @@ export default function LocationInput({
               if (status === 'OK' && results && results[0]) {
                 const result = results[0];
                 onAddressChange(result.formatted_address || '');
+                
+                // Update map view
+                if (map) {
+                  const location = { lat: latitude, lng: longitude };
+                  map.setCenter(location);
+                  map.setZoom(15);
+                  
+                  // Add or update marker
+                  if (marker) {
+                    marker.setMap(null);
+                  }
+                  
+                  const newMarker = new google.maps.Marker({
+                    position: location,
+                    map: map,
+                    title: result.formatted_address || 'Current Location'
+                  });
+                  setMarker(newMarker);
+                }
                 
                 // Extract components
                 result.address_components?.forEach((component: any) => {
@@ -198,6 +260,18 @@ export default function LocationInput({
           {mapLoaded ? 'Address suggestions will appear as you type' : 'Loading address suggestions...'}
         </p>
       </div>
+      
+      {mapLoaded && (
+        <Card className="overflow-hidden">
+          <CardContent className="p-0">
+            <div
+              ref={mapRef}
+              className="w-full h-64"
+              data-testid="map-preview"
+            />
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
