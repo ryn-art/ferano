@@ -30,17 +30,17 @@ export default function Homepage() {
   }, []);
 
   const allDesigns = [
-    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Traditional" },
-    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Traditional" },
-    { id: "EL003", name: "Eternal Rest", imageUrl: designImages.EL003, category: "Traditional" },
-    { id: "EL004", name: "Sacred Heart", imageUrl: designImages.EL004, category: "Traditional" },
-    { id: "EL005", name: "Divine Grace", imageUrl: designImages.EL005, category: "Traditional" },
-    { id: "EL006", name: "Memorial Cross", imageUrl: designImages.EL006, category: "Traditional" },
+    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Modern" },
+    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Modern" },
+    { id: "EL003", name: "Eternal Rest", imageUrl: designImages.EL003, category: "Modern" },
+    { id: "EL004", name: "Sacred Heart", imageUrl: designImages.EL004, category: "Modern" },
+    { id: "EL005", name: "Divine Grace", imageUrl: designImages.EL005, category: "Modern" },
+    { id: "EL006", name: "Memorial Cross", imageUrl: designImages.EL006, category: "Modern" },
     { id: "EL007", name: "Angel's Wing", imageUrl: designImages.EL007, category: "Modern" },
     { id: "EL008", name: "Rose Garden", imageUrl: designImages.EL008, category: "Modern" },
     { id: "EL009", name: "Peaceful Rest", imageUrl: designImages.EL009, category: "Modern" },
-    { id: "EL010", name: "Heritage Stone", imageUrl: designImages.EL010, category: "Traditional" },
-    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Traditional" },
+    { id: "EL010", name: "Heritage Stone", imageUrl: designImages.EL010, category: "Modern" },
+    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Modern" },
     { id: "EL012", name: "Beloved Memory", imageUrl: designImages.EL012, category: "Modern" },
     { id: "EL013", name: "Family Legacy", imageUrl: designImages.EL013, category: "Modern" },
     { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern" }
@@ -234,9 +234,6 @@ export default function Homepage() {
                       <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
                         {design.id}
                       </Badge>
-                      <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
-                        {design.category}
-                      </Badge>
                     </div>
                     <CardContent className="p-6">
                       <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
@@ -272,9 +269,6 @@ export default function Homepage() {
                     />
                     <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
                       {design.id}
-                    </Badge>
-                    <Badge className="absolute top-4 right-4 bg-card/90 text-foreground">
-                      {design.category}
                     </Badge>
                   </div>
                   <CardContent className="p-6">
@@ -384,7 +378,7 @@ export default function Homepage() {
                     <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
                       <X className="w-5 h-5 text-red-600" aria-hidden="true" />
                     </div>
-                    <p className="text-foreground font-medium">Traditional tombstones take months to complete</p>
+                    <p className="text-foreground font-medium">Standard tombstones take months to complete</p>
                   </div>
                   <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-4">
                     <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">

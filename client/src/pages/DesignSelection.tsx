@@ -22,7 +22,6 @@ export default function DesignSelection() {
 
   const categories = [
     { id: "all", label: "All Designs" },
-    { id: "traditional", label: "Traditional" },
     { id: "modern", label: "Modern" },
     { id: "custom", label: "Custom" },
   ];
@@ -63,7 +62,7 @@ export default function DesignSelection() {
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
             Discover our collection of 14 premium tombstone designs, each crafted with the utmost care and attention to detail. 
-            From traditional to contemporary styles, find the perfect memorial to honor your loved one.
+            From classic to contemporary styles, find the perfect memorial to honor your loved one.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
