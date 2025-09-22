@@ -146,7 +146,7 @@ export default function Homepage() {
               Select Your Memorial Design
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
-              Explore timeless designs, ready to be personalised and delivered within days.
+              Choose a design, add details, and receive everything you need to install it yourself. Prefer help? We can install it for you at additional fee.
             </p>
             <div className="flex items-center justify-center gap-4 text-muted-foreground">
               <ChevronLeft size={24} className="text-primary" />
