@@ -176,7 +176,7 @@ export default function Homepage() {
                     <img 
                       src={designImages[design.imageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
-                      className="w-full h-48 object-cover bg-granite-50 rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                      className="w-full h-72 object-cover bg-granite-50 rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
                       onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} tombstone design`)}
                       data-testid={`img-design-${design.id}`}
                     />
