@@ -271,7 +271,7 @@ export default function Homepage() {
                   <img 
                     src={EngravedNameImage}
                     alt="Engraved name on base customisation"
-                    className="w-full h-80 object-contain bg-muted rounded-lg mx-auto"
+                    className="w-full h-80 object-contain bg-white rounded-lg mx-auto"
                     data-testid="img-engraved-name"
                   />
                 </div>
@@ -295,7 +295,7 @@ export default function Homepage() {
                   <img 
                     src={EngravedPillarsImage}
                     alt="Engraved pillars customisation"
-                    className="w-full h-80 object-contain bg-muted rounded-lg mx-auto"
+                    className="w-full h-80 object-contain bg-white rounded-lg mx-auto"
                     data-testid="img-engraved-pillars"
                   />
                 </div>
@@ -319,7 +319,7 @@ export default function Homepage() {
                   <img 
                     src={PolishedBackImage}
                     alt="Polished back and sides customisation"
-                    className="w-full h-80 object-contain bg-muted rounded-lg mx-auto"
+                    className="w-full h-80 object-contain bg-white rounded-lg mx-auto"
                     data-testid="img-polished-back"
                   />
                 </div>
@@ -342,7 +342,7 @@ export default function Homepage() {
                   <img 
                     src={InstallationImage}
                     alt="Professional memorial installation service"
-                    className="w-full h-80 object-contain bg-muted rounded-lg mx-auto"
+                    className="w-full h-80 object-contain bg-white rounded-lg mx-auto"
                     data-testid="img-professional-installation"
                   />
                 </div>
