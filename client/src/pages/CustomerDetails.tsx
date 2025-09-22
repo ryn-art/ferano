@@ -94,7 +94,7 @@ export default function CustomerDetails() {
             Insert Memorial Details
           </h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Enter memorial details to see how your tombstone will look with personalized text.
+            Enter the deceased's name, birth date, death date, and a short message, then upload a photo.
           </p>
         </div>
 
