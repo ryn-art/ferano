@@ -1,49 +1,9 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { type TombstoneDesign } from "@shared/schema";
-import { formatPrice } from "@/lib/pricing";
-import { designImages, type DesignId } from "@/assets/designImages";
-import { ImageModal, useImageModal } from "@/components/ImageModal";
 
 
 export default function Catalog() {
   const [, setLocation] = useLocation();
-  const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
-
-  const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
-    queryKey: ["/api/designs"],
-  });
-
-  const scrollDesigns = (direction: "left" | "right") => {
-    const container = document.querySelector('.design-scroll');
-    if (container) {
-      const scrollAmount = 320;
-      container.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth"
-      });
-    }
-  };
-
-  const selectDesign = (designId: string) => {
-    setLocation(`/customize/${designId}`);
-  };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading designs...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -77,13 +37,6 @@ export default function Catalog() {
           </div>
         </div>
       </section>
-
-      <ImageModal
-        src={imageSrc}
-        alt={imageAlt}
-        isOpen={isOpen}
-        onClose={closeModal}
-      />
     </div>
   );
 }
