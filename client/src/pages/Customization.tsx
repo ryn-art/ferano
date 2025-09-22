@@ -324,12 +324,6 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         </span>
                       </div>
                     )}
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-muted-foreground">Delivery</span>
-                      <span className="text-muted-foreground" data-testid="text-summary-delivery">
-                        {formatPrice(pricing.deliveryPrice)}
-                      </span>
-                    </div>
                     {pricing.couponDiscount > 0 && (
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-green-600">Coupon Discount</span>
