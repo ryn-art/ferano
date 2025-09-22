@@ -95,7 +95,7 @@ export default function Homepage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-granite-50 py-10 md:py-20">
+      <section className="bg-muted py-10 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             {/* Trust Rating */}
@@ -175,7 +175,7 @@ export default function Homepage() {
                     <img 
                       src={designImages[design.imageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
-                      className="w-full h-auto object-contain bg-granite-50 rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                      className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
                       onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} tombstone design`)}
                       data-testid={`img-design-${design.id}`}
                     />
@@ -256,7 +256,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Customisation Options */}
-      <section className="py-16 bg-granite-50">
+      <section className="py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">Customisation Options</h2>
@@ -273,7 +273,7 @@ export default function Homepage() {
                   <img 
                     src={EngravedNameImage}
                     alt="Engraved name on base customisation"
-                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-muted rounded-lg mx-auto"
                     data-testid="img-engraved-name"
                   />
                 </div>
@@ -297,7 +297,7 @@ export default function Homepage() {
                   <img 
                     src={EngravedPillarsImage}
                     alt="Engraved pillars customisation"
-                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-muted rounded-lg mx-auto"
                     data-testid="img-engraved-pillars"
                   />
                 </div>
@@ -321,7 +321,7 @@ export default function Homepage() {
                   <img 
                     src={PolishedBackImage}
                     alt="Polished back and sides customisation"
-                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-muted rounded-lg mx-auto"
                     data-testid="img-polished-back"
                   />
                 </div>
@@ -344,7 +344,7 @@ export default function Homepage() {
                   <img 
                     src={InstallationImage}
                     alt="Professional memorial installation service"
-                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    className="w-full h-48 object-contain bg-muted rounded-lg mx-auto"
                     data-testid="img-professional-installation"
                   />
                 </div>
@@ -463,7 +463,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Built to Make It Easy Section */}
-      <section id="services" className="py-10 md:py-16 bg-granite-50">
+      <section id="services" className="py-10 md:py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
@@ -534,7 +534,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Testimonials and Case Studies Section */}
-      <section className="py-10 md:py-16 bg-granite-50">
+      <section className="py-10 md:py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">Our Happy Clients...</h2>
