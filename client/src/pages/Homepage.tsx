@@ -118,10 +118,6 @@ export default function Homepage() {
               Honour your loved one with a lasting tribute in just 7–10 days – simple, 
               affordable, and stress-free.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto font-normal">
-              Choose a design, add details, and receive everything you need to 
-              install it yourself. Prefer help? We can install it for you at additional fee.
-            </p>
             
             {/* Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
