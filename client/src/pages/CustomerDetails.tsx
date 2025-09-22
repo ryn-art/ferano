@@ -158,6 +158,21 @@ export default function CustomerDetails() {
                         Maximum 200 characters recommended for optimal display
                       </p>
                     </div>
+                    <div>
+                      <Label htmlFor="photo" className="text-sm font-medium text-foreground mb-2">
+                        Memorial Photo
+                      </Label>
+                      <Input
+                        id="photo"
+                        type="file"
+                        accept="image/*"
+                        className="cursor-pointer"
+                        data-testid="input-photo"
+                      />
+                      <p className="text-sm text-muted-foreground mt-2">
+                        Make sure it is the best quality
+                      </p>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
