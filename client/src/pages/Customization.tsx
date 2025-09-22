@@ -103,7 +103,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 <img 
                   src={designImages[design.imageUrl as DesignId]}
                   alt={`${design.name} for customization`}
-                  className="w-full h-64 object-cover rounded-lg mb-4 cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-auto object-contain bg-muted rounded-lg mb-4 cursor-pointer hover:opacity-90 transition-opacity"
                   onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} for customization`)}
                   data-testid="img-selected-design"
                 />
