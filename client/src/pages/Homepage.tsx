@@ -144,7 +144,7 @@ export default function Homepage() {
       <section className="bg-gradient-to-b from-granite-50 to-background py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
+            <h1 className="md:text-5xl font-bold text-foreground font-serif mb-6 text-[36px]" data-testid="text-collection-title">
               Select Your Memorial Design
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
