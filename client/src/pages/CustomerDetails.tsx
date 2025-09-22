@@ -54,7 +54,8 @@ export default function CustomerDetails() {
     defaultValues: {
       memorialDetails: {
         deceasedName: "",
-        dates: "",
+        birthDate: "",
+        deathDate: "",
         inscription: "",
       },
       deliveryDetails: {
@@ -127,18 +128,34 @@ export default function CustomerDetails() {
                         )}
                       </div>
                       <div>
-                        <Label htmlFor="dates" className="text-sm font-medium text-foreground mb-2">
-                          Dates *
+                        <Label htmlFor="birthDate" className="text-sm font-medium text-foreground mb-2">
+                          Birth Date *
                         </Label>
                         <Input
-                          id="dates"
-                          {...form.register("memorialDetails.dates")}
-                          placeholder="e.g., 1950 - 2024"
-                          data-testid="input-dates"
+                          id="birthDate"
+                          type="date"
+                          {...form.register("memorialDetails.birthDate")}
+                          data-testid="input-birth-date"
                         />
-                        {form.formState.errors.memorialDetails?.dates && (
-                          <p className="text-destructive text-sm mt-1" data-testid="error-dates">
-                            {form.formState.errors.memorialDetails.dates.message}
+                        {form.formState.errors.memorialDetails?.birthDate && (
+                          <p className="text-destructive text-sm mt-1" data-testid="error-birth-date">
+                            {form.formState.errors.memorialDetails.birthDate.message}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <Label htmlFor="deathDate" className="text-sm font-medium text-foreground mb-2">
+                          Death Date *
+                        </Label>
+                        <Input
+                          id="deathDate"
+                          type="date"
+                          {...form.register("memorialDetails.deathDate")}
+                          data-testid="input-death-date"
+                        />
+                        {form.formState.errors.memorialDetails?.deathDate && (
+                          <p className="text-destructive text-sm mt-1" data-testid="error-death-date">
+                            {form.formState.errors.memorialDetails.deathDate.message}
                           </p>
                         )}
                       </div>

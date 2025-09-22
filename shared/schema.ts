@@ -70,7 +70,8 @@ export const customerDetailsSchema = z.object({
 
 export const memorialDetailsSchema = z.object({
   deceasedName: z.string().min(1, "Name of deceased is required"),
-  dates: z.string().min(1, "Dates are required"),
+  birthDate: z.string().min(1, "Birth date is required"),
+  deathDate: z.string().min(1, "Death date is required"),
   inscription: z.string().optional(),
 });
 
