@@ -462,6 +462,17 @@ export default function Homepage() {
               <p className="text-muted-foreground">Delivered in 7–10 days with full instructions (DIY or professional installation option).</p>
             </div>
           </div>
+          
+          {/* Select Your Design Button */}
+          <div className="text-center mt-12">
+            <Button 
+              className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3 text-lg font-semibold" 
+              onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
+              data-testid="button-select-design-how-it-works"
+            >
+              Select Your Design
+            </Button>
+          </div>
         </div>
       </section>
       {/* Testimonials and Case Studies Section */}
