@@ -482,28 +482,36 @@ export default function Homepage() {
             </h2>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             <div className="text-center" data-testid="step-1">
               <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Grid3x3 className="text-primary" size={40} />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Choose a design</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Choose a Design</h3>
               <p className="text-muted-foreground">Select from our catalogue of memorial styles.</p>
             </div>
             
             <div className="text-center" data-testid="step-2">
               <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Edit className="text-primary" size={40} />
+                <Palette className="text-primary" size={40} />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Personalise & order</h3>
-              <p className="text-muted-foreground">Add details, apply your policy coupon, and confirm your order.</p>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Upgrade and Customisation</h3>
+              <p className="text-muted-foreground">Add engraving, polishing, and professional installation options.</p>
             </div>
             
             <div className="text-center" data-testid="step-3">
               <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Edit className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Personalise & Order</h3>
+              <p className="text-muted-foreground">Add details, apply your policy coupon, and confirm your order.</p>
+            </div>
+            
+            <div className="text-center" data-testid="step-4">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Package className="text-primary" size={40} />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Receive & install</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Receive & Install</h3>
               <p className="text-muted-foreground">Delivered in 7–10 days with full instructions (DIY or professional installation option).</p>
             </div>
           </div>
