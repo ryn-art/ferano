@@ -132,7 +132,7 @@ export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [
   {
     id: "EL002",
     name: "African Legacy",
-    description: "Celebrating cultural heritage with vibrant symbolism.",
+    description: "Celebrating cultural heritage with vibrant symbolism",
     basePrice: 299700,
     category: "modern",
     imageUrl: "EL002",
@@ -142,7 +142,7 @@ export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [
   {
     id: "EL003",
     name: "Mountain Majesty",
-    description: "Nature's grandeur in peaceful reflection.",
+    description: "Natures grandeur in peaceful reflection.",
     basePrice: 299700,
     category: "modern",
     imageUrl: "EL003",
@@ -241,7 +241,7 @@ export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [
   },
   {
     id: "EL013",
-    name: "African Legacy",
+    name: "African Sunset",
     description: "Where memories meet the setting sun.",
     basePrice: 299700,
     category: "modern",

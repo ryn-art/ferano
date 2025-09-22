@@ -30,20 +30,20 @@ export default function Homepage() {
   }, []);
 
   const allDesigns = [
-    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Modern" },
-    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Modern" },
-    { id: "EL003", name: "Eternal Rest", imageUrl: designImages.EL003, category: "Modern" },
-    { id: "EL004", name: "Sacred Heart", imageUrl: designImages.EL004, category: "Modern" },
-    { id: "EL005", name: "Divine Grace", imageUrl: designImages.EL005, category: "Modern" },
-    { id: "EL006", name: "Memorial Cross", imageUrl: designImages.EL006, category: "Modern" },
-    { id: "EL007", name: "Angel's Wing", imageUrl: designImages.EL007, category: "Modern" },
-    { id: "EL008", name: "Rose Garden", imageUrl: designImages.EL008, category: "Modern" },
-    { id: "EL009", name: "Peaceful Rest", imageUrl: designImages.EL009, category: "Modern" },
-    { id: "EL010", name: "Heritage Stone", imageUrl: designImages.EL010, category: "Modern" },
-    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Modern" },
-    { id: "EL012", name: "Beloved Memory", imageUrl: designImages.EL012, category: "Modern" },
-    { id: "EL013", name: "Family Legacy", imageUrl: designImages.EL013, category: "Modern" },
-    { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern" }
+    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Modern", description: "Timeless tribute with gentle floral backdrop." },
+    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Modern", description: "Celebrating cultural heritage with vibrant symbolism" },
+    { id: "EL003", name: "Mountain Majesty", imageUrl: designImages.EL003, category: "Modern", description: "Natures grandeur in peaceful reflection." },
+    { id: "EL004", name: "Golden Blooms", imageUrl: designImages.EL004, category: "Modern", description: "Elegant floral grace with timeless beauty." },
+    { id: "EL005", name: "Heavenly Simplicity", imageUrl: designImages.EL005, category: "Modern", description: "Modern grace with celestial charm." },
+    { id: "EL006", name: "Royal Blooms", imageUrl: designImages.EL006, category: "Modern", description: "Majestic florals in soft purple hues." },
+    { id: "EL007", name: "Starlet Garden", imageUrl: designImages.EL007, category: "Modern", description: "Modern botanical elegance with celestial charm." },
+    { id: "EL008", name: "Geometric Bloom", imageUrl: designImages.EL008, category: "Modern", description: "Contemporary florals with artistic flair." },
+    { id: "EL009", name: "Cathedral Grace", imageUrl: designImages.EL009, category: "Modern", description: "Architectural elegance with sacred symmetry." },
+    { id: "EL010", name: "Peace Dove", imageUrl: designImages.EL010, category: "Modern", description: "Grace and serenity in golden artistry." },
+    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Modern", description: "A symbol of faith and divine protection." },
+    { id: "EL012", name: "Classic Scrolls", imageUrl: designImages.EL012, category: "Modern", description: "Timeless elegance with ornate detailing." },
+    { id: "EL013", name: "African Sunset", imageUrl: designImages.EL013, category: "Modern", description: "Where memories meet the setting sun." },
+    { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern", description: "Elegant florals with timeless beauty." }
   ];
 
   const itemsPerPage = isMobile ? 1 : 3;
@@ -237,7 +237,7 @@ export default function Homepage() {
                     </div>
                     <CardContent className="p-6">
                       <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
-                      <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
+                      <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>{design.description}</p>
                       <Link href="/catalog">
                         <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
                           View Design
@@ -273,7 +273,7 @@ export default function Homepage() {
                   </div>
                   <CardContent className="p-6">
                     <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
-                    <p className="text-muted-foreground mb-4">Premium memorial design with timeless appeal</p>
+                    <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>{design.description}</p>
                     <Link href="/catalog">
                       <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
                         View Design
