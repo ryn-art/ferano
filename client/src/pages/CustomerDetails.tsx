@@ -170,7 +170,7 @@ export default function CustomerDetails() {
                         data-testid="input-photo"
                       />
                       <p className="text-sm text-muted-foreground mt-2">
-                        Make sure it is the best quality
+                        Make sure it is the best quality. File size maximum 10 MB
                       </p>
                     </div>
                   </div>
