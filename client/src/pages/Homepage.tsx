@@ -14,6 +14,12 @@ import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState, useEffect } from "react";
 import problemsSolutionsImage from "@assets/problems_solutions_image.png";
 
+// Import customization images
+import EngravedNameImage from '@assets/image_1758030741988.png';
+import EngravedPillarsImage from '@assets/image_1758030809291.png';
+import PolishedBackImage from '@assets/image_1758030839926.png';
+import InstallationImage from '@assets/installation_image.png';
+
 export default function Homepage() {
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const [currentDesignIndex, setCurrentDesignIndex] = useState(0);
@@ -503,6 +509,118 @@ export default function Homepage() {
           </div>
         </div>
       </section>
+
+      {/* Upgrades & Customization */}
+      <section className="py-16 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customization-title">
+              Upgrades & Customization
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              You can add these customisation options at checkout after selecting your main design
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Engraved Name on Base */}
+            <Card className="text-center group hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="mb-4">
+                  <img 
+                    src={EngravedNameImage}
+                    alt="Engraved name on base customization"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    data-testid="img-engraved-name"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-engraved-name-title">
+                  Engraved Name on Base
+                </h3>
+                <p className="font-semibold text-primary mb-3" data-testid="text-engraved-name-cost">
+                  +R1,250
+                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Engraved on the front of the base</p>
+                  <p>• Choose between white, gold or silver</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Engraved Pillars */}
+            <Card className="text-center group hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="mb-4">
+                  <img 
+                    src={EngravedPillarsImage}
+                    alt="Engraved pillars customization"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    data-testid="img-engraved-pillars"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-engraved-pillars-title">
+                  Engraved Pillars
+                </h3>
+                <p className="font-semibold text-primary mb-3" data-testid="text-engraved-pillars-cost">
+                  +R1,350
+                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Gold / silver engraving on both side pillars</p>
+                  <p>• Standard design</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Polish Back and Sides */}
+            <Card className="text-center group hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="mb-4">
+                  <img 
+                    src={PolishedBackImage}
+                    alt="Polished back and sides customization"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    data-testid="img-polished-back"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-polished-back-title">
+                  Polish Back and Sides
+                </h3>
+                <p className="font-semibold text-primary mb-3" data-testid="text-polished-back-cost">
+                  +R1,750
+                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Includes back and sides of head, pillars and base</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Professional Installation */}
+            <Card className="text-center group hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="mb-4">
+                  <img 
+                    src={InstallationImage}
+                    alt="Professional memorial installation service"
+                    className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
+                    data-testid="img-professional-installation"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-professional-installation-title">
+                  Professional Installation
+                </h3>
+                <p className="font-semibold text-primary mb-3" data-testid="text-professional-installation-cost">
+                  +R1,950
+                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Professional installation by qualified technicians</p>
+                  <p>• Available within 150km from JHB and 150km from Durban</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials and Case Studies Section */}
       <section className="py-10 md:py-16 bg-card">
         <div className="container mx-auto px-4">
