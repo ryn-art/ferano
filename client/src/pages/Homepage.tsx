@@ -140,7 +140,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Premium Memorial Design Collection */}
       <section className="bg-gradient-to-b from-granite-50 to-background py-20">
         <div className="container mx-auto px-4">
@@ -256,8 +255,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
-
       {/* Upgrades & Customisation */}
       <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
@@ -368,7 +365,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
       {/* Problem & Solution Section */}
       <section className="py-10 md:py-16 bg-granite-50">
         <div className="container mx-auto px-4">
@@ -517,7 +513,7 @@ export default function Homepage() {
               <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Palette className="text-primary" size={40} />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Upgrade and Customisation</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Customise Your Memorial</h3>
               <p className="text-muted-foreground">Add engraving, polishing, and professional installation options.</p>
             </div>
             
@@ -539,8 +535,6 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
-
       {/* Testimonials and Case Studies Section */}
       <section className="py-10 md:py-16 bg-granite-50">
         <div className="container mx-auto px-4">
