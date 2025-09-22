@@ -125,7 +125,7 @@ export default function Homepage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/catalog">
                 <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
-                  Start Your Order
+                  Select Your Design
                 </Button>
               </Link>
               <Button 
@@ -575,7 +575,7 @@ export default function Homepage() {
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
             <Link href="/catalog">
               <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
-                Start Your Order
+                Select Your Design
                 <ChevronRight className="ml-2" size={20} />
               </Button>
             </Link>
