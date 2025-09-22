@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,10 +8,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ChevronRight, ChevronLeft, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
-import { designImages } from "@/assets/designImages";
+import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
+import { designImages, type DesignId } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { type TombstoneDesign } from "@shared/schema";
+import { formatPrice } from "@/lib/pricing";
 import problemsSolutionsImage from "@assets/problems_solutions_image.png";
 
 // Import customisation images
@@ -21,9 +24,29 @@ import PolishedBackImage from '@assets/image_1758030839926.png';
 import InstallationImage from '@assets/installation_image.png';
 
 export default function Homepage() {
+  const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const [currentDesignIndex, setCurrentDesignIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+
+  const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
+    queryKey: ["/api/designs"],
+  });
+
+  const scrollDesigns = (direction: "left" | "right") => {
+    const container = document.querySelector('.design-scroll');
+    if (container) {
+      const scrollAmount = 320;
+      container.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const selectDesign = (designId: string) => {
+    setLocation(`/customize/${designId}`);
+  };
 
   // Detect mobile screen size
   useEffect(() => {
@@ -178,6 +201,121 @@ export default function Homepage() {
         </div>
       </section>
 
+      {/* Premium Memorial Design Collection */}
+      <section className="bg-gradient-to-b from-granite-50 to-background py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
+              Premium Memorial Design <span className="text-primary">Collection</span>
+            </h1>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
+              Explore timeless designs, ready to be personalised and delivered within days.
+            </p>
+            <div className="flex items-center justify-center gap-4 text-muted-foreground">
+              <ChevronLeft size={24} className="text-primary" />
+              <span className="text-lg font-medium">Use arrows to browse designs</span>
+              <ChevronRight size={24} className="text-primary" />
+            </div>
+          </div>
+
+          {/* Design Gallery */}
+          <div className="relative px-20">
+            <div 
+              className="flex overflow-x-auto design-scroll pb-4 gap-6" 
+              style={{ scrollSnapType: "x mandatory" }}
+              data-testid="design-gallery"
+            >
+              {designs.map((design) => (
+                <Card 
+                  key={design.id}
+                  className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                  style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                  data-testid={`card-design-${design.id}`}
+                >
+                  <div className="relative">
+                    <img 
+                      src={designImages[design.imageUrl as DesignId]}
+                      alt={`${design.name} tombstone design`}
+                      className="w-full h-48 object-contain bg-granite-50 rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                      onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} tombstone design`)}
+                      data-testid={`img-design-${design.id}`}
+                    />
+                    <Badge 
+                      className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                      data-testid={`badge-design-code-${design.id}`}
+                    >
+                      {design.id}
+                    </Badge>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                      data-testid={`button-favorite-${design.id}`}
+                    >
+                      <Heart className="text-muted-foreground hover:text-primary" />
+                    </Button>
+                  </div>
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <div className="flex-grow">
+                      <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
+                        {design.name}
+                      </h3>
+                      <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
+                        {design.description}
+                      </p>
+                      
+                      {/* Design Features - Show All Features */}
+                      <div className="mb-4">
+                        <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                          {design.features.map((feature, index) => (
+                            <Badge key={index} variant="secondary" className="text-xs">
+                              {feature}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mt-auto">
+                      <div>
+                        <span className="text-sm text-muted-foreground">Starting from</span>
+                        <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
+                          {formatPrice(design.basePrice)}
+                        </div>
+                      </div>
+                      <Button 
+                        onClick={() => selectDesign(design.id)}
+                        className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
+                        data-testid={`button-select-${design.id}`}
+                      >
+                        Select Design
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Navigation Arrows - Prominent and Large */}
+            <Button
+              variant="default"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
+              onClick={() => scrollDesigns("left")}
+              data-testid="button-scroll-left"
+            >
+              <ChevronLeft size={32} className="text-primary-foreground" />
+            </Button>
+            <Button
+              variant="default"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
+              onClick={() => scrollDesigns("right")}
+              data-testid="button-scroll-right"
+            >
+              <ChevronRight size={32} className="text-primary-foreground" />
+            </Button>
+          </div>
+        </div>
+      </section>
 
       {/* Featured Designs */}
       <section className="py-10 md:py-16 bg-card">
