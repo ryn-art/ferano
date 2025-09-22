@@ -95,7 +95,7 @@ export default function Homepage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-granite-50 via-background to-granite-50 py-10 md:py-20">
+      <section className="bg-background py-10 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             {/* Trust Rating */}
@@ -141,7 +141,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Select Your Memorial Design */}
-      <section className="bg-gradient-to-b from-granite-50 to-background py-20">
+      <section className="bg-granite-50 py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h1 className="text-[36px] font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
@@ -256,7 +256,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Customisation Options */}
-      <section className="py-16 bg-granite-50">
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">Customisation Options</h2>
@@ -463,7 +463,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Built to Make It Easy Section */}
-      <section id="services" className="py-10 md:py-16 bg-card">
+      <section id="services" className="py-10 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
@@ -534,7 +534,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Testimonials and Case Studies Section */}
-      <section className="py-10 md:py-16 bg-granite-50">
+      <section className="py-10 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">Our Happy Clients...</h2>
@@ -574,7 +574,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* FAQ Section */}
-      <section className="py-10 md:py-16 bg-card">
+      <section className="py-10 md:py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
