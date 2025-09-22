@@ -123,11 +123,13 @@ export default function Homepage() {
             
             {/* Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/catalog">
-                <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
-                  Select Your Design
-                </Button>
-              </Link>
+              <Button 
+                className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" 
+                onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
+                data-testid="button-start-order"
+              >
+                Select Your Design
+              </Button>
               <Button 
                 variant="outline" 
                 className="border-border hover:bg-accent text-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold"
@@ -141,7 +143,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Select Your Memorial Design */}
-      <section className="bg-background py-20">
+      <section id="select-design" className="bg-background py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h1 className="text-[36px] font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
