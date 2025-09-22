@@ -225,7 +225,7 @@ export default function Homepage() {
                       <img 
                         src={design.imageUrl}
                         alt={design.name}
-                        className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer mx-auto"
                         onClick={() => openModal(design.imageUrl, design.name)}
                         loading="lazy"
                         decoding="async"
@@ -285,24 +285,31 @@ export default function Homepage() {
             </div>
             
             
-            {/* Mobile: All Design Dots for Horizontal Scroll */}
-            <div className="md:hidden flex justify-center flex-wrap gap-2 mb-4" role="tablist" aria-label="Design navigation - swipe to browse">
-              {allDesigns.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goToItem(index)}
-                  className={`w-11 h-11 rounded-full transition-colors flex items-center justify-center ${
-                    index === 0 ? 'bg-primary' : 'bg-muted-foreground/30'
-                  }`}
-                  aria-label={`View ${allDesigns[index].name}`}
-                  role="tab"
-                  data-testid={`mobile-dot-indicator-${index}`}
-                >
-                  <span className={`w-2 h-2 rounded-full ${
-                    index === 0 ? 'bg-primary-foreground' : 'bg-current'
-                  }`} />
-                </button>
-              ))}
+            {/* Mobile: Arrow Navigation */}
+            <div className="md:hidden flex justify-center gap-4 items-center mb-4">
+              <Button
+                size="icon"
+                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 flex items-center justify-center"
+                onClick={prevDesigns}
+                aria-label="Previous design"
+                data-testid="button-mobile-prev"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              
+              <span className="text-muted-foreground text-sm font-medium px-4">
+                {currentDesignIndex + 1} of {allDesigns.length}
+              </span>
+              
+              <Button
+                size="icon"
+                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 flex items-center justify-center"
+                onClick={nextDesigns}
+                aria-label="Next design"
+                data-testid="button-mobile-next"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
             </div>
             
             {/* Desktop: Page Dots for Grid Pagination */}
