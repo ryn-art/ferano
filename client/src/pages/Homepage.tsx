@@ -47,8 +47,8 @@ export default function Homepage() {
   ];
 
   const itemsPerPage = isMobile ? 1 : 3;
-  // On mobile show all designs for scrolling, on desktop use pagination  
-  const featuredDesigns = isMobile ? allDesigns : allDesigns.slice(currentDesignIndex, currentDesignIndex + itemsPerPage);
+  // Show current design(s) based on pagination for both mobile and desktop
+  const featuredDesigns = allDesigns.slice(currentDesignIndex, currentDesignIndex + itemsPerPage);
   const totalPages = Math.ceil(allDesigns.length / itemsPerPage);
 
   const nextDesigns = () => {
@@ -205,27 +205,20 @@ export default function Homepage() {
               <ChevronRight className="h-5 w-5" />
             </Button>
             
-            {/* Mobile: Horizontal Scrolling Container */}
-            <div 
-              className="mobile-carousel-container md:hidden overflow-x-auto scrollbar-hide mb-8"
-              style={{
-                scrollSnapType: 'x mandatory',
-                scrollBehavior: 'smooth'
-              }}
-            >
-              <div className="flex gap-4 px-4 justify-center">
+            {/* Mobile: Single Design Display */}
+            <div className="md:hidden mb-8">
+              <div className="flex justify-center px-4">
                 {featuredDesigns.map((design) => (
                   <Card 
                     key={design.id} 
-                    className="group hover:shadow-lg transition-shadow duration-300 flex-shrink-0 w-80 mx-auto" 
-                    style={{ scrollSnapAlign: 'center' }}
+                    className="group hover:shadow-lg transition-shadow duration-300 w-full max-w-sm mx-auto" 
                     data-testid={`card-featured-${design.id}`}
                   >
-                    <div className="relative overflow-hidden rounded-t-lg">
+                    <div className="relative overflow-hidden rounded-t-lg flex justify-center items-center bg-granite-50">
                       <img 
                         src={design.imageUrl}
                         alt={design.name}
-                        className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer mx-auto"
+                        className="max-w-full h-48 object-contain group-hover:scale-105 transition-transform duration-300 cursor-pointer"
                         onClick={() => openModal(design.imageUrl, design.name)}
                         loading="lazy"
                         decoding="async"
