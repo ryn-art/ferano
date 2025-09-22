@@ -49,6 +49,8 @@ const provinces = [
 export default function CustomerDetails() {
   const [, setLocation] = useLocation();
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
+  const [isDeliveryValid, setIsDeliveryValid] = useState(true);
+  const [deliveryValidationMessage, setDeliveryValidationMessage] = useState('');
 
   const form = useForm<FormData>({
     resolver: zodResolver(fullFormSchema),
@@ -233,6 +235,10 @@ export default function CustomerDetails() {
                     onCityChange={(city) => form.setValue("deliveryDetails.city", city)}
                     onProvinceChange={(province) => form.setValue("deliveryDetails.province", province)}
                     onPostalCodeChange={(postalCode) => form.setValue("deliveryDetails.postalCode", postalCode)}
+                    onValidationChange={(isValid, reason) => {
+                      setIsDeliveryValid(isValid);
+                      setDeliveryValidationMessage(reason || '');
+                    }}
                     currentAddress={form.watch("deliveryDetails.address")}
                     currentCity={form.watch("deliveryDetails.city")}
                     currentProvince={form.watch("deliveryDetails.province")}

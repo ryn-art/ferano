@@ -11,6 +11,7 @@ interface LocationInputProps {
   onCityChange: (city: string) => void;
   onProvinceChange: (province: string) => void;
   onPostalCodeChange: (postalCode: string) => void;
+  onValidationChange?: (isValid: boolean, reason?: string) => void;
   currentAddress?: string;
   currentCity?: string;
   currentProvince?: string;
@@ -22,6 +23,7 @@ export default function LocationInput({
   onCityChange,
   onProvinceChange,
   onPostalCodeChange,
+  onValidationChange,
   currentAddress = '',
   currentCity = '',
   currentProvince = '',
@@ -32,8 +34,36 @@ export default function LocationInput({
   const [autocomplete, setAutocomplete] = useState<google.maps.places.Autocomplete | null>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [marker, setMarker] = useState<google.maps.Marker | null>(null);
+  const [validationMessage, setValidationMessage] = useState<string>('');
   const addressInputRef = useRef<HTMLTextAreaElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+
+  // Delivery areas covered (major cities/regions in South Africa)
+  const deliveryAreas = [
+    'gauteng', 'johannesburg', 'pretoria', 'cape town', 'western cape',
+    'durban', 'kwazulu-natal', 'port elizabeth', 'eastern cape',
+    'bloemfontein', 'free state', 'polokwane', 'limpopo',
+    'nelspruit', 'mpumalanga', 'mafikeng', 'north west',
+    'kimberley', 'northern cape'
+  ];
+
+  const validateDeliveryArea = (city: string, province: string, address: string) => {
+    const searchText = `${city} ${province} ${address}`.toLowerCase();
+    const isValid = deliveryAreas.some(area => 
+      searchText.includes(area) || area.includes(city.toLowerCase())
+    );
+    
+    if (!isValid && city && province) {
+      const message = `Unfortunately, we don't currently deliver to ${city}, ${province}. Please contact us for special delivery arrangements.`;
+      setValidationMessage(message);
+      onValidationChange?.(false, message);
+    } else if (isValid) {
+      setValidationMessage('');
+      onValidationChange?.(true);
+    }
+    
+    return isValid;
+  };
 
   useEffect(() => {
     const loadGoogleMaps = async () => {
@@ -124,6 +154,19 @@ export default function LocationInput({
               onPostalCodeChange(component.long_name);
             }
           });
+          
+          // Validate delivery area
+          setTimeout(() => {
+            validateDeliveryArea(
+              place.address_components?.find(c => 
+                c.types.includes('locality') || c.types.includes('administrative_area_level_2')
+              )?.long_name || '',
+              place.address_components?.find(c => 
+                c.types.includes('administrative_area_level_1')
+              )?.long_name || '',
+              place.formatted_address
+            );
+          }, 100);
         }
       });
 
@@ -191,6 +234,19 @@ export default function LocationInput({
                     onPostalCodeChange(component.long_name);
                   }
                 });
+                
+                // Validate delivery area
+                setTimeout(() => {
+                  validateDeliveryArea(
+                    result.address_components?.find((c: any) => 
+                      c.types.includes('locality') || c.types.includes('administrative_area_level_2')
+                    )?.long_name || '',
+                    result.address_components?.find((c: any) => 
+                      c.types.includes('administrative_area_level_1')
+                    )?.long_name || '',
+                    result.formatted_address || ''
+                  );
+                }, 100);
               } else {
                 alert('Could not get address from your location');
               }
@@ -259,6 +315,13 @@ export default function LocationInput({
         <p className="text-sm text-muted-foreground mt-1">
           {mapLoaded ? 'Address suggestions will appear as you type' : 'Loading address suggestions...'}
         </p>
+        {validationMessage && (
+          <div className="mt-2 p-3 bg-amber-50 border border-amber-200 rounded-md">
+            <p className="text-sm text-amber-800" data-testid="warning-delivery-area">
+              {validationMessage}
+            </p>
+          </div>
+        )}
       </div>
       
       {mapLoaded && (
