@@ -11,7 +11,7 @@ import {
 import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
 import { designImages, type DesignId } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
@@ -26,8 +26,6 @@ import InstallationImage from '@assets/installation_image.png';
 export default function Homepage() {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
-  const [currentDesignIndex, setCurrentDesignIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
@@ -48,67 +46,9 @@ export default function Homepage() {
     setLocation(`/customize/${designId}`);
   };
 
-  // Detect mobile screen size
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
-  const allDesigns = [
-    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Modern", description: "Timeless tribute with gentle floral backdrop." },
-    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Modern", description: "Celebrating cultural heritage with vibrant symbolism" },
-    { id: "EL003", name: "Mountain Majesty", imageUrl: designImages.EL003, category: "Modern", description: "Natures grandeur in peaceful reflection." },
-    { id: "EL004", name: "Golden Blooms", imageUrl: designImages.EL004, category: "Modern", description: "Elegant floral grace with timeless beauty." },
-    { id: "EL005", name: "Heavenly Simplicity", imageUrl: designImages.EL005, category: "Modern", description: "Modern grace with celestial charm." },
-    { id: "EL006", name: "Royal Blooms", imageUrl: designImages.EL006, category: "Modern", description: "Majestic florals in soft purple hues." },
-    { id: "EL007", name: "Starlet Garden", imageUrl: designImages.EL007, category: "Modern", description: "Modern botanical elegance with celestial charm." },
-    { id: "EL008", name: "Geometric Bloom", imageUrl: designImages.EL008, category: "Modern", description: "Contemporary florals with artistic flair." },
-    { id: "EL009", name: "Cathedral Grace", imageUrl: designImages.EL009, category: "Modern", description: "Architectural elegance with sacred symmetry." },
-    { id: "EL010", name: "Peace Dove", imageUrl: designImages.EL010, category: "Modern", description: "Grace and serenity in golden artistry." },
-    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Modern", description: "A symbol of faith and divine protection." },
-    { id: "EL012", name: "Classic Scrolls", imageUrl: designImages.EL012, category: "Modern", description: "Timeless elegance with ornate detailing." },
-    { id: "EL013", name: "African Sunset", imageUrl: designImages.EL013, category: "Modern", description: "Where memories meet the setting sun." },
-    { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern", description: "Elegant florals with timeless beauty." }
-  ];
 
-  const itemsPerPage = isMobile ? 1 : 3;
-  // Show current design(s) based on pagination for both mobile and desktop
-  const featuredDesigns = allDesigns.slice(currentDesignIndex, currentDesignIndex + itemsPerPage);
-  const totalPages = Math.ceil(allDesigns.length / itemsPerPage);
 
-  const nextDesigns = () => {
-    setCurrentDesignIndex((prev) => {
-      const next = prev + itemsPerPage;
-      return next >= allDesigns.length ? 0 : next;
-    });
-  };
-
-  const prevDesigns = () => {
-    setCurrentDesignIndex((prev) => {
-      const previous = prev - itemsPerPage;
-      return previous < 0 ? Math.max(0, allDesigns.length - itemsPerPage) : previous;
-    });
-  };
-
-  const goToPage = (pageIndex: number) => {
-    setCurrentDesignIndex(pageIndex * itemsPerPage);
-  };
-
-  const goToItem = (itemIndex: number) => {
-    // For mobile, scroll to specific item
-    const container = document.querySelector('.mobile-carousel-container');
-    if (container && isMobile) {
-      const cardWidth = 320 + 16; // card width + gap
-      container.scrollTo({
-        left: itemIndex * cardWidth,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   const services = [
     {
