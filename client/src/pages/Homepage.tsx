@@ -412,25 +412,25 @@ export default function Homepage() {
           </div>
           
           <div className="relative">
-            {/* Desktop Navigation Arrows */}
+            {/* Desktop Navigation Arrows - Large and Prominent */}
             <Button
-              size="icon"
-              className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 items-center justify-center"
+              variant="default"
+              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white items-center justify-center"
               onClick={prevDesigns}
               aria-label="Previous designs"
               data-testid="button-prev-designs"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft size={32} className="text-primary-foreground" />
             </Button>
             
             <Button
-              size="icon"
-              className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 items-center justify-center"
+              variant="default"
+              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white items-center justify-center"
               onClick={nextDesigns}
               aria-label="Next designs"
               data-testid="button-next-designs"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight size={32} className="text-primary-foreground" />
             </Button>
             
             {/* Mobile: Single Design Display */}
@@ -506,16 +506,16 @@ export default function Homepage() {
             </div>
             
             
-            {/* Mobile: Arrow Navigation */}
+            {/* Mobile: Arrow Navigation - Large and Prominent */}
             <div className="md:hidden flex justify-center gap-4 items-center mb-4">
               <Button
-                size="icon"
-                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 flex items-center justify-center"
+                variant="default"
+                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl w-16 h-16 rounded-full border-4 border-white flex items-center justify-center"
                 onClick={prevDesigns}
                 aria-label="Previous design"
                 data-testid="button-mobile-prev"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft size={32} className="text-primary-foreground" />
               </Button>
               
               <span className="text-muted-foreground text-sm font-medium px-4">
@@ -523,13 +523,13 @@ export default function Homepage() {
               </span>
               
               <Button
-                size="icon"
-                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 flex items-center justify-center"
+                variant="default"
+                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl w-16 h-16 rounded-full border-4 border-white flex items-center justify-center"
                 onClick={nextDesigns}
                 aria-label="Next design"
                 data-testid="button-mobile-next"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight size={32} className="text-primary-foreground" />
               </Button>
             </div>
             
