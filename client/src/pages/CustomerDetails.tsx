@@ -22,6 +22,7 @@ import {
 } from "@shared/schema";
 import { designImages, type DesignId } from "@/assets/designImages";
 import { type TombstoneDesign } from "@shared/schema";
+import LocationInput from "@/components/LocationInput";
 
 const fullFormSchema = z.object({
   memorialDetails: memorialDetailsSchema,
@@ -226,23 +227,21 @@ export default function CustomerDetails() {
                   Delivery Information
                 </h4>
                 <div className="space-y-6">
-                  <div>
-                    <Label htmlFor="address" className="text-sm font-medium text-foreground mb-2">
-                      Delivery Address *
-                    </Label>
-                    <Textarea
-                      id="address"
-                      rows={3}
-                      {...form.register("deliveryDetails.address")}
-                      placeholder="Enter full delivery address including cemetery name if applicable"
-                      data-testid="textarea-address"
-                    />
-                    {form.formState.errors.deliveryDetails?.address && (
-                      <p className="text-destructive text-sm mt-1" data-testid="error-address">
-                        {form.formState.errors.deliveryDetails.address.message}
-                      </p>
-                    )}
-                  </div>
+                  <LocationInput
+                    onAddressChange={(address) => form.setValue("deliveryDetails.address", address)}
+                    onCityChange={(city) => form.setValue("deliveryDetails.city", city)}
+                    onProvinceChange={(province) => form.setValue("deliveryDetails.province", province)}
+                    onPostalCodeChange={(postalCode) => form.setValue("deliveryDetails.postalCode", postalCode)}
+                    currentAddress={form.watch("deliveryDetails.address")}
+                    currentCity={form.watch("deliveryDetails.city")}
+                    currentProvince={form.watch("deliveryDetails.province")}
+                    currentPostalCode={form.watch("deliveryDetails.postalCode")}
+                  />
+                  {form.formState.errors.deliveryDetails?.address && (
+                    <p className="text-destructive text-sm mt-1" data-testid="error-address">
+                      {form.formState.errors.deliveryDetails.address.message}
+                    </p>
+                  )}
                   <div className="grid md:grid-cols-3 gap-6">
                     <div>
                       <Label htmlFor="city" className="text-sm font-medium text-foreground mb-2">
@@ -250,7 +249,8 @@ export default function CustomerDetails() {
                       </Label>
                       <Input
                         id="city"
-                        {...form.register("deliveryDetails.city")}
+                        value={form.watch("deliveryDetails.city")}
+                        onChange={(e) => form.setValue("deliveryDetails.city", e.target.value)}
                         placeholder="City"
                         data-testid="input-city"
                       />
@@ -264,7 +264,10 @@ export default function CustomerDetails() {
                       <Label htmlFor="province" className="text-sm font-medium text-foreground mb-2">
                         Province *
                       </Label>
-                      <Select onValueChange={(value) => form.setValue("deliveryDetails.province", value)}>
+                      <Select 
+                        value={form.watch("deliveryDetails.province")}
+                        onValueChange={(value) => form.setValue("deliveryDetails.province", value)}
+                      >
                         <SelectTrigger data-testid="select-province">
                           <SelectValue placeholder="Select Province" />
                         </SelectTrigger>
@@ -288,7 +291,8 @@ export default function CustomerDetails() {
                       </Label>
                       <Input
                         id="postalCode"
-                        {...form.register("deliveryDetails.postalCode")}
+                        value={form.watch("deliveryDetails.postalCode")}
+                        onChange={(e) => form.setValue("deliveryDetails.postalCode", e.target.value)}
                         placeholder="0000"
                         data-testid="input-postal-code"
                       />
