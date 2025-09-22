@@ -24,7 +24,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
     engravedPillars: false,
     polishedBack: false,
     couponCode: '',
-    deliveryMethod: 'delivery',
+    deliveryMethod: 'factory-pickup',
   });
 
   const { data: design } = useQuery<TombstoneDesign>({
@@ -54,7 +54,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
     }));
   };
 
-  const handleDeliveryMethodChange = (value: "delivery" | "factory-pickup") => {
+  const handleDeliveryMethodChange = (value: "factory-pickup" | "delivery" | "installation") => {
     setCustomizations(prev => ({
       ...prev,
       deliveryMethod: value,
@@ -205,10 +205,10 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     </span>
                   </div>
 
-                  {/* Delivery Method Selection */}
+                  {/* Delivery/Installation Options */}
                   <div className="p-4 border border-border rounded-lg">
                     <Label className="text-sm font-medium text-foreground mb-4 block">
-                      Delivery Options
+                      Delivery / Installation Options
                     </Label>
                     <RadioGroup 
                       value={customizations.deliveryMethod}
@@ -217,26 +217,38 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     >
                       <div className="flex items-center justify-between p-3 border border-border rounded-lg">
                         <div className="flex items-center space-x-3">
-                          <RadioGroupItem value="delivery" id="delivery-option" />
-                          <label htmlFor="delivery-option" className="flex-1 cursor-pointer">
-                            <div className="font-medium text-foreground">Home Delivery</div>
-                            <div className="text-sm text-muted-foreground">Delivered to your specified address</div>
+                          <RadioGroupItem value="factory-pickup" id="factory-pickup-option" />
+                          <label htmlFor="factory-pickup-option" className="flex-1 cursor-pointer">
+                            <div className="font-medium text-foreground">Factory Pickup</div>
+                            <div className="text-sm text-muted-foreground">Collect from our factory</div>
                           </label>
                         </div>
                         <span className="font-semibold text-primary">
-                          +R1,750 (Base: R4,497 + Delivery: R750)
+                          No additional cost
                         </span>
                       </div>
                       <div className="flex items-center justify-between p-3 border border-border rounded-lg">
                         <div className="flex items-center space-x-3">
-                          <RadioGroupItem value="factory-pickup" id="factory-pickup-option" />
-                          <label htmlFor="factory-pickup-option" className="flex-1 cursor-pointer">
-                            <div className="font-medium text-foreground">Factory Pickup</div>
-                            <div className="text-sm text-muted-foreground">Collect from our factory - no delivery cost</div>
+                          <RadioGroupItem value="delivery" id="delivery-option" />
+                          <label htmlFor="delivery-option" className="flex-1 cursor-pointer">
+                            <div className="font-medium text-foreground">Deliver to your door</div>
+                            <div className="text-sm text-muted-foreground">Delivered to your specified address</div>
                           </label>
                         </div>
                         <span className="font-semibold text-primary">
-                          R3,497 (No delivery fee)
+                          +R750
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border border-border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="installation" id="installation-option" />
+                          <label htmlFor="installation-option" className="flex-1 cursor-pointer">
+                            <div className="font-medium text-foreground">Professional Installation</div>
+                            <div className="text-sm text-muted-foreground">Professional installation by qualified technicians</div>
+                          </label>
+                        </div>
+                        <span className="font-semibold text-primary">
+                          +R1,950
                         </span>
                       </div>
                     </RadioGroup>
@@ -278,9 +290,11 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         {formatPrice(pricing.basePrice)}
                       </span>
                     </div>
-                    {customizations.deliveryMethod === 'delivery' && (
+                    {(customizations.deliveryMethod === 'delivery' || customizations.deliveryMethod === 'installation') && (
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-muted-foreground">Delivery</span>
+                        <span className="text-muted-foreground">
+                          {customizations.deliveryMethod === 'delivery' ? 'Delivery' : 'Professional Installation'}
+                        </span>
                         <span className="text-muted-foreground" data-testid="text-summary-delivery">
                           {formatPrice(pricing.deliveryPrice)}
                         </span>

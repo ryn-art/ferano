@@ -11,16 +11,15 @@ export interface PricingBreakdown {
 }
 
 export function calculatePricing(basePrice: number, customizations: Customizations): PricingBreakdown {
-  // Calculate actual base price based on delivery method
-  let actualBasePrice = basePrice;
   let deliveryPrice = 0;
   
+  // Set delivery/installation price based on selected method
   if (customizations.deliveryMethod === 'delivery') {
-    // Add R1000 to base price for delivery option (R3,497 -> R4,497)
-    actualBasePrice = basePrice + 100000; // Add R1,000 in cents
-    deliveryPrice = 75000; // R750 in cents
+    deliveryPrice = 75000; // R750 in cents for delivery
+  } else if (customizations.deliveryMethod === 'installation') {
+    deliveryPrice = 195000; // R1,950 in cents for professional installation
   } else {
-    // Factory pickup: use base price as-is (R3,497)
+    // Factory pickup: no additional cost
     deliveryPrice = 0;
   }
 
@@ -38,10 +37,10 @@ export function calculatePricing(basePrice: number, customizations: Customizatio
     couponDiscount = 299700; // R2,997 in cents
   }
 
-  const totalPrice = actualBasePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice - couponDiscount;
+  const totalPrice = basePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice - couponDiscount;
 
   return {
-    basePrice: actualBasePrice,
+    basePrice,
     engravedNamePrice,
     engravedPillarsPrice,
     polishedBackPrice,
