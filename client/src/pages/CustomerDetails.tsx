@@ -314,7 +314,7 @@ export default function CustomerDetails() {
                 type="button"
                 variant="outline"
                 className="flex-1"
-                onClick={() => setLocation('/customize')}
+                onClick={() => setLocation(`/customize/${selectedDesign?.id}`)}
                 data-testid="button-back-to-customization"
               >
                 Back to Customization
