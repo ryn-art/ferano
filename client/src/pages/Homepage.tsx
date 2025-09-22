@@ -206,7 +206,7 @@ export default function Homepage() {
                   <img 
                     src={designImages.EL001}
                     alt="Classic Elegance memorial design"
-                    className="w-full h-80 object-cover rounded-t-lg"
+                    className="w-full h-96 object-contain bg-granite-50 rounded-t-lg"
                     data-testid="img-classic-elegance"
                   />
                   <button 
@@ -256,7 +256,7 @@ export default function Homepage() {
                   <img 
                     src={designImages.EL002}
                     alt="African Legacy memorial design"
-                    className="w-full h-80 object-cover rounded-t-lg"
+                    className="w-full h-96 object-contain bg-granite-50 rounded-t-lg"
                     data-testid="img-african-legacy"
                   />
                   <button 
@@ -306,7 +306,7 @@ export default function Homepage() {
                   <img 
                     src={designImages.EL003}
                     alt="Mountain Majesty memorial design"
-                    className="w-full h-80 object-cover rounded-t-lg"
+                    className="w-full h-96 object-contain bg-granite-50 rounded-t-lg"
                     data-testid="img-mountain-majesty"
                   />
                   <button 
@@ -356,7 +356,7 @@ export default function Homepage() {
                   <img 
                     src={designImages.EL004}
                     alt="Golden Blooms memorial design"
-                    className="w-full h-80 object-cover rounded-t-lg"
+                    className="w-full h-96 object-contain bg-granite-50 rounded-t-lg"
                     data-testid="img-golden-blooms"
                   />
                   <button 
