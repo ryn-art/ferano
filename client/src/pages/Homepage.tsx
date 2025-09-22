@@ -255,7 +255,7 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-      {/* Upgrades & Customisation */}
+      {/* Customisation Options */}
       <section className="py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
