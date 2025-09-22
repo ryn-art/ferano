@@ -1,4 +1,4 @@
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,10 +10,8 @@ import {
 } from "@/components/ui/accordion";
 import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
 import { designImages } from "@/assets/designImages";
+import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { type TombstoneDesign } from "@shared/schema";
-import { formatPrice } from "@/lib/pricing";
 import problemsSolutionsImage from "@assets/problems_solutions_image.png";
 
 // Import customisation images
@@ -23,36 +21,70 @@ import PolishedBackImage from '@assets/image_1758030839926.png';
 import InstallationImage from '@assets/installation_image.png';
 
 export default function Homepage() {
-  const [, setLocation] = useLocation();
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
+  const [currentDesignIndex, setCurrentDesignIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
-  const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
-    queryKey: ["/api/designs"],
-  });
+  // Detect mobile screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
-  const filteredDesigns = selectedCategory === "all" 
-    ? designs 
-    : designs.filter(design => design.category?.toLowerCase() === selectedCategory.toLowerCase());
-
-  const categories = [
-    { id: "all", label: "All Designs" },
-    { id: "modern", label: "Modern" },
-    { id: "custom", label: "Custom" },
+  const allDesigns = [
+    { id: "EL001", name: "Classic Elegance", imageUrl: designImages.EL001, category: "Modern", description: "Timeless tribute with gentle floral backdrop." },
+    { id: "EL002", name: "African Legacy", imageUrl: designImages.EL002, category: "Modern", description: "Celebrating cultural heritage with vibrant symbolism" },
+    { id: "EL003", name: "Mountain Majesty", imageUrl: designImages.EL003, category: "Modern", description: "Natures grandeur in peaceful reflection." },
+    { id: "EL004", name: "Golden Blooms", imageUrl: designImages.EL004, category: "Modern", description: "Elegant floral grace with timeless beauty." },
+    { id: "EL005", name: "Heavenly Simplicity", imageUrl: designImages.EL005, category: "Modern", description: "Modern grace with celestial charm." },
+    { id: "EL006", name: "Royal Blooms", imageUrl: designImages.EL006, category: "Modern", description: "Majestic florals in soft purple hues." },
+    { id: "EL007", name: "Starlet Garden", imageUrl: designImages.EL007, category: "Modern", description: "Modern botanical elegance with celestial charm." },
+    { id: "EL008", name: "Geometric Bloom", imageUrl: designImages.EL008, category: "Modern", description: "Contemporary florals with artistic flair." },
+    { id: "EL009", name: "Cathedral Grace", imageUrl: designImages.EL009, category: "Modern", description: "Architectural elegance with sacred symmetry." },
+    { id: "EL010", name: "Peace Dove", imageUrl: designImages.EL010, category: "Modern", description: "Grace and serenity in golden artistry." },
+    { id: "EL011", name: "Sacred Hands", imageUrl: designImages.EL011, category: "Modern", description: "A symbol of faith and divine protection." },
+    { id: "EL012", name: "Classic Scrolls", imageUrl: designImages.EL012, category: "Modern", description: "Timeless elegance with ornate detailing." },
+    { id: "EL013", name: "African Sunset", imageUrl: designImages.EL013, category: "Modern", description: "Where memories meet the setting sun." },
+    { id: "EL014", name: "Garden of Memory", imageUrl: designImages.EL014, category: "Modern", description: "Elegant florals with timeless beauty." }
   ];
 
-  const scrollDesigns = (direction: "left" | "right") => {
-    const container = document.querySelector('.design-scroll');
-    if (container) {
-      const scrollAmount = 320;
-      container.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth"
-      });
-    }
+  const itemsPerPage = isMobile ? 1 : 3;
+  // Show current design(s) based on pagination for both mobile and desktop
+  const featuredDesigns = allDesigns.slice(currentDesignIndex, currentDesignIndex + itemsPerPage);
+  const totalPages = Math.ceil(allDesigns.length / itemsPerPage);
+
+  const nextDesigns = () => {
+    setCurrentDesignIndex((prev) => {
+      const next = prev + itemsPerPage;
+      return next >= allDesigns.length ? 0 : next;
+    });
   };
 
-  const selectDesign = (designId: string) => {
-    setLocation(`/customize/${designId}`);
+  const prevDesigns = () => {
+    setCurrentDesignIndex((prev) => {
+      const previous = prev - itemsPerPage;
+      return previous < 0 ? Math.max(0, allDesigns.length - itemsPerPage) : previous;
+    });
+  };
+
+  const goToPage = (pageIndex: number) => {
+    setCurrentDesignIndex(pageIndex * itemsPerPage);
+  };
+
+  const goToItem = (itemIndex: number) => {
+    // For mobile, scroll to specific item
+    const container = document.querySelector('.mobile-carousel-container');
+    if (container && isMobile) {
+      const cardWidth = 320 + 16; // card width + gap
+      container.scrollTo({
+        left: itemIndex * cardWidth,
+        behavior: 'smooth'
+      });
+    }
   };
 
   const services = [
@@ -78,31 +110,13 @@ export default function Homepage() {
     },
     {
       icon: UserCheck,
-      title: "Dedicated Support",
-      description: "Our team's here to support you throughout the entire process, from selection to installation."
+      title: "Optional Installation",
+      description: "Prefer help? Choose professional installation for an additional fee."
     },
     {
       icon: CreditCard,
-      title: "Flexible Payment",
-      description: "Pay in easy instalments or take advantage of our Buy Now, Pay Later option."
-    }
-  ];
-
-  const testimonials = [
-    {
-      name: "Sarah Thompson",
-      content: "The whole process was so straightforward during a very difficult time. The memorial arrived exactly as promised and looks beautiful.",
-      rating: 5
-    },
-    {
-      name: "David Mitchell",
-      content: "Outstanding quality and service. The installation guide made it simple to set up ourselves. Highly recommend.",
-      rating: 5
-    },
-    {
-      name: "Maria Rodriguez", 
-      content: "Beautiful craftsmanship and fast delivery. The team was incredibly helpful and understanding throughout.",
-      rating: 5
+      title: "Policy Integration",
+      description: "Apply your funeral policy payout directly with a unique coupon code — only pay extra if you add upgrades."
     }
   ];
 
@@ -163,168 +177,174 @@ export default function Homepage() {
           </div>
         </div>
       </section>
-
-      {/* Premium Memorial Design Collection */}
-      <section className="py-16 bg-card">
+      {/* Featured Designs */}
+      <section className="py-10 md:py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-collection-title">
-              Premium Memorial Design <span className="text-primary">Collection</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-featured-title">
+              Featured Memorial Designs
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Explore timeless designs, ready to be personalised and delivered within days.
+              Discover our most popular memorial designs, each crafted with precision and respect
             </p>
           </div>
-
-          {/* Category Filter */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex bg-muted rounded-lg p-1">
-              {categories.map((category) => (
-                <Button
-                  key={category.id}
-                  variant={selectedCategory === category.id ? "default" : "ghost"}
-                  className={`px-6 py-2 rounded-md ${
-                    selectedCategory === category.id 
-                      ? "bg-primary text-primary-foreground" 
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  onClick={() => setSelectedCategory(category.id)}
-                  data-testid={`button-category-${category.id}`}
-                >
-                  {category.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          {/* Design Gallery */}
+          
           <div className="relative">
-            {isLoading ? (
-              <div className="flex gap-6 pb-4">
-                {[...Array(3)].map((_, index) => (
-                  <div 
-                    key={index}
-                    className="flex-shrink-0 w-80 bg-card border border-border rounded-lg animate-pulse"
-                    style={{ minHeight: "520px" }}
+            {/* Desktop Navigation Arrows */}
+            <Button
+              size="icon"
+              className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 items-center justify-center"
+              onClick={prevDesigns}
+              aria-label="Previous designs"
+              data-testid="button-prev-designs"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </Button>
+            
+            <Button
+              size="icon"
+              className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 items-center justify-center"
+              onClick={nextDesigns}
+              aria-label="Next designs"
+              data-testid="button-next-designs"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </Button>
+            
+            {/* Mobile: Single Design Display */}
+            <div className="md:hidden mb-8">
+              <div className="flex justify-center px-4">
+                {featuredDesigns.map((design) => (
+                  <Card 
+                    key={design.id} 
+                    className="group hover:shadow-lg transition-shadow duration-300 w-full max-w-sm mx-auto" 
+                    data-testid={`card-featured-${design.id}`}
                   >
-                    <div className="bg-muted h-64 rounded-t-lg"></div>
-                    <div className="p-6 space-y-4">
-                      <div className="bg-muted h-6 rounded"></div>
-                      <div className="bg-muted h-4 rounded w-3/4"></div>
-                      <div className="bg-muted h-4 rounded w-1/2"></div>
-                      <div className="flex justify-between items-center mt-8">
-                        <div className="bg-muted h-8 w-20 rounded"></div>
-                        <div className="bg-muted h-10 w-28 rounded"></div>
-                      </div>
+                    <div className="relative overflow-hidden rounded-t-lg flex justify-center items-center bg-granite-50">
+                      <img 
+                        src={design.imageUrl}
+                        alt={design.name}
+                        className="max-w-full h-48 object-contain group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        onClick={() => openModal(design.imageUrl, design.name)}
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                      <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
+                        {design.id}
+                      </Badge>
                     </div>
-                  </div>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
+                      <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>{design.description}</p>
+                      <Link href="/catalog">
+                        <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
+                          View Design
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
                 ))}
               </div>
-            ) : filteredDesigns.length === 0 ? (
-              <div className="text-center py-16">
-                <p className="text-muted-foreground text-lg">No designs found for the selected category.</p>
-              </div>
-            ) : (
-              <div 
-                className="flex overflow-x-auto design-scroll pb-4 gap-6" 
-                style={{ scrollSnapType: "x mandatory" }}
-                data-testid="design-gallery"
-              >
-                {filteredDesigns.map((design) => (
+            </div>
+
+            {/* Desktop: Grid Layout with Pagination */}
+            <div className="hidden md:grid md:grid-cols-3 gap-8 mb-8">
+              {featuredDesigns.map((design) => (
                 <Card 
-                  key={design.id}
-                  className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
-                  style={{ scrollSnapAlign: "start", minHeight: "520px" }}
-                  data-testid={`card-design-${design.id}`}
+                  key={design.id} 
+                  className="group hover:shadow-lg transition-shadow duration-300" 
+                  data-testid={`card-featured-${design.id}`}
                 >
-                  <div className="relative">
+                  <div className="relative overflow-hidden rounded-t-lg">
                     <img 
                       src={design.imageUrl}
-                      alt={`${design.name} tombstone design`}
-                      className="w-full h-64 object-cover rounded-t-xl"
-                      data-testid={`img-design-${design.id}`}
+                      alt={design.name}
+                      className="w-full h-48 object-contain bg-granite-50 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                      onClick={() => openModal(design.imageUrl, design.name)}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <Badge 
-                      className="absolute top-4 left-4 bg-primary text-primary-foreground"
-                      data-testid={`badge-design-code-${design.id}`}
-                    >
+                    <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
                       {design.id}
                     </Badge>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
-                      data-testid={`button-favorite-${design.id}`}
-                    >
-                      <Heart className="text-muted-foreground hover:text-primary" />
-                    </Button>
                   </div>
-                  <CardContent className="p-6 flex flex-col h-full">
-                    <div className="flex-grow">
-                      <h4 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
-                        {design.name}
-                      </h4>
-                      <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
-                        {design.description}
-                      </p>
-                      
-                      {/* Empty space to match Catalog features section */}
-                      <div className="mb-4">
-                        <div className="min-h-[2rem]"></div>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center justify-between mt-auto">
-                      <div>
-                        <span className="text-sm text-muted-foreground">Starting from</span>
-                        <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
-                          {formatPrice(design.basePrice)}
-                        </div>
-                      </div>
-                      <Button 
-                        onClick={() => selectDesign(design.id)}
-                        className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
-                        data-testid={`button-select-${design.id}`}
-                      >
-                        Select Design
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{design.name}</h3>
+                    <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>{design.description}</p>
+                    <Link href="/catalog">
+                      <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid={`button-view-${design.id}`}>
+                        View Design
                       </Button>
-                    </div>
+                    </Link>
                   </CardContent>
                 </Card>
               ))}
-              </div>
-            )}
-
-            {/* Navigation Arrows - Only show when not loading and has designs */}
-            {!isLoading && filteredDesigns.length > 0 && (
-              <>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-card border border-border shadow-lg hover:shadow-xl"
-                  onClick={() => scrollDesigns("left")}
-                  data-testid="button-scroll-left"
-                >
-                  <ChevronLeft className="text-muted-foreground" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-card border border-border shadow-lg hover:shadow-xl"
-                  onClick={() => scrollDesigns("right")}
-                  data-testid="button-scroll-right"
-                >
-                  <ChevronRight className="text-muted-foreground" />
-                </Button>
-              </>
-            )}
-          </div>
-
-          {!isLoading && filteredDesigns.length > 0 && (
-            <div className="text-center mt-8">
-              <p className="text-muted-foreground mb-4">Use arrows to browse designs</p>
             </div>
-          )}
+            
+            
+            {/* Mobile: Arrow Navigation */}
+            <div className="md:hidden flex justify-center gap-4 items-center mb-4">
+              <Button
+                size="icon"
+                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 flex items-center justify-center"
+                onClick={prevDesigns}
+                aria-label="Previous design"
+                data-testid="button-mobile-prev"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              
+              <span className="text-muted-foreground text-sm font-medium px-4">
+                {currentDesignIndex + 1} of {allDesigns.length}
+              </span>
+              
+              <Button
+                size="icon"
+                className="bg-primary hover:bg-green-700 text-primary-foreground shadow-lg w-12 h-12 flex items-center justify-center"
+                onClick={nextDesigns}
+                aria-label="Next design"
+                data-testid="button-mobile-next"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
+            
+            {/* Desktop: Page Dots for Grid Pagination */}
+            <div className="hidden md:flex justify-center gap-2 mb-4" role="tablist" aria-label="Design carousel navigation">
+              {Array.from({ length: totalPages }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goToPage(index)}
+                  className={`w-8 h-8 rounded-full transition-colors flex items-center justify-center ${
+                    Math.floor(currentDesignIndex / itemsPerPage) === index
+                      ? 'bg-primary'
+                      : 'bg-muted-foreground/30'
+                  }`}
+                  aria-label={`Go to page ${index + 1}`}
+                  role="tab"
+                  aria-selected={Math.floor(currentDesignIndex / itemsPerPage) === index}
+                  data-testid={`dot-indicator-${index}`}
+                >
+                  <span className={`w-2 h-2 rounded-full ${
+                    Math.floor(currentDesignIndex / itemsPerPage) === index
+                      ? 'bg-primary-foreground'
+                      : 'bg-current'
+                  }`} />
+                </button>
+              ))}
+            </div>
+          </div>
+          
+          <div className="text-center">
+            <Link href="/catalog">
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-view-all-designs">
+                View All 14 Designs
+                <ChevronRight className="ml-2" size={20} />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -358,9 +378,10 @@ export default function Homepage() {
                 <p className="font-semibold text-primary mb-3" data-testid="text-engraved-name-cost">
                   +R1,250
                 </p>
-                <p className="text-muted-foreground text-sm" data-testid="text-engraved-name-description">
-                  Personal engraving directly on the granite base for a permanent tribute
-                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Engraved on the front of the base</p>
+                  <p>• Choose between white, gold or silver</p>
+                </div>
               </CardContent>
             </Card>
 
@@ -379,34 +400,35 @@ export default function Homepage() {
                   Engraved Pillars
                 </h3>
                 <p className="font-semibold text-primary mb-3" data-testid="text-engraved-pillars-cost">
-                  +R1,125
+                  +R1,350
                 </p>
-                <p className="text-muted-foreground text-sm" data-testid="text-engraved-pillars-description">
-                  Add elegant engraved pillars to enhance the memorial's presence and dignity
-                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Gold / silver engraving on both side pillars</p>
+                  <p>• Standard design</p>
+                </div>
               </CardContent>
             </Card>
 
-            {/* Polished Back */}
+            {/* Polish Back and Sides */}
             <Card className="text-center group hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="mb-4">
                   <img 
                     src={PolishedBackImage}
-                    alt="Polished back customisation"
+                    alt="Polished back and sides customisation"
                     className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
                     data-testid="img-polished-back"
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-polished-back-title">
-                  Polished Back
+                  Polish Back and Sides
                 </h3>
                 <p className="font-semibold text-primary mb-3" data-testid="text-polished-back-cost">
-                  +R900
+                  +R1,750
                 </p>
-                <p className="text-muted-foreground text-sm" data-testid="text-polished-back-description">
-                  Professional polish finish on the back for a complete, refined appearance
-                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Includes back and sides of head, pillars and base</p>
+                </div>
               </CardContent>
             </Card>
 
@@ -416,183 +438,135 @@ export default function Homepage() {
                 <div className="mb-4">
                   <img 
                     src={InstallationImage}
-                    alt="Professional installation service"
+                    alt="Professional memorial installation service"
                     className="w-full h-48 object-contain bg-granite-50 rounded-lg mx-auto"
-                    data-testid="img-installation"
+                    data-testid="img-professional-installation"
                   />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-installation-title">
+                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-professional-installation-title">
                   Professional Installation
                 </h3>
-                <p className="font-semibold text-primary mb-3" data-testid="text-installation-cost">
-                  +R2,500
+                <p className="font-semibold text-primary mb-3" data-testid="text-professional-installation-cost">
+                  +R1,950
                 </p>
-                <p className="text-muted-foreground text-sm" data-testid="text-installation-description">
-                  Expert installation service by our professional team for perfect placement
-                </p>
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  <p>• Professional installation by qualified technicians</p>
+                  <p>• Available within 150km from JHB and 150km from Durban</p>
+                </div>
               </CardContent>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* Problems & Solutions */}
-      <section className="py-16 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              {/* Left side - Problems & Solutions */}
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-8" data-testid="text-problems-title">
-                  The memorial process doesn't have to be overwhelming
-                </h2>
-                
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mt-1">
-                      <X className="w-4 h-4 text-red-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-2" data-testid="text-problem-1">
-                        Complicated buying process with multiple visits
-                      </h3>
-                      <p className="text-muted-foreground" data-testid="text-solution-1">
-                        We bring the showroom to you with our simple online selection and door-to-door delivery
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mt-1">
-                      <X className="w-4 h-4 text-red-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-2" data-testid="text-problem-2">
-                        Months of waiting during an emotional time
-                      </h3>
-                      <p className="text-muted-foreground" data-testid="text-solution-2">
-                        Your memorial arrives within 7-10 days, so you can focus on healing, not waiting
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mt-1">
-                      <X className="w-4 h-4 text-red-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-2" data-testid="text-problem-3">
-                        Hidden costs and confusing pricing
-                      </h3>
-                      <p className="text-muted-foreground" data-testid="text-solution-3">
-                        Clear, upfront pricing with no surprises - everything included in your quote
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mt-1">
-                      <X className="w-4 h-4 text-red-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-2" data-testid="text-problem-4">
-                        Difficult installation requiring professionals
-                      </h3>
-                      <p className="text-muted-foreground" data-testid="text-solution-4">
-                        Simple self-installation with included materials, guide, and video tutorial
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Right side - Image */}
-              <div className="relative">
-                <img 
-                  src={problemsSolutionsImage}
-                  alt="Memorial installation made simple"
-                  className="w-full h-auto rounded-xl shadow-lg"
-                  data-testid="img-problems-solutions"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section id="services" className="py-16 bg-granite-50">
+      {/* Problem & Solution Section */}
+      <section className="py-10 md:py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
-              How It Works
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-problem-solution-title">
+              Finding the right tombstone is overwhelming
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Four simple steps to honour your loved one with a beautiful memorial
+              We simplify the process for your peace of mind.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4" data-testid="step-number-1">
-                1
+          {/* Mobile: Text Lists (base and sm breakpoints) */}
+          <div className="block md:hidden">
+            <div className="space-y-12 max-w-2xl mx-auto">
+              {/* Problems Section */}
+              <div>
+                <h3 className="text-2xl font-bold text-foreground text-center mb-8" data-testid="text-problems-title">
+                  The Problems
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-1">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Cash payouts get spent elsewhere, leaving no memorial</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-2">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Organising a tombstone feels overwhelming during grief</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-3">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Standard tombstones take months to complete</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-red-500" data-testid="problem-item-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                      <X className="w-5 h-5 text-red-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Families worry installation is too hard or costly</p>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3" data-testid="text-step-1-title">
-                Choose Your Design
-              </h3>
-              <p className="text-muted-foreground" data-testid="text-step-1-description">
-                Browse our collection of 14 premium granite memorials and select the perfect tribute
-              </p>
+
+              {/* Solutions Section */}
+              <div>
+                <h3 className="text-2xl font-bold text-foreground text-center mb-8" data-testid="text-solutions-title">
+                  Our Solutions
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-1">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">We turn your payout into a ready-to-install tombstone</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-2">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Order online or in-branch in minutes — we handle the rest</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-3">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Our DIY memorials arrive in 7–10 days</p>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 bg-card rounded-lg border-l-4 border-green-500" data-testid="solution-item-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-green-600" aria-hidden="true" />
+                    </div>
+                    <p className="text-foreground font-medium">Simple guide & video included — or choose pro installation</p>
+                  </div>
+                </div>
+              </div>
             </div>
-            
-            <div className="text-center">
-              <div className="bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4" data-testid="step-number-2">
-                2
-              </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3" data-testid="text-step-2-title">
-                Personalise Details
-              </h3>
-              <p className="text-muted-foreground" data-testid="text-step-2-description">
-                Add names, dates, messages, and optional upgrades like engraving or photo plaques
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <div className="bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4" data-testid="step-number-3">
-                3
-              </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3" data-testid="text-step-3-title">
-                Fast Delivery
-              </h3>
-              <p className="text-muted-foreground" data-testid="text-step-3-description">
-                Your memorial is crafted and delivered to your door within 7-10 days nationwide
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <div className="bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4" data-testid="step-number-4">
-                4
-              </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3" data-testid="text-step-4-title">
-                Simple Installation
-              </h3>
-              <p className="text-muted-foreground" data-testid="text-step-4-description">
-                Install yourself with our guide and materials, or choose professional installation
-              </p>
+          </div>
+
+          {/* Desktop: Problems vs Solutions Image (md+ breakpoints) */}
+          <div className="hidden md:flex justify-center">
+            <div className="max-w-4xl mx-auto">
+              <img 
+                src={problemsSolutionsImage} 
+                alt="Problems vs Solutions comparison: Problems include cash payouts getting spent elsewhere, overwhelming organization during grief, months-long traditional processes, and installation worries. Solutions include turning payouts into ready tombstones, quick online ordering, 7-10 day delivery, and simple installation guides."
+                className="w-full h-auto rounded-lg shadow-lg"
+                loading="lazy"
+                decoding="async"
+                sizes="(min-width: 768px) 100vw, 0px"
+                data-testid="img-problems-solutions"
+              />
             </div>
           </div>
         </div>
       </section>
-
-      {/* Services */}
-      <section className="py-16 bg-card">
+      {/* Built to Make It Easy Section */}
+      <section id="services" className="py-10 md:py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
-              Why Choose Deliver to Your Door Memorials
+              Built to Make It Easy
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              We make the memorial process simple, affordable, and stress-free during your time of need
+              Smart solutions designed so every family can honour their loved one quickly, affordably, and without stress.
             </p>
           </div>
           
@@ -600,128 +574,194 @@ export default function Homepage() {
             {services.map((service, index) => (
               <Card key={index} className="text-center group hover:shadow-lg transition-shadow" data-testid={`card-service-${index}`}>
                 <CardContent className="p-6">
-                  <div className="bg-primary/10 text-primary w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <service.icon size={32} />
+                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
+                    <service.icon className="text-primary" size={32} />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-3" data-testid={`text-service-title-${index}`}>
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground" data-testid={`text-service-description-${index}`}>
-                    {service.description}
-                  </p>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">{service.title}</h3>
+                  <p className="text-muted-foreground">{service.description}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
         </div>
       </section>
+      {/* How It Works Section */}
+      <section className="py-10 md:py-16 bg-granite-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
+              How It Works
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            <div className="text-center" data-testid="step-1">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Grid3x3 className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Choose a Design</h3>
+              <p className="text-muted-foreground">Select from our catalogue of memorial styles.</p>
+            </div>
+            
+            <div className="text-center" data-testid="step-2">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Palette className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Upgrade and Customisation</h3>
+              <p className="text-muted-foreground">Add engraving, polishing, and professional installation options.</p>
+            </div>
+            
+            <div className="text-center" data-testid="step-3">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Edit className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Personalise & Order</h3>
+              <p className="text-muted-foreground">Add details, apply your policy coupon, and confirm your order.</p>
+            </div>
+            
+            <div className="text-center" data-testid="step-4">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Package className="text-primary" size={40} />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">Receive & Install</h3>
+              <p className="text-muted-foreground">Delivered in 7–10 days with full instructions (DIY or professional installation option).</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Testimonials */}
-      <section className="py-16 bg-granite-50">
+
+      {/* Testimonials and Case Studies Section */}
+      <section className="py-10 md:py-16 bg-granite-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">
-              What Families Say
+              Testimonials and Case Studies
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Trusted by thousands of families across South Africa during their most important moments
-            </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="text-center" data-testid={`card-testimonial-${index}`}>
-                <CardContent className="p-6">
-                  <div className="flex justify-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <span key={i} className="text-yellow-400 text-lg">⭐</span>
-                    ))}
-                  </div>
-                  <Quote className="text-muted-foreground mx-auto mb-4" size={32} />
-                  <p className="text-muted-foreground mb-4 italic" data-testid={`text-testimonial-content-${index}`}>
-                    "{testimonial.content}"
-                  </p>
-                  <p className="font-semibold text-foreground" data-testid={`text-testimonial-name-${index}`}>
-                    {testimonial.name}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <Card className="p-6 text-center" data-testid="testimonial-1">
+              <CardContent className="p-0">
+                <Quote className="text-primary mx-auto mb-4" size={32} />
+                <p className="text-muted-foreground mb-4 italic">
+                  "Ordering was simple and the instructions made installation easy. Delivered in a week — just in time."
+                </p>
+                <p className="text-foreground font-semibold">— Nomsa M.</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="p-6 text-center" data-testid="testimonial-2">
+              <CardContent className="p-0">
+                <Quote className="text-primary mx-auto mb-4" size={32} />
+                <p className="text-muted-foreground mb-4 italic">
+                  "Our family could set it up together — very meaningful. The guidance video made it simple."
+                </p>
+                <p className="text-foreground font-semibold">— Peter K.</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="p-6 text-center" data-testid="testimonial-3">
+              <CardContent className="p-0">
+                <Quote className="text-primary mx-auto mb-4" size={32} />
+                <p className="text-muted-foreground mb-4 italic">
+                  "Beautiful granite and design. The coupon code made it stress-free to apply my policy payout."
+                </p>
+                <p className="text-foreground font-semibold">— Thandi D.</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
-
-      {/* FAQ */}
-      <section className="py-16 bg-card">
+      {/* FAQ Section */}
+      <section className="py-10 md:py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
-              Frequently Asked Questions
+              FAQ Section
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Get answers to common questions about our memorial services
-            </p>
           </div>
           
           <div className="max-w-3xl mx-auto">
-            <Accordion type="single" collapsible className="space-y-4">
-              <AccordionItem value="item-1" className="border border-border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-semibold" data-testid="button-faq-1">
-                  How long does delivery take?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground" data-testid="text-faq-answer-1">
-                  We deliver nationwide within 7-10 days from order confirmation. This includes manufacturing, quality checks, and shipping to your door.
+            <Accordion type="single" collapsible className="w-full" data-testid="faq-accordion">
+              <AccordionItem value="granite" data-testid="faq-granite">
+                <AccordionTrigger className="text-left">Is it real granite?</AccordionTrigger>
+                <AccordionContent>
+                  Yes, we use premium Rustenburg granite.
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-2" className="border border-border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-semibold" data-testid="button-faq-2">
-                  Is installation really that simple?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground" data-testid="text-faq-answer-2">
-                  Yes! Every memorial comes with all necessary materials, a detailed step-by-step guide, and a video tutorial. Most families complete installation in under 2 hours. Professional installation is also available for R2,500.
+              <AccordionItem value="delivery" data-testid="faq-delivery">
+                <AccordionTrigger className="text-left">How long does delivery take?</AccordionTrigger>
+                <AccordionContent>
+                  7–10 days nationwide.
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-3" className="border border-border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-semibold" data-testid="button-faq-3">
-                  What's included in the price?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground" data-testid="text-faq-answer-3">
-                  Your memorial includes the granite headstone, all installation materials, detailed instructions, video tutorial, and nationwide delivery. The only additional costs are optional upgrades you choose.
+              <AccordionItem value="installation" data-testid="faq-installation">
+                <AccordionTrigger className="text-left">How difficult is installation?</AccordionTrigger>
+                <AccordionContent>
+                  Very simple with our included guide and video.
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-4" className="border border-border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-semibold" data-testid="button-faq-4">
-                  What if I need changes after ordering?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground" data-testid="text-faq-answer-4">
-                  You can make changes to your order within 24 hours of placing it. After that, we begin manufacturing. Our support team is here to help with any concerns throughout the process.
+              <AccordionItem value="customisation" data-testid="faq-customisation">
+                <AccordionTrigger className="text-left">Can I add a photo or engraving?</AccordionTrigger>
+                <AccordionContent>
+                  Yes, we offer high-definition UV photo plaques and gold/silver engraving.
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-5" className="border border-border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-semibold" data-testid="button-faq-5">
-                  Do you offer payment plans?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground" data-testid="text-faq-answer-5">
-                  Yes, we offer flexible payment options including instalments and Buy Now, Pay Later options to make this difficult time more manageable financially.
+              <AccordionItem value="policy" data-testid="faq-policy">
+                <AccordionTrigger className="text-left">How does the policy payout work?</AccordionTrigger>
+                <AccordionContent>
+                  You receive a coupon code equal to your benefit, applied at checkout.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="delivery-area" data-testid="faq-delivery-area">
+                <AccordionTrigger className="text-left">Do you deliver everywhere?</AccordionTrigger>
+                <AccordionContent>
+                  Yes — we deliver nationwide, with small surcharges for farms or townships.
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="professional-install" data-testid="faq-professional-install">
+                <AccordionTrigger className="text-left">Can you install it for me?</AccordionTrigger>
+                <AccordionContent>
+                  Yes, professional installation is available at a fee.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
-          
-          <div className="text-center mt-12">
+        </div>
+      </section>
+      {/* Call to Action */}
+      <section className="py-10 md:py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold font-serif mb-8" data-testid="text-cta-title">
+            Create a lasting tribute today.
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
             <Link href="/catalog">
-              <Button className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-4 text-lg font-semibold" data-testid="button-start-process">
-                Start Your Memorial Process Today
+              <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
+                Start Your Order
                 <ChevronRight className="ml-2" size={20} />
               </Button>
             </Link>
           </div>
+          <p className="text-granite-200 text-lg max-w-xl mx-auto">
+            Call us or visit your nearest funeral parlour partner.
+          </p>
         </div>
       </section>
+      <ImageModal
+        src={imageSrc}
+        alt={imageAlt}
+        isOpen={isOpen}
+        onClose={closeModal}
+      />
     </div>
   );
 }
