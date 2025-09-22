@@ -213,12 +213,12 @@ export default function Homepage() {
                 scrollBehavior: 'smooth'
               }}
             >
-              <div className="flex gap-4 px-4">
+              <div className="flex gap-4 px-4 justify-center">
                 {featuredDesigns.map((design) => (
                   <Card 
                     key={design.id} 
-                    className="group hover:shadow-lg transition-shadow duration-300 flex-shrink-0 w-80" 
-                    style={{ scrollSnapAlign: 'start' }}
+                    className="group hover:shadow-lg transition-shadow duration-300 flex-shrink-0 w-80 mx-auto" 
+                    style={{ scrollSnapAlign: 'center' }}
                     data-testid={`card-featured-${design.id}`}
                   >
                     <div className="relative overflow-hidden rounded-t-lg">
