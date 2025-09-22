@@ -91,7 +91,7 @@ export default function CustomerDetails() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customer-details-title">
-            Design Preview
+            Insert Memorial Details
           </h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Enter memorial details to see how your tombstone will look with personalized text.
