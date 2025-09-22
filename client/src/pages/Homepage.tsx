@@ -129,7 +129,7 @@ export default function Homepage() {
               <Button 
                 variant="outline" 
                 className="border-border hover:bg-accent text-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold"
-                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
                 data-testid="button-learn-how"
               >
                 Learn How It Works
@@ -417,7 +417,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* How It Works Section */}
-      <section className="py-10 md:py-16 bg-background">
+      <section id="how-it-works" className="py-10 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
