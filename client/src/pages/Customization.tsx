@@ -67,6 +67,8 @@ export default function Customization({ designId }: CustomizationPageProps) {
     sessionStorage.setItem('customizations', JSON.stringify(customizations));
     sessionStorage.setItem('pricing', JSON.stringify(pricing));
     setLocation('/customer-details');
+    // Scroll to top of the destination page
+    window.scrollTo(0, 0);
   };
 
   if (!design || !pricing) {
