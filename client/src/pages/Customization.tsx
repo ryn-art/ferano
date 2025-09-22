@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { designImages, type DesignId } from "@/assets/designImages";
@@ -23,6 +24,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
     engravedPillars: false,
     polishedBack: false,
     couponCode: '',
+    deliveryMethod: 'delivery',
   });
 
   const { data: design } = useQuery<TombstoneDesign>({
@@ -49,6 +51,13 @@ export default function Customization({ designId }: CustomizationPageProps) {
     setCustomizations(prev => ({
       ...prev,
       couponCode: value,
+    }));
+  };
+
+  const handleDeliveryMethodChange = (value: "delivery" | "factory-pickup") => {
+    setCustomizations(prev => ({
+      ...prev,
+      deliveryMethod: value,
     }));
   };
 
@@ -196,6 +205,43 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     </span>
                   </div>
 
+                  {/* Delivery Method Selection */}
+                  <div className="p-4 border border-border rounded-lg">
+                    <Label className="text-sm font-medium text-foreground mb-4 block">
+                      Delivery Options
+                    </Label>
+                    <RadioGroup 
+                      value={customizations.deliveryMethod}
+                      onValueChange={handleDeliveryMethodChange}
+                      className="space-y-3"
+                    >
+                      <div className="flex items-center justify-between p-3 border border-border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="delivery" id="delivery-option" />
+                          <label htmlFor="delivery-option" className="flex-1 cursor-pointer">
+                            <div className="font-medium text-foreground">Home Delivery</div>
+                            <div className="text-sm text-muted-foreground">Delivered to your specified address</div>
+                          </label>
+                        </div>
+                        <span className="font-semibold text-primary">
+                          +R1,750 (Base: R4,497 + Delivery: R750)
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border border-border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="factory-pickup" id="factory-pickup-option" />
+                          <label htmlFor="factory-pickup-option" className="flex-1 cursor-pointer">
+                            <div className="font-medium text-foreground">Factory Pickup</div>
+                            <div className="text-sm text-muted-foreground">Collect from our factory - no delivery cost</div>
+                          </label>
+                        </div>
+                        <span className="font-semibold text-primary">
+                          R3,497 (No delivery fee)
+                        </span>
+                      </div>
+                    </RadioGroup>
+                  </div>
+
                   {/* Coupon Code Section */}
                   <div className="p-4 border border-border rounded-lg bg-accent/50">
                     <Label htmlFor="coupon-code" className="text-sm font-medium text-foreground mb-2 block">
@@ -232,6 +278,14 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         {formatPrice(pricing.basePrice)}
                       </span>
                     </div>
+                    {customizations.deliveryMethod === 'delivery' && (
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-muted-foreground">Delivery</span>
+                        <span className="text-muted-foreground" data-testid="text-summary-delivery">
+                          {formatPrice(pricing.deliveryPrice)}
+                        </span>
+                      </div>
+                    )}
                     {customizations.engravedName && (
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-muted-foreground">Engraved Name</span>

@@ -11,7 +11,19 @@ export interface PricingBreakdown {
 }
 
 export function calculatePricing(basePrice: number, customizations: Customizations): PricingBreakdown {
-  const deliveryPrice = 75000; // R750 in cents
+  // Calculate actual base price based on delivery method
+  let actualBasePrice = basePrice;
+  let deliveryPrice = 0;
+  
+  if (customizations.deliveryMethod === 'delivery') {
+    // Add R1000 to base price for delivery option (R3,497 -> R4,497)
+    actualBasePrice = basePrice + 100000; // Add R1,000 in cents
+    deliveryPrice = 75000; // R750 in cents
+  } else {
+    // Factory pickup: use base price as-is (R3,497)
+    deliveryPrice = 0;
+  }
+
   let engravedNamePrice = 0;
   let engravedPillarsPrice = 0;
   let polishedBackPrice = 0;
@@ -26,10 +38,10 @@ export function calculatePricing(basePrice: number, customizations: Customizatio
     couponDiscount = 299700; // R2,997 in cents
   }
 
-  const totalPrice = basePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice - couponDiscount;
+  const totalPrice = actualBasePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice - couponDiscount;
 
   return {
-    basePrice,
+    basePrice: actualBasePrice,
     engravedNamePrice,
     engravedPillarsPrice,
     polishedBackPrice,

@@ -53,8 +53,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Design not found" });
       }
 
-      const basePrice = design.basePrice;
-      const deliveryPrice = 75000; // R750 in cents
+      // Calculate actual base price based on delivery method
+      let actualBasePrice = design.basePrice;
+      let deliveryPrice = 0;
+      
+      if (customizations.deliveryMethod === 'delivery') {
+        // Add R1000 to base price for delivery option (R3,497 -> R4,497)
+        actualBasePrice = design.basePrice + 100000; // Add R1,000 in cents
+        deliveryPrice = 75000; // R750 in cents
+      } else {
+        // Factory pickup: use base price as-is (R3,497)
+        deliveryPrice = 0;
+      }
+
       let engravedNamePrice = 0;
       let engravedPillarsPrice = 0;
       let polishedBackPrice = 0;
@@ -63,10 +74,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (customizations.engravedPillars) engravedPillarsPrice = 135000; // R1,350
       if (customizations.polishedBack) polishedBackPrice = 175000; // R1,750
 
-      const totalPrice = basePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice;
+      const totalPrice = actualBasePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice;
 
       const pricing = {
-        basePrice,
+        basePrice: actualBasePrice,
         engravedNamePrice,
         engravedPillarsPrice,
         polishedBackPrice,
