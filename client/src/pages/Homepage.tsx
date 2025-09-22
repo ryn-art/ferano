@@ -34,7 +34,9 @@ export default function Homepage() {
   const scrollDesigns = (direction: "left" | "right") => {
     const container = document.querySelector('.design-scroll');
     if (container) {
-      const scrollAmount = 320;
+      // Responsive scroll amount based on screen size
+      const isMobile = window.innerWidth < 640; // sm breakpoint
+      const scrollAmount = isMobile ? 280 : 320; // Smaller scroll on mobile
       container.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth"
@@ -158,16 +160,16 @@ export default function Homepage() {
           </div>
 
           {/* Design Gallery */}
-          <div className="relative px-20">
+          <div className="relative px-4 sm:px-8 md:px-12 lg:px-20">
             <div 
-              className="flex overflow-x-auto design-scroll pb-4 gap-6" 
+              className="flex overflow-x-auto design-scroll pb-4 gap-3 sm:gap-4 md:gap-6" 
               style={{ scrollSnapType: "x mandatory" }}
               data-testid="design-gallery"
             >
               {designs.map((design) => (
                 <Card 
                   key={design.id}
-                  className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                  className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
                   style={{ scrollSnapAlign: "start", minHeight: "520px" }}
                   data-testid={`card-design-${design.id}`}
                 >
@@ -224,7 +226,7 @@ export default function Homepage() {
                       </div>
                       <Button 
                         onClick={() => selectDesign(design.id)}
-                        className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
+                        className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                         data-testid={`button-select-${design.id}`}
                       >
                         Select Design
@@ -235,22 +237,22 @@ export default function Homepage() {
               ))}
             </div>
 
-            {/* Navigation Arrows - Prominent and Large */}
+            {/* Navigation Arrows - Responsive and Prominent */}
             <Button
               variant="default"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
+              className="absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 sm:border-4 border-white"
               onClick={() => scrollDesigns("left")}
               data-testid="button-scroll-left"
             >
-              <ChevronLeft size={32} className="text-primary-foreground" />
+              <ChevronLeft size={24} className="sm:w-8 sm:h-8 text-primary-foreground" />
             </Button>
             <Button
               variant="default"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-16 h-16 rounded-full border-4 border-white"
+              className="absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 sm:border-4 border-white"
               onClick={() => scrollDesigns("right")}
               data-testid="button-scroll-right"
             >
-              <ChevronRight size={32} className="text-primary-foreground" />
+              <ChevronRight size={24} className="sm:w-8 sm:h-8 text-primary-foreground" />
             </Button>
           </div>
         </div>
@@ -265,7 +267,7 @@ export default function Homepage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
             {/* Engraved Name on Base */}
             <Card className="text-center group hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
