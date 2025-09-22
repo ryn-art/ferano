@@ -586,12 +586,14 @@ export default function Homepage() {
             Create a lasting tribute today.
           </h2>
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
-            <Link href="/catalog">
-              <Button className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" data-testid="button-start-order">
-                Select Your Design
-                <ChevronRight className="ml-2" size={20} />
-              </Button>
-            </Link>
+            <Button 
+              className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" 
+              onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
+              data-testid="button-start-order"
+            >
+              Select Your Design
+              <ChevronRight className="ml-2" size={20} />
+            </Button>
           </div>
           <p className="text-granite-200 text-lg max-w-xl mx-auto">
             Call us or visit your nearest funeral parlour partner.
