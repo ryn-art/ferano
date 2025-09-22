@@ -290,16 +290,6 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         {formatPrice(pricing.basePrice)}
                       </span>
                     </div>
-                    {(customizations.deliveryMethod === 'delivery' || customizations.deliveryMethod === 'installation') && (
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-muted-foreground">
-                          {customizations.deliveryMethod === 'delivery' ? 'Delivery' : 'Professional Installation'}
-                        </span>
-                        <span className="text-muted-foreground" data-testid="text-summary-delivery">
-                          {formatPrice(pricing.deliveryPrice)}
-                        </span>
-                      </div>
-                    )}
                     {customizations.engravedName && (
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-muted-foreground">Engraved Name</span>
@@ -321,6 +311,16 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         <span className="text-muted-foreground">Polished Back</span>
                         <span className="text-muted-foreground" data-testid="text-summary-polished-back">
                           {formatPrice(pricing.polishedBackPrice)}
+                        </span>
+                      </div>
+                    )}
+                    {(customizations.deliveryMethod === 'delivery' || customizations.deliveryMethod === 'installation') && (
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-muted-foreground">
+                          {customizations.deliveryMethod === 'delivery' ? 'Delivery' : 'Professional Installation'}
+                        </span>
+                        <span className="text-muted-foreground" data-testid="text-summary-delivery">
+                          {formatPrice(pricing.deliveryPrice)}
                         </span>
                       </div>
                     )}
