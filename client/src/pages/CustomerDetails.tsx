@@ -86,6 +86,8 @@ export default function CustomerDetails() {
     // Load selected design and customizations from sessionStorage
     const design = sessionStorage.getItem('selectedDesign');
     const customizations = sessionStorage.getItem('customizations');
+    const savedMemorialDetails = sessionStorage.getItem('memorialDetails');
+    const savedDeliveryDetails = sessionStorage.getItem('deliveryDetails');
     
     if (design) {
       setSelectedDesign(JSON.parse(design));
@@ -96,6 +98,37 @@ export default function CustomerDetails() {
       
       // Update form default values based on selected delivery method
       form.setValue("deliveryDetails.deliveryMethod", parsedCustomizations.deliveryMethod);
+    }
+    
+    // Restore previously filled memorial details
+    if (savedMemorialDetails) {
+      try {
+        const parsedMemorialDetails = JSON.parse(savedMemorialDetails);
+        form.setValue("memorialDetails.deceasedName", parsedMemorialDetails.deceasedName || "");
+        form.setValue("memorialDetails.birthDate", parsedMemorialDetails.birthDate || "");
+        form.setValue("memorialDetails.deathDate", parsedMemorialDetails.deathDate || "");
+        form.setValue("memorialDetails.inscription", parsedMemorialDetails.inscription || "");
+      } catch (error) {
+        console.log('Error loading saved memorial details:', error);
+      }
+    }
+    
+    // Restore previously filled delivery details
+    if (savedDeliveryDetails) {
+      try {
+        const parsedDeliveryDetails = JSON.parse(savedDeliveryDetails);
+        // Only restore fields that aren't already set by customizations
+        if (parsedDeliveryDetails.address) form.setValue("deliveryDetails.address", parsedDeliveryDetails.address);
+        if (parsedDeliveryDetails.city) form.setValue("deliveryDetails.city", parsedDeliveryDetails.city);
+        if (parsedDeliveryDetails.province) form.setValue("deliveryDetails.province", parsedDeliveryDetails.province);
+        if (parsedDeliveryDetails.postalCode) form.setValue("deliveryDetails.postalCode", parsedDeliveryDetails.postalCode);
+        if (parsedDeliveryDetails.deliveryNotes) form.setValue("deliveryDetails.deliveryNotes", parsedDeliveryDetails.deliveryNotes);
+        if (parsedDeliveryDetails.graveNumber) form.setValue("deliveryDetails.graveNumber", parsedDeliveryDetails.graveNumber);
+        if (parsedDeliveryDetails.contactPersonName) form.setValue("deliveryDetails.contactPersonName", parsedDeliveryDetails.contactPersonName);
+        if (parsedDeliveryDetails.contactPersonPhone) form.setValue("deliveryDetails.contactPersonPhone", parsedDeliveryDetails.contactPersonPhone);
+      } catch (error) {
+        console.log('Error loading saved delivery details:', error);
+      }
     }
   }, [form]);
 
