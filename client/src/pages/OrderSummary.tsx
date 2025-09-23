@@ -201,8 +201,11 @@ export default function OrderSummary() {
                       <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
                         <span className="font-medium text-foreground">Name:</span> {memorialDetails.deceasedName}
                       </p>
-                      <p className="text-muted-foreground" data-testid="text-memorial-dates">
-                        <span className="font-medium text-foreground">Dates:</span> {memorialDetails.birthDate} - {memorialDetails.deathDate}
+                      <p className="text-muted-foreground" data-testid="text-memorial-birth-date">
+                        <span className="font-medium text-foreground">Birth date:</span> {memorialDetails.birthDate}
+                      </p>
+                      <p className="text-muted-foreground" data-testid="text-memorial-death-date">
+                        <span className="font-medium text-foreground">Death date:</span> {memorialDetails.deathDate}
                       </p>
                       {memorialDetails.inscription && (
                         <p className="text-muted-foreground" data-testid="text-memorial-inscription">
