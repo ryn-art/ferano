@@ -432,18 +432,21 @@ export default function CustomerDetails() {
                     </div>
                   )}
 
-                  <div>
-                    <Label htmlFor="deliveryNotes" className="text-sm font-medium text-foreground mb-2">
-                      Special Delivery / Installation Requirements
-                    </Label>
-                    <Textarea
-                      id="deliveryNotes"
-                      rows={3}
-                      {...form.register("deliveryDetails.deliveryNotes")}
-                      placeholder="Any special instructions for delivery (e.g., contact cemetery caretaker, specific access requirements)"
-                      data-testid="textarea-delivery-notes"
-                    />
-                  </div>
+                  {/* Special Requirements - only show for delivery and installation */}
+                  {(form.watch("deliveryDetails.deliveryMethod") === "delivery" || form.watch("deliveryDetails.deliveryMethod") === "installation") && (
+                    <div>
+                      <Label htmlFor="deliveryNotes" className="text-sm font-medium text-foreground mb-2">
+                        Special Delivery / Installation Requirements
+                      </Label>
+                      <Textarea
+                        id="deliveryNotes"
+                        rows={3}
+                        {...form.register("deliveryDetails.deliveryNotes")}
+                        placeholder="Any special instructions for delivery (e.g., contact cemetery caretaker, specific access requirements)"
+                        data-testid="textarea-delivery-notes"
+                      />
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
