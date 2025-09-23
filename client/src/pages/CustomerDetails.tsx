@@ -276,7 +276,7 @@ export default function CustomerDetails() {
                         value={form.watch("deliveryDetails.province")}
                         onValueChange={(value) => form.setValue("deliveryDetails.province", value)}
                       >
-                        <SelectTrigger data-testid="select-province">
+                        <SelectTrigger className="bg-white" data-testid="select-province">
                           <SelectValue placeholder="Select Province" />
                         </SelectTrigger>
                         <SelectContent>
