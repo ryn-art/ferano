@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface DateInputProps {
@@ -18,9 +19,13 @@ export default function DateInput({
   
   // Parse dd/mm/yyyy to get day, month, year
   const parseDate = (dateStr: string) => {
-    if (!dateStr || dateStr.length !== 10) return { day: '', month: '', year: '' };
-    const [day, month, year] = dateStr.split('/');
-    return { day: day || '', month: month || '', year: year || '' };
+    if (!dateStr) return { day: '', month: '', year: '' };
+    const parts = dateStr.split('/');
+    return { 
+      day: parts[0] && parts[0] !== '' ? parts[0] : '', 
+      month: parts[1] && parts[1] !== '' ? parts[1] : '', 
+      year: parts[2] && parts[2] !== '' ? parts[2] : '' 
+    };
   };
 
   const { day, month, year } = parseDate(value);
@@ -45,18 +50,35 @@ export default function DateInput({
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: currentYear - 1900 + 1 }, (_, i) => (currentYear - i).toString());
 
-  // Update date when any dropdown changes
-  const updateDate = (newDay: string, newMonth: string, newYear: string) => {
-    // Always update the date with the new values, filling empty parts with existing or empty
-    const formattedDate = `${newDay || ''}/${newMonth || ''}/${newYear || ''}`;
-    onChange(formattedDate);
+  // Build proper date string
+  const buildDateString = (d: string, m: string, y: string) => {
+    if (d && m && y) {
+      return `${d}/${m}/${y}`;
+    }
+    return '';
+  };
+
+  // Individual handlers for each dropdown
+  const handleDayChange = (newDay: string) => {
+    const newDate = buildDateString(newDay, month, year);
+    onChange(newDate);
+  };
+
+  const handleMonthChange = (newMonth: string) => {
+    const newDate = buildDateString(day, newMonth, year);
+    onChange(newDate);
+  };
+
+  const handleYearChange = (newYear: string) => {
+    const newDate = buildDateString(day, month, newYear);
+    onChange(newDate);
   };
 
   return (
     <div className="flex gap-2" id={id} data-testid={dataTestId}>
       {/* Day Dropdown */}
       <div className="flex-1">
-        <Select value={day} onValueChange={(value) => updateDate(value, month, year)}>
+        <Select value={day || ''} onValueChange={handleDayChange}>
           <SelectTrigger className="bg-white">
             <SelectValue placeholder="Day" />
           </SelectTrigger>
@@ -70,7 +92,7 @@ export default function DateInput({
 
       {/* Month Dropdown */}
       <div className="flex-[2]">
-        <Select value={month} onValueChange={(value) => updateDate(day, value, year)}>
+        <Select value={month || ''} onValueChange={handleMonthChange}>
           <SelectTrigger className="bg-white">
             <SelectValue placeholder="Month" />
           </SelectTrigger>
@@ -84,7 +106,7 @@ export default function DateInput({
 
       {/* Year Dropdown */}
       <div className="flex-1">
-        <Select value={year} onValueChange={(value) => updateDate(day, month, value)}>
+        <Select value={year || ''} onValueChange={handleYearChange}>
           <SelectTrigger className="bg-white">
             <SelectValue placeholder="Year" />
           </SelectTrigger>
