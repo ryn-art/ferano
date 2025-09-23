@@ -12,6 +12,11 @@ import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pric
 import { designImages, type DesignId } from "@/assets/designImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 
+// Import customization images
+import EngravedNameImage from '@assets/image_1758030741988.png';
+import EngravedPillarsImage from '@assets/image_1758030809291.png';
+import PolishedBackImage from '@assets/image_1758030839926.png';
+
 interface CustomizationPageProps {
   designId: string;
 }
@@ -156,10 +161,9 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         data-testid="checkbox-engraved-name"
                       />
                       <img 
-                        src="/attached_assets/image_1758631107061.png" 
+                        src={EngravedNameImage}
                         alt="Engraved Name on Base example"
                         className="w-16 h-16 object-cover rounded border shadow-sm"
-                        style={{ clipPath: 'inset(0 67% 0 0)' }}
                       />
                       <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Engraved Name on Base</div>
@@ -183,10 +187,9 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         data-testid="checkbox-engraved-pillars"
                       />
                       <img 
-                        src="/attached_assets/image_1758631107061.png" 
+                        src={EngravedPillarsImage}
                         alt="Engraved Pillars example"
                         className="w-16 h-16 object-cover rounded border shadow-sm"
-                        style={{ clipPath: 'inset(0 33% 0 33%)' }}
                       />
                       <label htmlFor="engraved-pillars" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Engraved Pillars</div>
@@ -210,10 +213,9 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         data-testid="checkbox-polished-back"
                       />
                       <img 
-                        src="/attached_assets/image_1758631107061.png" 
+                        src={PolishedBackImage}
                         alt="Polished Back and Sides example"
                         className="w-16 h-16 object-cover rounded border shadow-sm"
-                        style={{ clipPath: 'inset(0 0 0 67%)' }}
                       />
                       <label htmlFor="polished-back" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Polished Back and Sides</div>
