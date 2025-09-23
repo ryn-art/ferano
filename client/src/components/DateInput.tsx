@@ -100,6 +100,9 @@ export default function DateInput({
             selected={currentDate}
             onSelect={handleDateSelect}
             initialFocus
+            captionLayout="dropdown-buttons"
+            fromYear={1900}
+            toYear={new Date().getFullYear()}
           />
         </PopoverContent>
       </Popover>
