@@ -1,6 +1,9 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Input } from '@/components/ui/input';
-import { Calendar } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { CalendarIcon } from 'lucide-react';
 
 interface DateInputProps {
   id: string;
@@ -17,99 +20,89 @@ export default function DateInput({
   placeholder = "dd/mm/yyyy",
   'data-testid': dataTestId 
 }: DateInputProps) {
-  const dateInputRef = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
 
-  // Convert dd/mm/yyyy to yyyy-mm-dd for HTML date input
-  const convertToISO = (dateStr: string): string => {
-    if (!dateStr || dateStr.length !== 10) return '';
+  // Parse dd/mm/yyyy to Date object
+  const parseDdMmYyyy = (dateStr: string): Date | undefined => {
+    if (!dateStr || dateStr.length !== 10) return undefined;
     const [day, month, year] = dateStr.split('/');
     if (day && month && year && year.length === 4) {
-      return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+      const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+      return isNaN(date.getTime()) ? undefined : date;
     }
-    return '';
+    return undefined;
   };
 
-  // Convert yyyy-mm-dd to dd/mm/yyyy
-  const convertFromISO = (isoStr: string): string => {
-    if (!isoStr) return '';
-    const [year, month, day] = isoStr.split('-');
-    if (year && month && day) {
-      return `${day}/${month}/${year}`;
-    }
-    return '';
+  // Format Date object to dd/mm/yyyy
+  const formatDdMmYyyy = (date: Date): string => {
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear().toString();
+    return `${day}/${month}/${year}`;
   };
 
   // Format input as user types
   const formatInput = (inputValue: string): string => {
-    // Remove all non-digits
     const digits = inputValue.replace(/\D/g, '');
     
-    // Format as dd/mm/yyyy
     if (digits.length >= 8) {
-      const day = digits.substring(0, 2);
-      const month = digits.substring(2, 4);
-      const year = digits.substring(4, 8);
-      return `${day}/${month}/${year}`;
+      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`;
     } else if (digits.length >= 4) {
-      const day = digits.substring(0, 2);
-      const month = digits.substring(2, 4);
-      const year = digits.substring(4);
-      return `${day}/${month}/${year}`;
+      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
     } else if (digits.length >= 2) {
-      const day = digits.substring(0, 2);
-      const month = digits.substring(2);
-      return `${day}/${month}`;
+      return `${digits.slice(0, 2)}/${digits.slice(2)}`;
     } else {
       return digits;
     }
   };
 
-  const handleTextInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatInput(e.target.value);
     onChange(formatted);
   };
 
-  const handleDatePickerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const isoValue = e.target.value;
-    const formatted = convertFromISO(isoValue);
-    onChange(formatted);
+  const handleDateSelect = (date: Date | undefined) => {
+    if (date) {
+      onChange(formatDdMmYyyy(date));
+    }
+    setOpen(false);
   };
 
-  const openDatePicker = () => {
-    if (dateInputRef.current) {
-      dateInputRef.current.click();
-    }
-  };
+  const currentDate = parseDdMmYyyy(value);
 
   return (
     <div className="relative">
-      {/* Visible text input showing dd/mm/yyyy */}
       <Input
         id={id}
         type="text"
         value={value}
-        onChange={handleTextInputChange}
+        onChange={handleInputChange}
         placeholder={placeholder}
         maxLength={10}
-        data-testid={dataTestId}
         className="pr-10"
+        data-testid={dataTestId}
       />
       
-      {/* Hidden date input for calendar functionality */}
-      <input
-        ref={dateInputRef}
-        type="date"
-        value={convertToISO(value)}
-        onChange={handleDatePickerChange}
-        className="absolute inset-0 opacity-0 cursor-pointer"
-        tabIndex={-1}
-      />
-      
-      {/* Calendar icon */}
-      <Calendar 
-        className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground cursor-pointer hover:text-foreground"
-        onClick={openDatePicker}
-      />
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+            data-testid={`${dataTestId}-calendar-trigger`}
+          >
+            <CalendarIcon className="h-4 w-4 text-muted-foreground" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-0" align="start">
+          <Calendar
+            mode="single"
+            selected={currentDate}
+            onSelect={handleDateSelect}
+            initialFocus
+          />
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }
