@@ -232,7 +232,7 @@ export default function OrderSummary() {
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-delivery-info-title">
-                    Delivery Information
+                    Delivery / Installation info
                   </h4>
                   <div className="text-sm space-y-2">
                     {deliveryDetails.deliveryMethod === 'factory-pickup' ? (
@@ -271,10 +271,10 @@ export default function OrderSummary() {
                           {deliveryDetails.city}, {deliveryDetails.province} {deliveryDetails.postalCode}
                         </p>
                         <p className="text-muted-foreground">
-                          <span className="font-medium">Delivery Fee:</span> {formatPrice(pricing.deliveryPrice)}
+                          <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? 'Installation Fee:' : 'Delivery Fee:'}</span> {formatPrice(pricing.deliveryPrice)}
                         </p>
                         <p className="text-muted-foreground">
-                          <span className="font-medium">Estimated Delivery:</span> 7 to 10 days from order placement
+                          <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? 'Estimated Installation:' : 'Estimated Delivery:'}</span> {deliveryDetails.deliveryMethod === 'installation' ? '10 to 14 days' : '7 to 10 days from order placement'}
                         </p>
                         {deliveryDetails.deliveryMethod === 'installation' && deliveryDetails.graveNumber && (
                           <div className="bg-accent p-4 rounded-lg mt-3">
@@ -338,7 +338,7 @@ export default function OrderSummary() {
                     )}
                     {pricing.deliveryPrice > 0 && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Delivery</span>
+                        <span className="text-muted-foreground">{deliveryDetails.deliveryMethod === 'installation' ? 'Installation' : 'Delivery'}</span>
                         <span className="text-foreground" data-testid="text-total-delivery">
                           {formatPrice(pricing.deliveryPrice)}
                         </span>
