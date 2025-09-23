@@ -268,12 +268,17 @@ export default function CustomerDetails() {
                       </h5>
                       <div className="text-sm text-green-700">
                         <p><strong>Elite Memorials Factory</strong></p>
-                        <p>123 Industrial Road</p>
-                        <p>Boksburg, Gauteng 1460</p>
+                        <p>7 Bantjes Road, City Deep</p>
+                        <p>Johannesburg, Gauteng 2197</p>
                         <p>South Africa</p>
                         <div className="mt-3 p-2 bg-green-100 rounded">
                           <strong>Collection Hours:</strong> Monday - Friday: 8:00 AM - 4:30 PM<br />
                           <strong>Contact:</strong> 011-894-5678
+                        </div>
+                        <div className="mt-3 p-2 bg-blue-100 rounded border border-blue-200">
+                          <strong>📧 Pickup Notification:</strong><br />
+                          We will send you a notification when your memorial is ready for collection.<br />
+                          <strong>Timeline:</strong> Normally 5-6 working days from order confirmation.
                         </div>
                       </div>
                     </div>
