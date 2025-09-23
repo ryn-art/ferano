@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Calendar } from 'lucide-react';
 
@@ -17,8 +17,7 @@ export default function DateInput({
   placeholder = "dd/mm/yyyy",
   'data-testid': dataTestId 
 }: DateInputProps) {
-  const [displayValue, setDisplayValue] = useState(value);
-  const hiddenDateInputRef = useRef<HTMLInputElement>(null);
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
   // Convert dd/mm/yyyy to yyyy-mm-dd for HTML date input
   const convertToISO = (dateStr: string): string => {
@@ -65,66 +64,63 @@ export default function DateInput({
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleTextInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatInput(e.target.value);
-    setDisplayValue(formatted);
     
     // Only call onChange if we have a complete date
     if (formatted.length === 10 && formatted.match(/^\d{2}\/\d{2}\/\d{4}$/)) {
       onChange(formatted);
     } else if (formatted === '') {
       onChange('');
+    } else {
+      // For partial dates, just update the display
+      onChange(formatted);
     }
   };
 
-  const handleCalendarClick = () => {
-    if (hiddenDateInputRef.current) {
-      hiddenDateInputRef.current.focus();
-      hiddenDateInputRef.current.click();
-    }
-  };
-
-  const handleHiddenDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleDatePickerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const isoValue = e.target.value;
     const formatted = convertFromISO(isoValue);
-    setDisplayValue(formatted);
     onChange(formatted);
+    setShowDatePicker(false);
   };
+
+  const toggleDatePicker = () => {
+    setShowDatePicker(!showDatePicker);
+  };
+
+  if (showDatePicker) {
+    return (
+      <div className="relative">
+        <input
+          type="date"
+          value={convertToISO(value)}
+          onChange={handleDatePickerChange}
+          onBlur={() => setShowDatePicker(false)}
+          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          autoFocus
+          data-testid={dataTestId}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="relative">
       <Input
         id={id}
         type="text"
-        value={displayValue}
-        onChange={handleInputChange}
+        value={value}
+        onChange={handleTextInputChange}
         placeholder={placeholder}
         maxLength={10}
         data-testid={dataTestId}
       />
       
-      {/* Hidden date input for calendar functionality */}
-      <input
-        ref={hiddenDateInputRef}
-        type="date"
-        value={convertToISO(displayValue)}
-        onChange={handleHiddenDateChange}
-        style={{
-          position: 'absolute',
-          opacity: 0,
-          pointerEvents: 'auto',
-          width: '100%',
-          height: '100%',
-          left: 0,
-          top: 0,
-          cursor: 'pointer'
-        }}
-      />
-      
       {/* Calendar icon */}
       <Calendar 
         className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground cursor-pointer hover:text-foreground"
-        onClick={handleCalendarClick}
+        onClick={toggleDatePicker}
       />
     </div>
   );
