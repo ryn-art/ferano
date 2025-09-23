@@ -274,7 +274,7 @@ export default function OrderSummary() {
                           <span className="font-medium">Delivery Fee:</span> {formatPrice(pricing.deliveryPrice)}
                         </p>
                         <p className="text-muted-foreground">
-                          <span className="font-medium">Estimated Delivery:</span> 7 to 10 days
+                          <span className="font-medium">Estimated Delivery:</span> 7 to 10 days from order placement
                         </p>
                         {deliveryDetails.deliveryMethod === 'installation' && deliveryDetails.graveNumber && (
                           <div className="bg-accent p-4 rounded-lg mt-3">
