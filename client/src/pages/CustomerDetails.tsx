@@ -63,7 +63,7 @@ export default function CustomerDetails() {
         inscription: "",
       },
       deliveryDetails: {
-        deliveryMethod: "delivery",
+        deliveryMethod: "factory-pickup",
         address: "",
         city: "",
         province: "",
@@ -240,7 +240,22 @@ export default function CustomerDetails() {
                     <Label className="text-sm font-medium text-foreground mb-3 block">
                       Service Type *
                     </Label>
-                    <div className="flex gap-4">
+                    <div className="flex flex-wrap gap-4">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id="factory-pickup"
+                          name="deliveryMethod"
+                          value="factory-pickup"
+                          checked={form.watch("deliveryDetails.deliveryMethod") === "factory-pickup"}
+                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "factory-pickup")}
+                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
+                          data-testid="radio-factory-pickup"
+                        />
+                        <Label htmlFor="factory-pickup" className="text-sm font-medium text-foreground cursor-pointer">
+                          Factory Pickup
+                        </Label>
+                      </div>
                       <div className="flex items-center space-x-2">
                         <input
                           type="radio"
@@ -253,7 +268,7 @@ export default function CustomerDetails() {
                           data-testid="radio-delivery"
                         />
                         <Label htmlFor="delivery" className="text-sm font-medium text-foreground cursor-pointer">
-                          Delivery Only
+                          Delivery to Your Door
                         </Label>
                       </div>
                       <div className="flex items-center space-x-2">
@@ -274,79 +289,103 @@ export default function CustomerDetails() {
                     </div>
                   </div>
 
-                  <LocationInput
-                    onAddressChange={(address) => form.setValue("deliveryDetails.address", address)}
-                    onCityChange={(city) => form.setValue("deliveryDetails.city", city)}
-                    onProvinceChange={(province) => form.setValue("deliveryDetails.province", province)}
-                    onPostalCodeChange={(postalCode) => form.setValue("deliveryDetails.postalCode", postalCode)}
-                    onValidationChange={(isValid, reason) => {
-                      setIsDeliveryValid(isValid);
-                      setDeliveryValidationMessage(reason || '');
-                    }}
-                    currentAddress={form.watch("deliveryDetails.address")}
-                    currentCity={form.watch("deliveryDetails.city")}
-                    currentProvince={form.watch("deliveryDetails.province")}
-                    currentPostalCode={form.watch("deliveryDetails.postalCode")}
-                  />
-                  {form.formState.errors.deliveryDetails?.address && (
-                    <p className="text-destructive text-sm mt-1" data-testid="error-address">
-                      {form.formState.errors.deliveryDetails.address.message}
-                    </p>
+                  {/* Factory Address Display */}
+                  {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && (
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="text-lg font-medium text-green-800 mb-3" data-testid="text-factory-address">
+                        Collection Address
+                      </h5>
+                      <div className="text-sm text-green-700">
+                        <p><strong>Elite Memorials Factory</strong></p>
+                        <p>123 Industrial Road</p>
+                        <p>Boksburg, Gauteng 1460</p>
+                        <p>South Africa</p>
+                        <div className="mt-3 p-2 bg-green-100 rounded">
+                          <strong>Collection Hours:</strong> Monday - Friday: 8:00 AM - 4:30 PM<br />
+                          <strong>Contact:</strong> 011-894-5678
+                        </div>
+                      </div>
+                    </div>
                   )}
-                  <div className="grid md:grid-cols-3 gap-6">
-                    <div>
-                      <Label htmlFor="city" className="text-sm font-medium text-foreground mb-2">
-                        City *
-                      </Label>
-                      <Input
-                        id="city"
-                        value={form.watch("deliveryDetails.city")}
-                        onChange={(e) => form.setValue("deliveryDetails.city", e.target.value)}
-                        placeholder="City"
-                        data-testid="input-city"
+
+                  {/* Address Fields for Delivery and Installation */}
+                  {(form.watch("deliveryDetails.deliveryMethod") === "delivery" || form.watch("deliveryDetails.deliveryMethod") === "installation") && (
+                    <>
+                      <LocationInput
+                        onAddressChange={(address) => form.setValue("deliveryDetails.address", address)}
+                        onCityChange={(city) => form.setValue("deliveryDetails.city", city)}
+                        onProvinceChange={(province) => form.setValue("deliveryDetails.province", province)}
+                        onPostalCodeChange={(postalCode) => form.setValue("deliveryDetails.postalCode", postalCode)}
+                        onValidationChange={(isValid, reason) => {
+                          setIsDeliveryValid(isValid);
+                          setDeliveryValidationMessage(reason || '');
+                        }}
+                        currentAddress={form.watch("deliveryDetails.address")}
+                        currentCity={form.watch("deliveryDetails.city")}
+                        currentProvince={form.watch("deliveryDetails.province")}
+                        currentPostalCode={form.watch("deliveryDetails.postalCode")}
                       />
-                      {form.formState.errors.deliveryDetails?.city && (
-                        <p className="text-destructive text-sm mt-1" data-testid="error-city">
-                          {form.formState.errors.deliveryDetails.city.message}
+                      {form.formState.errors.deliveryDetails?.address && (
+                        <p className="text-destructive text-sm mt-1" data-testid="error-address">
+                          {form.formState.errors.deliveryDetails.address.message}
                         </p>
                       )}
-                    </div>
-                    <div>
-                      <Label htmlFor="province" className="text-sm font-medium text-foreground mb-2">
-                        Province *
-                      </Label>
-                      <Select 
-                        value={form.watch("deliveryDetails.province")}
-                        onValueChange={(value) => form.setValue("deliveryDetails.province", value)}
-                      >
-                        <SelectTrigger className="bg-white" data-testid="select-province">
-                          <SelectValue placeholder="Select Province" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {provinces.map((province) => (
-                            <SelectItem key={province.value} value={province.value}>
-                              {province.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {form.formState.errors.deliveryDetails?.province && (
-                        <p className="text-destructive text-sm mt-1" data-testid="error-province">
-                          {form.formState.errors.deliveryDetails.province.message}
-                        </p>
-                      )}
-                    </div>
-                    <div>
-                      <Label htmlFor="postalCode" className="text-sm font-medium text-foreground mb-2">
-                        Postal Code *
-                      </Label>
-                      <Input
-                        id="postalCode"
-                        value={form.watch("deliveryDetails.postalCode")}
-                        onChange={(e) => form.setValue("deliveryDetails.postalCode", e.target.value)}
-                        placeholder="0000"
-                        data-testid="input-postal-code"
-                      />
+                      <div className="grid md:grid-cols-3 gap-6">
+                        <div>
+                          <Label htmlFor="city" className="text-sm font-medium text-foreground mb-2">
+                            City *
+                          </Label>
+                          <Input
+                            id="city"
+                            value={form.watch("deliveryDetails.city")}
+                            onChange={(e) => form.setValue("deliveryDetails.city", e.target.value)}
+                            placeholder="City"
+                            className="bg-white"
+                            data-testid="input-city"
+                          />
+                          {form.formState.errors.deliveryDetails?.city && (
+                            <p className="text-destructive text-sm mt-1" data-testid="error-city">
+                              {form.formState.errors.deliveryDetails.city.message}
+                            </p>
+                          )}
+                        </div>
+                        <div>
+                          <Label htmlFor="province" className="text-sm font-medium text-foreground mb-2">
+                            Province *
+                          </Label>
+                          <Select 
+                            value={form.watch("deliveryDetails.province")}
+                            onValueChange={(value) => form.setValue("deliveryDetails.province", value)}
+                          >
+                            <SelectTrigger className="bg-white" data-testid="select-province">
+                              <SelectValue placeholder="Select Province" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {provinces.map((province) => (
+                                <SelectItem key={province.value} value={province.value}>
+                                  {province.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          {form.formState.errors.deliveryDetails?.province && (
+                            <p className="text-destructive text-sm mt-1" data-testid="error-province">
+                              {form.formState.errors.deliveryDetails.province.message}
+                            </p>
+                          )}
+                        </div>
+                        <div>
+                          <Label htmlFor="postalCode" className="text-sm font-medium text-foreground mb-2">
+                            Postal Code *
+                          </Label>
+                          <Input
+                            id="postalCode"
+                            value={form.watch("deliveryDetails.postalCode")}
+                            onChange={(e) => form.setValue("deliveryDetails.postalCode", e.target.value)}
+                            placeholder="0000"
+                            className="bg-white"
+                            data-testid="input-postal-code"
+                          />
                       {form.formState.errors.deliveryDetails?.postalCode && (
                         <p className="text-destructive text-sm mt-1" data-testid="error-postal-code">
                           {form.formState.errors.deliveryDetails.postalCode.message}
@@ -354,6 +393,8 @@ export default function CustomerDetails() {
                       )}
                     </div>
                   </div>
+                    </>
+                  )}
 
                   {/* Installation-specific fields */}
                   {form.watch("deliveryDetails.deliveryMethod") === "installation" && (
