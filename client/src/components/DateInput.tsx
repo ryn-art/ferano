@@ -94,7 +94,7 @@ export default function DateInput({
             <CalendarIcon className="h-4 w-4 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start">
+        <PopoverContent className="w-auto p-0 bg-white shadow-lg border rounded-md" align="start">
           <Calendar
             mode="single"
             selected={currentDate}
@@ -103,6 +103,7 @@ export default function DateInput({
             captionLayout="dropdown-buttons"
             fromYear={1900}
             toYear={new Date().getFullYear()}
+            className="rounded-md border-0"
           />
         </PopoverContent>
       </Popover>
