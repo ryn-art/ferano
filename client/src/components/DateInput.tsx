@@ -79,7 +79,8 @@ export default function DateInput({
 
   const handleCalendarClick = () => {
     if (hiddenDateInputRef.current) {
-      hiddenDateInputRef.current.showPicker?.();
+      hiddenDateInputRef.current.focus();
+      hiddenDateInputRef.current.click();
     }
   };
 
@@ -111,9 +112,12 @@ export default function DateInput({
         style={{
           position: 'absolute',
           opacity: 0,
-          pointerEvents: 'none',
-          width: 0,
-          height: 0
+          pointerEvents: 'auto',
+          width: '100%',
+          height: '100%',
+          left: 0,
+          top: 0,
+          cursor: 'pointer'
         }}
       />
       
