@@ -137,9 +137,7 @@ export default function CustomerDetails() {
                         </Label>
                         <Input
                           id="birthDate"
-                          type="text"
-                          placeholder="dd/mm/yyyy"
-                          pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$"
+                          type="date"
                           {...form.register("memorialDetails.birthDate")}
                           data-testid="input-birth-date"
                         />
@@ -155,9 +153,7 @@ export default function CustomerDetails() {
                         </Label>
                         <Input
                           id="deathDate"
-                          type="text"
-                          placeholder="dd/mm/yyyy"
-                          pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$"
+                          type="date"
                           {...form.register("memorialDetails.deathDate")}
                           data-testid="input-death-date"
                         />
