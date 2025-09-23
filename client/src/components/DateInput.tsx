@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface DateInputProps {
@@ -22,9 +21,9 @@ export default function DateInput({
     if (!dateStr) return { day: '', month: '', year: '' };
     const parts = dateStr.split('/');
     return { 
-      day: parts[0] && parts[0] !== '' ? parts[0] : '', 
-      month: parts[1] && parts[1] !== '' ? parts[1] : '', 
-      year: parts[2] && parts[2] !== '' ? parts[2] : '' 
+      day: parts[0] || '', 
+      month: parts[1] || '', 
+      year: parts[2] || '' 
     };
   };
 
@@ -37,35 +36,24 @@ export default function DateInput({
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: currentYear - 1900 + 1 }, (_, i) => (currentYear - i).toString());
 
-  // Build proper date string
-  const buildDateString = (d: string, m: string, y: string) => {
-    if (d && m && y) {
-      return `${d}/${m}/${y}`;
-    }
-    return '';
-  };
-
-  // Individual handlers for each dropdown
+  // Individual handlers for each dropdown - ALWAYS UPDATE
   const handleDayChange = (newDay: string) => {
-    const newDate = buildDateString(newDay, month, year);
-    onChange(newDate);
+    onChange(`${newDay}/${month}/${year}`);
   };
 
   const handleMonthChange = (newMonth: string) => {
-    const newDate = buildDateString(day, newMonth, year);
-    onChange(newDate);
+    onChange(`${day}/${newMonth}/${year}`);
   };
 
   const handleYearChange = (newYear: string) => {
-    const newDate = buildDateString(day, month, newYear);
-    onChange(newDate);
+    onChange(`${day}/${month}/${newYear}`);
   };
 
   return (
     <div className="flex gap-2" id={id} data-testid={dataTestId}>
       {/* Day Dropdown */}
       <div className="flex-1">
-        <Select value={day || ''} onValueChange={handleDayChange}>
+        <Select value={day} onValueChange={handleDayChange}>
           <SelectTrigger className="bg-white">
             <SelectValue placeholder="Day" />
           </SelectTrigger>
@@ -79,7 +67,7 @@ export default function DateInput({
 
       {/* Month Dropdown */}
       <div className="flex-[2]">
-        <Select value={month || ''} onValueChange={handleMonthChange}>
+        <Select value={month} onValueChange={handleMonthChange}>
           <SelectTrigger className="bg-white">
             <SelectValue placeholder="Month" />
           </SelectTrigger>
@@ -93,7 +81,7 @@ export default function DateInput({
 
       {/* Year Dropdown */}
       <div className="flex-1">
-        <Select value={year || ''} onValueChange={handleYearChange}>
+        <Select value={year} onValueChange={handleYearChange}>
           <SelectTrigger className="bg-white">
             <SelectValue placeholder="Year" />
           </SelectTrigger>
