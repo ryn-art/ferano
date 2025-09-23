@@ -170,7 +170,46 @@ export default function LocationInput({
                 }
                 
                 if (types.includes('administrative_area_level_1')) {
-                  onProvinceChange(component.long_name);
+                  // Map Google's province names to our form values
+                  const provinceName = component.long_name;
+                  let mappedProvince = '';
+                  
+                  switch (provinceName.toLowerCase()) {
+                    case 'gauteng':
+                      mappedProvince = 'gauteng';
+                      break;
+                    case 'western cape':
+                      mappedProvince = 'western-cape';
+                      break;
+                    case 'kwazulu-natal':
+                    case 'kwa-zulu natal':
+                      mappedProvince = 'kwazulu-natal';
+                      break;
+                    case 'eastern cape':
+                      mappedProvince = 'eastern-cape';
+                      break;
+                    case 'free state':
+                      mappedProvince = 'free-state';
+                      break;
+                    case 'limpopo':
+                      mappedProvince = 'limpopo';
+                      break;
+                    case 'mpumalanga':
+                      mappedProvince = 'mpumalanga';
+                      break;
+                    case 'north west':
+                    case 'northwest':
+                    case 'north-west':
+                      mappedProvince = 'north-west';
+                      break;
+                    case 'northern cape':
+                      mappedProvince = 'northern-cape';
+                      break;
+                    default:
+                      mappedProvince = provinceName.toLowerCase().replace(/\s+/g, '-');
+                  }
+                  
+                  onProvinceChange(mappedProvince);
                 }
                 
                 if (types.includes('postal_code')) {
@@ -252,7 +291,46 @@ export default function LocationInput({
                     }
                     
                     if (types.includes('administrative_area_level_1')) {
-                      onProvinceChange(component.long_name);
+                      // Map Google's province names to our form values
+                      const provinceName = component.long_name;
+                      let mappedProvince = '';
+                      
+                      switch (provinceName.toLowerCase()) {
+                        case 'gauteng':
+                          mappedProvince = 'gauteng';
+                          break;
+                        case 'western cape':
+                          mappedProvince = 'western-cape';
+                          break;
+                        case 'kwazulu-natal':
+                        case 'kwa-zulu natal':
+                          mappedProvince = 'kwazulu-natal';
+                          break;
+                        case 'eastern cape':
+                          mappedProvince = 'eastern-cape';
+                          break;
+                        case 'free state':
+                          mappedProvince = 'free-state';
+                          break;
+                        case 'limpopo':
+                          mappedProvince = 'limpopo';
+                          break;
+                        case 'mpumalanga':
+                          mappedProvince = 'mpumalanga';
+                          break;
+                        case 'north west':
+                        case 'northwest':
+                        case 'north-west':
+                          mappedProvince = 'north-west';
+                          break;
+                        case 'northern cape':
+                          mappedProvince = 'northern-cape';
+                          break;
+                        default:
+                          mappedProvince = provinceName.toLowerCase().replace(/\s+/g, '-');
+                      }
+                      
+                      onProvinceChange(mappedProvince);
                     }
                     
                     if (types.includes('postal_code')) {
