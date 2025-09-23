@@ -434,7 +434,7 @@ export default function CustomerDetails() {
 
                   <div>
                     <Label htmlFor="deliveryNotes" className="text-sm font-medium text-foreground mb-2">
-                      Special Delivery Instructions
+                      Special Delivery / Installation Requirements
                     </Label>
                     <Textarea
                       id="deliveryNotes"
