@@ -97,6 +97,21 @@
 }
 
 @layer utilities {
+  /* Force white backgrounds for all form inputs */
+  .bg-white-input {
+    background-color: white !important;
+  }
+  
+  input[type="text"],
+  input[type="email"], 
+  input[type="tel"],
+  input[type="date"],
+  input[type="file"],
+  textarea,
+  select {
+    background-color: white !important;
+  }
+
   .design-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--granite-300) var(--granite-100);
