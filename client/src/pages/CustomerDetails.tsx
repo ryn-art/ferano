@@ -63,11 +63,15 @@ export default function CustomerDetails() {
         inscription: "",
       },
       deliveryDetails: {
+        deliveryMethod: "delivery",
         address: "",
         city: "",
         province: "",
         postalCode: "",
         deliveryNotes: "",
+        graveNumber: "",
+        contactPersonName: "",
+        contactPersonPhone: "",
       },
       termsAccepted: false,
     },
@@ -231,6 +235,45 @@ export default function CustomerDetails() {
                   Delivery Information
                 </h4>
                 <div className="space-y-6">
+                  {/* Delivery Method Selection */}
+                  <div>
+                    <Label className="text-sm font-medium text-foreground mb-3 block">
+                      Service Type *
+                    </Label>
+                    <div className="flex gap-4">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id="delivery"
+                          name="deliveryMethod"
+                          value="delivery"
+                          checked={form.watch("deliveryDetails.deliveryMethod") === "delivery"}
+                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "delivery")}
+                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
+                          data-testid="radio-delivery"
+                        />
+                        <Label htmlFor="delivery" className="text-sm font-medium text-foreground cursor-pointer">
+                          Delivery Only
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id="installation"
+                          name="deliveryMethod"
+                          value="installation"
+                          checked={form.watch("deliveryDetails.deliveryMethod") === "installation"}
+                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "installation")}
+                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
+                          data-testid="radio-installation"
+                        />
+                        <Label htmlFor="installation" className="text-sm font-medium text-foreground cursor-pointer">
+                          Delivery & Installation
+                        </Label>
+                      </div>
+                    </div>
+                  </div>
+
                   <LocationInput
                     onAddressChange={(address) => form.setValue("deliveryDetails.address", address)}
                     onCityChange={(city) => form.setValue("deliveryDetails.city", city)}
@@ -311,6 +354,72 @@ export default function CustomerDetails() {
                       )}
                     </div>
                   </div>
+
+                  {/* Installation-specific fields */}
+                  {form.watch("deliveryDetails.deliveryMethod") === "installation" && (
+                    <div className="space-y-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="text-lg font-medium text-blue-800" data-testid="text-installation-details">
+                        Installation Details Required
+                      </h5>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="graveNumber" className="text-sm font-medium text-foreground mb-2">
+                            Grave Number *
+                          </Label>
+                          <Input
+                            id="graveNumber"
+                            {...form.register("deliveryDetails.graveNumber")}
+                            placeholder="Enter grave number"
+                            className="bg-white"
+                            data-testid="input-grave-number"
+                          />
+                          {form.formState.errors.deliveryDetails?.graveNumber && (
+                            <p className="text-destructive text-sm mt-1" data-testid="error-grave-number">
+                              {form.formState.errors.deliveryDetails.graveNumber.message}
+                            </p>
+                          )}
+                        </div>
+                        <div>
+                          <Label htmlFor="contactPersonName" className="text-sm font-medium text-foreground mb-2">
+                            Contact Person Name *
+                          </Label>
+                          <Input
+                            id="contactPersonName"
+                            {...form.register("deliveryDetails.contactPersonName")}
+                            placeholder="Name of person who will be at cemetery"
+                            className="bg-white"
+                            data-testid="input-contact-name"
+                          />
+                          {form.formState.errors.deliveryDetails?.contactPersonName && (
+                            <p className="text-destructive text-sm mt-1" data-testid="error-contact-name">
+                              {form.formState.errors.deliveryDetails.contactPersonName.message}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <div>
+                        <Label htmlFor="contactPersonPhone" className="text-sm font-medium text-foreground mb-2">
+                          Contact Person Phone *
+                        </Label>
+                        <Input
+                          id="contactPersonPhone"
+                          {...form.register("deliveryDetails.contactPersonPhone")}
+                          placeholder="Phone number of contact person"
+                          className="bg-white"
+                          data-testid="input-contact-phone"
+                        />
+                        {form.formState.errors.deliveryDetails?.contactPersonPhone && (
+                          <p className="text-destructive text-sm mt-1" data-testid="error-contact-phone">
+                            {form.formState.errors.deliveryDetails.contactPersonPhone.message}
+                          </p>
+                        )}
+                      </div>
+                      <div className="text-sm text-blue-700 bg-blue-100 p-3 rounded">
+                        <strong>Note:</strong> The contact person must be present at the cemetery during installation to show our team the exact grave location.
+                      </div>
+                    </div>
+                  )}
+
                   <div>
                     <Label htmlFor="deliveryNotes" className="text-sm font-medium text-foreground mb-2">
                       Special Delivery Instructions
