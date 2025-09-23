@@ -53,6 +53,7 @@ export default function CustomerDetails() {
   const [selectedCustomizations, setSelectedCustomizations] = useState<any>(null);
   const [isDeliveryValid, setIsDeliveryValid] = useState(true);
   const [deliveryValidationMessage, setDeliveryValidationMessage] = useState('');
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
 
   const form = useForm<FormData>({
     resolver: zodResolver(fullFormSchema),
@@ -108,6 +109,10 @@ export default function CustomerDetails() {
         form.setValue("memorialDetails.birthDate", parsedMemorialDetails.birthDate || "");
         form.setValue("memorialDetails.deathDate", parsedMemorialDetails.deathDate || "");
         form.setValue("memorialDetails.inscription", parsedMemorialDetails.inscription || "");
+        // Restore uploaded image if it exists
+        if (parsedMemorialDetails.uploadedImage) {
+          setUploadedImage(parsedMemorialDetails.uploadedImage);
+        }
       } catch (error) {
         console.log('Error loading saved memorial details:', error);
       }
@@ -133,8 +138,12 @@ export default function CustomerDetails() {
   }, [form]);
 
   const onSubmit = (data: FormData) => {
-    // Store form details for order summary
-    sessionStorage.setItem('memorialDetails', JSON.stringify(data.memorialDetails));
+    // Store form details for order summary, including uploaded image
+    const memorialDetailsWithImage = {
+      ...data.memorialDetails,
+      uploadedImage: uploadedImage
+    };
+    sessionStorage.setItem('memorialDetails', JSON.stringify(memorialDetailsWithImage));
     sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
     setLocation('/order-summary');
   };
@@ -237,7 +246,35 @@ export default function CustomerDetails() {
                         accept="image/*"
                         className="cursor-pointer"
                         data-testid="input-photo"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            // Check file size (10MB limit)
+                            if (file.size > 10 * 1024 * 1024) {
+                              alert('File size too large. Please choose a file under 10MB.');
+                              return;
+                            }
+                            
+                            const reader = new FileReader();
+                            reader.onload = (event) => {
+                              if (event.target?.result) {
+                                setUploadedImage(event.target.result as string);
+                              }
+                            };
+                            reader.readAsDataURL(file);
+                          }
+                        }}
                       />
+                      {uploadedImage && (
+                        <div className="mt-4">
+                          <img 
+                            src={uploadedImage} 
+                            alt="Uploaded memorial photo preview" 
+                            className="w-32 h-32 object-cover rounded-lg border border-border"
+                            data-testid="img-uploaded-preview"
+                          />
+                        </div>
+                      )}
                       <p className="text-sm text-muted-foreground mt-2">
                         Make sure it is the best quality. File size maximum 10 MB
                       </p>

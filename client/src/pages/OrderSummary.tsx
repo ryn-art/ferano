@@ -196,17 +196,30 @@ export default function OrderSummary() {
                   <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-memorial-info-title">
                     Memorial Information
                   </h4>
-                  <div className="text-sm space-y-2">
-                    <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
-                      <span className="font-medium text-foreground">Name:</span> {memorialDetails.deceasedName}
-                    </p>
-                    <p className="text-muted-foreground" data-testid="text-memorial-dates">
-                      <span className="font-medium text-foreground">Dates:</span> {memorialDetails.birthDate} - {memorialDetails.deathDate}
-                    </p>
-                    {memorialDetails.inscription && (
-                      <p className="text-muted-foreground" data-testid="text-memorial-inscription">
-                        <span className="font-medium text-foreground">Inscription:</span> "{memorialDetails.inscription}"
+                  <div className="space-y-4">
+                    <div className="text-sm space-y-2">
+                      <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
+                        <span className="font-medium text-foreground">Name:</span> {memorialDetails.deceasedName}
                       </p>
+                      <p className="text-muted-foreground" data-testid="text-memorial-dates">
+                        <span className="font-medium text-foreground">Dates:</span> {memorialDetails.birthDate} - {memorialDetails.deathDate}
+                      </p>
+                      {memorialDetails.inscription && (
+                        <p className="text-muted-foreground" data-testid="text-memorial-inscription">
+                          <span className="font-medium text-foreground">Inscription:</span> "{memorialDetails.inscription}"
+                        </p>
+                      )}
+                    </div>
+                    {(memorialDetails as any).uploadedImage && (
+                      <div>
+                        <p className="text-sm font-medium text-foreground mb-2">Memorial Photo:</p>
+                        <img 
+                          src={(memorialDetails as any).uploadedImage} 
+                          alt="Memorial photo" 
+                          className="w-24 h-24 object-cover rounded-lg border border-border"
+                          data-testid="img-memorial-photo"
+                        />
+                      </div>
                     )}
                   </div>
                 </CardContent>
