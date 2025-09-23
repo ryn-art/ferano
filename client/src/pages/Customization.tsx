@@ -38,6 +38,19 @@ export default function Customization({ designId }: CustomizationPageProps) {
 
   const [pricing, setPricing] = useState<PricingBreakdown | null>(null);
 
+  // Load saved customizations from sessionStorage when navigating back
+  useEffect(() => {
+    const savedCustomizations = sessionStorage.getItem('customizations');
+    if (savedCustomizations) {
+      try {
+        const parsedCustomizations = JSON.parse(savedCustomizations);
+        setCustomizations(parsedCustomizations);
+      } catch (error) {
+        console.log('Error loading saved customizations:', error);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     if (design) {
       const newPricing = calculatePricing(design.basePrice, customizations);
