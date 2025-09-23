@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Loader } from '@googlemaps/js-api-loader';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { MapPin, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -35,7 +35,7 @@ export default function LocationInput({
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [marker, setMarker] = useState<google.maps.Marker | null>(null);
   const [validationMessage, setValidationMessage] = useState<string>('');
-  const addressInputRef = useRef<HTMLTextAreaElement>(null);
+  const addressInputRef = useRef<HTMLInputElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
 
   // Delivery areas covered (major cities/regions in South Africa)
@@ -303,14 +303,14 @@ export default function LocationInput({
             {isDetectingLocation ? 'Detecting...' : 'Use Current Location'}
           </Button>
         </div>
-        <Textarea
+        <Input
           id="address"
           ref={addressInputRef}
-          rows={3}
           value={currentAddress}
           onChange={(e) => onAddressChange(e.target.value)}
           placeholder="Start typing your address or click 'Use Current Location'"
-          data-testid="textarea-address"
+          data-testid="input-address"
+          className="min-h-[2.5rem]"
         />
         <p className="text-sm text-muted-foreground mt-1">
           {mapLoaded ? 'Address suggestions will appear as you type' : 'Loading address suggestions...'}
