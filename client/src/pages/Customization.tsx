@@ -214,7 +214,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     </span>
                   </div>
 
-                  {/* Polished Back Option */}
+                  {/* Polish back and sides Option */}
                   <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
                     <div className="flex items-center space-x-3">
                       <Checkbox 
@@ -227,11 +227,11 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       />
                       <img 
                         src={PolishedBackImage}
-                        alt="Polished Back and Sides example"
+                        alt="Polish back and sides example"
                         className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="polished-back" className="flex-1 cursor-pointer">
-                        <div className="font-medium text-foreground">Polished Back and Sides</div>
+                        <div className="font-medium text-foreground">Polish back and sides</div>
                         <div className="text-sm text-muted-foreground">Premium polished finish on the back and side surfaces</div>
                       </label>
                     </div>
@@ -343,7 +343,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     )}
                     {customizations.polishedBack && (
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-muted-foreground">Polished Back</span>
+                        <span className="text-muted-foreground">Polish back and sides</span>
                         <span className="text-muted-foreground" data-testid="text-summary-polished-back">
                           {formatPrice(pricing.polishedBackPrice)}
                         </span>

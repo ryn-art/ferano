@@ -181,7 +181,7 @@ export default function OrderSummary() {
                       )}
                       {customizations.polishedBack && (
                         <div className="flex justify-between items-center" data-testid="customization-polished-back">
-                          <span className="text-foreground">Polished Back</span>
+                          <span className="text-foreground">Polish back and sides</span>
                           <span className="font-semibold text-primary">{formatPrice(pricing.polishedBackPrice)}</span>
                         </div>
                       )}
@@ -330,7 +330,7 @@ export default function OrderSummary() {
                     )}
                     {customizations.polishedBack && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Polished Back</span>
+                        <span className="text-muted-foreground">Polish back and sides</span>
                         <span className="text-foreground" data-testid="text-total-polished-back">
                           {formatPrice(pricing.polishedBackPrice)}
                         </span>
