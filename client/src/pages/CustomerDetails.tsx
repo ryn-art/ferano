@@ -50,7 +50,6 @@ const provinces = [
 export default function CustomerDetails() {
   const [, setLocation] = useLocation();
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
-  const [customizations, setCustomizations] = useState<any>(null);
   const [isDeliveryValid, setIsDeliveryValid] = useState(true);
   const [deliveryValidationMessage, setDeliveryValidationMessage] = useState('');
 
@@ -64,6 +63,7 @@ export default function CustomerDetails() {
         inscription: "",
       },
       deliveryDetails: {
+        deliveryMethod: "delivery",
         address: "",
         city: "",
         province: "",
@@ -82,15 +82,10 @@ export default function CustomerDetails() {
   const memorialDetails = form.watch("memorialDetails");
 
   useEffect(() => {
-    // Load selected design and customizations from sessionStorage
+    // Load selected design from sessionStorage
     const design = sessionStorage.getItem('selectedDesign');
-    const savedCustomizations = sessionStorage.getItem('customizations');
-    
     if (design) {
       setSelectedDesign(JSON.parse(design));
-    }
-    if (savedCustomizations) {
-      setCustomizations(JSON.parse(savedCustomizations));
     }
   }, []);
 
@@ -237,39 +232,47 @@ export default function CustomerDetails() {
             <Card className="bg-granite-50">
               <CardContent className="p-6">
                 <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-delivery-info-title">
-                  {customizations?.deliveryMethod === 'factory-pickup' ? 'Collection Information' : 
-                   customizations?.deliveryMethod === 'delivery' ? 'Delivery Information' : 'Installation Information'}
+                  Delivery Information
                 </h4>
-                
-                {/* Factory Pickup Information */}
-                {customizations?.deliveryMethod === 'factory-pickup' && (
-                  <div className="space-y-4 p-4 bg-green-50 border border-green-200 rounded-lg">
-                    <h5 className="text-lg font-medium text-green-800" data-testid="text-factory-pickup">
-                      Collect from Our Factory
-                    </h5>
-                    <div className="space-y-2">
-                      <p className="text-sm text-green-700">
-                        <strong>Factory Address:</strong><br/>
-                        123 Industrial Street<br/>
-                        Johannesburg, Gauteng 2000<br/>
-                        South Africa
-                      </p>
-                      <p className="text-sm text-green-700">
-                        <strong>Collection Hours:</strong> Monday - Friday: 8:00 AM - 4:30 PM
-                      </p>
-                      <p className="text-sm text-green-700">
-                        <strong>Contact:</strong> +27 11 123 4567
-                      </p>
-                      <div className="text-sm text-green-700 bg-green-100 p-3 rounded">
-                        <strong>Note:</strong> Please bring a copy of your order confirmation and ID when collecting your tombstone.
+                <div className="space-y-6">
+                  {/* Delivery Method Selection */}
+                  <div>
+                    <Label className="text-sm font-medium text-foreground mb-3 block">
+                      Service Type *
+                    </Label>
+                    <div className="flex gap-4">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id="delivery"
+                          name="deliveryMethod"
+                          value="delivery"
+                          checked={form.watch("deliveryDetails.deliveryMethod") === "delivery"}
+                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "delivery")}
+                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
+                          data-testid="radio-delivery"
+                        />
+                        <Label htmlFor="delivery" className="text-sm font-medium text-foreground cursor-pointer">
+                          Delivery Only
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id="installation"
+                          name="deliveryMethod"
+                          value="installation"
+                          checked={form.watch("deliveryDetails.deliveryMethod") === "installation"}
+                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "installation")}
+                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
+                          data-testid="radio-installation"
+                        />
+                        <Label htmlFor="installation" className="text-sm font-medium text-foreground cursor-pointer">
+                          Delivery & Installation
+                        </Label>
                       </div>
                     </div>
                   </div>
-                )}
-
-                {/* Delivery/Installation Address Fields */}
-                {(customizations?.deliveryMethod === 'delivery' || customizations?.deliveryMethod === 'installation') && (
-                  <div className="space-y-6">
 
                   <LocationInput
                     onAddressChange={(address) => form.setValue("deliveryDetails.address", address)}
@@ -353,7 +356,7 @@ export default function CustomerDetails() {
                   </div>
 
                   {/* Installation-specific fields */}
-                  {customizations?.deliveryMethod === "installation" && (
+                  {form.watch("deliveryDetails.deliveryMethod") === "installation" && (
                     <div className="space-y-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                       <h5 className="text-lg font-medium text-blue-800" data-testid="text-installation-details">
                         Installation Details Required
