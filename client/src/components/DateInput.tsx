@@ -94,17 +94,41 @@ export default function DateInput({
             <CalendarIcon className="h-4 w-4 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0 bg-white shadow-lg border rounded-md" align="start">
-          <Calendar
-            mode="single"
-            selected={currentDate}
-            onSelect={handleDateSelect}
-            initialFocus
-            captionLayout="dropdown-buttons"
-            fromYear={1900}
-            toYear={new Date().getFullYear()}
-            className="rounded-md border-0"
-          />
+        <PopoverContent className="w-auto p-0" align="start">
+          <div className="bg-white rounded-md border shadow-lg">
+            <Calendar
+              mode="single"
+              selected={currentDate}
+              onSelect={handleDateSelect}
+              initialFocus
+              captionLayout="dropdown-buttons"
+              fromYear={1900}
+              toYear={new Date().getFullYear()}
+              className="p-3"
+              classNames={{
+                months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+                month: "space-y-4",
+                caption: "flex justify-center pt-1 relative items-center h-10",
+                caption_label: "text-sm font-medium",
+                caption_dropdowns: "flex gap-2",
+                dropdown: "px-3 py-1 text-sm border rounded",
+                nav: "space-x-1 flex items-center",
+                nav_button: "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 border rounded",
+                nav_button_previous: "absolute left-1",
+                nav_button_next: "absolute right-1",
+                table: "w-full border-collapse space-y-1 mt-4",
+                head_row: "flex",
+                head_cell: "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem] text-center",
+                row: "flex w-full mt-2",
+                cell: "text-center text-sm p-0 relative h-9 w-9",
+                day: "h-9 w-9 p-0 font-normal hover:bg-accent hover:text-accent-foreground rounded-md",
+                day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+                day_today: "bg-accent text-accent-foreground",
+                day_outside: "text-muted-foreground opacity-50",
+                day_disabled: "text-muted-foreground opacity-50",
+              }}
+            />
+          </div>
         </PopoverContent>
       </Popover>
     </div>
