@@ -47,21 +47,9 @@ export default function DateInput({
 
   // Update date when any dropdown changes
   const updateDate = (newDay: string, newMonth: string, newYear: string) => {
-    if (newDay && newMonth && newYear) {
-      onChange(`${newDay}/${newMonth}/${newYear}`);
-    } else {
-      // Keep partial values for better UX
-      const currentParsed = parseDate(value);
-      const updatedDay = newDay || currentParsed.day;
-      const updatedMonth = newMonth || currentParsed.month;
-      const updatedYear = newYear || currentParsed.year;
-      
-      if (updatedDay || updatedMonth || updatedYear) {
-        onChange(`${updatedDay}/${updatedMonth}/${updatedYear}`);
-      } else {
-        onChange('');
-      }
-    }
+    // Always update the date with the new values, filling empty parts with existing or empty
+    const formattedDate = `${newDay || ''}/${newMonth || ''}/${newYear || ''}`;
+    onChange(formattedDate);
   };
 
   return (
