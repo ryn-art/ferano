@@ -155,6 +155,12 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         }
                         data-testid="checkbox-engraved-name"
                       />
+                      <img 
+                        src="/attached_assets/image_1758631107061.png" 
+                        alt="Engraved Name on Base example"
+                        className="w-12 h-12 object-cover rounded border"
+                        style={{ clipPath: 'inset(0 67% 0 0)' }}
+                      />
                       <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Engraved Name on Base</div>
                         <div className="text-sm text-muted-foreground">Professional engraving of name on the memorial base</div>
@@ -175,6 +181,12 @@ export default function Customization({ designId }: CustomizationPageProps) {
                           handleCustomizationChange('engravedPillars', checked as boolean)
                         }
                         data-testid="checkbox-engraved-pillars"
+                      />
+                      <img 
+                        src="/attached_assets/image_1758631107061.png" 
+                        alt="Engraved Pillars example"
+                        className="w-12 h-12 object-cover rounded border"
+                        style={{ clipPath: 'inset(0 33% 0 33%)' }}
                       />
                       <label htmlFor="engraved-pillars" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Engraved Pillars</div>
@@ -197,9 +209,15 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         }
                         data-testid="checkbox-polished-back"
                       />
+                      <img 
+                        src="/attached_assets/image_1758631107061.png" 
+                        alt="Polished Back and Sides example"
+                        className="w-12 h-12 object-cover rounded border"
+                        style={{ clipPath: 'inset(0 0 0 67%)' }}
+                      />
                       <label htmlFor="polished-back" className="flex-1 cursor-pointer">
-                        <div className="font-medium text-foreground">Polished Back</div>
-                        <div className="text-sm text-muted-foreground">Premium polished finish on the back surface</div>
+                        <div className="font-medium text-foreground">Polished Back and Sides</div>
+                        <div className="text-sm text-muted-foreground">Premium polished finish on the back and side surfaces</div>
                       </label>
                     </div>
                     <span className="font-semibold text-primary" data-testid="text-polished-back-price">
