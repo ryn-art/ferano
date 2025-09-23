@@ -77,10 +77,10 @@ export const memorialDetailsSchema = z.object({
 
 export const deliveryDetailsSchema = z.object({
   deliveryMethod: z.enum(["factory-pickup", "delivery", "installation"]).default("factory-pickup"),
-  address: z.string().min(1, "Address is required"),
-  city: z.string().min(1, "City is required"),
-  province: z.string().min(1, "Province is required"),
-  postalCode: z.string().min(4, "Valid postal code is required"),
+  address: z.string().optional(),
+  city: z.string().optional(),
+  province: z.string().optional(),
+  postalCode: z.string().optional(),
   deliveryNotes: z.string().optional(),
   // Installation-specific fields
   graveNumber: z.string().optional(),
@@ -89,7 +89,10 @@ export const deliveryDetailsSchema = z.object({
 }).refine((data) => {
   // If delivery or installation is selected, require address details
   if (data.deliveryMethod === "delivery" || data.deliveryMethod === "installation") {
-    if (!data.address || !data.city || !data.province || !data.postalCode) {
+    if (!data.address || data.address.length === 0 || 
+        !data.city || data.city.length === 0 || 
+        !data.province || data.province.length === 0 || 
+        !data.postalCode || data.postalCode.length < 4) {
       return false;
     }
   }
