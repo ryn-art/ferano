@@ -76,27 +76,15 @@ export const memorialDetailsSchema = z.object({
 });
 
 export const deliveryDetailsSchema = z.object({
-  deliveryMethod: z.enum(["delivery", "installation"]).default("delivery"),
-  address: z.string().min(1, "Address is required"),
-  city: z.string().min(1, "City is required"),
-  province: z.string().min(1, "Province is required"),
-  postalCode: z.string().min(4, "Valid postal code is required"),
+  address: z.string().optional(),
+  city: z.string().optional(),
+  province: z.string().optional(),
+  postalCode: z.string().optional(),
   deliveryNotes: z.string().optional(),
   // Installation-specific fields
   graveNumber: z.string().optional(),
   contactPersonName: z.string().optional(),
   contactPersonPhone: z.string().optional(),
-}).refine((data) => {
-  // If installation is selected, require grave number and contact details
-  if (data.deliveryMethod === "installation") {
-    return data.graveNumber && data.graveNumber.length > 0 &&
-           data.contactPersonName && data.contactPersonName.length > 0 &&
-           data.contactPersonPhone && data.contactPersonPhone.length > 0;
-  }
-  return true;
-}, {
-  message: "For installation service, grave number and contact person details are required",
-  path: ["deliveryMethod"]
 });
 
 export const customizationsSchema = z.object({
