@@ -201,7 +201,7 @@ export default function OrderSummary() {
                       <span className="font-medium text-foreground">Name:</span> {memorialDetails.deceasedName}
                     </p>
                     <p className="text-muted-foreground" data-testid="text-memorial-dates">
-                      <span className="font-medium text-foreground">Dates:</span> {memorialDetails.dates}
+                      <span className="font-medium text-foreground">Dates:</span> {memorialDetails.birthDate} - {memorialDetails.deathDate}
                     </p>
                     {memorialDetails.inscription && (
                       <p className="text-muted-foreground" data-testid="text-memorial-inscription">
@@ -219,18 +219,63 @@ export default function OrderSummary() {
                     Delivery Information
                   </h4>
                   <div className="text-sm space-y-2">
-                    <p className="text-foreground font-medium" data-testid="text-delivery-address">
-                      {deliveryDetails.address}
-                    </p>
-                    <p className="text-muted-foreground" data-testid="text-delivery-city-province">
-                      {deliveryDetails.city}, {deliveryDetails.province} {deliveryDetails.postalCode}
-                    </p>
-                    <p className="text-muted-foreground">
-                      <span className="font-medium">Delivery Fee:</span> {formatPrice(pricing.deliveryPrice)}
-                    </p>
-                    <p className="text-muted-foreground">
-                      <span className="font-medium">Estimated Delivery:</span> 14-21 business days
-                    </p>
+                    {deliveryDetails.deliveryMethod === 'factory-pickup' ? (
+                      <>
+                        <p className="text-foreground font-medium" data-testid="text-factory-pickup">
+                          Factory Pickup
+                        </p>
+                        <div className="bg-accent p-4 rounded-lg">
+                          <p className="text-foreground font-medium">Elite Memorials Factory</p>
+                          <p className="text-muted-foreground">7 Bantjes Road, City Deep</p>
+                          <p className="text-muted-foreground">Johannesburg, Gauteng 2197</p>
+                          <p className="text-muted-foreground">South Africa</p>
+                          <div className="mt-3 space-y-1">
+                            <p className="text-muted-foreground">
+                              <span className="font-medium">Collection Hours:</span> Monday - Friday, 8:00 AM - 4:30 PM
+                            </p>
+                            <p className="text-muted-foreground">
+                              <span className="font-medium">Contact:</span> 087 806 1678
+                            </p>
+                          </div>
+                        </div>
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                          <p className="text-blue-800 font-medium">📋 Pickup Notification</p>
+                          <p className="text-blue-700 text-sm mt-1">
+                            We will send you a notification when your memorial is ready for collection.
+                            Timeline: Normally 5-6 working days from order confirmation.
+                          </p>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-foreground font-medium" data-testid="text-delivery-address">
+                          {deliveryDetails.address}
+                        </p>
+                        <p className="text-muted-foreground" data-testid="text-delivery-city-province">
+                          {deliveryDetails.city}, {deliveryDetails.province} {deliveryDetails.postalCode}
+                        </p>
+                        <p className="text-muted-foreground">
+                          <span className="font-medium">Delivery Fee:</span> {formatPrice(pricing.deliveryPrice)}
+                        </p>
+                        <p className="text-muted-foreground">
+                          <span className="font-medium">Estimated Delivery:</span> 14-21 business days
+                        </p>
+                        {deliveryDetails.deliveryMethod === 'installation' && deliveryDetails.graveNumber && (
+                          <div className="bg-accent p-4 rounded-lg mt-3">
+                            <p className="text-foreground font-medium mb-2">Installation Details</p>
+                            <p className="text-muted-foreground text-sm">
+                              <span className="font-medium">Grave Number:</span> {deliveryDetails.graveNumber}
+                            </p>
+                            <p className="text-muted-foreground text-sm">
+                              <span className="font-medium">Contact Person:</span> {deliveryDetails.contactPersonName}
+                            </p>
+                            <p className="text-muted-foreground text-sm">
+                              <span className="font-medium">Contact Phone:</span> {deliveryDetails.contactPersonPhone}
+                            </p>
+                          </div>
+                        )}
+                      </>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -275,12 +320,14 @@ export default function OrderSummary() {
                         </span>
                       </div>
                     )}
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Delivery</span>
-                      <span className="text-foreground" data-testid="text-total-delivery">
-                        {formatPrice(pricing.deliveryPrice)}
-                      </span>
-                    </div>
+                    {pricing.deliveryPrice > 0 && (
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Delivery</span>
+                        <span className="text-foreground" data-testid="text-total-delivery">
+                          {formatPrice(pricing.deliveryPrice)}
+                        </span>
+                      </div>
+                    )}
                     <hr className="border-border" />
                     <div className="flex justify-between text-lg font-semibold">
                       <span className="text-foreground">Total</span>
