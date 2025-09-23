@@ -158,7 +158,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <img 
                         src="/attached_assets/image_1758631107061.png" 
                         alt="Engraved Name on Base example"
-                        className="w-12 h-12 object-cover rounded border"
+                        className="w-16 h-16 object-cover rounded border shadow-sm"
                         style={{ clipPath: 'inset(0 67% 0 0)' }}
                       />
                       <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
@@ -185,7 +185,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <img 
                         src="/attached_assets/image_1758631107061.png" 
                         alt="Engraved Pillars example"
-                        className="w-12 h-12 object-cover rounded border"
+                        className="w-16 h-16 object-cover rounded border shadow-sm"
                         style={{ clipPath: 'inset(0 33% 0 33%)' }}
                       />
                       <label htmlFor="engraved-pillars" className="flex-1 cursor-pointer">
@@ -212,7 +212,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <img 
                         src="/attached_assets/image_1758631107061.png" 
                         alt="Polished Back and Sides example"
-                        className="w-12 h-12 object-cover rounded border"
+                        className="w-16 h-16 object-cover rounded border shadow-sm"
                         style={{ clipPath: 'inset(0 0 0 67%)' }}
                       />
                       <label htmlFor="polished-back" className="flex-1 cursor-pointer">
