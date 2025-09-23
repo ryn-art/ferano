@@ -1,9 +1,4 @@
-import { useState } from 'react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
-import { CalendarIcon } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface DateInputProps {
   id: string;
@@ -20,117 +15,98 @@ export default function DateInput({
   placeholder = "dd/mm/yyyy",
   'data-testid': dataTestId 
 }: DateInputProps) {
-  const [open, setOpen] = useState(false);
-
-  // Parse dd/mm/yyyy to Date object
-  const parseDdMmYyyy = (dateStr: string): Date | undefined => {
-    if (!dateStr || dateStr.length !== 10) return undefined;
+  
+  // Parse dd/mm/yyyy to get day, month, year
+  const parseDate = (dateStr: string) => {
+    if (!dateStr || dateStr.length !== 10) return { day: '', month: '', year: '' };
     const [day, month, year] = dateStr.split('/');
-    if (day && month && year && year.length === 4) {
-      const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-      return isNaN(date.getTime()) ? undefined : date;
-    }
-    return undefined;
+    return { day: day || '', month: month || '', year: year || '' };
   };
 
-  // Format Date object to dd/mm/yyyy
-  const formatDdMmYyyy = (date: Date): string => {
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const year = date.getFullYear().toString();
-    return `${day}/${month}/${year}`;
-  };
+  const { day, month, year } = parseDate(value);
 
-  // Format input as user types
-  const formatInput = (inputValue: string): string => {
-    const digits = inputValue.replace(/\D/g, '');
-    
-    if (digits.length >= 8) {
-      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`;
-    } else if (digits.length >= 4) {
-      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-    } else if (digits.length >= 2) {
-      return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  // Generate arrays for dropdowns
+  const days = Array.from({ length: 31 }, (_, i) => (i + 1).toString().padStart(2, '0'));
+  const months = [
+    { value: '01', label: 'January' },
+    { value: '02', label: 'February' },
+    { value: '03', label: 'March' },
+    { value: '04', label: 'April' },
+    { value: '05', label: 'May' },
+    { value: '06', label: 'June' },
+    { value: '07', label: 'July' },
+    { value: '08', label: 'August' },
+    { value: '09', label: 'September' },
+    { value: '10', label: 'October' },
+    { value: '11', label: 'November' },
+    { value: '12', label: 'December' }
+  ];
+  
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: currentYear - 1900 + 1 }, (_, i) => (currentYear - i).toString());
+
+  // Update date when any dropdown changes
+  const updateDate = (newDay: string, newMonth: string, newYear: string) => {
+    if (newDay && newMonth && newYear) {
+      onChange(`${newDay}/${newMonth}/${newYear}`);
     } else {
-      return digits;
+      // Keep partial values for better UX
+      const currentParsed = parseDate(value);
+      const updatedDay = newDay || currentParsed.day;
+      const updatedMonth = newMonth || currentParsed.month;
+      const updatedYear = newYear || currentParsed.year;
+      
+      if (updatedDay || updatedMonth || updatedYear) {
+        onChange(`${updatedDay}/${updatedMonth}/${updatedYear}`);
+      } else {
+        onChange('');
+      }
     }
   };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatInput(e.target.value);
-    onChange(formatted);
-  };
-
-  const handleDateSelect = (date: Date | undefined) => {
-    if (date) {
-      onChange(formatDdMmYyyy(date));
-    }
-    setOpen(false);
-  };
-
-  const currentDate = parseDdMmYyyy(value);
 
   return (
-    <div className="relative">
-      <Input
-        id={id}
-        type="text"
-        value={value}
-        onChange={handleInputChange}
-        placeholder={placeholder}
-        maxLength={10}
-        className="pr-10"
-        data-testid={dataTestId}
-      />
-      
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-            data-testid={`${dataTestId}-calendar-trigger`}
-          >
-            <CalendarIcon className="h-4 w-4 text-muted-foreground" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start">
-          <div className="bg-white rounded-md border shadow-lg">
-            <Calendar
-              mode="single"
-              selected={currentDate}
-              onSelect={handleDateSelect}
-              initialFocus
-              captionLayout="dropdown-buttons"
-              fromYear={1900}
-              toYear={new Date().getFullYear()}
-              className="p-3"
-              classNames={{
-                months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
-                month: "space-y-4",
-                caption: "flex justify-center pt-1 relative items-center h-10",
-                caption_label: "text-sm font-medium",
-                caption_dropdowns: "flex gap-2",
-                dropdown: "px-3 py-1 text-sm border rounded",
-                nav: "space-x-1 flex items-center",
-                nav_button: "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 border rounded",
-                nav_button_previous: "absolute left-1",
-                nav_button_next: "absolute right-1",
-                table: "w-full border-collapse space-y-1 mt-4",
-                head_row: "flex",
-                head_cell: "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem] text-center",
-                row: "flex w-full mt-2",
-                cell: "text-center text-sm p-0 relative h-9 w-9",
-                day: "h-9 w-9 p-0 font-normal hover:bg-accent hover:text-accent-foreground rounded-md",
-                day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
-                day_today: "bg-accent text-accent-foreground",
-                day_outside: "text-muted-foreground opacity-50",
-                day_disabled: "text-muted-foreground opacity-50",
-              }}
-            />
-          </div>
-        </PopoverContent>
-      </Popover>
+    <div className="flex gap-2" id={id} data-testid={dataTestId}>
+      {/* Day Dropdown */}
+      <div className="flex-1">
+        <Select value={day} onValueChange={(value) => updateDate(value, month, year)}>
+          <SelectTrigger className="bg-white">
+            <SelectValue placeholder="Day" />
+          </SelectTrigger>
+          <SelectContent className="bg-white max-h-60">
+            {days.map((d) => (
+              <SelectItem key={d} value={d}>{d}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Month Dropdown */}
+      <div className="flex-[2]">
+        <Select value={month} onValueChange={(value) => updateDate(day, value, year)}>
+          <SelectTrigger className="bg-white">
+            <SelectValue placeholder="Month" />
+          </SelectTrigger>
+          <SelectContent className="bg-white max-h-60">
+            {months.map((m) => (
+              <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Year Dropdown */}
+      <div className="flex-1">
+        <Select value={year} onValueChange={(value) => updateDate(day, month, value)}>
+          <SelectTrigger className="bg-white">
+            <SelectValue placeholder="Year" />
+          </SelectTrigger>
+          <SelectContent className="bg-white max-h-60">
+            {years.map((y) => (
+              <SelectItem key={y} value={y}>{y}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   );
 }
