@@ -23,6 +23,7 @@ import {
 import { designImages, type DesignId } from "@/assets/designImages";
 import { type TombstoneDesign } from "@shared/schema";
 import LocationInput from "@/components/LocationInput";
+import DateInput from "@/components/DateInput";
 
 const fullFormSchema = z.object({
   memorialDetails: memorialDetailsSchema,
@@ -135,10 +136,10 @@ export default function CustomerDetails() {
                         <Label htmlFor="birthDate" className="text-sm font-medium text-foreground mb-2">
                           Birth Date *
                         </Label>
-                        <Input
+                        <DateInput
                           id="birthDate"
-                          type="date"
-                          {...form.register("memorialDetails.birthDate")}
+                          value={form.watch("memorialDetails.birthDate") || ''}
+                          onChange={(value) => form.setValue("memorialDetails.birthDate", value)}
                           data-testid="input-birth-date"
                         />
                         {form.formState.errors.memorialDetails?.birthDate && (
@@ -151,10 +152,10 @@ export default function CustomerDetails() {
                         <Label htmlFor="deathDate" className="text-sm font-medium text-foreground mb-2">
                           Death Date *
                         </Label>
-                        <Input
+                        <DateInput
                           id="deathDate"
-                          type="date"
-                          {...form.register("memorialDetails.deathDate")}
+                          value={form.watch("memorialDetails.deathDate") || ''}
+                          onChange={(value) => form.setValue("memorialDetails.deathDate", value)}
                           data-testid="input-death-date"
                         />
                         {form.formState.errors.memorialDetails?.deathDate && (
