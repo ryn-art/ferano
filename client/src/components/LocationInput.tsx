@@ -310,7 +310,7 @@ export default function LocationInput({
           onChange={(e) => onAddressChange(e.target.value)}
           placeholder="Start typing your address or click 'Use Current Location'"
           data-testid="input-address"
-          className="min-h-[2.5rem]"
+          className="min-h-[2.5rem] bg-white"
         />
         <p className="text-sm text-muted-foreground mt-1">
           {mapLoaded ? 'Address suggestions will appear as you type' : 'Loading address suggestions...'}
