@@ -163,7 +163,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <img 
                         src={EngravedNameImage}
                         alt="Engraved Name on Base example"
-                        className="w-16 h-16 object-cover rounded border shadow-sm"
+                        className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Engraved Name on Base</div>
@@ -189,7 +189,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <img 
                         src={EngravedPillarsImage}
                         alt="Engraved Pillars example"
-                        className="w-16 h-16 object-cover rounded border shadow-sm"
+                        className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="engraved-pillars" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Engraved Pillars</div>
@@ -215,7 +215,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       <img 
                         src={PolishedBackImage}
                         alt="Polished Back and Sides example"
-                        className="w-16 h-16 object-cover rounded border shadow-sm"
+                        className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="polished-back" className="flex-1 cursor-pointer">
                         <div className="font-medium text-foreground">Polished Back and Sides</div>
