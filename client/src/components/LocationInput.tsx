@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Loader } from '@googlemaps/js-api-loader';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -18,6 +17,12 @@ interface LocationInputProps {
   currentPostalCode?: string;
 }
 
+declare global {
+  interface Window {
+    google: any;
+  }
+}
+
 export default function LocationInput({
   onAddressChange,
   onCityChange,
@@ -31,13 +36,13 @@ export default function LocationInput({
 }: LocationInputProps) {
   const [isDetectingLocation, setIsDetectingLocation] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
-  const [autocomplete, setAutocomplete] = useState<any>(null);
-  const [map, setMap] = useState<any>(null);
-  const [marker, setMarker] = useState<any>(null);
   const [validationMessage, setValidationMessage] = useState<string>('');
   const [loadingError, setLoadingError] = useState<string>('');
   const addressInputRef = useRef<HTMLInputElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const autocompleteRef = useRef<any>(null);
+  const mapInstanceRef = useRef<any>(null);
+  const markerRef = useRef<any>(null);
 
   // Delivery areas covered (major cities/regions in South Africa)
   const deliveryAreas = [
@@ -71,42 +76,38 @@ export default function LocationInput({
       try {
         const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
         if (!apiKey) {
-          setLoadingError('Google Maps API key not found');
+          setLoadingError('Google Maps API key not configured');
           return;
         }
 
-        const loader = new Loader({
-          apiKey: apiKey,
-          version: 'weekly',
-          libraries: ['places'],
-          region: 'ZA',
-          language: 'en'
-        });
-
-        const google = await loader.load();
-        setMapLoaded(true);
-        setLoadingError('');
-        
-        // Initialize map
-        if (mapRef.current) {
-          const mapInstance = new google.maps.Map(mapRef.current, {
-            center: { lat: -25.7479, lng: 28.2293 }, // Pretoria, South Africa
-            zoom: 10,
-            styles: [
-              {
-                featureType: 'all',
-                elementType: 'geometry.fill',
-                stylers: [{ color: '#f5f5f5' }]
-              },
-              {
-                featureType: 'road',
-                elementType: 'geometry',
-                stylers: [{ color: '#ffffff' }]
-              }
-            ]
-          });
-          setMap(mapInstance);
+        // Check if already loaded
+        if (window.google?.maps) {
+          setMapLoaded(true);
+          return;
         }
+
+        // Load Google Maps script
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&region=ZA&language=en`;
+        script.async = true;
+        script.defer = true;
+        
+        script.onload = () => {
+          setMapLoaded(true);
+          setLoadingError('');
+        };
+        
+        script.onerror = () => {
+          setLoadingError('Failed to load Google Maps');
+        };
+
+        document.head.appendChild(script);
+        
+        return () => {
+          if (script.parentNode) {
+            script.parentNode.removeChild(script);
+          }
+        };
       } catch (error) {
         console.error('Error loading Google Maps:', error);
         setLoadingError('Failed to load Google Maps. Please refresh the page.');
@@ -117,79 +118,87 @@ export default function LocationInput({
   }, []);
 
   useEffect(() => {
-    if (mapLoaded && addressInputRef.current && !autocomplete && window.google) {
+    if (mapLoaded && addressInputRef.current && !autocompleteRef.current && window.google) {
       try {
-        const autocompleteInstance = new window.google.maps.places.Autocomplete(
+        // Initialize map
+        if (mapRef.current && !mapInstanceRef.current) {
+          mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
+            center: { lat: -25.7479, lng: 28.2293 }, // Pretoria, South Africa
+            zoom: 10
+          });
+        }
+
+        // Initialize autocomplete
+        autocompleteRef.current = new window.google.maps.places.Autocomplete(
           addressInputRef.current,
           {
-            componentRestrictions: { country: 'za' }, // Restrict to South Africa
+            componentRestrictions: { country: 'za' },
             types: ['address'],
             fields: ['formatted_address', 'geometry', 'address_components']
           }
         );
 
-        autocompleteInstance.addListener('place_changed', () => {
-          const place = autocompleteInstance.getPlace();
+        autocompleteRef.current.addListener('place_changed', () => {
+          const place = autocompleteRef.current.getPlace();
           if (place.formatted_address) {
             onAddressChange(place.formatted_address);
             
             // Update map view
-            if (map && place.geometry?.location) {
-              map.setCenter(place.geometry.location);
-              map.setZoom(15);
+            if (mapInstanceRef.current && place.geometry?.location) {
+              mapInstanceRef.current.setCenter(place.geometry.location);
+              mapInstanceRef.current.setZoom(15);
               
               // Add or update marker
-              if (marker) {
-                marker.setMap(null);
+              if (markerRef.current) {
+                markerRef.current.setMap(null);
               }
               
-              const newMarker = new window.google.maps.Marker({
+              markerRef.current = new window.google.maps.Marker({
                 position: place.geometry.location,
-                map: map,
+                map: mapInstanceRef.current,
                 title: place.formatted_address
               });
-              setMarker(newMarker);
             }
             
             // Extract components
-            place.address_components?.forEach((component: any) => {
-              const types = component.types;
-              
-              if (types.includes('locality') || types.includes('administrative_area_level_2')) {
-                onCityChange(component.long_name);
-              }
-              
-              if (types.includes('administrative_area_level_1')) {
-                onProvinceChange(component.long_name);
-              }
-              
-              if (types.includes('postal_code')) {
-                onPostalCodeChange(component.long_name);
-              }
-            });
+            if (place.address_components) {
+              place.address_components.forEach((component: any) => {
+                const types = component.types;
+                
+                if (types.includes('locality') || types.includes('administrative_area_level_2')) {
+                  onCityChange(component.long_name);
+                }
+                
+                if (types.includes('administrative_area_level_1')) {
+                  onProvinceChange(component.long_name);
+                }
+                
+                if (types.includes('postal_code')) {
+                  onPostalCodeChange(component.long_name);
+                }
+              });
+            }
             
             // Validate delivery area
             setTimeout(() => {
-              validateDeliveryArea(
-                place.address_components?.find((c: any) => 
-                  c.types.includes('locality') || c.types.includes('administrative_area_level_2')
-                )?.long_name || '',
-                place.address_components?.find((c: any) => 
-                  c.types.includes('administrative_area_level_1')
-                )?.long_name || '',
-                place.formatted_address
-              );
+              const city = place.address_components?.find((c: any) => 
+                c.types.includes('locality') || c.types.includes('administrative_area_level_2')
+              )?.long_name || '';
+              const province = place.address_components?.find((c: any) => 
+                c.types.includes('administrative_area_level_1')
+              )?.long_name || '';
+              
+              validateDeliveryArea(city, province, place.formatted_address);
             }, 100);
           }
         });
 
-        setAutocomplete(autocompleteInstance);
       } catch (error) {
         console.error('Error setting up autocomplete:', error);
-        setLoadingError('Failed to set up address autocomplete');
+        setLoadingError('Address autocomplete not available');
       }
     }
-  }, [mapLoaded, onAddressChange, onCityChange, onProvinceChange, onPostalCodeChange, autocomplete]);
+  }, [mapLoaded, onAddressChange, onCityChange, onProvinceChange, onPostalCodeChange]);
 
   const detectCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -203,7 +212,6 @@ export default function LocationInput({
       (position) => {
         const { latitude, longitude } = position.coords;
         
-        // Use Google Geocoding to get address from coordinates
         if (window.google?.maps) {
           const geocoder = new window.google.maps.Geocoder();
           
@@ -217,58 +225,60 @@ export default function LocationInput({
                 onAddressChange(result.formatted_address || '');
                 
                 // Update map view
-                if (map) {
+                if (mapInstanceRef.current) {
                   const location = { lat: latitude, lng: longitude };
-                  map.setCenter(location);
-                  map.setZoom(15);
+                  mapInstanceRef.current.setCenter(location);
+                  mapInstanceRef.current.setZoom(15);
                   
                   // Add or update marker
-                  if (marker) {
-                    marker.setMap(null);
+                  if (markerRef.current) {
+                    markerRef.current.setMap(null);
                   }
                   
-                  const newMarker = new window.google.maps.Marker({
+                  markerRef.current = new window.google.maps.Marker({
                     position: location,
-                    map: map,
+                    map: mapInstanceRef.current,
                     title: result.formatted_address || 'Current Location'
                   });
-                  setMarker(newMarker);
                 }
                 
-                // Extract components
-                result.address_components?.forEach((component: any) => {
-                  const types = component.types;
+                // Extract components and validate
+                if (result.address_components) {
+                  result.address_components.forEach((component: any) => {
+                    const types = component.types;
+                    
+                    if (types.includes('locality') || types.includes('administrative_area_level_2')) {
+                      onCityChange(component.long_name);
+                    }
+                    
+                    if (types.includes('administrative_area_level_1')) {
+                      onProvinceChange(component.long_name);
+                    }
+                    
+                    if (types.includes('postal_code')) {
+                      onPostalCodeChange(component.long_name);
+                    }
+                  });
                   
-                  if (types.includes('locality') || types.includes('administrative_area_level_2')) {
-                    onCityChange(component.long_name);
-                  }
-                  
-                  if (types.includes('administrative_area_level_1')) {
-                    onProvinceChange(component.long_name);
-                  }
-                  
-                  if (types.includes('postal_code')) {
-                    onPostalCodeChange(component.long_name);
-                  }
-                });
-                
-                // Validate delivery area
-                setTimeout(() => {
-                  validateDeliveryArea(
-                    result.address_components?.find((c: any) => 
+                  setTimeout(() => {
+                    const city = result.address_components.find((c: any) => 
                       c.types.includes('locality') || c.types.includes('administrative_area_level_2')
-                    )?.long_name || '',
-                    result.address_components?.find((c: any) => 
+                    )?.long_name || '';
+                    const province = result.address_components.find((c: any) => 
                       c.types.includes('administrative_area_level_1')
-                    )?.long_name || '',
-                    result.formatted_address || ''
-                  );
-                }, 100);
+                    )?.long_name || '';
+                    
+                    validateDeliveryArea(city, province, result.formatted_address || '');
+                  }, 100);
+                }
               } else {
                 alert('Could not get address from your location');
               }
             }
           );
+        } else {
+          setIsDetectingLocation(false);
+          alert('Google Maps not loaded');
         }
       },
       (error) => {
@@ -291,7 +301,7 @@ export default function LocationInput({
       {
         enableHighAccuracy: true,
         timeout: 10000,
-        maximumAge: 300000 // 5 minutes
+        maximumAge: 300000
       }
     );
   };
