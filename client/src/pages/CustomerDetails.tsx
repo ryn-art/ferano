@@ -50,6 +50,7 @@ const provinces = [
 export default function CustomerDetails() {
   const [, setLocation] = useLocation();
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
+  const [selectedCustomizations, setSelectedCustomizations] = useState<any>(null);
   const [isDeliveryValid, setIsDeliveryValid] = useState(true);
   const [deliveryValidationMessage, setDeliveryValidationMessage] = useState('');
 
@@ -63,7 +64,7 @@ export default function CustomerDetails() {
         inscription: "",
       },
       deliveryDetails: {
-        deliveryMethod: "factory-pickup",
+        deliveryMethod: "factory-pickup", // This will be overridden when customizations load
         address: "",
         city: "",
         province: "",
@@ -82,12 +83,21 @@ export default function CustomerDetails() {
   const memorialDetails = form.watch("memorialDetails");
 
   useEffect(() => {
-    // Load selected design from sessionStorage
+    // Load selected design and customizations from sessionStorage
     const design = sessionStorage.getItem('selectedDesign');
+    const customizations = sessionStorage.getItem('customizations');
+    
     if (design) {
       setSelectedDesign(JSON.parse(design));
     }
-  }, []);
+    if (customizations) {
+      const parsedCustomizations = JSON.parse(customizations);
+      setSelectedCustomizations(parsedCustomizations);
+      
+      // Update form default values based on selected delivery method
+      form.setValue("deliveryDetails.deliveryMethod", parsedCustomizations.deliveryMethod);
+    }
+  }, [form]);
 
   const onSubmit = (data: FormData) => {
     // Store form details for order summary
@@ -235,58 +245,19 @@ export default function CustomerDetails() {
                   Delivery Information
                 </h4>
                 <div className="space-y-6">
-                  {/* Delivery Method Selection */}
-                  <div>
-                    <Label className="text-sm font-medium text-foreground mb-3 block">
-                      Service Type *
-                    </Label>
-                    <div className="flex flex-wrap gap-4">
-                      <div className="flex items-center space-x-2">
-                        <input
-                          type="radio"
-                          id="factory-pickup"
-                          name="deliveryMethod"
-                          value="factory-pickup"
-                          checked={form.watch("deliveryDetails.deliveryMethod") === "factory-pickup"}
-                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "factory-pickup")}
-                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
-                          data-testid="radio-factory-pickup"
-                        />
-                        <Label htmlFor="factory-pickup" className="text-sm font-medium text-foreground cursor-pointer">
-                          Factory Pickup
-                        </Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <input
-                          type="radio"
-                          id="delivery"
-                          name="deliveryMethod"
-                          value="delivery"
-                          checked={form.watch("deliveryDetails.deliveryMethod") === "delivery"}
-                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "delivery")}
-                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
-                          data-testid="radio-delivery"
-                        />
-                        <Label htmlFor="delivery" className="text-sm font-medium text-foreground cursor-pointer">
-                          Delivery to Your Door
-                        </Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <input
-                          type="radio"
-                          id="installation"
-                          name="deliveryMethod"
-                          value="installation"
-                          checked={form.watch("deliveryDetails.deliveryMethod") === "installation"}
-                          onChange={() => form.setValue("deliveryDetails.deliveryMethod", "installation")}
-                          className="w-4 h-4 text-primary bg-white border-2 border-gray-300 focus:ring-primary"
-                          data-testid="radio-installation"
-                        />
-                        <Label htmlFor="installation" className="text-sm font-medium text-foreground cursor-pointer">
-                          Delivery & Installation
-                        </Label>
-                      </div>
-                    </div>
+                  {/* Selected Service Type Display */}
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h5 className="text-lg font-medium text-blue-800 mb-2" data-testid="text-selected-service">
+                      Selected Service Type
+                    </h5>
+                    <p className="text-blue-700 font-medium">
+                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "Factory Pickup"}
+                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "Delivery to Your Door"}
+                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "Delivery & Installation"}
+                    </p>
+                    <p className="text-sm text-blue-600 mt-1">
+                      Selected during customization. To change this, please go back to the customization page.
+                    </p>
                   </div>
 
                   {/* Factory Address Display */}
