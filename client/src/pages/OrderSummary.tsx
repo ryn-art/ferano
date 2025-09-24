@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { formatPrice, type PricingBreakdown } from "@/lib/pricing";
-import { type TombstoneDesign, type Customizations, type MemorialDetails, type DeliveryDetails } from "@shared/schema";
+import { type TombstoneDesign, type Customizations, type MemorialDetails, type DeliveryDetails, type CustomerDetails } from "@shared/schema";
 import { designImages, type DesignId } from "@/assets/designImages";
 
 export default function OrderSummary() {
@@ -23,6 +23,7 @@ export default function OrderSummary() {
   const [pricing, setPricing] = useState<PricingBreakdown | null>(null);
   const [memorialDetails, setMemorialDetails] = useState<MemorialDetails | null>(null);
   const [deliveryDetails, setDeliveryDetails] = useState<DeliveryDetails | null>(null);
+  const [customerDetails, setCustomerDetails] = useState<CustomerDetails | null>(null);
 
   useEffect(() => {
     // Load all data from sessionStorage
@@ -31,12 +32,14 @@ export default function OrderSummary() {
     const price = sessionStorage.getItem('pricing');
     const memorial = sessionStorage.getItem('memorialDetails');
     const delivery = sessionStorage.getItem('deliveryDetails');
+    const customer = sessionStorage.getItem('customerDetails');
 
     if (design) setSelectedDesign(JSON.parse(design));
     if (custom) setCustomizations(JSON.parse(custom));
     if (price) setPricing(JSON.parse(price));
     if (memorial) setMemorialDetails(JSON.parse(memorial));
     if (delivery) setDeliveryDetails(JSON.parse(delivery));
+    if (customer) setCustomerDetails(JSON.parse(customer));
   }, []);
 
   const createOrderMutation = useMutation({
@@ -62,6 +65,7 @@ export default function OrderSummary() {
         sessionStorage.removeItem('pricing');
         sessionStorage.removeItem('memorialDetails');
         sessionStorage.removeItem('deliveryDetails');
+        sessionStorage.removeItem('customerDetails');
         
         // Redirect to home page
         setTimeout(() => setLocation('/'), 2000);
@@ -106,7 +110,7 @@ export default function OrderSummary() {
   };
 
   const confirmOrder = () => {
-    if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails) {
+    if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails || !customerDetails) {
       toast({
         title: "Missing Information",
         description: "Please complete all previous steps before confirming your order.",
@@ -117,6 +121,7 @@ export default function OrderSummary() {
 
     const orderData = {
       designId: selectedDesign.id,
+      customerDetails,
       memorialDetails,
       deliveryDetails,
       customizations,
@@ -128,7 +133,7 @@ export default function OrderSummary() {
     createOrderMutation.mutate(orderData);
   };
 
-  if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails) {
+  if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails || !customerDetails) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
