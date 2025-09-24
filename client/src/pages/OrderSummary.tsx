@@ -15,7 +15,7 @@ import { designImages, type DesignId } from "@/assets/designImages";
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "card">("bank-transfer");
+  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "card" | "ozow">("ozow");
   
   // Load data from sessionStorage
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
@@ -45,20 +45,27 @@ export default function OrderSummary() {
     },
     onSuccess: async (response) => {
       const order = await response.json();
-      toast({
-        title: "Order Confirmed!",
-        description: `Your order #${order.id} has been submitted successfully. We'll contact you within 24 hours to confirm details.`,
-      });
       
-      // Clear sessionStorage
-      sessionStorage.removeItem('selectedDesign');
-      sessionStorage.removeItem('customizations');
-      sessionStorage.removeItem('pricing');
-      sessionStorage.removeItem('memorialDetails');
-      sessionStorage.removeItem('deliveryDetails');
-      
-      // Redirect to home page
-      setTimeout(() => setLocation('/'), 2000);
+      if (paymentMethod === 'ozow') {
+        // For Ozow payments, initiate payment flow
+        initiateOzowPayment(order.id);
+      } else {
+        // For other payment methods, show success and redirect
+        toast({
+          title: "Order Confirmed!",
+          description: `Your order #${order.id} has been submitted successfully. We'll contact you within 24 hours to confirm details.`,
+        });
+        
+        // Clear sessionStorage
+        sessionStorage.removeItem('selectedDesign');
+        sessionStorage.removeItem('customizations');
+        sessionStorage.removeItem('pricing');
+        sessionStorage.removeItem('memorialDetails');
+        sessionStorage.removeItem('deliveryDetails');
+        
+        // Redirect to home page
+        setTimeout(() => setLocation('/'), 2000);
+      }
     },
     onError: (error) => {
       toast({
@@ -69,6 +76,34 @@ export default function OrderSummary() {
       console.error("Order creation failed:", error);
     },
   });
+
+  const initiateOzowPayment = async (orderId: string) => {
+    try {
+      const response = await apiRequest("POST", `/api/payment/initiate/${orderId}`);
+      const paymentData = await response.json();
+      
+      if (paymentData.paymentUrl) {
+        // Store order ID for reference when user returns
+        sessionStorage.setItem('currentOrderId', orderId);
+        
+        // Redirect to Ozow payment page
+        window.location.href = paymentData.paymentUrl;
+      } else {
+        toast({
+          title: "Payment Error",
+          description: "Unable to initiate payment. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Payment initiation failed:', error);
+      toast({
+        title: "Payment Error",
+        description: "Unable to initiate payment. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
   const confirmOrder = () => {
     if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails) {
@@ -358,12 +393,19 @@ export default function OrderSummary() {
                     <h5 className="font-semibold text-foreground mb-3" data-testid="text-payment-method-title">
                       Payment Method
                     </h5>
-                    <RadioGroup value={paymentMethod} onValueChange={(value: "bank-transfer" | "card") => setPaymentMethod(value)}>
+                    <RadioGroup value={paymentMethod} onValueChange={(value: "bank-transfer" | "card" | "ozow") => setPaymentMethod(value)}>
+                      <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
+                        <RadioGroupItem value="ozow" id="ozow" data-testid="radio-ozow" />
+                        <Label htmlFor="ozow" className="flex-1 cursor-pointer">
+                          <div className="font-medium text-foreground">Ozow Instant EFT</div>
+                          <div className="text-sm text-muted-foreground">Pay instantly from your bank account (Recommended)</div>
+                        </Label>
+                      </div>
                       <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
                         <RadioGroupItem value="bank-transfer" id="bank-transfer" data-testid="radio-bank-transfer" />
                         <Label htmlFor="bank-transfer" className="flex-1 cursor-pointer">
                           <div className="font-medium text-foreground">Bank Transfer</div>
-                          <div className="text-sm text-muted-foreground">Direct bank deposit (Recommended)</div>
+                          <div className="text-sm text-muted-foreground">Direct bank deposit</div>
                         </Label>
                       </div>
                       <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
@@ -384,7 +426,8 @@ export default function OrderSummary() {
                       className="w-full bg-primary hover:bg-green-700 text-primary-foreground"
                       data-testid="button-confirm-order"
                     >
-                      {createOrderMutation.isPending ? "Processing..." : "Confirm Order"}
+                      {createOrderMutation.isPending ? "Processing..." : 
+                       paymentMethod === 'ozow' ? "Proceed to Payment" : "Confirm Order"}
                     </Button>
                     <Button 
                       variant="outline"
