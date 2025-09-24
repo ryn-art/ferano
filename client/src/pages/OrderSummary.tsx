@@ -268,6 +268,28 @@ export default function OrderSummary() {
                 </CardContent>
               </Card>
 
+              {/* Customer Information */}
+              <Card className="bg-card shadow-lg">
+                <CardContent className="p-6">
+                  <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-customer-info-title">
+                    Customer Information
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="text-sm space-y-2">
+                      <p className="text-muted-foreground" data-testid="text-customer-name">
+                        <span className="font-medium text-foreground">Name:</span> {customerDetails.firstName} {customerDetails.lastName}
+                      </p>
+                      <p className="text-muted-foreground" data-testid="text-customer-email">
+                        <span className="font-medium text-foreground">Email:</span> {customerDetails.email}
+                      </p>
+                      <p className="text-muted-foreground" data-testid="text-customer-phone">
+                        <span className="font-medium text-foreground">Phone:</span> {customerDetails.phone}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               {/* Delivery Information */}
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">

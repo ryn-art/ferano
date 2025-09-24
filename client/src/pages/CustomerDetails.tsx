@@ -18,7 +18,8 @@ import {
 } from "@/components/ui/select";
 import { 
   memorialDetailsSchema, 
-  deliveryDetailsSchema 
+  deliveryDetailsSchema,
+  customerDetailsSchema 
 } from "@shared/schema";
 import { designImages, type DesignId } from "@/assets/designImages";
 import { type TombstoneDesign } from "@shared/schema";
@@ -26,6 +27,7 @@ import LocationInput from "@/components/LocationInput";
 import DateInput from "@/components/DateInput";
 
 const fullFormSchema = z.object({
+  customerDetails: customerDetailsSchema,
   memorialDetails: memorialDetailsSchema,
   deliveryDetails: deliveryDetailsSchema,
   termsAccepted: z.boolean().refine(val => val === true, {
@@ -58,6 +60,12 @@ export default function CustomerDetails() {
   const form = useForm<FormData>({
     resolver: zodResolver(fullFormSchema),
     defaultValues: {
+      customerDetails: {
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+      },
       memorialDetails: {
         deceasedName: "",
         birthDate: "",
@@ -87,6 +95,7 @@ export default function CustomerDetails() {
     // Load selected design and customizations from sessionStorage
     const design = sessionStorage.getItem('selectedDesign');
     const customizations = sessionStorage.getItem('customizations');
+    const savedCustomerDetails = sessionStorage.getItem('customerDetails');
     const savedMemorialDetails = sessionStorage.getItem('memorialDetails');
     const savedDeliveryDetails = sessionStorage.getItem('deliveryDetails');
     
@@ -99,6 +108,19 @@ export default function CustomerDetails() {
       
       // Update form default values based on selected delivery method
       form.setValue("deliveryDetails.deliveryMethod", parsedCustomizations.deliveryMethod);
+    }
+    
+    // Restore previously filled customer details
+    if (savedCustomerDetails) {
+      try {
+        const parsedCustomerDetails = JSON.parse(savedCustomerDetails);
+        form.setValue("customerDetails.firstName", parsedCustomerDetails.firstName || "");
+        form.setValue("customerDetails.lastName", parsedCustomerDetails.lastName || "");
+        form.setValue("customerDetails.email", parsedCustomerDetails.email || "");
+        form.setValue("customerDetails.phone", parsedCustomerDetails.phone || "");
+      } catch (error) {
+        console.log('Error loading saved customer details:', error);
+      }
     }
     
     // Restore previously filled memorial details
@@ -143,6 +165,7 @@ export default function CustomerDetails() {
       ...data.memorialDetails,
       uploadedImage: uploadedImage
     };
+    sessionStorage.setItem('customerDetails', JSON.stringify(data.customerDetails));
     sessionStorage.setItem('memorialDetails', JSON.stringify(memorialDetailsWithImage));
     sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
     setLocation('/order-summary');
@@ -153,10 +176,10 @@ export default function CustomerDetails() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customer-details-title">
-            Insert Memorial Details
+            Customer & Memorial Details
           </h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Enter the deceased's name, birth date, death date, and a short message, then upload a photo.
+            Enter your contact information, memorial details, and delivery preferences to complete your order.
           </p>
         </div>
 
@@ -307,6 +330,87 @@ export default function CustomerDetails() {
                 </Card>
               )}
             </div>
+
+            {/* Customer Information */}
+            <Card className="bg-granite-50">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-customer-info-title">
+                  Your Contact Information
+                </h4>
+                <div className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="firstName" className="text-sm font-medium text-foreground mb-2">
+                        First Name *
+                      </Label>
+                      <Input
+                        id="firstName"
+                        {...form.register("customerDetails.firstName")}
+                        placeholder="Your first name"
+                        data-testid="input-first-name"
+                      />
+                      {form.formState.errors.customerDetails?.firstName && (
+                        <p className="text-destructive text-sm mt-1" data-testid="error-first-name">
+                          {form.formState.errors.customerDetails.firstName.message}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <Label htmlFor="lastName" className="text-sm font-medium text-foreground mb-2">
+                        Last Name *
+                      </Label>
+                      <Input
+                        id="lastName"
+                        {...form.register("customerDetails.lastName")}
+                        placeholder="Your last name"
+                        data-testid="input-last-name"
+                      />
+                      {form.formState.errors.customerDetails?.lastName && (
+                        <p className="text-destructive text-sm mt-1" data-testid="error-last-name">
+                          {form.formState.errors.customerDetails.lastName.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="email" className="text-sm font-medium text-foreground mb-2">
+                        Email Address *
+                      </Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        {...form.register("customerDetails.email")}
+                        placeholder="your.email@example.com"
+                        data-testid="input-email"
+                      />
+                      {form.formState.errors.customerDetails?.email && (
+                        <p className="text-destructive text-sm mt-1" data-testid="error-email">
+                          {form.formState.errors.customerDetails.email.message}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <Label htmlFor="phone" className="text-sm font-medium text-foreground mb-2">
+                        Phone Number *
+                      </Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        {...form.register("customerDetails.phone")}
+                        placeholder="+27 xx xxx xxxx"
+                        data-testid="input-phone"
+                      />
+                      {form.formState.errors.customerDetails?.phone && (
+                        <p className="text-destructive text-sm mt-1" data-testid="error-phone">
+                          {form.formState.errors.customerDetails.phone.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Delivery Information */}
             <Card className="bg-granite-50">
