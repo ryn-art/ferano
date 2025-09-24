@@ -11,6 +11,9 @@ import Contact from "@/pages/Contact";
 import Customization from "@/pages/Customization";
 import CustomerDetails from "@/pages/CustomerDetails";
 import OrderSummary from "@/pages/OrderSummary";
+import PaymentSuccess from "@/pages/PaymentSuccess";
+import PaymentCancelled from "@/pages/PaymentCancelled";
+import PaymentError from "@/pages/PaymentError";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -24,6 +27,9 @@ function Router() {
       </Route>
       <Route path="/customer-details" component={CustomerDetails} />
       <Route path="/order-summary" component={OrderSummary} />
+      <Route path="/payment/success" component={PaymentSuccess} />
+      <Route path="/payment/cancelled" component={PaymentCancelled} />
+      <Route path="/payment/error" component={PaymentError} />
       <Route component={NotFound} />
     </Switch>
   );
