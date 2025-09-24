@@ -94,16 +94,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new order
   app.post("/api/orders", async (req, res) => {
     try {
+      console.log("Order creation request body:", JSON.stringify(req.body, null, 2));
       const orderData = insertOrderSchema.parse(req.body);
       const order = await storage.createOrder(orderData);
       res.status(201).json(order);
     } catch (error) {
       if (error instanceof z.ZodError) {
+        console.error("Zod validation errors:", JSON.stringify(error.errors, null, 2));
         return res.status(400).json({ 
           message: "Invalid order data", 
           errors: error.errors 
         });
       }
+      console.error("Order creation error:", error);
       res.status(500).json({ message: "Failed to create order" });
     }
   });
