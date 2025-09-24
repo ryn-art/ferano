@@ -28,15 +28,20 @@ export const orders = pgTable("orders", {
   }>().notNull(),
   memorialDetails: json("memorial_details").$type<{
     deceasedName: string;
-    dates: string;
+    birthDate: string;
+    deathDate: string;
     inscription?: string;
   }>().notNull(),
   deliveryDetails: json("delivery_details").$type<{
-    address: string;
-    city: string;
-    province: string;
-    postalCode: string;
+    deliveryMethod: "factory-pickup" | "delivery" | "installation";
+    address?: string;
+    city?: string;
+    province?: string;
+    postalCode?: string;
     deliveryNotes?: string;
+    graveNumber?: string;
+    contactPersonName?: string;
+    contactPersonPhone?: string;
   }>().notNull(),
   customizations: json("customizations").$type<{
     engravedName: boolean;

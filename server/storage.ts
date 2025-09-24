@@ -12,6 +12,13 @@ export interface IStorage {
   getOrderById(id: string): Promise<Order | undefined>;
   getAllOrders(): Promise<Order[]>;
   updateOrderStatus(id: string, status: string): Promise<Order | undefined>;
+  updateOrderPayment(id: string, paymentData: {
+    paymentMethod?: string;
+    paymentStatus?: string;
+    transactionId?: string;
+    paymentUrl?: string;
+    paymentCompletedAt?: string;
+  }): Promise<Order | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -52,6 +59,11 @@ export class MemStorage implements IStorage {
       ...insertOrder,
       id,
       status: insertOrder.status || "pending",
+      paymentMethod: null,
+      paymentStatus: "pending",
+      transactionId: null,
+      paymentUrl: null,
+      paymentCompletedAt: null,
       createdAt: now,
       updatedAt: now,
     };
@@ -71,6 +83,28 @@ export class MemStorage implements IStorage {
     const order = this.orders.get(id);
     if (order) {
       order.status = status;
+      order.updatedAt = new Date();
+      this.orders.set(id, order);
+    }
+    return order;
+  }
+
+  async updateOrderPayment(id: string, paymentData: {
+    paymentMethod?: string;
+    paymentStatus?: string;
+    transactionId?: string;
+    paymentUrl?: string;
+    paymentCompletedAt?: string;
+  }): Promise<Order | undefined> {
+    const order = this.orders.get(id);
+    if (order) {
+      if (paymentData.paymentMethod !== undefined) order.paymentMethod = paymentData.paymentMethod;
+      if (paymentData.paymentStatus !== undefined) order.paymentStatus = paymentData.paymentStatus;
+      if (paymentData.transactionId !== undefined) order.transactionId = paymentData.transactionId;
+      if (paymentData.paymentUrl !== undefined) order.paymentUrl = paymentData.paymentUrl;
+      if (paymentData.paymentCompletedAt !== undefined) {
+        order.paymentCompletedAt = new Date(paymentData.paymentCompletedAt);
+      }
       order.updatedAt = new Date();
       this.orders.set(id, order);
     }

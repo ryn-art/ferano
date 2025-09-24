@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertOrderSchema, orderSummarySchema } from "@shared/schema";
+import { ozowService, type OzowNotification } from "./ozow-service";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -152,6 +153,142 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(order);
     } catch (error) {
       res.status(500).json({ message: "Failed to update order status" });
+    }
+  });
+
+  // Initiate payment with Ozow
+  app.post("/api/payment/initiate/:orderId", async (req, res) => {
+    try {
+      const { orderId } = req.params;
+      const order = await storage.getOrderById(orderId);
+      
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      if (order.paymentStatus === 'completed') {
+        return res.status(400).json({ message: "Order has already been paid" });
+      }
+
+      // Prepare payment request
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const paymentRequest = {
+        amount: order.pricing.totalPrice, // Amount is already in cents
+        currency: 'ZAR',
+        reference: order.id,
+        bankReference: `Elite Memorial - Order ${order.id.slice(-6)}`,
+        customer: {
+          email: order.customerDetails.email,
+          firstName: order.customerDetails.firstName,
+          lastName: order.customerDetails.lastName,
+          phone: order.customerDetails.phone,
+        },
+        successUrl: `${baseUrl}/payment/success?orderId=${order.id}`,
+        cancelUrl: `${baseUrl}/payment/cancelled?orderId=${order.id}`,
+        errorUrl: `${baseUrl}/payment/error?orderId=${order.id}`,
+        notifyUrl: `${baseUrl}/api/payment/notify`,
+        optional1: order.id, // Store order ID for reference
+      };
+
+      // Initiate payment with Ozow
+      const paymentResponse = await ozowService.initiatePayment(paymentRequest);
+      
+      // Update order with payment details
+      await storage.updateOrderPayment(order.id, {
+        paymentMethod: 'ozow',
+        paymentStatus: 'processing',
+        transactionId: paymentResponse.transactionId,
+        paymentUrl: paymentResponse.url,
+      });
+
+      res.json({
+        paymentUrl: paymentResponse.url,
+        transactionId: paymentResponse.transactionId,
+      });
+    } catch (error) {
+      console.error('Payment initiation failed:', error);
+      res.status(500).json({ message: "Failed to initiate payment" });
+    }
+  });
+
+  // Handle Ozow payment notifications (webhooks)
+  app.post("/api/payment/notify", async (req, res) => {
+    try {
+      const notification: OzowNotification = req.body;
+      console.log('Ozow notification received:', notification);
+
+      // Verify the notification authenticity
+      if (!ozowService.verifyNotification(notification)) {
+        console.error('Invalid notification hash');
+        return res.status(400).json({ message: "Invalid notification" });
+      }
+
+      const orderId = notification.Optional1 || notification.TransactionReference;
+      if (!orderId) {
+        console.error('No order ID found in notification');
+        return res.status(400).json({ message: "Order ID not found" });
+      }
+
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        console.error('Order not found:', orderId);
+        return res.status(404).json({ message: "Order not found" });
+      }
+
+      // Update payment status based on Ozow notification
+      let paymentStatus: 'completed' | 'failed' | 'processing' = 'processing';
+      let orderStatus = order.status;
+
+      if (ozowService.isPaymentSuccessful(notification.Status)) {
+        paymentStatus = 'completed';
+        orderStatus = 'confirmed';
+        
+        // Update order with payment completion
+        await storage.updateOrderPayment(orderId, {
+          paymentStatus,
+          paymentCompletedAt: new Date().toISOString(),
+        });
+        await storage.updateOrderStatus(orderId, orderStatus);
+        
+        console.log(`Payment successful for order ${orderId}`);
+      } else if (ozowService.isPaymentFailed(notification.Status)) {
+        paymentStatus = 'failed';
+        
+        await storage.updateOrderPayment(orderId, {
+          paymentStatus,
+        });
+        
+        console.log(`Payment failed for order ${orderId}: ${notification.StatusMessage}`);
+      }
+
+      // Respond to Ozow
+      res.status(200).json({ message: "Notification processed" });
+    } catch (error) {
+      console.error('Payment notification processing failed:', error);
+      res.status(500).json({ message: "Failed to process notification" });
+    }
+  });
+
+  // Get payment status for an order
+  app.get("/api/payment/status/:orderId", async (req, res) => {
+    try {
+      const { orderId } = req.params;
+      const order = await storage.getOrderById(orderId);
+      
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      res.json({
+        orderId: order.id,
+        paymentStatus: order.paymentStatus,
+        paymentMethod: order.paymentMethod,
+        transactionId: order.transactionId,
+        paymentCompletedAt: order.paymentCompletedAt,
+        totalAmount: order.pricing.totalPrice,
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get payment status" });
     }
   });
 
