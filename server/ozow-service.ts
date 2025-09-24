@@ -1,0 +1,190 @@
+import crypto from 'crypto';
+
+export interface OzowPaymentRequest {
+  amount: number; // amount in cents
+  currency: string; // ZAR
+  reference: string; // unique order reference
+  bankReference: string; // bank statement description
+  customer: {
+    email: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+  };
+  successUrl: string;
+  cancelUrl: string;
+  errorUrl: string;
+  notifyUrl: string;
+  optional1?: string;
+  optional2?: string;
+  optional3?: string;
+  optional4?: string;
+  optional5?: string;
+}
+
+export interface OzowPaymentResponse {
+  url: string;
+  transactionId: string;
+}
+
+export interface OzowNotification {
+  SiteCode: string;
+  TransactionId: string;
+  TransactionReference: string;
+  Amount: string;
+  Status: string;
+  Optional1?: string;
+  Optional2?: string;
+  Optional3?: string;
+  Optional4?: string;
+  Optional5?: string;
+  CurrencyCode: string;
+  IsTest: string;
+  StatusMessage: string;
+  Hash: string;
+}
+
+export class OzowService {
+  private apiKey: string;
+  private secretKey: string;
+  private siteCode: string;
+  private baseUrl: string;
+
+  constructor() {
+    this.apiKey = process.env.OZOW_API_KEY!;
+    this.secretKey = process.env.OZOW_SECRET_KEY!;
+    this.siteCode = process.env.OZOW_SITE_CODE!;
+    this.baseUrl = this.siteCode.startsWith('TSTSTE') 
+      ? 'https://staging.ozow.com' 
+      : 'https://api.ozow.com';
+    
+    if (!this.apiKey || !this.secretKey || !this.siteCode) {
+      throw new Error('Missing Ozow credentials in environment variables');
+    }
+  }
+
+  /**
+   * Generate SHA512 hash for Ozow API security
+   */
+  private generateHash(data: Record<string, string | number>): string {
+    // Convert all values to lowercase strings and concatenate
+    const values = Object.keys(data)
+      .sort()
+      .filter(key => key !== 'hash' && data[key] !== undefined && data[key] !== null && data[key] !== '')
+      .map(key => String(data[key]).toLowerCase())
+      .join('');
+    
+    // Append the secret key
+    const hashString = values + this.secretKey.toLowerCase();
+    
+    // Generate SHA512 hash
+    return crypto.createHash('sha512').update(hashString).digest('hex');
+  }
+
+  /**
+   * Initiate payment with Ozow
+   */
+  async initiatePayment(paymentRequest: OzowPaymentRequest): Promise<OzowPaymentResponse> {
+    const requestData = {
+      SiteCode: this.siteCode,
+      CountryCode: 'ZA',
+      CurrencyCode: paymentRequest.currency,
+      Amount: paymentRequest.amount / 100, // Convert cents to rands
+      TransactionReference: paymentRequest.reference,
+      BankReference: paymentRequest.bankReference,
+      Customer: paymentRequest.customer.email,
+      CustomerFirstName: paymentRequest.customer.firstName,
+      CustomerLastName: paymentRequest.customer.lastName,
+      CustomerPhone: paymentRequest.customer.phone,
+      SuccessUrl: paymentRequest.successUrl,
+      CancelUrl: paymentRequest.cancelUrl,
+      ErrorUrl: paymentRequest.errorUrl,
+      NotifyUrl: paymentRequest.notifyUrl,
+      IsTest: this.siteCode.startsWith('TSTSTE') ? 'true' : 'false',
+      Optional1: paymentRequest.optional1 || '',
+      Optional2: paymentRequest.optional2 || '',
+      Optional3: paymentRequest.optional3 || '',
+      Optional4: paymentRequest.optional4 || '',
+      Optional5: paymentRequest.optional5 || '',
+    };
+
+    // Generate hash for request security
+    const hash = this.generateHash(requestData);
+    const requestWithHash = { ...requestData, HashCheck: hash };
+
+    try {
+      // For Ozow, we create a form submission URL instead of a direct API call
+      const formParams = new URLSearchParams();
+      Object.entries(requestWithHash).forEach(([key, value]) => {
+        formParams.append(key, String(value));
+      });
+
+      const paymentUrl = `${this.baseUrl}/PostPaymentRequest?${formParams.toString()}`;
+      
+      return {
+        url: paymentUrl,
+        transactionId: paymentRequest.reference
+      };
+    } catch (error) {
+      console.error('Ozow payment initiation failed:', error);
+      throw new Error('Failed to initiate payment with Ozow');
+    }
+  }
+
+  /**
+   * Verify webhook notification from Ozow
+   */
+  verifyNotification(notification: OzowNotification): boolean {
+    const notificationData = {
+      SiteCode: notification.SiteCode,
+      TransactionId: notification.TransactionId,
+      TransactionReference: notification.TransactionReference,
+      Amount: notification.Amount,
+      Status: notification.Status,
+      Optional1: notification.Optional1 || '',
+      Optional2: notification.Optional2 || '',
+      Optional3: notification.Optional3 || '',
+      Optional4: notification.Optional4 || '',
+      Optional5: notification.Optional5 || '',
+      CurrencyCode: notification.CurrencyCode,
+      IsTest: notification.IsTest,
+      StatusMessage: notification.StatusMessage,
+    };
+
+    const expectedHash = this.generateHash(notificationData);
+    return expectedHash.toLowerCase() === notification.Hash.toLowerCase();
+  }
+
+  /**
+   * Check if transaction is successful based on Ozow status
+   */
+  isPaymentSuccessful(status: string): boolean {
+    return status === 'Complete' || status === 'PendingInvestigation';
+  }
+
+  /**
+   * Check if transaction failed
+   */
+  isPaymentFailed(status: string): boolean {
+    return ['Error', 'Cancelled', 'Abandon'].includes(status);
+  }
+
+  /**
+   * Get human-readable payment status
+   */
+  getPaymentStatusMessage(status: string): string {
+    const statusMessages: Record<string, string> = {
+      'Complete': 'Payment completed successfully',
+      'PendingInvestigation': 'Payment completed - under verification',
+      'Error': 'Payment failed due to an error',
+      'Cancelled': 'Payment was cancelled by user',
+      'Abandon': 'Payment was abandoned',
+      'RequestInitiated': 'Payment request initiated',
+      'InProgress': 'Payment in progress'
+    };
+
+    return statusMessages[status] || `Payment status: ${status}`;
+  }
+}
+
+export const ozowService = new OzowService();
