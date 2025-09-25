@@ -16,9 +16,7 @@ export default function Footer() {
                 <h3 className="text-xl font-bold font-serif">Elite Memorials</h3>
               </div>
             </div>
-            <p className="text-granite-300 mb-4">
-              Crafting beautiful memorials with dignity, respect, and unmatched quality since 1995.
-            </p>
+            <p className="text-granite-300 mb-4">Crafting beautiful memorials with dignity, respect, and unmatched quality.</p>
             <div className="flex space-x-4">
               <Facebook className="text-granite-300 hover:text-primary cursor-pointer" size={20} data-testid="link-facebook" />
               <Instagram className="text-granite-300 hover:text-primary cursor-pointer" size={20} data-testid="link-instagram" />
