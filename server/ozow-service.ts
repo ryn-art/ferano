@@ -141,9 +141,6 @@ export class OzowService {
         .map(([key, value]) => `<input type="hidden" name="${key}" value="${value}">`)
         .join('\n');
       
-      // Debug logging
-      console.log('Form data being sent to Ozow:', requestWithHash);
-      console.log('Secret key check (last 10 chars):', this.secretKey.slice(-10));
       
       const formHtml = `
         <!DOCTYPE html>
