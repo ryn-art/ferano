@@ -83,13 +83,8 @@ export class OzowService {
       data.IsTest +
       this.secretKey; // Secret key at the end
     
-    // Debug logging
-    console.log('Hash generation string (before lowercase):', hashString);
-    console.log('Hash generation string (after lowercase):', hashString.toLowerCase());
-    
     // Convert to lowercase and generate SHA512 hash
     const hash = crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
-    console.log('Final SHA512 hash:', hash);
     
     return hash;
   }
@@ -138,9 +133,6 @@ export class OzowService {
     const hash = this.generateOzowHash(requestData);
     const requestWithHash = { ...requestData, HashCheck: hash };
 
-    // Debug logging
-    console.log('Ozow Payment Request Data:', requestWithHash);
-    console.log('Generated Hash:', hash);
 
 
     try {
