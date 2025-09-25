@@ -157,6 +157,10 @@ export class OzowService {
     const hash = this.generateOzowHash(requestData);
     const requestWithHash = { ...requestData, HashCheck: hash };
 
+    // Debug: Log the form data being sent to Ozow
+    console.log('Form data being sent to Ozow:', requestData);
+    console.log('Secret key check (last 10 chars):', this.secretKey.slice(-10));
+
 
 
     try {
