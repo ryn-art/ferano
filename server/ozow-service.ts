@@ -55,9 +55,7 @@ export class OzowService {
     this.apiKey = process.env.OZOW_API_KEY!;
     this.secretKey = process.env.OZOW_SECRET_KEY!;
     this.siteCode = process.env.OZOW_SITE_CODE!;
-    this.baseUrl = this.siteCode.startsWith('TSTSTE') 
-      ? 'https://staging.ozow.com' 
-      : 'https://api.ozow.com';
+    this.baseUrl = 'https://api.ozow.com';
     
     if (!this.apiKey || !this.secretKey || !this.siteCode) {
       throw new Error('Missing Ozow credentials in environment variables');
