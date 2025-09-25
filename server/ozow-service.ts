@@ -93,30 +93,41 @@ export class OzowService {
     // Convert to lowercase and generate SHA512 hash
     const hash = crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
     
-    // Debug logging (WITHOUT exposing secret key)
-    const debugString = hashString.toLowerCase().replace(this.secretKey.toLowerCase(), '[SECRET_KEY]');
-    console.log('Hash generation string (masked):', debugString);
-    console.log('Generated hash:', hash);
+    // Debug logging (WITHOUT exposing secret key) - only in development
+    if (process.env.NODE_ENV === 'development') {
+      const debugString = hashString.toLowerCase().replace(this.secretKey.toLowerCase(), '[SECRET_KEY]');
+      console.log('Hash generation string (masked):', debugString);
+      console.log('Generated hash:', hash);
+    }
     
     return hash;
   }
 
   /**
-   * Generate SHA512 hash for Ozow API security (legacy method for notifications)
+   * Generate hash for Ozow notifications (exact field order required)
    */
-  private generateHash(data: Record<string, string | number>): string {
-    // Convert all values to lowercase strings and concatenate
-    const values = Object.keys(data)
-      .sort()
-      .filter(key => key !== 'hash' && data[key] !== undefined && data[key] !== null && data[key] !== '')
-      .map(key => String(data[key]).toLowerCase())
-      .join('');
+  private generateNotificationHash(notification: any): string {
+    // Ozow requires notification fields to be concatenated in exact order
+    // Order: SiteCode, TransactionId, TransactionReference, Amount, Status,
+    // Optional1, Optional2, Optional3, Optional4, Optional5, CurrencyCode, IsTest, StatusMessage, SecretKey
+    const hashString = 
+      notification.SiteCode +
+      notification.TransactionId +
+      notification.TransactionReference +
+      notification.Amount +
+      notification.Status +
+      (notification.Optional1 || '') +
+      (notification.Optional2 || '') +
+      (notification.Optional3 || '') +
+      (notification.Optional4 || '') +
+      (notification.Optional5 || '') +
+      notification.CurrencyCode +
+      notification.IsTest +
+      notification.StatusMessage +
+      this.secretKey;
     
-    // Append the secret key
-    const hashString = values + this.secretKey.toLowerCase();
-    
-    // Generate SHA512 hash
-    return crypto.createHash('sha512').update(hashString).digest('hex');
+    // Convert to lowercase and generate SHA512 hash
+    return crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
   }
 
   /**
@@ -156,16 +167,18 @@ export class OzowService {
       ErrorUrl: paymentRequest.errorUrl,
       SuccessUrl: paymentRequest.successUrl,
       NotifyUrl: paymentRequest.notifyUrl,
-      IsTest: 'false',
+      IsTest: process.env.OZOW_IS_TEST === 'true' ? 'true' : 'false',
     };
 
     // Generate hash for request security using the correct Ozow method
     const hash = this.generateOzowHash(requestData);
     const requestWithHash = { ...requestData, HashCheck: hash };
 
-    // Debug: Log the form data being sent to Ozow
-    console.log('Form data being sent to Ozow:', requestData);
-    console.log('Secret key check (last 10 chars):', this.secretKey.slice(-10));
+    // Debug: Log the form data being sent to Ozow - only in development
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Form data being sent to Ozow:', requestData);
+      console.log('Secret key check (last 10 chars):', this.secretKey.slice(-10));
+    }
 
 
 
@@ -216,23 +229,7 @@ export class OzowService {
    * Verify webhook notification from Ozow
    */
   verifyNotification(notification: OzowNotification): boolean {
-    const notificationData = {
-      SiteCode: notification.SiteCode,
-      TransactionId: notification.TransactionId,
-      TransactionReference: notification.TransactionReference,
-      Amount: notification.Amount,
-      Status: notification.Status,
-      Optional1: notification.Optional1 || '',
-      Optional2: notification.Optional2 || '',
-      Optional3: notification.Optional3 || '',
-      Optional4: notification.Optional4 || '',
-      Optional5: notification.Optional5 || '',
-      CurrencyCode: notification.CurrencyCode,
-      IsTest: notification.IsTest,
-      StatusMessage: notification.StatusMessage,
-    };
-
-    const expectedHash = this.generateHash(notificationData);
+    const expectedHash = this.generateNotificationHash(notification);
     return expectedHash.toLowerCase() === notification.Hash.toLowerCase();
   }
 
