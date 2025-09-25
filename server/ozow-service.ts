@@ -66,27 +66,22 @@ export class OzowService {
    */
   private generateOzowHash(data: any): string {
     // Ozow requires fields to be concatenated in exact order as per documentation
-    // Only include non-empty fields for Optional1-5 as per Ozow requirements
+    // ALL Optional fields must be included as empty strings per Ozow specification
     // Correct order: SiteCode, CountryCode, CurrencyCode, Amount, TransactionReference, 
-    // BankReference, Optional1-5 (only if not empty), Customer, 
+    // BankReference, Optional1, Optional2, Optional3, Optional4, Optional5, Customer, 
     // CancelUrl, ErrorUrl, SuccessUrl, NotifyUrl, IsTest, SecretKey
-    
-    let hashString = 
+    const hashString = 
       data.SiteCode +
       data.CountryCode +
       data.CurrencyCode +
       data.Amount +
       data.TransactionReference +
-      data.BankReference;
-    
-    // Only add Optional fields if they have values
-    if (data.Optional1 && data.Optional1.trim()) hashString += data.Optional1;
-    if (data.Optional2 && data.Optional2.trim()) hashString += data.Optional2;
-    if (data.Optional3 && data.Optional3.trim()) hashString += data.Optional3;
-    if (data.Optional4 && data.Optional4.trim()) hashString += data.Optional4;
-    if (data.Optional5 && data.Optional5.trim()) hashString += data.Optional5;
-    
-    hashString += 
+      data.BankReference +
+      (data.Optional1 || '') +
+      (data.Optional2 || '') +
+      (data.Optional3 || '') +
+      (data.Optional4 || '') +
+      (data.Optional5 || '') +
       data.Customer +
       data.CancelUrl +
       data.ErrorUrl +
@@ -98,7 +93,9 @@ export class OzowService {
     // Convert to lowercase and generate SHA512 hash
     const hash = crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
     
-    console.log('Hash generation string:', hashString.toLowerCase());
+    // Debug logging (WITHOUT exposing secret key)
+    const debugString = hashString.toLowerCase().replace(this.secretKey.toLowerCase(), '[SECRET_KEY]');
+    console.log('Hash generation string (masked):', debugString);
     console.log('Generated hash:', hash);
     
     return hash;
