@@ -65,7 +65,9 @@ export class OzowService {
    * Generate hash for Ozow payment request (specific field order required)
    */
   private generateOzowHash(data: any): string {
-    // Ozow requires fields to be concatenated in exact order (excluding HashCheck)
+    // Ozow requires fields to be concatenated in exact order as per documentation
+    // Order: SiteCode, CountryCode, CurrencyCode, Amount, TransactionReference, BankReference,
+    // Optional1-5 (if present), Customer (if present), CancelUrl, ErrorUrl, SuccessUrl, NotifyUrl, IsTest
     const hashString = 
       data.SiteCode +
       data.CountryCode +
@@ -73,14 +75,11 @@ export class OzowService {
       data.Amount +
       data.TransactionReference +
       data.BankReference +
-      data.Customer +
-      data.CustomerFirstName +
-      data.CustomerLastName +
-      data.CustomerPhone +
-      data.CancelUrl +
-      data.ErrorUrl +
-      data.SuccessUrl +
-      data.NotifyUrl +
+      (data.Customer || '') +
+      (data.CancelUrl || '') +
+      (data.ErrorUrl || '') +
+      (data.SuccessUrl || '') +
+      (data.NotifyUrl || '') +
       data.IsTest +
       this.secretKey; // Secret key at the end
     
@@ -123,9 +122,6 @@ export class OzowService {
       TransactionReference: paymentRequest.reference,
       BankReference: paymentRequest.bankReference,
       Customer: paymentRequest.customer.email,
-      CustomerFirstName: paymentRequest.customer.firstName,
-      CustomerLastName: paymentRequest.customer.lastName,
-      CustomerPhone: paymentRequest.customer.phone,
       CancelUrl: paymentRequest.cancelUrl,
       ErrorUrl: paymentRequest.errorUrl,
       SuccessUrl: paymentRequest.successUrl,
