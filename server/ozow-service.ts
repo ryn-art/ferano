@@ -111,16 +111,39 @@ export class OzowService {
     const requestWithHash = { ...requestData, HashCheck: hash };
 
     try {
-      // For Ozow, we create a form submission URL instead of a direct API call
-      const formParams = new URLSearchParams();
-      Object.entries(requestWithHash).forEach(([key, value]) => {
-        formParams.append(key, String(value));
-      });
-
-      const paymentUrl = `${this.baseUrl}/PostPaymentRequest?${formParams.toString()}`;
+      // Create a temporary HTML form that will auto-submit to Ozow
+      const formFields = Object.entries(requestWithHash)
+        .map(([key, value]) => `<input type="hidden" name="${key}" value="${value}">`)
+        .join('\n');
+      
+      const formHtml = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Redirecting to Payment...</title>
+          <style>
+            body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+            .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 2s linear infinite; margin: 20px auto; }
+            @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+          </style>
+        </head>
+        <body>
+          <h2>Redirecting to Payment Gateway...</h2>
+          <div class="spinner"></div>
+          <p>Please wait while we redirect you to complete your payment.</p>
+          <form id="ozowForm" method="POST" action="https://pay.ozow.com/">
+            ${formFields}
+          </form>
+          <script>
+            // Auto-submit the form
+            document.getElementById('ozowForm').submit();
+          </script>
+        </body>
+        </html>
+      `;
       
       return {
-        url: paymentUrl,
+        url: 'data:text/html;base64,' + Buffer.from(formHtml).toString('base64'),
         transactionId: paymentRequest.reference
       };
     } catch (error) {
