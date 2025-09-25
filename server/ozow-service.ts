@@ -156,7 +156,7 @@ export class OzowService {
       ErrorUrl: paymentRequest.errorUrl,
       SuccessUrl: paymentRequest.successUrl,
       NotifyUrl: paymentRequest.notifyUrl,
-      IsTest: process.env.NODE_ENV === 'development' ? 'true' : 'false',
+      IsTest: 'false',
     };
 
     // Generate hash for request security using the correct Ozow method
