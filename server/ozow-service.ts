@@ -62,12 +62,13 @@ export class OzowService {
   }
 
   /**
-   * Generate hash for Ozow payment request (specific field order required)
+   * Generate hash for Ozow payment request (exact field order required)
    */
   private generateOzowHash(data: any): string {
     // Ozow requires fields to be concatenated in exact order as per documentation
-    // Order from post variables table: SiteCode, CountryCode, CurrencyCode, Amount, 
-    // TransactionReference, BankReference, Optional1-5, Customer, CancelUrl, ErrorUrl, SuccessUrl, NotifyUrl, IsTest
+    // Correct order: SiteCode, CountryCode, CurrencyCode, Amount, TransactionReference, 
+    // BankReference, Optional1, Optional2, Optional3, Optional4, Optional5, Customer, 
+    // CancelUrl, ErrorUrl, SuccessUrl, NotifyUrl, IsTest, SecretKey
     const hashString = 
       data.SiteCode +
       data.CountryCode +
@@ -75,7 +76,12 @@ export class OzowService {
       data.Amount +
       data.TransactionReference +
       data.BankReference +
-      (data.Customer || '') + // Customer field if present
+      (data.Optional1 || '') +
+      (data.Optional2 || '') +
+      (data.Optional3 || '') +
+      (data.Optional4 || '') +
+      (data.Optional5 || '') +
+      data.Customer +
       data.CancelUrl +
       data.ErrorUrl +
       data.SuccessUrl +
@@ -108,11 +114,24 @@ export class OzowService {
   }
 
   /**
+   * Sanitize bank reference to alphanumeric + spaces only, max 50 chars
+   */
+  private sanitizeBankReference(bankRef: string): string {
+    return bankRef
+      .replace(/[^A-Za-z0-9 ]/g, '') // Remove special characters
+      .substring(0, 50) // Limit to 50 characters
+      .trim();
+  }
+
+  /**
    * Initiate payment with Ozow
    */
   async initiatePayment(paymentRequest: OzowPaymentRequest): Promise<OzowPaymentResponse> {
     // Format amount as decimal string (e.g., "25.00")
     const amountInRands = (paymentRequest.amount / 100).toFixed(2);
+    
+    // Sanitize bank reference for Ozow requirements
+    const sanitizedBankRef = this.sanitizeBankReference(paymentRequest.bankReference);
     
     const requestData = {
       SiteCode: this.siteCode,
@@ -120,7 +139,12 @@ export class OzowService {
       CurrencyCode: paymentRequest.currency,
       Amount: amountInRands,
       TransactionReference: paymentRequest.reference,
-      BankReference: paymentRequest.bankReference,
+      BankReference: sanitizedBankRef,
+      Optional1: paymentRequest.reference, // Use order ID in Optional1
+      Optional2: '',
+      Optional3: '',
+      Optional4: '',
+      Optional5: '',
       Customer: paymentRequest.customer.email,
       CancelUrl: paymentRequest.cancelUrl,
       ErrorUrl: paymentRequest.errorUrl,
@@ -157,11 +181,10 @@ export class OzowService {
           <h2>Redirecting to Payment Gateway...</h2>
           <div class="spinner"></div>
           <p>Please wait while we redirect you to complete your payment.</p>
-          <form id="ozowForm" method="POST" action="https://pay.ozow.com/">
+          <form id="ozowForm" method="POST" action="https://pay.ozow.com/?Action=Pay">
             ${formFields}
           </form>
           <script>
-            console.log('Submitting to Ozow with data:', ${JSON.stringify(requestWithHash)});
             // Auto-submit the form
             document.getElementById('ozowForm').submit();
           </script>
