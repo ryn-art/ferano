@@ -62,7 +62,30 @@ export class OzowService {
   }
 
   /**
-   * Generate SHA512 hash for Ozow API security
+   * Generate hash for Ozow payment request (specific field order required)
+   */
+  private generateOzowHash(data: any): string {
+    // Ozow requires fields to be concatenated in exact order (excluding HashCheck)
+    const hashString = 
+      data.SiteCode +
+      data.CountryCode +
+      data.CurrencyCode +
+      data.Amount +
+      data.TransactionReference +
+      data.BankReference +
+      data.CancelUrl +
+      data.ErrorUrl +
+      data.SuccessUrl +
+      data.NotifyUrl +
+      data.IsTest +
+      this.secretKey; // Secret key at the end
+    
+    // Convert to lowercase and generate SHA512 hash
+    return crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
+  }
+
+  /**
+   * Generate SHA512 hash for Ozow API security (legacy method for notifications)
    */
   private generateHash(data: Record<string, string | number>): string {
     // Convert all values to lowercase strings and concatenate
@@ -83,31 +106,25 @@ export class OzowService {
    * Initiate payment with Ozow
    */
   async initiatePayment(paymentRequest: OzowPaymentRequest): Promise<OzowPaymentResponse> {
+    // Format amount as decimal string (e.g., "25.00")
+    const amountInRands = (paymentRequest.amount / 100).toFixed(2);
+    
     const requestData = {
       SiteCode: this.siteCode,
       CountryCode: 'ZA',
       CurrencyCode: paymentRequest.currency,
-      Amount: paymentRequest.amount / 100, // Convert cents to rands
+      Amount: amountInRands,
       TransactionReference: paymentRequest.reference,
       BankReference: paymentRequest.bankReference,
-      Customer: paymentRequest.customer.email,
-      CustomerFirstName: paymentRequest.customer.firstName,
-      CustomerLastName: paymentRequest.customer.lastName,
-      CustomerPhone: paymentRequest.customer.phone,
-      SuccessUrl: paymentRequest.successUrl,
       CancelUrl: paymentRequest.cancelUrl,
       ErrorUrl: paymentRequest.errorUrl,
+      SuccessUrl: paymentRequest.successUrl,
       NotifyUrl: paymentRequest.notifyUrl,
       IsTest: this.siteCode.startsWith('TSTSTE') ? 'true' : 'false',
-      Optional1: paymentRequest.optional1 || '',
-      Optional2: paymentRequest.optional2 || '',
-      Optional3: paymentRequest.optional3 || '',
-      Optional4: paymentRequest.optional4 || '',
-      Optional5: paymentRequest.optional5 || '',
     };
 
-    // Generate hash for request security
-    const hash = this.generateHash(requestData);
+    // Generate hash for request security using the correct Ozow method
+    const hash = this.generateOzowHash(requestData);
     const requestWithHash = { ...requestData, HashCheck: hash };
 
     try {
