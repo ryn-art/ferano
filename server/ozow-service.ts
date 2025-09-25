@@ -80,8 +80,14 @@ export class OzowService {
       data.IsTest +
       this.secretKey; // Secret key at the end
     
+    console.log('Hash generation string (before lowercase):', hashString);
+    console.log('Hash generation string (after lowercase):', hashString.toLowerCase());
+    
     // Convert to lowercase and generate SHA512 hash
-    return crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
+    const hash = crypto.createHash('sha512').update(hashString.toLowerCase()).digest('hex').toLowerCase();
+    console.log('Final SHA512 hash:', hash);
+    
+    return hash;
   }
 
   /**
@@ -126,6 +132,12 @@ export class OzowService {
     // Generate hash for request security using the correct Ozow method
     const hash = this.generateOzowHash(requestData);
     const requestWithHash = { ...requestData, HashCheck: hash };
+
+    // Debug logging
+    console.log('Ozow Payment Request Data:', requestWithHash);
+    console.log('Generated Hash:', hash);
+    console.log('Site Code:', this.siteCode);
+    console.log('Secret Key Length:', this.secretKey.length);
 
     try {
       // Create a temporary HTML form that will auto-submit to Ozow
