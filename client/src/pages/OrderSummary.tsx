@@ -15,7 +15,7 @@ import { designImages, type DesignId } from "@/assets/designImages";
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "ozow">("ozow");
+  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "ozow-eft" | "ozow-card">("ozow-eft");
   
   // Load data from sessionStorage
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
@@ -49,9 +49,9 @@ export default function OrderSummary() {
     onSuccess: async (response) => {
       const order = await response.json();
       
-      if (paymentMethod === 'ozow') {
+      if (paymentMethod === 'ozow-eft' || paymentMethod === 'ozow-card') {
         // For Ozow payments, initiate payment flow
-        initiateOzowPayment(order.id);
+        initiateOzowPayment(order.id, paymentMethod);
       } else {
         // For other payment methods, show success and redirect
         toast({
@@ -81,9 +81,9 @@ export default function OrderSummary() {
     },
   });
 
-  const initiateOzowPayment = async (orderId: string) => {
+  const initiateOzowPayment = async (orderId: string, method: 'ozow-eft' | 'ozow-card') => {
     try {
-      const response = await apiRequest("POST", `/api/payment/initiate/${orderId}`);
+      const response = await apiRequest("POST", `/api/payment/initiate/${orderId}`, { paymentType: method });
       const paymentData = await response.json();
       
       if (paymentData.paymentUrl) {
@@ -420,12 +420,19 @@ export default function OrderSummary() {
                     <h5 className="font-semibold text-foreground mb-3" data-testid="text-payment-method-title">
                       Payment Method
                     </h5>
-                    <RadioGroup value={paymentMethod} onValueChange={(value: "bank-transfer" | "ozow") => setPaymentMethod(value)}>
+                    <RadioGroup value={paymentMethod} onValueChange={(value: "bank-transfer" | "ozow-eft" | "ozow-card") => setPaymentMethod(value)}>
                       <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
-                        <RadioGroupItem value="ozow" id="ozow" data-testid="radio-ozow" />
-                        <Label htmlFor="ozow" className="flex-1 cursor-pointer">
+                        <RadioGroupItem value="ozow-eft" id="ozow-eft" data-testid="radio-ozow-eft" />
+                        <Label htmlFor="ozow-eft" className="flex-1 cursor-pointer">
                           <div className="font-medium text-foreground">Ozow Instant EFT</div>
                           <div className="text-sm text-muted-foreground">Pay instantly from your bank account (Recommended)</div>
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
+                        <RadioGroupItem value="ozow-card" id="ozow-card" data-testid="radio-ozow-card" />
+                        <Label htmlFor="ozow-card" className="flex-1 cursor-pointer">
+                          <div className="font-medium text-foreground">Credit/Debit Card</div>
+                          <div className="text-sm text-muted-foreground">Secure card payments via Ozow (Visa, MasterCard)</div>
                         </Label>
                       </div>
                       <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
@@ -447,7 +454,7 @@ export default function OrderSummary() {
                       data-testid="button-confirm-order"
                     >
                       {createOrderMutation.isPending ? "Processing..." : 
-                       paymentMethod === 'ozow' ? "Proceed to Payment" : "Confirm Order"}
+                       (paymentMethod === 'ozow-eft' || paymentMethod === 'ozow-card') ? "Proceed to Payment" : "Confirm Order"}
                     </Button>
                     <Button 
                       variant="outline"

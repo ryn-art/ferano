@@ -143,7 +143,7 @@ export const orderSummarySchema = z.object({
   customerDetails: customerDetailsSchema,
   memorialDetails: memorialDetailsSchema,
   deliveryDetails: deliveryDetailsSchema,
-  paymentMethod: z.enum(["bank-transfer", "card", "ozow"]),
+  paymentMethod: z.enum(["bank-transfer", "ozow-eft", "ozow-card"]),
 });
 
 export type TombstoneDesign = typeof tombstoneDesigns.$inferSelect;

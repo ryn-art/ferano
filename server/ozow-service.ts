@@ -15,6 +15,7 @@ export interface OzowPaymentRequest {
   cancelUrl: string;
   errorUrl: string;
   notifyUrl: string;
+  paymentType?: string; // 'ozow-eft' or 'ozow-card'
   optional1?: string;
   optional2?: string;
   optional3?: string;
@@ -102,7 +103,7 @@ export class OzowService {
       NotifyUrl: paymentRequest.notifyUrl,
       IsTest: this.siteCode.startsWith('TSTSTE') ? 'true' : 'false',
       Optional1: paymentRequest.optional1 || '',
-      Optional2: paymentRequest.optional2 || '',
+      Optional2: paymentRequest.paymentType === 'ozow-card' ? 'CARD' : 'EFT', // Indicate payment type
       Optional3: paymentRequest.optional3 || '',
       Optional4: paymentRequest.optional4 || '',
       Optional5: paymentRequest.optional5 || '',

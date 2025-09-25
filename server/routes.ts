@@ -163,6 +163,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/payment/initiate/:orderId", async (req, res) => {
     try {
       const { orderId } = req.params;
+      const { paymentType } = req.body; // 'ozow-eft' or 'ozow-card'
       const order = await storage.getOrderById(orderId);
       
       if (!order) {
@@ -191,6 +192,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         errorUrl: `${baseUrl}/payment/error?orderId=${order.id}`,
         notifyUrl: `${baseUrl}/api/payment/notify`,
         optional1: order.id, // Store order ID for reference
+        paymentType: paymentType || 'ozow-eft', // EFT or Card
       };
 
       // Initiate payment with Ozow
@@ -198,7 +200,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Update order with payment details
       await storage.updateOrderPayment(order.id, {
-        paymentMethod: 'ozow',
+        paymentMethod: paymentType || 'ozow-eft',
         paymentStatus: 'processing',
         transactionId: paymentResponse.transactionId,
         paymentUrl: paymentResponse.url,
