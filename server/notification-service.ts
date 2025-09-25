@@ -1,0 +1,369 @@
+import { MailService } from '@sendgrid/mail';
+import type { Order } from '../shared/schema.js';
+
+// Utility function to format price in South African Rand
+function formatPrice(priceInCents: number): string {
+  return `R${(priceInCents / 100).toLocaleString()}`;
+}
+
+if (!process.env.SENDGRID_API_KEY) {
+  throw new Error("SENDGRID_API_KEY environment variable must be set");
+}
+
+const mailService = new MailService();
+mailService.setApiKey(process.env.SENDGRID_API_KEY);
+
+// Configuration - add these to your environment variables
+const FROM_EMAIL = process.env.NOTIFICATION_FROM_EMAIL || 'orders@elitememorials.com';
+const TO_EMAIL = process.env.NOTIFICATION_TO_EMAIL || 'info@elitememorials.com';
+
+interface EmailParams {
+  to: string;
+  from: string;
+  subject: string;
+  html: string;
+}
+
+async function sendEmail(params: EmailParams): Promise<boolean> {
+  try {
+    await mailService.send({
+      to: params.to,
+      from: params.from,
+      subject: params.subject,
+      html: params.html,
+    });
+    console.log(`Email sent successfully: ${params.subject}`);
+    return true;
+  } catch (error) {
+    console.error('Email sending failed:', error);
+    return false;
+  }
+}
+
+function generateOrderPlacedEmailTemplate(order: Order): string {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <title>New Order Placed - Elite Memorials</title>
+        <style>
+            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+            .header { background-color: #2c5530; color: white; padding: 20px; text-align: center; margin-bottom: 30px; }
+            .section { background-color: #f9f9f9; padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 4px solid #d4af37; }
+            .section h3 { margin-top: 0; color: #2c5530; font-size: 18px; }
+            .detail-row { margin-bottom: 10px; }
+            .label { font-weight: bold; color: #2c5530; }
+            .value { margin-left: 10px; }
+            .total { background-color: #2c5530; color: white; padding: 15px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 8px; margin: 20px 0; }
+            .customizations { background-color: #fff3cd; padding: 15px; border-radius: 6px; }
+            .customizations ul { margin: 10px 0; padding-left: 20px; }
+            .alert { background-color: #d1ecf1; padding: 15px; border-radius: 6px; border-left: 4px solid #bee5eb; margin: 15px 0; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>🏛️ New Order Received - Elite Memorials</h1>
+            <p>Order #${order.id} has been placed</p>
+        </div>
+
+        <div class="section">
+            <h3>📋 Order Summary</h3>
+            <div class="detail-row">
+                <span class="label">Order ID:</span>
+                <span class="value">${order.id}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Order Date:</span>
+                <span class="value">${new Date().toLocaleDateString('en-ZA', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Status:</span>
+                <span class="value">${order.status}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Payment Method:</span>
+                <span class="value">${order.paymentMethod === 'ozow' ? 'Ozow EFT Payment' : 'Bank Transfer'}</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🎨 Selected Design</h3>
+            <div class="detail-row">
+                <span class="label">Design ID:</span>
+                <span class="value">${order.designId}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Base Price:</span>
+                <span class="value">${formatPrice(order.pricing.basePrice)}</span>
+            </div>
+        </div>
+
+        ${Object.values(order.customizations).some(Boolean) ? `
+        <div class="section">
+            <h3>✨ Customizations Selected</h3>
+            <div class="customizations">
+                <ul>
+                    ${order.customizations.engravedName ? `<li><strong>Engraved Name on Base</strong> - ${formatPrice(order.pricing.engravedNamePrice)}</li>` : ''}
+                    ${order.customizations.engravedPillars ? `<li><strong>Engraved Pillars</strong> - ${formatPrice(order.pricing.engravedPillarsPrice)}</li>` : ''}
+                    ${order.customizations.polishedBack ? `<li><strong>Polish back and sides</strong> - ${formatPrice(order.pricing.polishedBackPrice)}</li>` : ''}
+                </ul>
+            </div>
+        </div>
+        ` : '<div class="section"><h3>✨ Customizations Selected</h3><p>No additional customizations selected</p></div>'}
+
+        <div class="section">
+            <h3>🕊️ Memorial Information</h3>
+            <div class="detail-row">
+                <span class="label">Deceased Name:</span>
+                <span class="value">${order.memorialDetails.deceasedName}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Birth Date:</span>
+                <span class="value">${order.memorialDetails.birthDate}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Death Date:</span>
+                <span class="value">${order.memorialDetails.deathDate}</span>
+            </div>
+            ${order.memorialDetails.inscription ? `
+            <div class="detail-row">
+                <span class="label">Inscription:</span>
+                <span class="value">"${order.memorialDetails.inscription}"</span>
+            </div>
+            ` : ''}
+        </div>
+
+        <div class="section">
+            <h3>👤 Customer Contact Details</h3>
+            <div class="detail-row">
+                <span class="label">Name:</span>
+                <span class="value">${order.customerDetails.firstName} ${order.customerDetails.lastName}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Email:</span>
+                <span class="value">${order.customerDetails.email}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Phone:</span>
+                <span class="value">${order.customerDetails.phone}</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🚚 Delivery / Installation Details</h3>
+            ${order.deliveryDetails.deliveryMethod === 'factory-pickup' ? `
+                <div class="alert">
+                    <h4>🏭 Factory Pickup Selected</h4>
+                    <p><strong>Elite Memorials Factory</strong><br>
+                    7 Bantjes Road, City Deep<br>
+                    Johannesburg, Gauteng 2197<br>
+                    South Africa</p>
+                    <p><strong>Collection Hours:</strong> Monday - Friday, 8:00 AM - 4:30 PM<br>
+                    <strong>Contact:</strong> 087 806 1678</p>
+                    <p><strong>Timeline:</strong> 5-6 working days from order confirmation</p>
+                </div>
+            ` : `
+                <div class="detail-row">
+                    <span class="label">Method:</span>
+                    <span class="value">${order.deliveryDetails.deliveryMethod === 'installation' ? 'Installation' : 'Delivery'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Address:</span>
+                    <span class="value">${order.deliveryDetails.address}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">City:</span>
+                    <span class="value">${order.deliveryDetails.city}, ${order.deliveryDetails.province} ${order.deliveryDetails.postalCode}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Fee:</span>
+                    <span class="value">${formatPrice(order.pricing.deliveryPrice)}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Timeline:</span>
+                    <span class="value">${order.deliveryDetails.deliveryMethod === 'installation' ? '10 to 14 days' : '7 to 10 days from order placement'}</span>
+                </div>
+                ${order.deliveryDetails.deliveryMethod === 'installation' && order.deliveryDetails.graveNumber ? `
+                <div style="margin-top: 15px; padding: 15px; background-color: #e8f4f8; border-radius: 6px;">
+                    <h4 style="margin-top: 0;">Installation Details</h4>
+                    <div class="detail-row">
+                        <span class="label">Grave Number:</span>
+                        <span class="value">${order.deliveryDetails.graveNumber}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Contact Person:</span>
+                        <span class="value">${order.deliveryDetails.contactPersonName}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Contact Phone:</span>
+                        <span class="value">${order.deliveryDetails.contactPersonPhone}</span>
+                    </div>
+                </div>
+                ` : ''}
+            `}
+        </div>
+
+        <div class="total">
+            Total Order Value: ${formatPrice(order.pricing.totalPrice)}
+        </div>
+
+        <div class="alert">
+            <h4>⚡ Next Steps</h4>
+            <p><strong>Immediate Action Required:</strong></p>
+            <ul>
+                <li>Contact customer within 24 hours to confirm order details</li>
+                <li>Begin production planning for 2-3 business day start</li>
+                ${order.paymentMethod === 'ozow' ? '<li>Monitor payment completion via Ozow dashboard</li>' : '<li>Send bank transfer payment instructions to customer</li>'}
+                <li>Update customer on production timeline once confirmed</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
+            <p><strong>Elite Memorials</strong><br>
+            Premium Memorial Services<br>
+            📞 087 806 1678 | 📧 info@elitememorials.com</p>
+        </div>
+    </body>
+    </html>
+  `;
+}
+
+function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: string): string {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <title>Payment Confirmed - Elite Memorials</title>
+        <style>
+            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+            .header { background-color: #28a745; color: white; padding: 20px; text-align: center; margin-bottom: 30px; }
+            .section { background-color: #f9f9f9; padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 4px solid #28a745; }
+            .section h3 { margin-top: 0; color: #28a745; font-size: 18px; }
+            .detail-row { margin-bottom: 10px; }
+            .label { font-weight: bold; color: #28a745; }
+            .value { margin-left: 10px; }
+            .success { background-color: #d4edda; padding: 15px; border-radius: 6px; border-left: 4px solid #28a745; margin: 15px 0; }
+            .alert { background-color: #fff3cd; padding: 15px; border-radius: 6px; border-left: 4px solid #ffc107; margin: 15px 0; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>✅ Payment Confirmed - Elite Memorials</h1>
+            <p>Order #${order.id} Payment Received</p>
+        </div>
+
+        <div class="success">
+            <h4>🎉 Payment Successfully Processed</h4>
+            <p>The payment for order #${order.id} has been confirmed and received.</p>
+        </div>
+
+        <div class="section">
+            <h3>💳 Payment Details</h3>
+            <div class="detail-row">
+                <span class="label">Order ID:</span>
+                <span class="value">${order.id}</span>
+            </div>
+            ${transactionId ? `
+            <div class="detail-row">
+                <span class="label">Transaction ID:</span>
+                <span class="value">${transactionId}</span>
+            </div>
+            ` : ''}
+            <div class="detail-row">
+                <span class="label">Payment Method:</span>
+                <span class="value">${order.paymentMethod === 'ozow' ? 'Ozow EFT Payment' : 'Bank Transfer'}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Amount Paid:</span>
+                <span class="value">${formatPrice(order.pricing.totalPrice)}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Payment Date:</span>
+                <span class="value">${new Date().toLocaleDateString('en-ZA', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })}</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>👤 Customer Information</h3>
+            <div class="detail-row">
+                <span class="label">Customer:</span>
+                <span class="value">${order.customerDetails.firstName} ${order.customerDetails.lastName}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Email:</span>
+                <span class="value">${order.customerDetails.email}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Phone:</span>
+                <span class="value">${order.customerDetails.phone}</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🎨 Order Summary</h3>
+            <div class="detail-row">
+                <span class="label">Design:</span>
+                <span class="value">${order.designId}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Memorial for:</span>
+                <span class="value">${order.memorialDetails.deceasedName}</span>
+            </div>
+        </div>
+
+        <div class="alert">
+            <h4>🚀 Production Ready to Begin</h4>
+            <p><strong>Action Required:</strong></p>
+            <ul>
+                <li><strong>Start Production:</strong> Payment confirmed - begin manufacturing within 2-3 business days</li>
+                <li><strong>Update Customer:</strong> Send production start confirmation to ${order.customerDetails.email}</li>
+                <li><strong>Timeline:</strong> Normal production timeline of 5-6 working days applies</li>
+                <li><strong>Quality Check:</strong> Ensure all memorial details and customizations are accurate before production</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
+            <p><strong>Elite Memorials</strong><br>
+            Premium Memorial Services<br>
+            📞 087 806 1678 | 📧 info@elitememorials.com</p>
+        </div>
+    </body>
+    </html>
+  `;
+}
+
+export async function sendOrderPlacedNotification(order: Order): Promise<boolean> {
+  const emailTemplate = generateOrderPlacedEmailTemplate(order);
+  
+  return await sendEmail({
+    to: TO_EMAIL,
+    from: FROM_EMAIL,
+    subject: `🏛️ New Memorial Order #${order.id} - ${order.memorialDetails.deceasedName}`,
+    html: emailTemplate,
+  });
+}
+
+export async function sendPaymentCompletedNotification(order: Order, transactionId?: string): Promise<boolean> {
+  const emailTemplate = generatePaymentCompletedEmailTemplate(order, transactionId);
+  
+  return await sendEmail({
+    to: TO_EMAIL,
+    from: FROM_EMAIL,
+    subject: `✅ Payment Confirmed - Order #${order.id} - ${formatPrice(order.pricing.totalPrice)}`,
+    html: emailTemplate,
+  });
+}

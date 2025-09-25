@@ -1,9 +1,26 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertOrderSchema, orderSummarySchema } from "@shared/schema";
 import { ozowService, type OzowNotification } from "./ozow-service";
+import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from "./notification-service";
 import { z } from "zod";
+
+// Admin authentication middleware
+function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
+  const adminToken = process.env.ADMIN_TOKEN;
+  const providedToken = req.headers['x-admin-token'];
+  
+  if (!adminToken) {
+    return res.status(500).json({ message: "Admin token not configured" });
+  }
+  
+  if (!providedToken || providedToken !== adminToken) {
+    return res.status(401).json({ message: "Admin authentication required" });
+  }
+  
+  next();
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -97,6 +114,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log("Order creation request body:", JSON.stringify(req.body, null, 2));
       const orderData = insertOrderSchema.parse(req.body);
       const order = await storage.createOrder(orderData);
+      
+      // Send order placed notification
+      try {
+        await sendOrderPlacedNotification(order);
+        console.log(`Order placed notification sent for order ${order.id}`);
+      } catch (notificationError) {
+        console.error('Failed to send order placed notification:', notificationError);
+        // Don't fail the order creation if notification fails
+      }
+      
       res.status(201).json(order);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -111,8 +138,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get order by ID
-  app.get("/api/orders/:id", async (req, res) => {
+  // Get order by ID (admin only)
+  app.get("/api/orders/:id", requireAdminAuth, async (req, res) => {
     try {
       const { id } = req.params;
       const order = await storage.getOrderById(id);
@@ -127,8 +154,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get all orders (for admin purposes)
-  app.get("/api/orders", async (req, res) => {
+  // Get all orders (admin only)
+  app.get("/api/orders", requireAdminAuth, async (req, res) => {
     try {
       const orders = await storage.getAllOrders();
       res.json(orders);
@@ -137,8 +164,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update order status
-  app.patch("/api/orders/:id/status", async (req, res) => {
+  // Update order status (admin only)
+  app.patch("/api/orders/:id/status", requireAdminAuth, async (req, res) => {
     try {
       const { id } = req.params;
       const { status } = req.body;
@@ -252,6 +279,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
           paymentCompletedAt: new Date().toISOString(),
         });
         await storage.updateOrderStatus(orderId, orderStatus);
+        
+        // Send payment completed notification
+        try {
+          const updatedOrder = await storage.getOrderById(orderId);
+          if (updatedOrder) {
+            await sendPaymentCompletedNotification(updatedOrder, notification.TransactionId);
+            console.log(`Payment completed notification sent for order ${orderId}`);
+          }
+        } catch (notificationError) {
+          console.error('Failed to send payment completed notification:', notificationError);
+          // Don't fail the webhook processing if notification fails
+        }
         
         console.log(`Payment successful for order ${orderId}`);
       } else if (ozowService.isPaymentFailed(notification.Status)) {

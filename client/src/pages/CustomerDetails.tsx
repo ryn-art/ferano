@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocation } from "wouter";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { 
   memorialDetailsSchema, 
+  createMemorialDetailsSchema,
   deliveryDetailsSchema,
   customerDetailsSchema 
 } from "@shared/schema";
@@ -26,14 +27,20 @@ import { type TombstoneDesign } from "@shared/schema";
 import LocationInput from "@/components/LocationInput";
 import DateInput from "@/components/DateInput";
 
-const fullFormSchema = z.object({
-  customerDetails: customerDetailsSchema,
-  memorialDetails: memorialDetailsSchema,
-  deliveryDetails: deliveryDetailsSchema,
-  termsAccepted: z.boolean().refine(val => val === true, {
-    message: "You must accept the terms and conditions"
-  }),
-});
+// Create form schema dynamically based on customizations
+const createFullFormSchema = (engravedNameSelected: boolean = false) => {
+  return z.object({
+    customerDetails: customerDetailsSchema,
+    memorialDetails: createMemorialDetailsSchema(engravedNameSelected),
+    deliveryDetails: deliveryDetailsSchema,
+    termsAccepted: z.boolean().refine(val => val === true, {
+      message: "You must accept the terms and conditions"
+    }),
+  });
+};
+
+// Default schema for initial setup
+const fullFormSchema = createFullFormSchema(false);
 
 type FormData = z.infer<typeof fullFormSchema>;
 
@@ -57,8 +64,14 @@ export default function CustomerDetails() {
   const [deliveryValidationMessage, setDeliveryValidationMessage] = useState('');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
 
+  // Create form resolver dynamically based on customizations
+  const currentResolver = useMemo(() => {
+    const hasEngravedName = selectedCustomizations?.engravedName || false;
+    return zodResolver(createFullFormSchema(hasEngravedName));
+  }, [selectedCustomizations?.engravedName]);
+
   const form = useForm<FormData>({
-    resolver: zodResolver(fullFormSchema),
+    resolver: currentResolver,
     defaultValues: {
       customerDetails: {
         firstName: "",
@@ -71,6 +84,7 @@ export default function CustomerDetails() {
         birthDate: "",
         deathDate: "",
         inscription: "",
+        baseblockText: "",
       },
       deliveryDetails: {
         deliveryMethod: "factory-pickup", // This will be overridden when customizations load
@@ -131,6 +145,7 @@ export default function CustomerDetails() {
         form.setValue("memorialDetails.birthDate", parsedMemorialDetails.birthDate || "");
         form.setValue("memorialDetails.deathDate", parsedMemorialDetails.deathDate || "");
         form.setValue("memorialDetails.inscription", parsedMemorialDetails.inscription || "");
+        form.setValue("memorialDetails.baseblockText", parsedMemorialDetails.baseblockText || "");
         // Restore uploaded image if it exists
         if (parsedMemorialDetails.uploadedImage) {
           setUploadedImage(parsedMemorialDetails.uploadedImage);
@@ -259,6 +274,29 @@ export default function CustomerDetails() {
                         Maximum 200 characters recommended for optimal display
                       </p>
                     </div>
+                    
+                    {/* Conditional Baseblock Text Input - Only show if Engraved Name is selected */}
+                    {selectedCustomizations?.engravedName && (
+                      <div className="p-4 bg-accent rounded-lg border border-primary/20">
+                        <Label htmlFor="baseblockText" className="text-sm font-medium text-foreground mb-2">
+                          Baseblock Engraving Text *
+                        </Label>
+                        <Input
+                          id="baseblockText"
+                          {...form.register("memorialDetails.baseblockText")}
+                          placeholder="Enter text to be engraved on the baseblock"
+                          data-testid="input-baseblock-text"
+                        />
+                        <p className="text-sm text-muted-foreground mt-2">
+                          This text will be professionally engraved on the memorial baseblock. Please ensure spelling is correct.
+                        </p>
+                        {form.formState.errors.memorialDetails?.baseblockText && (
+                          <p className="text-destructive text-sm mt-1" data-testid="error-baseblock-text">
+                            {form.formState.errors.memorialDetails.baseblockText.message}
+                          </p>
+                        )}
+                      </div>
+                    )}
                     <div>
                       <Label htmlFor="photo" className="text-sm font-medium text-foreground mb-2">
                         Memorial Photo

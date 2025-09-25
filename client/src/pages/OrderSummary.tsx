@@ -252,6 +252,11 @@ export default function OrderSummary() {
                           <span className="font-medium text-foreground">Inscription:</span> "{memorialDetails.inscription}"
                         </p>
                       )}
+                      {(memorialDetails as any).baseblockText && (
+                        <p className="text-muted-foreground" data-testid="text-memorial-baseblock">
+                          <span className="font-medium text-foreground">Baseblock Engraving:</span> "{(memorialDetails as any).baseblockText}"
+                        </p>
+                      )}
                     </div>
                     {(memorialDetails as any).uploadedImage && (
                       <div>
@@ -420,22 +425,15 @@ export default function OrderSummary() {
                     <h5 className="font-semibold text-foreground mb-3" data-testid="text-payment-method-title">
                       Payment Method
                     </h5>
-                    <RadioGroup value={paymentMethod} onValueChange={(value: "bank-transfer" | "ozow") => setPaymentMethod(value)}>
-                      <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
-                        <RadioGroupItem value="ozow" id="ozow" data-testid="radio-ozow" />
-                        <Label htmlFor="ozow" className="flex-1 cursor-pointer">
-                          <div className="font-medium text-foreground">Ozow Payment</div>
-                          <div className="text-sm text-muted-foreground">Pay with EFT, Credit Card, or Bank Transfer (Recommended)</div>
-                        </Label>
+                    <div className="p-4 border border-primary rounded-lg bg-primary/5">
+                      <div className="font-medium text-foreground mb-2">Ozow EFT Payment</div>
+                      <div className="text-sm text-muted-foreground mb-3">
+                        Secure instant EFT payment using your internet banking
                       </div>
-                      <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:bg-accent">
-                        <RadioGroupItem value="bank-transfer" id="bank-transfer" data-testid="radio-bank-transfer" />
-                        <Label htmlFor="bank-transfer" className="flex-1 cursor-pointer">
-                          <div className="font-medium text-foreground">Bank Transfer</div>
-                          <div className="text-sm text-muted-foreground">Direct bank deposit</div>
-                        </Label>
+                      <div className="text-xs text-muted-foreground">
+                        ✓ Instant verification • ✓ All major SA banks supported • ✓ Secure 2FA
                       </div>
-                    </RadioGroup>
+                    </div>
                   </div>
 
                   {/* Action Buttons */}

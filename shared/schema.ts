@@ -31,6 +31,7 @@ export const orders = pgTable("orders", {
     birthDate: string;
     deathDate: string;
     inscription?: string;
+    baseblockText?: string;
   }>().notNull(),
   deliveryDetails: json("delivery_details").$type<{
     deliveryMethod: "factory-pickup" | "delivery" | "installation";
@@ -82,7 +83,22 @@ export const memorialDetailsSchema = z.object({
   birthDate: z.string().min(1, "Birth date is required"),
   deathDate: z.string().min(1, "Death date is required"),
   inscription: z.string().optional(),
+  baseblockText: z.string().optional(),
 });
+
+// Create a factory function for memorial details schema with customizations context
+export const createMemorialDetailsSchema = (engravedNameSelected: boolean = false) => {
+  return memorialDetailsSchema.refine((data) => {
+    // If engraved name is selected, baseblock text is required
+    if (engravedNameSelected && (!data.baseblockText || data.baseblockText.trim().length === 0)) {
+      return false;
+    }
+    return true;
+  }, {
+    message: "Baseblock engraving text is required when Engraved Name on Base is selected",
+    path: ["baseblockText"]
+  });
+};
 
 export const deliveryDetailsSchema = z.object({
   deliveryMethod: z.enum(["factory-pickup", "delivery", "installation"]).default("factory-pickup"),
@@ -135,6 +151,15 @@ export const insertOrderSchema = createInsertSchema(orders).omit({
   memorialDetails: memorialDetailsSchema,
   deliveryDetails: deliveryDetailsSchema,
   customizations: customizationsSchema,
+}).refine((data) => {
+  // If engraved name is selected, baseblock text is required
+  if (data.customizations.engravedName && (!data.memorialDetails.baseblockText || data.memorialDetails.baseblockText.trim().length === 0)) {
+    return false;
+  }
+  return true;
+}, {
+  message: "Baseblock engraving text is required when Engraved Name on Base is selected",
+  path: ["memorialDetails", "baseblockText"]
 });
 
 export const orderSummarySchema = z.object({

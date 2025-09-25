@@ -1,0 +1,521 @@
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+import { 
+  Shield, 
+  Search, 
+  Filter, 
+  Eye, 
+  LogOut, 
+  Package, 
+  DollarSign,
+  Users,
+  Clock
+} from "lucide-react";
+import type { Order } from "@shared/schema";
+
+// Admin API request helper
+const adminApiRequest = async (endpoint: string, options: RequestInit = {}) => {
+  const adminToken = sessionStorage.getItem('adminToken');
+  
+  if (!adminToken) {
+    throw new Error('Admin authentication required');
+  }
+  
+  const response = await fetch(endpoint, {
+    ...options,
+    headers: {
+      'X-Admin-Token': adminToken,
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+  
+  if (response.status === 401) {
+    sessionStorage.removeItem('adminToken');
+    throw new Error('Admin session expired');
+  }
+  
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+  
+  return response;
+};
+
+// Format price helper
+const formatPrice = (priceInCents: number): string => {
+  return `R${(priceInCents / 100).toLocaleString()}`;
+};
+
+// Status badge component
+const StatusBadge = ({ status }: { status: string }) => {
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'pending': return 'bg-yellow-100 text-yellow-800';
+      case 'confirmed': return 'bg-blue-100 text-blue-800';
+      case 'in_production': return 'bg-purple-100 text-purple-800';
+      case 'shipped': return 'bg-green-100 text-green-800';
+      case 'completed': return 'bg-emerald-100 text-emerald-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  return (
+    <Badge className={`${getStatusColor(status)} border-0`}>
+      {status.replace('_', ' ').toUpperCase()}
+    </Badge>
+  );
+};
+
+// Payment status badge component
+const PaymentStatusBadge = ({ status }: { status: string }) => {
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'pending': return 'bg-gray-100 text-gray-800';
+      case 'processing': return 'bg-blue-100 text-blue-800';
+      case 'completed': return 'bg-green-100 text-green-800';
+      case 'failed': return 'bg-red-100 text-red-800';
+      case 'cancelled': return 'bg-orange-100 text-orange-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  return (
+    <Badge className={`${getStatusColor(status)} border-0`}>
+      {status.toUpperCase()}
+    </Badge>
+  );
+};
+
+// Order detail dialog component
+const OrderDetailDialog = ({ order }: { order: Order }) => {
+  return (
+    <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogHeader>
+        <DialogTitle>Order Details - #{order.id.slice(-8)}</DialogTitle>
+      </DialogHeader>
+      
+      <div className="space-y-6">
+        {/* Order Summary */}
+        <div className="grid md:grid-cols-2 gap-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Order Information</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div><strong>Order ID:</strong> {order.id}</div>
+              <div><strong>Design:</strong> {order.designId}</div>
+              <div><strong>Status:</strong> <StatusBadge status={order.status} /></div>
+              <div><strong>Payment Status:</strong> <PaymentStatusBadge status={order.paymentStatus || 'pending'} /></div>
+              <div><strong>Payment Method:</strong> {order.paymentMethod}</div>
+              <div><strong>Total:</strong> {formatPrice(order.pricing.totalPrice)}</div>
+              <div><strong>Created:</strong> {new Date(order.createdAt).toLocaleDateString('en-ZA')}</div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Customer Details</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div><strong>Name:</strong> {order.customerDetails.firstName} {order.customerDetails.lastName}</div>
+              <div><strong>Email:</strong> {order.customerDetails.email}</div>
+              <div><strong>Phone:</strong> {order.customerDetails.phone}</div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Memorial Details */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Memorial Information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            <div><strong>Deceased Name:</strong> {order.memorialDetails.deceasedName}</div>
+            <div><strong>Birth Date:</strong> {order.memorialDetails.birthDate}</div>
+            <div><strong>Death Date:</strong> {order.memorialDetails.deathDate}</div>
+            {order.memorialDetails.inscription && (
+              <div><strong>Inscription:</strong> "{order.memorialDetails.inscription}"</div>
+            )}
+            {(order.memorialDetails as any).baseblockText && (
+              <div><strong>Baseblock Text:</strong> "{(order.memorialDetails as any).baseblockText}"</div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Customizations */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Customizations & Pricing</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            <div><strong>Base Price:</strong> {formatPrice(order.pricing.basePrice)}</div>
+            {order.customizations.engravedName && (
+              <div><strong>Engraved Name:</strong> {formatPrice(order.pricing.engravedNamePrice)}</div>
+            )}
+            {order.customizations.engravedPillars && (
+              <div><strong>Engraved Pillars:</strong> {formatPrice(order.pricing.engravedPillarsPrice)}</div>
+            )}
+            {order.customizations.polishedBack && (
+              <div><strong>Polished Back:</strong> {formatPrice(order.pricing.polishedBackPrice)}</div>
+            )}
+            {order.pricing.deliveryPrice > 0 && (
+              <div><strong>Delivery/Installation:</strong> {formatPrice(order.pricing.deliveryPrice)}</div>
+            )}
+            <div className="pt-2 border-t"><strong>Total:</strong> {formatPrice(order.pricing.totalPrice)}</div>
+          </CardContent>
+        </Card>
+
+        {/* Delivery Information */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Delivery Information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            <div><strong>Method:</strong> {order.deliveryDetails.deliveryMethod}</div>
+            {order.deliveryDetails.deliveryMethod !== 'factory-pickup' && (
+              <>
+                <div><strong>Address:</strong> {order.deliveryDetails.address}</div>
+                <div><strong>City:</strong> {order.deliveryDetails.city}, {order.deliveryDetails.province} {order.deliveryDetails.postalCode}</div>
+                {order.deliveryDetails.graveNumber && (
+                  <div><strong>Grave Number:</strong> {order.deliveryDetails.graveNumber}</div>
+                )}
+                {order.deliveryDetails.contactPersonName && (
+                  <div><strong>Contact Person:</strong> {order.deliveryDetails.contactPersonName} ({order.deliveryDetails.contactPersonPhone})</div>
+                )}
+              </>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </DialogContent>
+  );
+};
+
+export default function AdminDashboard() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [paymentFilter, setPaymentFilter] = useState<string>("all");
+
+  // Check admin authentication on component mount
+  useEffect(() => {
+    const adminToken = sessionStorage.getItem('adminToken');
+    if (!adminToken) {
+      toast({
+        title: "Access Denied",
+        description: "Please log in to access the admin panel.",
+        variant: "destructive",
+      });
+      setLocation('/admin/login');
+    }
+  }, [setLocation, toast]);
+
+  // Fetch orders with admin authentication
+  const { data: orders, isLoading, error } = useQuery({
+    queryKey: ['/api/orders'],
+    queryFn: async () => {
+      const response = await adminApiRequest('/api/orders');
+      return await response.json() as Order[];
+    },
+  });
+
+  // Handle logout
+  const handleLogout = () => {
+    sessionStorage.removeItem('adminToken');
+    toast({
+      title: "Logged Out",
+      description: "You have been successfully logged out.",
+    });
+    setLocation('/admin/login');
+  };
+
+  // Filter orders based on search and filters
+  const filteredOrders = orders?.filter(order => {
+    const matchesSearch = searchQuery === "" || 
+      order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      order.customerDetails.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      order.customerDetails.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      order.customerDetails.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      order.memorialDetails.deceasedName.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesStatus = statusFilter === "all" || order.status === statusFilter;
+    const matchesPayment = paymentFilter === "all" || order.paymentStatus === paymentFilter;
+    
+    return matchesSearch && matchesStatus && matchesPayment;
+  }) || [];
+
+  // Calculate statistics
+  const stats = {
+    total: orders?.length || 0,
+    pending: orders?.filter(o => o.status === 'pending').length || 0,
+    confirmed: orders?.filter(o => o.status === 'confirmed').length || 0,
+    totalRevenue: orders?.reduce((sum, order) => sum + order.pricing.totalPrice, 0) || 0,
+  };
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-granite-50 flex items-center justify-center p-4">
+        <Card className="max-w-md">
+          <CardContent className="p-6 text-center">
+            <h2 className="text-xl font-semibold text-red-600 mb-2">Access Error</h2>
+            <p className="text-muted-foreground mb-4">
+              {error instanceof Error && error.message === 'Admin session expired' 
+                ? 'Your admin session has expired. Please log in again.'
+                : 'Unable to load admin data. Please try again.'}
+            </p>
+            <Button onClick={() => setLocation('/admin/login')}>
+              Return to Login
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-granite-50">
+      {/* Header */}
+      <div className="bg-white border-b border-border">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <Shield className="w-8 h-8 text-primary" />
+              <div>
+                <h1 className="text-2xl font-bold text-foreground" data-testid="text-admin-title">
+                  Elite Memorials Admin
+                </h1>
+                <p className="text-sm text-muted-foreground">Order Management Dashboard</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Button variant="outline" onClick={() => setLocation('/')} data-testid="button-view-website">
+                View Website
+              </Button>
+              <Button variant="outline" onClick={handleLogout} data-testid="button-logout">
+                <LogOut className="w-4 h-4 mr-2" />
+                Logout
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8">
+        {/* Statistics Cards */}
+        <div className="grid md:grid-cols-4 gap-6 mb-8">
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Total Orders</p>
+                  <p className="text-2xl font-bold text-foreground" data-testid="text-total-orders">
+                    {stats.total}
+                  </p>
+                </div>
+                <Package className="w-8 h-8 text-primary" />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Pending Orders</p>
+                  <p className="text-2xl font-bold text-yellow-600" data-testid="text-pending-orders">
+                    {stats.pending}
+                  </p>
+                </div>
+                <Clock className="w-8 h-8 text-yellow-600" />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Confirmed Orders</p>
+                  <p className="text-2xl font-bold text-green-600" data-testid="text-confirmed-orders">
+                    {stats.confirmed}
+                  </p>
+                </div>
+                <Users className="w-8 h-8 text-green-600" />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Total Revenue</p>
+                  <p className="text-2xl font-bold text-primary" data-testid="text-total-revenue">
+                    {formatPrice(stats.totalRevenue)}
+                  </p>
+                </div>
+                <DollarSign className="w-8 h-8 text-primary" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Filters and Search */}
+        <Card className="mb-6">
+          <CardContent className="p-6">
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex-1">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                  <Input
+                    placeholder="Search orders, customers, or deceased names..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10"
+                    data-testid="input-search-orders"
+                  />
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="w-48" data-testid="select-status-filter">
+                    <Filter className="w-4 h-4 mr-2" />
+                    <SelectValue placeholder="Filter by status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Statuses</SelectItem>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="confirmed">Confirmed</SelectItem>
+                    <SelectItem value="in_production">In Production</SelectItem>
+                    <SelectItem value="shipped">Shipped</SelectItem>
+                    <SelectItem value="completed">Completed</SelectItem>
+                  </SelectContent>
+                </Select>
+                
+                <Select value={paymentFilter} onValueChange={setPaymentFilter}>
+                  <SelectTrigger className="w-48" data-testid="select-payment-filter">
+                    <SelectValue placeholder="Filter by payment" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Payments</SelectItem>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="processing">Processing</SelectItem>
+                    <SelectItem value="completed">Completed</SelectItem>
+                    <SelectItem value="failed">Failed</SelectItem>
+                    <SelectItem value="cancelled">Cancelled</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Orders Table */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Orders ({filteredOrders.length})</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {isLoading ? (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Loading orders...</p>
+              </div>
+            ) : filteredOrders.length === 0 ? (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">
+                  {searchQuery || statusFilter !== "all" || paymentFilter !== "all" 
+                    ? "No orders match your search criteria."
+                    : "No orders found."}
+                </p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Order ID</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Customer</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Memorial For</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Design</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Status</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Payment</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Total</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Date</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredOrders.map((order) => (
+                      <tr key={order.id} className="border-b border-border hover:bg-accent/50">
+                        <td className="py-3 px-2 text-sm font-mono" data-testid={`text-order-id-${order.id.slice(-6)}`}>
+                          #{order.id.slice(-8)}
+                        </td>
+                        <td className="py-3 px-2 text-sm">
+                          <div>
+                            <div className="font-medium">{order.customerDetails.firstName} {order.customerDetails.lastName}</div>
+                            <div className="text-muted-foreground">{order.customerDetails.email}</div>
+                          </div>
+                        </td>
+                        <td className="py-3 px-2 text-sm font-medium">
+                          {order.memorialDetails.deceasedName}
+                        </td>
+                        <td className="py-3 px-2 text-sm">
+                          {order.designId}
+                        </td>
+                        <td className="py-3 px-2">
+                          <StatusBadge status={order.status} />
+                        </td>
+                        <td className="py-3 px-2">
+                          <PaymentStatusBadge status={order.paymentStatus || 'pending'} />
+                        </td>
+                        <td className="py-3 px-2 text-sm font-medium">
+                          {formatPrice(order.pricing.totalPrice)}
+                        </td>
+                        <td className="py-3 px-2 text-sm text-muted-foreground">
+                          {new Date(order.createdAt).toLocaleDateString('en-ZA')}
+                        </td>
+                        <td className="py-3 px-2">
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button variant="outline" size="sm" data-testid={`button-view-order-${order.id.slice(-6)}`}>
+                                <Eye className="w-4 h-4 mr-1" />
+                                View
+                              </Button>
+                            </DialogTrigger>
+                            <OrderDetailDialog order={order} />
+                          </Dialog>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
