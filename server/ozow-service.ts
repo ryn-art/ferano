@@ -65,11 +65,11 @@ export class OzowService {
    * Generate hash for Ozow payment request (exact field order required)
    */
   private generateOzowHash(data: any): string {
-    // Ozow requires fields to be concatenated in exact order as per documentation
+    // Ozow requires fields to be concatenated in EXACT order as per documentation
     // ALL Optional fields must be included as empty strings per Ozow specification
-    // Correct order: SiteCode, CountryCode, CurrencyCode, Amount, TransactionReference, 
-    // BankReference, Optional1, Optional2, Optional3, Optional4, Optional5, Customer, 
-    // CancelUrl, ErrorUrl, SuccessUrl, NotifyUrl, IsTest, SecretKey
+    // Correct order from documentation table: SiteCode, CountryCode, CurrencyCode, Amount, 
+    // TransactionReference, BankReference, Optional1, Optional2, Optional3, Optional4, 
+    // Optional5, Customer, CancelUrl, ErrorUrl, SuccessUrl, NotifyUrl, IsTest, SecretKey
     const hashString = 
       data.SiteCode +
       data.CountryCode +
@@ -131,12 +131,13 @@ export class OzowService {
   }
 
   /**
-   * Sanitize bank reference to alphanumeric + spaces only, max 50 chars
+   * Sanitize bank reference to alphanumeric + spaces + dashes only, max 20 chars (per Ozow spec)
    */
   private sanitizeBankReference(bankRef: string): string {
     return bankRef
-      .replace(/[^A-Za-z0-9 ]/g, '') // Remove special characters
-      .substring(0, 50) // Limit to 50 characters
+      .replace(/[^A-Za-z0-9 -]/g, '') // Remove special characters (only allow alphanumeric, spaces, dashes)
+      .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+      .substring(0, 20) // Limit to 20 characters per Ozow specification
       .trim();
   }
 
@@ -204,7 +205,7 @@ export class OzowService {
           <h2>Redirecting to Payment Gateway...</h2>
           <div class="spinner"></div>
           <p>Please wait while we redirect you to complete your payment.</p>
-          <form id="ozowForm" method="POST" action="https://pay.ozow.com/?Action=Pay">
+          <form id="ozowForm" method="POST" action="https://pay.ozow.com/">
             ${formFields}
           </form>
           <script>
