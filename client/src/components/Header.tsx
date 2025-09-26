@@ -19,16 +19,12 @@ export default function Header() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" data-testid="link-home">
-            <div className="flex items-center space-x-3 cursor-pointer">
+            <div className="flex items-center cursor-pointer">
               <img 
                 src={eliteMemorialsLogo} 
                 alt="Elite Memorials Logo" 
                 className="w-24 h-16 object-contain"
               />
-              <div>
-                <h1 className="text-2xl font-bold text-foreground font-serif">Elite Memorials</h1>
-                <p className="text-sm text-muted-foreground">Premium Tombstone Designs</p>
-              </div>
             </div>
           </Link>
           
