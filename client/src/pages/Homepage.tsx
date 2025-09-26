@@ -256,7 +256,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Customisation Options */}
-      <section id="customisation-options" className="py-8 md:py-16 bg-muted">
+      <section className="py-8 md:py-16 bg-muted">
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">Customisation Options</h2>
@@ -474,7 +474,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Testimonials and Case Studies Section */}
-      <section id="testimonials" className="py-6 md:py-16 bg-muted">
+      <section className="py-6 md:py-16 bg-muted">
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">Our Happy Clients...</h2>
@@ -514,7 +514,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* FAQ Section */}
-      <section id="faq" className="py-6 md:py-16 bg-background">
+      <section className="py-6 md:py-16 bg-background">
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
