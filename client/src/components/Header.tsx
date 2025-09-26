@@ -9,14 +9,21 @@ import {
 } from "@/components/ui/sheet";
 
 export default function Header() {
+  const handleSectionNavigation = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/#select-design", label: "Select Design" },
-    { href: "/#customisation-options", label: "Customisation" },
-    { href: "/#how-it-works", label: "How it Works" },
-    { href: "/#testimonials", label: "Testimonials" },
-    { href: "/#faq", label: "FAQ's" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: "Home", isLink: true },
+    { sectionId: "select-design", label: "Select Design", isLink: false },
+    { sectionId: "customisation-options", label: "Customisation", isLink: false },
+    { sectionId: "how-it-works", label: "How it Works", isLink: false },
+    { sectionId: "testimonials", label: "Testimonials", isLink: false },
+    { sectionId: "faq", label: "FAQ's", isLink: false },
+    { href: "/contact", label: "Contact", isLink: true },
   ];
 
   return (
@@ -35,12 +42,23 @@ export default function Header() {
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href} data-testid={`link-${item.label.toLowerCase()}`}>
-                <span className="text-foreground hover:text-primary transition-colors cursor-pointer">
+            {navItems.map((item, index) => (
+              item.isLink ? (
+                <Link key={`nav-${index}`} href={item.href!} data-testid={`link-${item.label.toLowerCase()}`}>
+                  <span className="text-foreground hover:text-primary transition-colors cursor-pointer">
+                    {item.label}
+                  </span>
+                </Link>
+              ) : (
+                <button
+                  key={`nav-${index}`}
+                  onClick={() => handleSectionNavigation(item.sectionId!)}
+                  className="text-foreground hover:text-primary transition-colors cursor-pointer"
+                  data-testid={`link-${item.label.toLowerCase()}`}
+                >
                   {item.label}
-                </span>
-              </Link>
+                </button>
+              )
             ))}
           </nav>
 
@@ -53,12 +71,23 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent>
               <nav className="flex flex-col space-y-6 mt-8">
-                {navItems.map((item) => (
-                  <Link key={item.href} href={item.href} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
-                    <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
+                {navItems.map((item, index) => (
+                  item.isLink ? (
+                    <Link key={`mobile-nav-${index}`} href={item.href!} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
+                      <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
+                        {item.label}
+                      </span>
+                    </Link>
+                  ) : (
+                    <button
+                      key={`mobile-nav-${index}`}
+                      onClick={() => handleSectionNavigation(item.sectionId!)}
+                      className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer text-left"
+                      data-testid={`link-mobile-${item.label.toLowerCase()}`}
+                    >
                       {item.label}
-                    </span>
-                  </Link>
+                    </button>
+                  )
                 ))}
               </nav>
             </SheetContent>
