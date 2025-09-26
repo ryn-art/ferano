@@ -184,6 +184,11 @@ export default function CustomerDetails() {
     sessionStorage.setItem('memorialDetails', JSON.stringify(memorialDetailsWithImage));
     sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
     setLocation('/order-summary');
+    
+    // Scroll to top of the order summary page
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 100);
   };
 
   return (
