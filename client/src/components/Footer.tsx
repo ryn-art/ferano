@@ -13,7 +13,7 @@ export default function Footer() {
               <img 
                 src={eliteMemorialsFooterLogo} 
                 alt="Elite Memorials Logo" 
-                className="w-24 h-24 object-contain"
+                className="object-contain" style={{width: '139px', height: '130px'}}
               />
             </div>
             <p className="text-granite-300 mb-4">Crafting beautiful memorials with dignity, respect, and unmatched quality.</p>
