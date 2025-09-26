@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
-import { designImages, type DesignId } from "@/assets/designImages";
+import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -173,10 +173,10 @@ export default function Homepage() {
                 >
                   <div className="relative">
                     <img 
-                      src={design.frontImageUrl}
+                      src={frontImages[design.frontImageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
                       className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                      onClick={() => openModal(design.frontImageUrl, `${design.name} tombstone design`)}
+                      onClick={() => openModal(frontImages[design.frontImageUrl as DesignId], `${design.name} tombstone design`)}
                       data-testid={`img-design-${design.id}`}
                     />
                     <Badge 

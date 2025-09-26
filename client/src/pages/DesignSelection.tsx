@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
+import { frontImages, type DesignId } from "@/assets/newDesignImages";
 
 export default function DesignSelection() {
   const [, setLocation] = useLocation();
@@ -138,7 +139,7 @@ export default function DesignSelection() {
                 >
                   <div className="relative">
                     <img 
-                      src={design.frontImageUrl}
+                      src={frontImages[design.frontImageUrl as DesignId]}
                       alt={`${design.name} tombstone design`}
                       className="w-full h-64 object-cover rounded-t-xl"
                       data-testid={`img-design-${design.id}`}

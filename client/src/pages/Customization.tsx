@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
-import { designImages, type DesignId } from "@/assets/designImages";
+import { frontImages, threeDImages, type DesignId } from "@/assets/newDesignImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 
 // Import customization images
@@ -139,17 +139,17 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 {/* Front View Image */}
                 <div className="mb-6">
                   <img 
-                    src={design.frontImageUrl}
+                    src={frontImages[design.frontImageUrl as DesignId]}
                     alt={`${design.name} front view`}
                     className="w-full h-auto object-contain bg-muted rounded-lg mb-3 cursor-pointer hover:opacity-90 transition-opacity"
-                    onClick={() => openModal(design.frontImageUrl, `${design.name} front view`)}
+                    onClick={() => openModal(frontImages[design.frontImageUrl as DesignId], `${design.name} front view`)}
                     data-testid="img-selected-design-front"
                   />
                   <div className="text-center">
                     <Button 
                       variant="outline" 
                       size="sm"
-                      onClick={() => openModal(design.frontImageUrl, `${design.name} front view`)}
+                      onClick={() => openModal(frontImages[design.frontImageUrl as DesignId], `${design.name} front view`)}
                       className="text-primary border-primary hover:bg-primary hover:text-white"
                       data-testid="button-click-to-enhance-front"
                     >
@@ -161,17 +161,17 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 {/* 3D View Image */}
                 <div className="mb-4">
                   <img 
-                    src={design.threeDImageUrl}
+                    src={threeDImages[design.threeDImageUrl as DesignId]}
                     alt={`${design.name} 3D view`}
                     className="w-full h-auto object-contain bg-muted rounded-lg mb-3 cursor-pointer hover:opacity-90 transition-opacity"
-                    onClick={() => openModal(design.threeDImageUrl, `${design.name} 3D view`)}
+                    onClick={() => openModal(threeDImages[design.threeDImageUrl as DesignId], `${design.name} 3D view`)}
                     data-testid="img-selected-design-3d"
                   />
                   <div className="text-center">
                     <Button 
                       variant="outline" 
                       size="sm"
-                      onClick={() => openModal(design.threeDImageUrl, `${design.name} 3D view`)}
+                      onClick={() => openModal(threeDImages[design.threeDImageUrl as DesignId], `${design.name} 3D view`)}
                       className="text-primary border-primary hover:bg-primary hover:text-white"
                       data-testid="button-click-to-enhance-3d"
                     >
