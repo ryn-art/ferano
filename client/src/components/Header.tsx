@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Menu } from "lucide-react";
-import avbobLogo from "@assets/avbob logo_1757656306404.png";
+import eliteMemorialsLogo from "@assets/Elite Memorials Logo_1758895203394.png";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -21,12 +21,12 @@ export default function Header() {
           <Link href="/" data-testid="link-home">
             <div className="flex items-center space-x-3 cursor-pointer">
               <img 
-                src={avbobLogo} 
-                alt="AVBOB Logo" 
+                src={eliteMemorialsLogo} 
+                alt="Elite Memorials Logo" 
                 className="w-24 h-16 object-contain"
               />
               <div>
-                <h1 className="text-2xl font-bold text-foreground font-serif">Deliver to Your Door Memorials</h1>
+                <h1 className="text-2xl font-bold text-foreground font-serif">Elite Memorials</h1>
                 <p className="text-sm text-muted-foreground">Premium Tombstone Designs</p>
               </div>
             </div>
