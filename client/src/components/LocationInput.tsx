@@ -76,7 +76,8 @@ export default function LocationInput({
       try {
         const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
         if (!apiKey) {
-          setLoadingError('Google Maps API key not configured');
+          // Silently handle missing API key - app will work with manual address entry
+          setLoadingError('');
           return;
         }
 
@@ -391,41 +392,37 @@ export default function LocationInput({
           <Label htmlFor="address" className="text-sm font-medium text-foreground">
             Delivery Address *
           </Label>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={detectCurrentLocation}
-            disabled={isDetectingLocation || !mapLoaded}
-            className="flex items-center gap-2"
-            data-testid="button-detect-location"
-          >
-            {isDetectingLocation ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <MapPin className="w-4 h-4" />
-            )}
-            {isDetectingLocation ? 'Detecting...' : 'Use Current Location'}
-          </Button>
+          {mapLoaded && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={detectCurrentLocation}
+              disabled={isDetectingLocation || !mapLoaded}
+              className="flex items-center gap-2"
+              data-testid="button-detect-location"
+            >
+              {isDetectingLocation ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <MapPin className="w-4 h-4" />
+              )}
+              {isDetectingLocation ? 'Detecting...' : 'Use Current Location'}
+            </Button>
+          )}
         </div>
         <Input
           id="address"
           ref={addressInputRef}
           value={currentAddress}
           onChange={(e) => onAddressChange(e.target.value)}
-          placeholder="Start typing your address or click 'Use Current Location'"
+          placeholder={mapLoaded ? "Start typing your address or click 'Use Current Location'" : "Please enter your full street address"}
           data-testid="input-address"
           className="min-h-[2.5rem] bg-white"
         />
-        {loadingError ? (
-          <p className="text-sm text-red-600 mt-1">
-            {loadingError}
-          </p>
-        ) : (
-          <p className="text-sm text-muted-foreground mt-1">
-            {mapLoaded ? 'Address suggestions will appear as you type' : 'Loading address suggestions...'}
-          </p>
-        )}
+        <p className="text-sm text-muted-foreground mt-1">
+          {mapLoaded ? 'Address suggestions will appear as you type' : 'Please enter your complete address manually'}
+        </p>
         {validationMessage && (
           <div className="mt-2 p-3 bg-amber-50 border border-amber-200 rounded-md">
             <p className="text-sm text-amber-800" data-testid="warning-delivery-area">
