@@ -120,25 +120,9 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-selected-design">
                   Selected Design
                 </h4>
-                <img 
-                  src={designImages[design.imageUrl as DesignId]}
-                  alt={`${design.name} for customization`}
-                  className="w-full h-auto object-contain bg-muted rounded-lg mb-4 cursor-pointer hover:opacity-90 transition-opacity"
-                  onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} for customization`)}
-                  data-testid="img-selected-design"
-                />
-                <div className="text-center mb-4">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} for customization`)}
-                    className="text-primary border-primary hover:bg-primary hover:text-white"
-                    data-testid="button-click-to-enlarge"
-                  >
-                    Click to Enlarge
-                  </Button>
-                </div>
-                <div className="flex items-center justify-between">
+                
+                {/* Design Name and Price - Moved Up */}
+                <div className="flex items-center justify-between mb-6">
                   <div>
                     <h5 className="font-semibold text-foreground" data-testid="text-design-name">
                       {design.name}
@@ -150,6 +134,50 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   <span className="text-lg font-bold text-primary" data-testid="text-base-price">
                     {formatPrice(design.basePrice)}
                   </span>
+                </div>
+
+                {/* Front View Image */}
+                <div className="mb-6">
+                  <img 
+                    src={design.frontImageUrl}
+                    alt={`${design.name} front view`}
+                    className="w-full h-auto object-contain bg-muted rounded-lg mb-3 cursor-pointer hover:opacity-90 transition-opacity"
+                    onClick={() => openModal(design.frontImageUrl, `${design.name} front view`)}
+                    data-testid="img-selected-design-front"
+                  />
+                  <div className="text-center">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => openModal(design.frontImageUrl, `${design.name} front view`)}
+                      className="text-primary border-primary hover:bg-primary hover:text-white"
+                      data-testid="button-click-to-enhance-front"
+                    >
+                      Click to Enhance - Front View
+                    </Button>
+                  </div>
+                </div>
+
+                {/* 3D View Image */}
+                <div className="mb-4">
+                  <img 
+                    src={design.threeDImageUrl}
+                    alt={`${design.name} 3D view`}
+                    className="w-full h-auto object-contain bg-muted rounded-lg mb-3 cursor-pointer hover:opacity-90 transition-opacity"
+                    onClick={() => openModal(design.threeDImageUrl, `${design.name} 3D view`)}
+                    data-testid="img-selected-design-3d"
+                  />
+                  <div className="text-center">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => openModal(design.threeDImageUrl, `${design.name} 3D view`)}
+                      className="text-primary border-primary hover:bg-primary hover:text-white"
+                      data-testid="button-click-to-enhance-3d"
+                    >
+                      Click to Enhance - 3D View
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>

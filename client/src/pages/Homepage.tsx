@@ -173,10 +173,10 @@ export default function Homepage() {
                 >
                   <div className="relative">
                     <img 
-                      src={designImages[design.imageUrl as DesignId]}
+                      src={design.frontImageUrl}
                       alt={`${design.name} tombstone design`}
                       className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                      onClick={() => openModal(designImages[design.imageUrl as DesignId], `${design.name} tombstone design`)}
+                      onClick={() => openModal(design.frontImageUrl, `${design.name} tombstone design`)}
                       data-testid={`img-design-${design.id}`}
                     />
                     <Badge 

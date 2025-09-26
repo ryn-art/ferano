@@ -138,7 +138,7 @@ export default function DesignSelection() {
                 >
                   <div className="relative">
                     <img 
-                      src={design.imageUrl}
+                      src={design.frontImageUrl}
                       alt={`${design.name} tombstone design`}
                       className="w-full h-64 object-cover rounded-t-xl"
                       data-testid={`img-design-${design.id}`}
