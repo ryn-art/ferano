@@ -22,7 +22,7 @@ import {
   deliveryDetailsSchema,
   customerDetailsSchema 
 } from "@shared/schema";
-import { designImages, type DesignId } from "@/assets/designImages";
+import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { type TombstoneDesign } from "@shared/schema";
 import LocationInput from "@/components/LocationInput";
 import DateInput from "@/components/DateInput";
@@ -354,7 +354,7 @@ export default function CustomerDetails() {
                     <div className="relative bg-white rounded-lg p-4 shadow-inner">
                       <div className="relative w-full h-80 flex items-center justify-center">
                         <img 
-                          src={designImages[selectedDesign.imageUrl as DesignId]}
+                          src={frontImages[selectedDesign.frontImageUrl as DesignId]}
                           alt={`${selectedDesign.name} preview`}
                           className="w-full h-full object-contain"
                           data-testid="img-memorial-preview"

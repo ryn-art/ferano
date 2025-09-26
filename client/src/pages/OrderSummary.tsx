@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { type TombstoneDesign, type Customizations, type MemorialDetails, type DeliveryDetails, type CustomerDetails } from "@shared/schema";
-import { designImages, type DesignId } from "@/assets/designImages";
+import { frontImages, type DesignId } from "@/assets/newDesignImages";
 
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
@@ -176,7 +176,7 @@ export default function OrderSummary() {
                   </h4>
                   <div className="flex gap-4">
                     <img 
-                      src={designImages[selectedDesign.imageUrl as DesignId]}
+                      src={frontImages[selectedDesign.frontImageUrl as DesignId]}
                       alt={`${selectedDesign.name} for order summary`}
                       className="w-24 h-24 object-contain rounded-lg bg-white"
                       data-testid="img-order-design"
