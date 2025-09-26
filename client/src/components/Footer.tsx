@@ -1,4 +1,5 @@
-import { Church, Facebook, Instagram, Twitter, Phone, Mail, MapPin } from "lucide-react";
+import { Facebook, Instagram, Twitter, Phone, Mail, MapPin } from "lucide-react";
+import eliteMemorialsFooterLogo from "@assets/Untitled design (7)_1758895351481.png";
 
 export default function Footer() {
 
@@ -9,12 +10,11 @@ export default function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <Church className="text-primary-foreground" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold font-serif">Elite Memorials</h3>
-              </div>
+              <img 
+                src={eliteMemorialsFooterLogo} 
+                alt="Elite Memorials Logo" 
+                className="w-16 h-16 object-contain"
+              />
             </div>
             <p className="text-granite-300 mb-4">Crafting beautiful memorials with dignity, respect, and unmatched quality.</p>
             <div className="flex space-x-4">
