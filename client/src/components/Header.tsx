@@ -9,10 +9,7 @@ import {
 } from "@/components/ui/sheet";
 
 export default function Header() {
-  const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/contact", label: "Contact" },
-  ];
+  const navItems: Array<{ href: string; label: string }> = [];
 
   return (
     <header className="bg-card border-b border-border shadow-sm" data-testid="header">
