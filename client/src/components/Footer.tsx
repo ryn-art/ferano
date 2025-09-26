@@ -4,8 +4,8 @@ import eliteMemorialsFooterLogo from "@assets/Untitled design (7)_1758895351481.
 export default function Footer() {
 
   return (
-    <footer className="bg-granite-800 text-granite-100 py-12" data-testid="footer">
-      <div className="container mx-auto px-4">
+    <footer className="bg-granite-800 text-granite-100 py-8 md:py-12" data-testid="footer">
+      <div className="container mx-auto px-2 md:px-4">
         <div className="grid md:grid-cols-2 gap-8">
           {/* Company Info */}
           <div>

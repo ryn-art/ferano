@@ -152,7 +152,7 @@ export default function OrderSummary() {
 
   return (
     <div className="min-h-screen bg-granite-50 py-8 md:py-16">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-2 md:px-4">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-order-summary-title">
             Order Summary

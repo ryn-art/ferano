@@ -100,7 +100,7 @@ export default function Homepage() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="bg-muted py-6 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center max-w-4xl mx-auto">
             {/* Trust Rating */}
             <div className="flex justify-center items-center gap-1 mb-4">
@@ -144,7 +144,7 @@ export default function Homepage() {
       </section>
       {/* Select Your Memorial Design */}
       <section id="select-design" className="bg-background py-10 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h1 className="text-[36px] font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
               Select Your Memorial Design
@@ -257,7 +257,7 @@ export default function Homepage() {
       </section>
       {/* Customisation Options */}
       <section className="py-8 md:py-16 bg-muted">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">Customisation Options</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -365,7 +365,7 @@ export default function Homepage() {
       </section>
       {/* Problem & Solution Section */}
       <section className="py-6 md:py-16 bg-background">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-problem-solution-title">
               Finding the right tombstone is overwhelming
@@ -393,7 +393,7 @@ export default function Homepage() {
       </section>
       {/* Built to Make It Easy Section */}
       <section id="services" className="py-6 md:py-16 bg-muted">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
               Built to Make It Easy
@@ -420,7 +420,7 @@ export default function Homepage() {
       </section>
       {/* How It Works Section */}
       <section id="how-it-works" className="py-6 md:py-16 bg-background">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
               How It Works
@@ -475,7 +475,7 @@ export default function Homepage() {
       </section>
       {/* Testimonials and Case Studies Section */}
       <section className="py-6 md:py-16 bg-muted">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">Our Happy Clients...</h2>
           </div>
@@ -515,7 +515,7 @@ export default function Homepage() {
       </section>
       {/* FAQ Section */}
       <section className="py-6 md:py-16 bg-background">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
               FAQ Section
