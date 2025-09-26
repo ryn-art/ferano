@@ -157,9 +157,7 @@ export default function OrderSummary() {
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-order-summary-title">
             Order Summary
           </h3>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Please review your order details before confirming. Once confirmed, production will begin within 2-3 business days.
-          </p>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Please review your order details before confirming payment.</p>
         </div>
 
         <div className="max-w-4xl mx-auto">
