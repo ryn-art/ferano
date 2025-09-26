@@ -99,7 +99,7 @@ export default function Homepage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-muted py-10 md:py-20">
+      <section className="bg-muted py-6 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             {/* Trust Rating */}
@@ -143,7 +143,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Select Your Memorial Design */}
-      <section id="select-design" className="bg-background py-20">
+      <section id="select-design" className="bg-background py-10 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h1 className="text-[36px] font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
@@ -256,7 +256,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Customisation Options */}
-      <section className="py-16 bg-muted">
+      <section className="py-8 md:py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">Customisation Options</h2>
@@ -364,7 +364,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Problem & Solution Section */}
-      <section className="py-10 md:py-16 bg-background">
+      <section className="py-6 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-problem-solution-title">
@@ -392,7 +392,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Built to Make It Easy Section */}
-      <section id="services" className="py-10 md:py-16 bg-muted">
+      <section id="services" className="py-6 md:py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-services-title">
@@ -419,7 +419,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-10 md:py-16 bg-background">
+      <section id="how-it-works" className="py-6 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-how-it-works-title">
@@ -474,7 +474,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Testimonials and Case Studies Section */}
-      <section className="py-10 md:py-16 bg-muted">
+      <section className="py-6 md:py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">Our Happy Clients...</h2>
@@ -514,7 +514,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* FAQ Section */}
-      <section className="py-10 md:py-16 bg-background">
+      <section className="py-6 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
@@ -577,7 +577,7 @@ export default function Homepage() {
         </div>
       </section>
       {/* Call to Action */}
-      <section className="py-10 md:py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
+      <section className="py-6 md:py-20 bg-gradient-to-r from-granite-800 to-granite-700 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold font-serif mb-8" data-testid="text-cta-title">
