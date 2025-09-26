@@ -351,7 +351,7 @@ export default function CustomerDetails() {
 
               {/* Design Preview */}
               {selectedDesign && (
-                <Card className="bg-granite-50">
+                <Card className="bg-granite-50 hidden md:block">
                   <CardContent className="p-6">
                     <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-preview-title">
                       Memorial Preview
