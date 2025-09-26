@@ -104,9 +104,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
     <div className="min-h-screen bg-granite-50 py-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customization-title">
-            Customization Options
-          </h3>
+          <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customization-title">Customisation Options</h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Personalize your chosen design with our premium customization options. Each addition enhances the memorial's beauty and meaning.
           </p>
@@ -427,7 +425,6 @@ export default function Customization({ designId }: CustomizationPageProps) {
           </div>
         </div>
       </div>
-
       <ImageModal
         src={imageSrc}
         alt={imageAlt}
