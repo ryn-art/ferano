@@ -201,6 +201,67 @@
     "startingFrom": "Kusuka ku",
     "selectDesign": "Khetha Idizayini"
   },
+  "customization": {
+    "title": "Izinketho Zokulungisa",
+    "subtitle": "Yenza isikhumbuzo sakho sibe ngokwakho ngezinketho zethu zokwenza izinto ezihle. Konke okongezwayo kwenza isikhumbuzo sibe sihle futhi sibaluleke kakhulu.",
+    "selectedDesign": "Uyilo Olukhethiwe",
+    "customizationOptions": "Izinketho Zokulungisa",
+    "loading": "Kulayishwa imininingwane yoyilo...",
+    "options": {
+      "engravedName": {
+        "title": "Igama Elikrolwe Kwisiseko",
+        "description": "Ukukrola okungokwesiko kwegama kwisiseko sesikhumbuzo",
+        "altText": "Isibonelo segama elikrolwe kwisiseko"
+      },
+      "engravedPillars": {
+        "title": "Amapilara Akrolwe",
+        "description": "Ukukrola okuhlobisayo emapileni esikhumbuzo",
+        "altText": "Isibonelo samapilara akrolwe"
+      },
+      "polishedBack": {
+        "title": "Phucisa emuva nasemaceleni",
+        "description": "Ukuphucisa okungokwekhwalithi ephezulu emuva nasemaceleni",
+        "altText": "Isibonelo sokuphucisa emuva nasemaceleni"
+      }
+    },
+    "delivery": {
+      "title": "Izinketho Zokulethwa / Ukufakwa",
+      "factoryPickup": {
+        "title": "Ukuthatha Efektri",
+        "description": "Thatha efektri yethu",
+        "cost": "Ayikho inye indleko eyengeziwe"
+      },
+      "delivery": {
+        "title": "Kulethwe emnyango wakho",
+        "description": "Kulethwa ekheli lakho elicacisiwe"
+      },
+      "installation": {
+        "title": "Ukufakwa Ngokwesiko",
+        "description": "Ukufakwa ngokwesiko ngabasebenzi abaqeqeshiwe"
+      }
+    },
+    "coupon": {
+      "title": "Ikhodi Yekhadi",
+      "placeholder": "Faka ikhodi yekhadi lapha",
+      "success": "✓ Ikhodi yasebenza! Isaphulelo se-R2,997",
+      "invalid": "Ikhodi yekhadi engasebenzi"
+    },
+    "pricing": {
+      "baseDesign": "Uyilo Lwesisekelo",
+      "engravedName": "Igama Elikrolwe",
+      "engravedPillars": "Amapilara Akrolwe",
+      "polishedBack": "Phucisa emuva nasemaceleni",
+      "delivery": "Ukulethwa",
+      "installation": "Ukufakwa Ngokwesiko",
+      "total": "Isamba"
+    },
+    "buttons": {
+      "backToDesigns": "Buyela Kuyilo",
+      "proceedToDetails": "Qhubeka Imininingwane Yekhasimende",
+      "enhanceFront": "Chofoza Ukuthuthukisa - Ukubona Ngaphambili",
+      "enhance3D": "Chofoza Ukuthuthukisa - Ukubona 3D"
+    }
+  },
   "customerDetails": {
     "title": "Imininingwane Yekhasimende",
     "subtitle": "Sicela unikeze imininingwane yakho yokuxhumana",

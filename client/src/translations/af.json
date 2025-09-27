@@ -201,6 +201,67 @@
     "startingFrom": "Vanaf",
     "selectDesign": "Kies Ontwerp"
   },
+  "customization": {
+    "title": "Aanpassingsopsies",
+    "subtitle": "Personaliseer jou gekose ontwerp met ons premium aanpassingsopsies. Elke toevoeging verbeter die gedenkteken se skoonheid en betekenis.",
+    "selectedDesign": "Gekose Ontwerp",
+    "customizationOptions": "Aanpassingsopsies",
+    "loading": "Laai ontwerpbesonderhede...",
+    "options": {
+      "engravedName": {
+        "title": "Naam op Basis Gegraveer",
+        "description": "Professionele gravering van naam op die gedenktekenbasis",
+        "altText": "Naam op Basis Gegraveer voorbeeld"
+      },
+      "engravedPillars": {
+        "title": "Gegraveerde Pilare",
+        "description": "Dekoratiewe gravering op gedenktekenpilare",
+        "altText": "Gegraveerde Pilare voorbeeld"
+      },
+      "polishedBack": {
+        "title": "Agter- en sykante gepoleer",
+        "description": "Premium gepoleerde afwerking op die agter- en syoppervlaktes",
+        "altText": "Agter- en sykante gepoleer voorbeeld"
+      }
+    },
+    "delivery": {
+      "title": "Aflewering / Installasie Opsies",
+      "factoryPickup": {
+        "title": "Fabriek Afhaal",
+        "description": "Haal by ons fabriek af",
+        "cost": "Geen addisionele koste"
+      },
+      "delivery": {
+        "title": "Lewer by jou deur",
+        "description": "Afgelewer na jou gespesifiseerde adres"
+      },
+      "installation": {
+        "title": "Professionele Installasie",
+        "description": "Professionele installasie deur gekwalifiseerde tegnici"
+      }
+    },
+    "coupon": {
+      "title": "Koeponkode",
+      "placeholder": "Voeg koeponkode hier in",
+      "success": "✓ Koepon toegepas! R2,997 afslag",
+      "invalid": "Ongeldige koeponkode"
+    },
+    "pricing": {
+      "baseDesign": "Basisontwerp",
+      "engravedName": "Gegraveerde Naam",
+      "engravedPillars": "Gegraveerde Pilare",
+      "polishedBack": "Agter- en sykante gepoleer",
+      "delivery": "Aflewering",
+      "installation": "Professionele Installasie",
+      "total": "Totaal"
+    },
+    "buttons": {
+      "backToDesigns": "Terug na Ontwerpe",
+      "proceedToDetails": "Gaan voort na Kliëntbesonderhede",
+      "enhanceFront": "Klik om te Verbeter - Vooraansig",
+      "enhance3D": "Klik om te Verbeter - 3D Aansig"
+    }
+  },
   "customerDetails": {
     "title": "Kliënt Besonderhede",
     "subtitle": "Verskaf asseblief jou kontakinligting",

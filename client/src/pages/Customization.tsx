@@ -11,6 +11,7 @@ import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { frontImages, threeDImages, type DesignId } from "@/assets/newDesignImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // Import customization images
 import EngravedNameImage from '@assets/image_1758030741988.png';
@@ -24,6 +25,7 @@ interface CustomizationPageProps {
 export default function Customization({ designId }: CustomizationPageProps) {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
+  const { t } = useLanguage();
   const [customizations, setCustomizations] = useState<Customizations>({
     engravedName: false,
     engravedPillars: false,
@@ -94,7 +96,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading design details...</p>
+          <p className="text-muted-foreground">{t('customization.loading')}</p>
         </div>
       </div>
     );
@@ -104,9 +106,9 @@ export default function Customization({ designId }: CustomizationPageProps) {
     <div className="min-h-screen bg-granite-50 py-8 md:py-16">
       <div className="container mx-auto px-2 md:px-4">
         <div className="text-center mb-12">
-          <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customization-title">Customisation Options</h3>
+          <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customization-title">{t('customization.title')}</h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Personalize your chosen design with our premium customization options. Each addition enhances the memorial's beauty and meaning.
+            {t('customization.subtitle')}
           </p>
         </div>
 
@@ -116,7 +118,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
             <Card className="bg-card shadow-lg">
               <CardContent className="p-6">
                 <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-selected-design">
-                  Selected Design
+                  {t('customization.selectedDesign')}
                 </h4>
                 
                 {/* Design Name and Price - Moved Up */}
@@ -151,7 +153,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       className="text-primary border-primary hover:bg-primary hover:text-white"
                       data-testid="button-click-to-enhance-front"
                     >
-                      Click to Enhance - Front View
+                      {t('customization.buttons.enhanceFront')}
                     </Button>
                   </div>
                 </div>
@@ -173,7 +175,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       className="text-primary border-primary hover:bg-primary hover:text-white"
                       data-testid="button-click-to-enhance-3d"
                     >
-                      Click to Enhance - 3D View
+                      {t('customization.buttons.enhance3D')}
                     </Button>
                   </div>
                 </div>
@@ -184,7 +186,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
             <Card className="bg-card shadow-lg">
               <CardContent className="p-6">
                 <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-options-title">
-                  Customization Options
+                  {t('customization.customizationOptions')}
                 </h4>
                 
                 <div className="space-y-6">
@@ -201,12 +203,12 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       />
                       <img 
                         src={EngravedNameImage}
-                        alt="Engraved Name on Base example"
+                        alt={t('customization.options.engravedName.altText')}
                         className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
-                        <div className="font-medium text-foreground">Engraved Name on Base</div>
-                        <div className="text-sm text-muted-foreground">Professional engraving of name on the memorial base</div>
+                        <div className="font-medium text-foreground">{t('customization.options.engravedName.title')}</div>
+                        <div className="text-sm text-muted-foreground">{t('customization.options.engravedName.description')}</div>
                       </label>
                     </div>
                     <span className="font-semibold text-primary" data-testid="text-engraved-name-price">
@@ -227,12 +229,12 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       />
                       <img 
                         src={EngravedPillarsImage}
-                        alt="Engraved Pillars example"
+                        alt={t('customization.options.engravedPillars.altText')}
                         className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="engraved-pillars" className="flex-1 cursor-pointer">
-                        <div className="font-medium text-foreground">Engraved Pillars</div>
-                        <div className="text-sm text-muted-foreground">Decorative engraving on memorial pillars</div>
+                        <div className="font-medium text-foreground">{t('customization.options.engravedPillars.title')}</div>
+                        <div className="text-sm text-muted-foreground">{t('customization.options.engravedPillars.description')}</div>
                       </label>
                     </div>
                     <span className="font-semibold text-primary" data-testid="text-engraved-pillars-price">
@@ -253,12 +255,12 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       />
                       <img 
                         src={PolishedBackImage}
-                        alt="Polish back and sides example"
+                        alt={t('customization.options.polishedBack.altText')}
                         className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
                       />
                       <label htmlFor="polished-back" className="flex-1 cursor-pointer">
-                        <div className="font-medium text-foreground">Polish back and sides</div>
-                        <div className="text-sm text-muted-foreground">Premium polished finish on the back and side surfaces</div>
+                        <div className="font-medium text-foreground">{t('customization.options.polishedBack.title')}</div>
+                        <div className="text-sm text-muted-foreground">{t('customization.options.polishedBack.description')}</div>
                       </label>
                     </div>
                     <span className="font-semibold text-primary" data-testid="text-polished-back-price">
@@ -269,7 +271,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   {/* Delivery/Installation Options */}
                   <div className="p-4 border border-border rounded-lg">
                     <Label className="text-sm font-medium text-foreground mb-4 block">
-                      Delivery / Installation Options
+                      {t('customization.delivery.title')}
                     </Label>
                     <RadioGroup 
                       value={customizations.deliveryMethod}
@@ -280,20 +282,20 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="factory-pickup" id="factory-pickup-option" />
                           <label htmlFor="factory-pickup-option" className="flex-1 cursor-pointer">
-                            <div className="font-medium text-foreground">Factory Pickup</div>
-                            <div className="text-sm text-muted-foreground">Collect from our factory</div>
+                            <div className="font-medium text-foreground">{t('customization.delivery.factoryPickup.title')}</div>
+                            <div className="text-sm text-muted-foreground">{t('customization.delivery.factoryPickup.description')}</div>
                           </label>
                         </div>
                         <span className="font-semibold text-primary">
-                          No additional cost
+                          {t('customization.delivery.factoryPickup.cost')}
                         </span>
                       </div>
                       <div className="flex items-center justify-between p-3 border border-border rounded-lg">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="delivery" id="delivery-option" />
                           <label htmlFor="delivery-option" className="flex-1 cursor-pointer">
-                            <div className="font-medium text-foreground">Deliver to your door</div>
-                            <div className="text-sm text-muted-foreground">Delivered to your specified address</div>
+                            <div className="font-medium text-foreground">{t('customization.delivery.delivery.title')}</div>
+                            <div className="text-sm text-muted-foreground">{t('customization.delivery.delivery.description')}</div>
                           </label>
                         </div>
                         <span className="font-semibold text-primary">
@@ -304,8 +306,8 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="installation" id="installation-option" />
                           <label htmlFor="installation-option" className="flex-1 cursor-pointer">
-                            <div className="font-medium text-foreground">Professional Installation</div>
-                            <div className="text-sm text-muted-foreground">Professional installation by qualified technicians</div>
+                            <div className="font-medium text-foreground">{t('customization.delivery.installation.title')}</div>
+                            <div className="text-sm text-muted-foreground">{t('customization.delivery.installation.description')}</div>
                           </label>
                         </div>
                         <span className="font-semibold text-primary">
@@ -318,13 +320,13 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   {/* Coupon Code Section */}
                   <div className="p-4 border border-border rounded-lg bg-accent/50">
                     <Label htmlFor="coupon-code" className="text-sm font-medium text-foreground mb-2 block">
-                      Coupon Code
+                      {t('customization.coupon.title')}
                     </Label>
                     <div className="flex gap-2">
                       <Input
                         id="coupon-code"
                         type="text"
-                        placeholder="Insert coupon code here"
+                        placeholder={t('customization.coupon.placeholder')}
                         value={customizations.couponCode || ''}
                         onChange={(e) => handleCouponChange(e.target.value)}
                         className="flex-1"
@@ -333,12 +335,12 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     </div>
                     {customizations.couponCode?.toLowerCase() === 'avbobelite' && (
                       <p className="text-sm text-green-600 mt-2 font-medium" data-testid="text-coupon-success">
-                        ✓ Coupon applied! R2,997 discount
+                        {t('customization.coupon.success')}
                       </p>
                     )}
                     {customizations.couponCode && customizations.couponCode.toLowerCase() !== 'avbobelite' && customizations.couponCode.length > 0 && (
                       <p className="text-sm text-red-600 mt-2" data-testid="text-coupon-error">
-                        Invalid coupon code
+                        {t('customization.coupon.invalid')}
                       </p>
                     )}
                   </div>
@@ -346,14 +348,14 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   {/* Price Summary */}
                   <div className="bg-muted rounded-lg p-4 price-animation">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="text-foreground">Base Design</span>
+                      <span className="text-foreground">{t('customization.pricing.baseDesign')}</span>
                       <span className="text-foreground" data-testid="text-summary-base-price">
                         {formatPrice(pricing.basePrice)}
                       </span>
                     </div>
                     {customizations.engravedName && (
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-muted-foreground">Engraved Name</span>
+                        <span className="text-muted-foreground">{t('customization.pricing.engravedName')}</span>
                         <span className="text-muted-foreground" data-testid="text-summary-engraved-name">
                           {formatPrice(pricing.engravedNamePrice)}
                         </span>
@@ -361,7 +363,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     )}
                     {customizations.engravedPillars && (
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-muted-foreground">Engraved Pillars</span>
+                        <span className="text-muted-foreground">{t('customization.pricing.engravedPillars')}</span>
                         <span className="text-muted-foreground" data-testid="text-summary-engraved-pillars">
                           {formatPrice(pricing.engravedPillarsPrice)}
                         </span>
@@ -369,7 +371,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     )}
                     {customizations.polishedBack && (
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-muted-foreground">Polish back and sides</span>
+                        <span className="text-muted-foreground">{t('customization.pricing.polishedBack')}</span>
                         <span className="text-muted-foreground" data-testid="text-summary-polished-back">
                           {formatPrice(pricing.polishedBackPrice)}
                         </span>
@@ -378,7 +380,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     {(customizations.deliveryMethod === 'delivery' || customizations.deliveryMethod === 'installation') && (
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-muted-foreground">
-                          {customizations.deliveryMethod === 'delivery' ? 'Delivery' : 'Professional Installation'}
+                          {customizations.deliveryMethod === 'delivery' ? t('customization.pricing.delivery') : t('customization.pricing.installation')}
                         </span>
                         <span className="text-muted-foreground" data-testid="text-summary-delivery">
                           {formatPrice(pricing.deliveryPrice)}
@@ -395,7 +397,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     )}
                     <hr className="border-border my-2" />
                     <div className="flex justify-between items-center">
-                      <span className="font-semibold text-foreground">Total</span>
+                      <span className="font-semibold text-foreground">{t('customization.pricing.total')}</span>
                       <span className="font-bold text-xl text-primary" data-testid="text-total-price">
                         {formatPrice(pricing.totalPrice)}
                       </span>
@@ -409,14 +411,14 @@ export default function Customization({ designId }: CustomizationPageProps) {
                       onClick={() => setLocation('/')}
                       data-testid="button-back-to-designs"
                     >
-                      Back to Designs
+                      {t('customization.buttons.backToDesigns')}
                     </Button>
                     <Button 
                       className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
                       onClick={proceedToCustomerDetails}
                       data-testid="button-proceed-to-details"
                     >
-                      Proceed to Customer Details
+                      {t('customization.buttons.proceedToDetails')}
                     </Button>
                   </div>
                 </div>

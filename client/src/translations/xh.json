@@ -201,6 +201,67 @@
     "startingFrom": "Ukuqala kwe",
     "selectDesign": "Khetha Uyilo"
   },
+  "customization": {
+    "title": "Izinketho Zokulungisa",
+    "subtitle": "Yenza isikhumbuzo sakho sibe sakhiwo ngezinketho zethu zokujonga. Konke okongezwayo kwenza isikhumbuzo sibe sihle kwaye sibaluleke kakhulu.",
+    "selectedDesign": "Uyilo Olukhethiweyo",
+    "customizationOptions": "Izinketho Zokulungisa",
+    "loading": "Kulayishwa iinkcukacha zoyilo...",
+    "options": {
+      "engravedName": {
+        "title": "Igama Elikrolwe Kwisiseko",
+        "description": "Ukukrola okungokwesiko kwegama kwisiseko sesikhumbuzo",
+        "altText": "Umzekelo wegama elikrolwe kwisiseko"
+      },
+      "engravedPillars": {
+        "title": "Iintsika Ezikrolweyo",
+        "description": "Ukukrola okuhombisayo kwiintsika zesikhumbuzo",
+        "altText": "Umzekelo weentsika ezikrolweyo"
+      },
+      "polishedBack": {
+        "title": "Phucisa umva namacala",
+        "description": "Ukuphucisa okungokwekhwalithi ephezulu umva namacala",
+        "altText": "Umzekelo wokuphucisa umva namacala"
+      }
+    },
+    "delivery": {
+      "title": "Izinketho Zokulethwa / Ukufakwa",
+      "factoryPickup": {
+        "title": "Ukuthatha Kwifektri",
+        "description": "Thatha kwifektri yethu",
+        "cost": "Akukho mali yongezelelweyo"
+      },
+      "delivery": {
+        "title": "Kulethwe emnyango wakho",
+        "description": "Kulethwa kwidilesi yakho ecacisiweyo"
+      },
+      "installation": {
+        "title": "Ukufakwa Ngokwesiko",
+        "description": "Ukufakwa ngokwesiko ngabasebenzi abaqeqeshiweyo"
+      }
+    },
+    "coupon": {
+      "title": "Ikhodi Yekhafu",
+      "placeholder": "Faka ikhodi yekhafu apha",
+      "success": "✓ Ikhodi yasebenza! Isaphulelo se-R2,997",
+      "invalid": "Ikhodi yekhafu engasebenziyo"
+    },
+    "pricing": {
+      "baseDesign": "Uyilo Lwesiseko",
+      "engravedName": "Igama Elikrolweyo",
+      "engravedPillars": "Iintsika Ezikrolweyo",
+      "polishedBack": "Phucisa umva namacala",
+      "delivery": "Ukulethwa",
+      "installation": "Ukufakwa Ngokwesiko",
+      "total": "Iyonke"
+    },
+    "buttons": {
+      "backToDesigns": "Buyela Kuyilo",
+      "proceedToDetails": "Qhubeka Kwiinkcukacha Zomthengi",
+      "enhanceFront": "Cofa Ukuphucula - Ukubona Ngaphambili",
+      "enhance3D": "Cofa Ukuphucula - Ukubona 3D"
+    }
+  },
   "customerDetails": {
     "title": "Iinkcukacha Zomthengi",
     "subtitle": "Nceda unike iinkcukacha zakho zokudibana",

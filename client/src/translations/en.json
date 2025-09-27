@@ -201,6 +201,67 @@
     "startingFrom": "Starting from",
     "selectDesign": "Select Design"
   },
+  "customization": {
+    "title": "Customisation Options",
+    "subtitle": "Personalize your chosen design with our premium customization options. Each addition enhances the memorial's beauty and meaning.",
+    "selectedDesign": "Selected Design",
+    "customizationOptions": "Customization Options",
+    "loading": "Loading design details...",
+    "options": {
+      "engravedName": {
+        "title": "Engraved Name on Base",
+        "description": "Professional engraving of name on the memorial base",
+        "altText": "Engraved Name on Base example"
+      },
+      "engravedPillars": {
+        "title": "Engraved Pillars",
+        "description": "Decorative engraving on memorial pillars",
+        "altText": "Engraved Pillars example"
+      },
+      "polishedBack": {
+        "title": "Polish back and sides",
+        "description": "Premium polished finish on the back and side surfaces",
+        "altText": "Polish back and sides example"
+      }
+    },
+    "delivery": {
+      "title": "Delivery / Installation Options",
+      "factoryPickup": {
+        "title": "Factory Pickup",
+        "description": "Collect from our factory",
+        "cost": "No additional cost"
+      },
+      "delivery": {
+        "title": "Deliver to your door",
+        "description": "Delivered to your specified address"
+      },
+      "installation": {
+        "title": "Professional Installation",
+        "description": "Professional installation by qualified technicians"
+      }
+    },
+    "coupon": {
+      "title": "Coupon Code",
+      "placeholder": "Insert coupon code here",
+      "success": "✓ Coupon applied! R2,997 discount",
+      "invalid": "Invalid coupon code"
+    },
+    "pricing": {
+      "baseDesign": "Base Design",
+      "engravedName": "Engraved Name",
+      "engravedPillars": "Engraved Pillars",
+      "polishedBack": "Polish back and sides",
+      "delivery": "Delivery",
+      "installation": "Professional Installation",
+      "total": "Total"
+    },
+    "buttons": {
+      "backToDesigns": "Back to Designs",
+      "proceedToDetails": "Proceed to Customer Details",
+      "enhanceFront": "Click to Enhance - Front View",
+      "enhance3D": "Click to Enhance - 3D View"
+    }
+  },
   "customerDetails": {
     "title": "Customer Details",
     "subtitle": "Please provide your contact information",
