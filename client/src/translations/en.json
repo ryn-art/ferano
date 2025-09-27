@@ -156,6 +156,10 @@
       "professionalInstall": {
         "question": "Can you install it for me?",
         "answer": "Yes, professional installation is available at a fee."
+      },
+      "installationAreas": {
+        "question": "In which areas do you offer installation?",
+        "answer": "At the moment, we only install in Gauteng and Durban."
       }
     },
     "videoModal": {

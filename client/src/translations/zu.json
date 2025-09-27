@@ -156,6 +156,10 @@
       "professionalInstall": {
         "question": "Ningakufakela mina?",
         "answer": "Yebo, ukufaka kochwepheshe kuyatholakala ngemali."
+      },
+      "installationAreas": {
+        "question": "Iziphi izindawo enikela kuzo ukufaka?",
+        "answer": "Okwamanje, sifaka kuphela eGauteng naseDurban."
       }
     },
     "videoModal": {

@@ -156,6 +156,10 @@
       "professionalInstall": {
         "question": "Kan julle dit vir my installeer?",
         "answer": "Ja, professionele installasie is beskikbaar teen 'n fooi."
+      },
+      "installationAreas": {
+        "question": "In watter gebiede bied julle installasie aan?",
+        "answer": "Op die oomblik installeer ons slegs in Gauteng en Durban."
       }
     },
     "videoModal": {

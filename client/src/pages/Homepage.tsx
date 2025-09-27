@@ -585,6 +585,13 @@ export default function Homepage() {
                   {t('homepage.faq.professionalInstall.answer')}
                 </AccordionContent>
               </AccordionItem>
+              
+              <AccordionItem value="installation-areas" data-testid="faq-installation-areas">
+                <AccordionTrigger className="text-left">{t('homepage.faq.installationAreas.question')}</AccordionTrigger>
+                <AccordionContent>
+                  {t('homepage.faq.installationAreas.answer')}
+                </AccordionContent>
+              </AccordionItem>
             </Accordion>
           </div>
         </div>

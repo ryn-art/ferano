@@ -156,6 +156,10 @@
       "professionalInstall": {
         "question": "Ningandifakela?",
         "answer": "Ewe, ukufakwa nobugcisa kuyafumaneka ngemali."
+      },
+      "installationAreas": {
+        "question": "Zeziphi iindawo eninikela kuzo ukufaka?",
+        "answer": "Okwangoku, sifakela kuphela eGauteng naseDurban."
       }
     },
     "videoModal": {
