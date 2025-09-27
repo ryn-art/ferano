@@ -1,0 +1,217 @@
+import crypto from 'crypto';
+
+// PayFast API Configuration
+const PAYFAST_CONFIG = {
+  merchantId: process.env.PAYFAST_MERCHANT_ID || '',
+  merchantKey: process.env.PAYFAST_MERCHANT_KEY || '',
+  passphrase: process.env.PAYFAST_PASSPHRASE || '',
+  sandboxUrl: 'https://sandbox.payfast.co.za/eng/process',
+  liveUrl: 'https://www.payfast.co.za/eng/process',
+  isSandbox: process.env.NODE_ENV !== 'production',
+};
+
+export interface PayFastPaymentData {
+  merchant_id: string;
+  merchant_key: string;
+  return_url: string;
+  cancel_url: string;
+  notify_url: string;
+  name_first: string;
+  name_last: string;
+  email_address: string;
+  m_payment_id: string;
+  amount: string;
+  item_name: string;
+  item_description: string;
+  custom_str1?: string;
+  custom_str2?: string;
+  custom_str3?: string;
+  custom_str4?: string;
+  custom_str5?: string;
+}
+
+export interface PayFastNotificationData {
+  m_payment_id: string;
+  pf_payment_id: string;
+  payment_status: 'COMPLETE' | 'FAILED' | 'CANCELLED';
+  item_name: string;
+  item_description: string;
+  amount_gross: string;
+  amount_fee: string;
+  amount_net: string;
+  custom_str1?: string;
+  custom_str2?: string;
+  custom_str3?: string;
+  custom_str4?: string;
+  custom_str5?: string;
+  name_first: string;
+  name_last: string;
+  email_address: string;
+  merchant_id: string;
+  signature: string;
+}
+
+export class PayFastAPI {
+  private config = PAYFAST_CONFIG;
+
+  /**
+   * Generate PayFast signature for security
+   */
+  private generateSignature(data: Record<string, string>, passphrase?: string): string {
+    // Create parameter string
+    const pfParamString = Object.keys(data)
+      .filter(key => key !== 'signature' && data[key] !== '')
+      .sort()
+      .map(key => `${key}=${encodeURIComponent(data[key].trim()).replace(/%20/g, '+')}`)
+      .join('&');
+
+    // Append passphrase if provided
+    const stringToSign = passphrase ? `${pfParamString}&passphrase=${passphrase}` : pfParamString;
+    
+    // Generate MD5 hash
+    return crypto.createHash('md5').update(stringToSign).digest('hex');
+  }
+
+  /**
+   * Prepare payment data for PayFast
+   */
+  createPaymentData(orderData: {
+    orderId: string;
+    customerName: string;
+    customerEmail: string;
+    amount: number; // in cents
+    itemName: string;
+    itemDescription: string;
+    returnUrl: string;
+    cancelUrl: string;
+    notifyUrl: string;
+  }): PayFastPaymentData & { signature: string; payment_url: string } {
+    const [firstName, ...lastNameParts] = orderData.customerName.split(' ');
+    const lastName = lastNameParts.join(' ') || firstName;
+
+    const paymentData: PayFastPaymentData = {
+      merchant_id: this.config.merchantId,
+      merchant_key: this.config.merchantKey,
+      return_url: orderData.returnUrl,
+      cancel_url: orderData.cancelUrl,
+      notify_url: orderData.notifyUrl,
+      name_first: firstName,
+      name_last: lastName,
+      email_address: orderData.customerEmail,
+      m_payment_id: orderData.orderId,
+      amount: (orderData.amount / 100).toFixed(2), // Convert cents to rands
+      item_name: orderData.itemName,
+      item_description: orderData.itemDescription,
+    };
+
+    // Generate signature
+    const signature = this.generateSignature(paymentData as unknown as Record<string, string>, this.config.passphrase);
+    
+    return {
+      ...paymentData,
+      signature,
+      payment_url: this.config.isSandbox ? this.config.sandboxUrl : this.config.liveUrl,
+    };
+  }
+
+  /**
+   * Verify PayFast notification signature
+   */
+  verifyNotification(notificationData: PayFastNotificationData): boolean {
+    const { signature, ...dataToVerify } = notificationData;
+    
+    // Generate expected signature
+    const expectedSignature = this.generateSignature(
+      dataToVerify as Record<string, string>, 
+      this.config.passphrase
+    );
+
+    return signature === expectedSignature;
+  }
+
+  /**
+   * Validate notification source (PayFast IP addresses)
+   */
+  isValidPayFastIP(ipAddress: string): boolean {
+    const validIPs = [
+      '197.97.145.144',
+      '41.74.179.194',
+      '102.133.120.0/24', // CIDR notation for range
+    ];
+
+    // For CIDR notation, you'd need a more sophisticated check
+    // For now, we'll just check exact matches
+    return validIPs.some(validIP => {
+      if (validIP.includes('/')) {
+        // Simple CIDR check for /24
+        const baseIP = validIP.split('/')[0];
+        const baseOctets = baseIP.split('.').slice(0, 3).join('.');
+        const requestOctets = ipAddress.split('.').slice(0, 3).join('.');
+        return baseOctets === requestOctets;
+      }
+      return validIP === ipAddress;
+    });
+  }
+
+  /**
+   * Process payment notification from PayFast
+   */
+  processNotification(notificationData: PayFastNotificationData, sourceIP: string): {
+    isValid: boolean;
+    orderId: string;
+    paymentId: string;
+    status: 'completed' | 'failed' | 'cancelled';
+    amount: number; // in cents
+    error?: string;
+  } {
+    // Verify IP address
+    if (!this.isValidPayFastIP(sourceIP)) {
+      return {
+        isValid: false,
+        orderId: notificationData.m_payment_id,
+        paymentId: notificationData.pf_payment_id,
+        status: 'failed',
+        amount: 0,
+        error: 'Invalid source IP address',
+      };
+    }
+
+    // Verify signature
+    if (!this.verifyNotification(notificationData)) {
+      return {
+        isValid: false,
+        orderId: notificationData.m_payment_id,
+        paymentId: notificationData.pf_payment_id,
+        status: 'failed',
+        amount: 0,
+        error: 'Invalid signature',
+      };
+    }
+
+    // Map PayFast status to our internal status
+    let status: 'completed' | 'failed' | 'cancelled';
+    switch (notificationData.payment_status) {
+      case 'COMPLETE':
+        status = 'completed';
+        break;
+      case 'FAILED':
+        status = 'failed';
+        break;
+      case 'CANCELLED':
+        status = 'cancelled';
+        break;
+      default:
+        status = 'failed';
+    }
+
+    return {
+      isValid: true,
+      orderId: notificationData.m_payment_id,
+      paymentId: notificationData.pf_payment_id,
+      status,
+      amount: Math.round(parseFloat(notificationData.amount_gross) * 100), // Convert to cents
+    };
+  }
+}
+
+export const payFastAPI = new PayFastAPI();
