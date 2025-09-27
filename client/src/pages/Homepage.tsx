@@ -17,7 +17,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
-import problemsSolutionsImage from "@assets/Add a subheading_1758961245382.jpg";
 
 // Import customisation images
 import EngravedNameImage from '@assets/image_1758030741988.png';
@@ -381,7 +380,7 @@ export default function Homepage() {
           <div className="flex justify-center">
             <div className="max-w-4xl mx-auto">
               <img 
-                src={problemsSolutionsImage} 
+                src={t('images.problemsSolutions')} 
                 alt="Problems vs Solutions comparison: Problems include cash payouts getting spent elsewhere, overwhelming organization during grief, months-long traditional processes, and installation worries. Solutions include turning payouts into ready tombstones, quick online ordering, 7-10 day delivery, and simple installation guides."
                 className="w-full h-auto rounded-lg shadow-lg"
                 loading="lazy"
