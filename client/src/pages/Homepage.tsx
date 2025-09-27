@@ -518,58 +518,58 @@ export default function Homepage() {
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-faq-title">
-              FAQ Section
+              {t('homepage.faq.title')}
             </h2>
           </div>
           
           <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="w-full" data-testid="faq-accordion">
               <AccordionItem value="granite" data-testid="faq-granite">
-                <AccordionTrigger className="text-left">Is it real granite?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.granite.question')}</AccordionTrigger>
                 <AccordionContent>
-                  Yes, we use premium Rustenburg granite.
+                  {t('homepage.faq.granite.answer')}
                 </AccordionContent>
               </AccordionItem>
               
               <AccordionItem value="delivery" data-testid="faq-delivery">
-                <AccordionTrigger className="text-left">How long does delivery take?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.delivery.question')}</AccordionTrigger>
                 <AccordionContent>
-                  7–10 days nationwide.
+                  {t('homepage.faq.delivery.answer')}
                 </AccordionContent>
               </AccordionItem>
               
               <AccordionItem value="installation" data-testid="faq-installation">
-                <AccordionTrigger className="text-left">How difficult is installation?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.installation.question')}</AccordionTrigger>
                 <AccordionContent>
-                  Very simple with our included guide and video.
+                  {t('homepage.faq.installation.answer')}
                 </AccordionContent>
               </AccordionItem>
               
               <AccordionItem value="customisation" data-testid="faq-customisation">
-                <AccordionTrigger className="text-left">Can I add a photo or engraving?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.customisation.question')}</AccordionTrigger>
                 <AccordionContent>
-                  Yes, we offer high-definition UV photo plaques and gold/silver engraving.
+                  {t('homepage.faq.customisation.answer')}
                 </AccordionContent>
               </AccordionItem>
               
               <AccordionItem value="policy" data-testid="faq-policy">
-                <AccordionTrigger className="text-left">How does the policy payout work?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.policy.question')}</AccordionTrigger>
                 <AccordionContent>
-                  You receive a coupon code equal to your benefit, applied at checkout.
+                  {t('homepage.faq.policy.answer')}
                 </AccordionContent>
               </AccordionItem>
               
               <AccordionItem value="delivery-area" data-testid="faq-delivery-area">
-                <AccordionTrigger className="text-left">Do you deliver everywhere?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.deliveryArea.question')}</AccordionTrigger>
                 <AccordionContent>
-                  Yes — we deliver nationwide, with small surcharges for farms or townships.
+                  {t('homepage.faq.deliveryArea.answer')}
                 </AccordionContent>
               </AccordionItem>
               
               <AccordionItem value="professional-install" data-testid="faq-professional-install">
-                <AccordionTrigger className="text-left">Can you install it for me?</AccordionTrigger>
+                <AccordionTrigger className="text-left">{t('homepage.faq.professionalInstall.question')}</AccordionTrigger>
                 <AccordionContent>
-                  Yes, professional installation is available at a fee.
+                  {t('homepage.faq.professionalInstall.answer')}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
