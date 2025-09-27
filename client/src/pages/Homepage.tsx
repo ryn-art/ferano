@@ -601,7 +601,7 @@ export default function Homepage() {
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold font-serif mb-8" data-testid="text-cta-title">
-            Create a lasting tribute today.
+            {t('homepage.cta.title')}
           </h2>
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
             <Button 
@@ -609,12 +609,12 @@ export default function Homepage() {
               onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
               data-testid="button-start-order"
             >
-              Select Your Design
+{t('homepage.cta.button')}
               <ChevronRight className="ml-2" size={20} />
             </Button>
           </div>
           <p className="text-granite-200 text-lg max-w-xl mx-auto">
-            Call us or visit your nearest funeral parlour partner.
+            {t('homepage.cta.contact')}
           </p>
         </div>
       </section>
