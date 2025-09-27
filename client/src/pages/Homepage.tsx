@@ -368,10 +368,10 @@ export default function Homepage() {
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-problem-solution-title">
-              Finding the right tombstone is overwhelming
+              {t('homepage.problemSolution.title')}
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              We simplify the process for your peace of mind.
+              {t('homepage.problemSolution.subtitle')}
             </p>
           </div>
           
