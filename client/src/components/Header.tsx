@@ -7,6 +7,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 export default function Header() {
   const navItems: Array<{ href: string; label: string }> = [];
@@ -26,15 +27,18 @@ export default function Header() {
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href} data-testid={`link-${item.label.toLowerCase()}`}>
-                <span className="text-foreground hover:text-primary transition-colors cursor-pointer">
-                  {item.label}
-                </span>
-              </Link>
-            ))}
-          </nav>
+          <div className="hidden md:flex items-center space-x-8">
+            <nav className="flex items-center space-x-8">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href} data-testid={`link-${item.label.toLowerCase()}`}>
+                  <span className="text-foreground hover:text-primary transition-colors cursor-pointer">
+                    {item.label}
+                  </span>
+                </Link>
+              ))}
+            </nav>
+            <LanguageSelector />
+          </div>
 
           {/* Mobile Navigation */}
           <Sheet>
@@ -44,15 +48,20 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent>
-              <nav className="flex flex-col space-y-6 mt-8">
-                {navItems.map((item) => (
-                  <Link key={item.href} href={item.href} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
-                    <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
-                      {item.label}
-                    </span>
-                  </Link>
-                ))}
-              </nav>
+              <div className="flex flex-col space-y-6 mt-8">
+                <nav className="flex flex-col space-y-6">
+                  {navItems.map((item) => (
+                    <Link key={item.href} href={item.href} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
+                      <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
+                        {item.label}
+                      </span>
+                    </Link>
+                  ))}
+                </nav>
+                <div className="pt-4 border-t border-border">
+                  <LanguageSelector />
+                </div>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
