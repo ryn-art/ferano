@@ -477,9 +477,9 @@ export default function CustomerDetails() {
                     </p>
                     <div className="text-sm text-blue-700 mt-2 p-2 bg-blue-100 rounded border">
                       <strong>Timeline:</strong> 
-                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "Normally 5-6 working days from order confirmation for factory pickup"}
-                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "Normally 7-10 days for delivery to your door"}
-                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "Normally 10-14 days for delivery and installation"}
+                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "Normally 5-6 working days"}
+                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "Normally 7-10 days"}
+                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "Normally 10-14 days"}
                     </div>
                   </div>
 
