@@ -62,10 +62,11 @@ export const orders = pgTable("orders", {
     totalPrice: number;
   }>().notNull(),
   status: text("status").notNull().default("pending"), // pending, confirmed, in_production, shipped, completed
-  paymentMethod: text("payment_method"), // bank-transfer, card, ozow
+  paymentMethod: text("payment_method"), // bank-transfer, payfast-card, payfast-eft
   paymentStatus: text("payment_status").default("pending"), // pending, processing, completed, failed, cancelled
-  transactionId: text("transaction_id"), // Ozow transaction reference
-  paymentUrl: text("payment_url"), // Ozow payment redirect URL
+  payfastTransactionId: text("payfast_transaction_id"), // PayFast transaction reference
+  payfastPaymentId: text("payfast_payment_id"), // PayFast payment ID
+  paymentUrl: text("payment_url"), // PayFast payment redirect URL
   paymentCompletedAt: timestamp("payment_completed_at"),
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
@@ -169,7 +170,7 @@ export const orderSummarySchema = z.object({
   customerDetails: customerDetailsSchema,
   memorialDetails: memorialDetailsSchema,
   deliveryDetails: deliveryDetailsSchema,
-  paymentMethod: z.enum(["bank-transfer", "ozow-eft", "ozow-card"]),
+  paymentMethod: z.enum(["bank-transfer", "payfast-card", "payfast-eft"]),
 });
 
 export type TombstoneDesign = typeof tombstoneDesigns.$inferSelect;
