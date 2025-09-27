@@ -470,7 +470,7 @@ export default function Homepage() {
               onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
               data-testid="button-select-design-how-it-works"
             >
-              Select Your Design
+              {t('homepage.howItWorks.selectDesignButton')}
             </Button>
           </div>
         </div>
