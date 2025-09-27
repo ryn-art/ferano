@@ -279,6 +279,64 @@
       "backToHome": "Back to Home"
     }
   },
+  "designs": {
+    "EL001": {
+      "name": "Classic Elegance",
+      "description": "Timeless tribute with gentle floral backdrop."
+    },
+    "EL002": {
+      "name": "African Legacy",
+      "description": "Celebrating cultural heritage with vibrant symbolism"
+    },
+    "EL003": {
+      "name": "Mountain Majesty",
+      "description": "Natures grandeur in peaceful reflection."
+    },
+    "EL004": {
+      "name": "Golden Blooms",
+      "description": "Elegant floral grace with timeless beauty."
+    },
+    "EL005": {
+      "name": "Heavenly Simplicity",
+      "description": "Modern grace with celestial charm."
+    },
+    "EL006": {
+      "name": "Royal Blooms",
+      "description": "Majestic florals in soft purple hues."
+    },
+    "EL007": {
+      "name": "Starlet Garden",
+      "description": "Modern botanical elegance with celestial charm."
+    },
+    "EL008": {
+      "name": "Geometric Bloom",
+      "description": "Contemporary florals with artistic flair."
+    },
+    "EL009": {
+      "name": "Cathedral Grace",
+      "description": "Architectural elegance with sacred symmetry."
+    },
+    "EL010": {
+      "name": "Peace Dove",
+      "description": "Grace and serenity in golden artistry."
+    },
+    "EL011": {
+      "name": "Sacred Hands",
+      "description": "A symbol of faith and divine protection."
+    },
+    "EL012": {
+      "name": "Classic Scrolls",
+      "description": "Timeless elegance with ornate detailing."
+    },
+    "EL013": {
+      "name": "African Sunset",
+      "description": "Where memories meet the setting sun."
+    },
+    "EL014": {
+      "name": "Garden of Memory",
+      "description": "Elegant florals with timeless beauty."
+    }
+  },
   "images": {
     "problemsSolutions": "/attached_assets/images/en/problems-solutions.jpg"
   }

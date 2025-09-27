@@ -279,6 +279,64 @@
       "backToHome": "Buyela Ekhaya"
     }
   },
+  "designs": {
+    "EL001": {
+      "name": "Ubuhle Bendabuko",
+      "description": "Ukukhumbula okungenamuntu ngezamabhongo."
+    },
+    "EL002": {
+      "name": "Ifa le-Afrika",
+      "description": "Ukugubha amasiko ngezimpawu ezikhangayo"
+    },
+    "EL003": {
+      "name": "Ubukhosi Bentaba",
+      "description": "Ubuhle bemvelo ekucabangeni okuthulile."
+    },
+    "EL004": {
+      "name": "Izimbali Zegolide",
+      "description": "Ubuhle bezimbali obungenamuntu."
+    },
+    "EL005": {
+      "name": "Ukulula Kwezulu",
+      "description": "Umusa wesimanje nezulu."
+    },
+    "EL006": {
+      "name": "Izimbali Zenkosi",
+      "description": "Izimbali ezikhulu ngemibala ethambile."
+    },
+    "EL007": {
+      "name": "Isivande Sezinkanyezi",
+      "description": "Ubuhle bezitshalo besimanje nezulu."
+    },
+    "EL008": {
+      "name": "Imbali Yezinhlobonhlobo",
+      "description": "Izimbali zesimanje nezobuciko."
+    },
+    "EL009": {
+      "name": "Umusa Wesonto",
+      "description": "Ubuhle bobunjiniyela obungcwele."
+    },
+    "EL010": {
+      "name": "Ujuba Woxolo",
+      "description": "Umusa noxolo egoldeni."
+    },
+    "EL011": {
+      "name": "Izandla Ezingcwele",
+      "description": "Uphawu lokholo nokuvikeleka okungcwele."
+    },
+    "EL012": {
+      "name": "Imigomo Yendabuko",
+      "description": "Ubuhle obungenamuntu nemihlolo."
+    },
+    "EL013": {
+      "name": "Ukushona Kwelanga e-Afrika",
+      "description": "Lapho izinkumbulo zihlangana nelanga elishonayo."
+    },
+    "EL014": {
+      "name": "Isivande Senkumbulo",
+      "description": "Izimbali ezinhle ezingenamuntu."
+    }
+  },
   "images": {
     "problemsSolutions": "/attached_assets/images/zu/problems-solutions.jpg"
   }

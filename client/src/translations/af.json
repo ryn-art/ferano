@@ -279,6 +279,64 @@
       "backToHome": "Terug na Tuis"
     }
   },
+  "designs": {
+    "EL001": {
+      "name": "Klassieke Elegansie",
+      "description": "Tydlose huldeblyk met sagte blommeryk agtergrond."
+    },
+    "EL002": {
+      "name": "Afrika Erfenis",
+      "description": "Viering van kulturele erfenis met lewendige simboliek"
+    },
+    "EL003": {
+      "name": "Berg Majesteit",
+      "description": "Natuur se grootsheid in vreedsame refleksie."
+    },
+    "EL004": {
+      "name": "Goue Blomme",
+      "description": "Elegante blomme grasie met tydlose skoonheid."
+    },
+    "EL005": {
+      "name": "Hemelse Eenvoudigheid",
+      "description": "Moderne grasie met hemelse sjarme."
+    },
+    "EL006": {
+      "name": "Koninklike Blomme",
+      "description": "Majestieuse blomme in sagte pers tinten."
+    },
+    "EL007": {
+      "name": "Sterre Tuin",
+      "description": "Moderne botaniese elegansie met hemelse sjarme."
+    },
+    "EL008": {
+      "name": "Geometriese Blom",
+      "description": "Kontemporêre blomme met artistieke flair."
+    },
+    "EL009": {
+      "name": "Katedraal Grasie",
+      "description": "Argitektoniese elegansie met heilige simmetrie."
+    },
+    "EL010": {
+      "name": "Vrede Duif",
+      "description": "Grasie en sereniteit in goue kunssinnigheid."
+    },
+    "EL011": {
+      "name": "Heilige Hande",
+      "description": "'n Simbool van geloof en goddelike beskerming."
+    },
+    "EL012": {
+      "name": "Klassieke Rolle",
+      "description": "Tydlose elegansie met sierlike detaillering."
+    },
+    "EL013": {
+      "name": "Afrika Sonsondergang",
+      "description": "Waar herinneringe die ondergaande son ontmoet."
+    },
+    "EL014": {
+      "name": "Tuin van Herinnering",
+      "description": "Elegante blomme met tydlose skoonheid."
+    }
+  },
   "images": {
     "problemsSolutions": "/attached_assets/images/af/problems-solutions.jpg"
   }

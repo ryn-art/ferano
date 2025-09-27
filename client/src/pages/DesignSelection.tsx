@@ -163,10 +163,10 @@ export default function DesignSelection() {
                   <CardContent className="p-6 flex flex-col h-full">
                     <div className="flex-grow">
                       <h4 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
-                        {design.name}
+                        {t(`designs.${design.id}.name`)}
                       </h4>
                       <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
-                        {design.description}
+                        {t(`designs.${design.id}.description`)}
                       </p>
                       
                       {/* Empty space to match Catalog features section */}

@@ -279,6 +279,64 @@
       "backToHome": "Buyela Ekhaya"
     }
   },
+  "designs": {
+    "EL001": {
+      "name": "Ubuhle Bemveli",
+      "description": "Ukutyhileka kwexesha ngabuntsundu."
+    },
+    "EL002": {
+      "name": "Ilifa le-Afrika",
+      "description": "Ukubhiyozela amasiko ngeempawu ezibonakalayo"
+    },
+    "EL003": {
+      "name": "Ubukhosi Bentaba",
+      "description": "Ubukhulu bendalo ekucingeni okuthethe."
+    },
+    "EL004": {
+      "name": "Iintyatyambo Zegolide",
+      "description": "Ubuhle beentyatyambo obungenashishini."
+    },
+    "EL005": {
+      "name": "Ukulula Kwezulu",
+      "description": "Ubuhle besiqhelo kunye nobukrestu bezulu."
+    },
+    "EL006": {
+      "name": "Iintyatyambo Zokumkani",
+      "description": "Iintyatyambo ezinkulu ngemibala ethambileyo."
+    },
+    "EL007": {
+      "name": "Igadi Yeenkanyezi",
+      "description": "Ubuhle bezityalo besimanje kunye nobukrestu bezulu."
+    },
+    "EL008": {
+      "name": "Intyatyambo Yezinto Ezininzi",
+      "description": "Iintyatyambo zanamhlanje nezobugcisa."
+    },
+    "EL009": {
+      "name": "Ubuhle BeCawe",
+      "description": "Ubuhle boyilo olungcwele."
+    },
+    "EL010": {
+      "name": "Uhobe Loxolo",
+      "description": "Ubuhle noxolo kwigolide."
+    },
+    "EL011": {
+      "name": "Izandla Ezingcwele",
+      "description": "Uphawu lokholo nokukhusela okungcwele."
+    },
+    "EL012": {
+      "name": "Imigqaliselo Yendabuko",
+      "description": "Ubuhle obungenashishini ngemininingwane."
+    },
+    "EL013": {
+      "name": "Ukutshona Kwelanga e-Afrika",
+      "description": "Apho iinkumbulo zidibana nelanga elitshonayo."
+    },
+    "EL014": {
+      "name": "Igadi Yenkumbulo",
+      "description": "Iintyatyambo ezihle ezingenashishini."
+    }
+  },
   "images": {
     "problemsSolutions": "/attached_assets/images/xh/problems-solutions.jpg"
   }
