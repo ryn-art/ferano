@@ -21,15 +21,21 @@ export interface IStorage {
     paymentUrl?: string;
     paymentCompletedAt?: string;
   }): Promise<Order | undefined>;
+  
+  // ITN tracking for idempotency
+  isITNProcessed(itnId: string): Promise<boolean>;
+  markITNProcessed(itnId: string): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
   private designs: Map<string, TombstoneDesign>;
   private orders: Map<string, Order>;
+  private processedITNs: Set<string>;
 
   constructor() {
     this.designs = new Map();
     this.orders = new Map();
+    this.processedITNs = new Set();
     
     // Initialize with premium designs
     premiumDesigns.forEach(design => {
@@ -117,6 +123,14 @@ export class MemStorage implements IStorage {
       this.orders.set(id, order);
     }
     return order;
+  }
+
+  async isITNProcessed(itnId: string): Promise<boolean> {
+    return this.processedITNs.has(itnId);
+  }
+
+  async markITNProcessed(itnId: string): Promise<void> {
+    this.processedITNs.add(itnId);
   }
 }
 

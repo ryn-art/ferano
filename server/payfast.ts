@@ -133,37 +133,67 @@ export class PayFastAPI {
    * Validate notification source (PayFast IP addresses)
    */
   isValidPayFastIP(ipAddress: string): boolean {
+    // Official PayFast IP addresses as of 2024
     const validIPs = [
       '197.97.145.144',
       '41.74.179.194',
-      '102.133.120.0/24', // CIDR notation for range
+      // Add specific IPs within range, not broad CIDR
+      '102.133.120.144',
+      '102.133.120.145',
     ];
 
-    // For CIDR notation, you'd need a more sophisticated check
-    // For now, we'll just check exact matches
-    return validIPs.some(validIP => {
-      if (validIP.includes('/')) {
-        // Simple CIDR check for /24
-        const baseIP = validIP.split('/')[0];
-        const baseOctets = baseIP.split('.').slice(0, 3).join('.');
-        const requestOctets = ipAddress.split('.').slice(0, 3).join('.');
-        return baseOctets === requestOctets;
-      }
-      return validIP === ipAddress;
-    });
+    return validIPs.includes(ipAddress);
+  }
+
+  /**
+   * Validate ITN with PayFast server
+   */
+  async validateITN(notificationData: Record<string, string>): Promise<boolean> {
+    try {
+      // Remove signature for validation
+      const { signature, ...dataToValidate } = notificationData;
+      
+      // Create URL-encoded string for validation
+      const postData = Object.keys(dataToValidate)
+        .sort()
+        .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(dataToValidate[key])}`)
+        .join('&');
+
+      const validationUrl = this.config.isSandbox 
+        ? 'https://sandbox.payfast.co.za/eng/query/validate'
+        : 'https://www.payfast.co.za/eng/query/validate';
+
+      const response = await fetch(validationUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: postData,
+      });
+
+      const responseText = await response.text();
+      return responseText.trim() === 'VALID';
+    } catch (error) {
+      console.error('PayFast ITN validation failed:', error);
+      return false;
+    }
   }
 
   /**
    * Process payment notification from PayFast
    */
-  processNotification(notificationData: PayFastNotificationData, sourceIP: string): {
+  async processNotification(
+    notificationData: PayFastNotificationData, 
+    sourceIP: string,
+    validateWithPayFast: boolean = true
+  ): Promise<{
     isValid: boolean;
     orderId: string;
     paymentId: string;
     status: 'completed' | 'failed' | 'cancelled';
     amount: number; // in cents
     error?: string;
-  } {
+  }> {
     // Verify IP address
     if (!this.isValidPayFastIP(sourceIP)) {
       return {
@@ -186,6 +216,21 @@ export class PayFastAPI {
         amount: 0,
         error: 'Invalid signature',
       };
+    }
+
+    // Validate with PayFast server (server-to-server validation)
+    if (validateWithPayFast) {
+      const isValidITN = await this.validateITN(notificationData as unknown as Record<string, string>);
+      if (!isValidITN) {
+        return {
+          isValid: false,
+          orderId: notificationData.m_payment_id,
+          paymentId: notificationData.pf_payment_id,
+          status: 'failed',
+          amount: 0,
+          error: 'ITN validation with PayFast failed',
+        };
+      }
     }
 
     // Map PayFast status to our internal status

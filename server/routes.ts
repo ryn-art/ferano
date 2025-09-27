@@ -1,4 +1,5 @@
 import type { Express, Request, Response, NextFunction } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertOrderSchema, orderSummarySchema } from "@shared/schema";
@@ -356,8 +357,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
-  // PayFast payment notification webhook
-  app.post("/api/payment/payfast/notify", async (req, res) => {
+  // PayFast payment notification webhook with raw body parsing
+  app.post("/api/payment/payfast/notify", 
+    express.urlencoded({ extended: false, type: 'application/x-www-form-urlencoded' }),
+    async (req, res) => {
     try {
       const notificationData: PayFastNotificationData = req.body;
       const sourceIP = req.ip || req.connection.remoteAddress || '';
@@ -370,14 +373,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       
       // Process the notification
-      const result = payFastAPI.processNotification(notificationData, sourceIP);
+      const result = await payFastAPI.processNotification(notificationData, sourceIP);
       
       if (!result.isValid) {
         console.error('Invalid PayFast notification:', result.error);
         return res.status(400).json({ message: result.error });
       }
       
-      const { orderId, paymentId, status } = result;
+      const { orderId, paymentId, status, amount } = result;
+      
+      // Check for duplicate ITN processing (idempotency)
+      const itnId = `${orderId}_${paymentId}_${notificationData.payment_status}`;
+      if (await storage.isITNProcessed(itnId)) {
+        console.log(`Duplicate ITN received for order ${orderId}, payment ${paymentId}`);
+        return res.status(200).send('OK'); // Already processed, return success
+      }
+      
+      // Verify order exists and amount matches
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        console.error(`PayFast notification for non-existent order: ${orderId}`);
+        return res.status(400).json({ message: 'Order not found' });
+      }
+      
+      // Verify merchant ID matches our configuration
+      if (notificationData.merchant_id !== process.env.PAYFAST_MERCHANT_ID) {
+        console.error(`PayFast notification with invalid merchant ID: ${notificationData.merchant_id}`);
+        return res.status(400).json({ message: 'Invalid merchant ID' });
+      }
+      
+      // Verify amount matches (within 1 cent tolerance for rounding)
+      const amountDifference = Math.abs(amount - order.pricing.totalPrice);
+      if (amountDifference > 1) {
+        console.error(`PayFast amount mismatch. Expected: ${order.pricing.totalPrice}, Received: ${amount}`);
+        return res.status(400).json({ message: 'Amount mismatch' });
+      }
       
       // Update order payment status
       let paymentStatus: string;
@@ -418,6 +448,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         console.log(`PayFast payment ${status} for order ${orderId}`);
       }
+      
+      // Mark ITN as processed to prevent duplicate processing
+      await storage.markITNProcessed(itnId);
       
       // Respond to PayFast
       res.status(200).send('OK');
