@@ -15,7 +15,7 @@ import { frontImages, type DesignId } from "@/assets/newDesignImages";
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "payfast-card" | "payfast-eft">("payfast-card");
+  const [paymentMethod, setPaymentMethod] = useState<"payfast-card" | "payfast-eft">("payfast-card");
   
   // Load data from sessionStorage
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
@@ -512,27 +512,6 @@ export default function OrderSummary() {
                         </div>
                       </label>
                       
-                      {/* Bank Transfer */}
-                      <label className="flex items-start space-x-3 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="paymentMethod"
-                          value="bank-transfer"
-                          checked={paymentMethod === 'bank-transfer'}
-                          onChange={(e) => setPaymentMethod(e.target.value as any)}
-                          className="mt-1"
-                          data-testid="radio-bank-transfer"
-                        />
-                        <div className="flex-1 p-4 border border-border rounded-lg hover:border-primary transition-colors">
-                          <div className="font-medium text-foreground mb-2">Manual Bank Transfer</div>
-                          <div className="text-sm text-muted-foreground mb-2">
-                            Transfer funds directly to our bank account
-                          </div>
-                          <div className="text-xs text-muted-foreground">
-                            ✓ No processing fees • ✓ 1-3 business days • ✓ Bank details provided
-                          </div>
-                        </div>
-                      </label>
                     </div>
                   </div>
 
