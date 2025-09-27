@@ -1,0 +1,213 @@
+{
+  "common": {
+    "loading": "Iyalayisha...",
+    "error": "Iphutha",
+    "success": "Impumelelo",
+    "continue": "Qhubeka",
+    "back": "Buyela emuva",
+    "cancel": "Khansela",
+    "confirm": "Qinisekisa",
+    "edit": "Hlela",
+    "save": "Londoloza",
+    "next": "Okulandelayo",
+    "previous": "Okudlule",
+    "close": "Vala",
+    "submit": "Thumela",
+    "processing": "Iyacubungula...",
+    "currency": "R"
+  },
+  "nav": {
+    "home": "Ekhaya",
+    "designs": "Amadizayini",
+    "about": "Ngathi",
+    "contact": "Xhumana Nathi",
+    "order": "Oda Manje",
+    "selectLanguage": "Khetha Ulimi"
+  },
+  "homepage": {
+    "hero": {
+      "title": "Amatshe Esikhumbuzo Ephakeme",
+      "subtitle": "Kwenziwa Kube Lula & Nafuna",
+      "description": "Guqula inkokhelo yakho ye-insurance ibe yisikhumbuzo esihle, esihlala njalo. Oda ku-inthanethi, silethwa ezinsukwini eziyi-7–10 ngokufakwa okulula.",
+      "orderButton": "Oda Isikhumbuzo Sakho",
+      "viewDesigns": "Buka Amadizayini"
+    },
+    "services": {
+      "title": "Kwakhiwe Ukuze Kwenziwe Kube Lula",
+      "subtitle": "Izixazululo ezihlakaniphile ezenzelwe ukuze umndeni ngamunye akwazi ukuhlonipha oshonile ngokushesha, ngokungabizi kakhulu, nangaphandle kokucindezeleka.",
+      "service1": {
+        "title": "I-Granite Ephakeme",
+        "description": "I-granite ye-Rustenburg esezingeni eliphezulu ehlala isikhathi eside."
+      },
+      "service2": {
+        "title": "Ukulethwa Okushesha",
+        "description": "Ukulethwa kwezinsuku eziyi-7–10 kuzwelonke emnyango wakho."
+      },
+      "service3": {
+        "title": "Ukufakwa Okulula",
+        "description": "Ku-DIY olungela nomhlahlandlela oyisitepu nesitepu nevidiyo."
+      },
+      "service4": {
+        "title": "Isevisi Yochwepheshe",
+        "description": "Ubuciko bochwepheshe nokusekela amakhasimende."
+      },
+      "service5": {
+        "title": "Ukukhokha Okuphephile",
+        "description": "Ukukhokha ku-inthanethi okuphephile nezinketho eziningi."
+      },
+      "service6": {
+        "title": "Ukugubha Okungokobuqu",
+        "description": "Imibhalo yomuntu siqu nezicubu zezithombe ziyatholakala."
+      }
+    },
+    "howItWorks": {
+      "title": "Isebenza Kanjani",
+      "step1": {
+        "title": "Khetha Idizayini",
+        "description": "Khetha kukhathalogu yethu yezitayela zesikhumbuzo."
+      },
+      "step2": {
+        "title": "Yakha Isikhumbuzo Sakho",
+        "description": "Engeza ukugubha, ukuphucisa, nezinketho zokufaka zochwepheshe."
+      },
+      "step3": {
+        "title": "Yenza Kube Ngokwakho & Oda",
+        "description": "Engeza imininingwane, sebenzisa ikhuponi yakho yepholisi, futhi uqinisekise i-oda lakho."
+      },
+      "step4": {
+        "title": "Thola & Faka",
+        "description": "Kulethwa ezinsukwini eziyi-7–10 nemihlahlandlela egcwele (inketho ye-DIY noma yochwepheshe)."
+      },
+      "selectDesignButton": "Khetha Idizayini Yakho"
+    },
+    "testimonials": {
+      "title": "Amakhasimende Ethu Ajabulile...",
+      "testimonial1": {
+        "text": "Ukuoda kwakushesha futhi imiyalelo yenza ukufaka kube lula. Kulethwe ngeviki - ngesikhathi.",
+        "author": "UNomsa M."
+      },
+      "testimonial2": {
+        "text": "Umndeni wethu wakwazi ukuwamisa ndawonye - kwaba nosizo olukhulu. Ividiyo yomhlahlandlela yakwenza kube lula.",
+        "author": "UPeter K."
+      },
+      "testimonial3": {
+        "text": "I-granite enhle nedizayini. Ikhodi yekhuponi yakwenza kube lula ukusebenzisa inkokhelo yepholisi yami.",
+        "author": "UThandi D."
+      }
+    },
+    "faq": {
+      "title": "Imibuzo Evame Ukubuzwa",
+      "granite": {
+        "question": "Ingabe yi-granite yeqiniso?",
+        "answer": "Yebo, sisebenzisa i-granite ye-Rustenburg ephakeme."
+      },
+      "delivery": {
+        "question": "Ithatha isikhathi esingakanani ukulethwa?",
+        "answer": "Izinsuku eziyi-7–10 kuzwelonke."
+      },
+      "installation": {
+        "question": "Kunzima kangakanani ukufaka?",
+        "answer": "Kulula kakhulu ngomhlahlandlela wethu nevevidiyo ofakiwe."
+      },
+      "customisation": {
+        "question": "Ngingangeza isithombe noma ukugubha?",
+        "answer": "Yebo, sinikeza amaplakhi wesithombe we-UV asezingeni eliphezulu nokugubha kwegolide/isiliva."
+      },
+      "policy": {
+        "question": "Isebenza kanjani inkokhelo yepholisi?",
+        "answer": "Uthola ikhodi yekhuponi elingana nenzuzo yakho, esetshenziswa ekukhokheni."
+      },
+      "deliveryArea": {
+        "question": "Nilethelela yonke indawo?",
+        "answer": "Yebo - silethelela kuzwelonke, ngenani encane eyengeziwe emapulazini noma amadolobhakazi."
+      },
+      "professionalInstall": {
+        "question": "Ningakufakela mina?",
+        "answer": "Yebo, ukufaka kochwepheshe kuyatholakala ngemali."
+      }
+    },
+    "cta": {
+      "title": "Dala ukukhumbula okuhlala njalo namhlanje.",
+      "button": "Khetha Idizayini Yakho",
+      "contact": "Sishayele noma vakashela umlingani wethu oseduze wokungcwaba."
+    }
+  },
+  "customerDetails": {
+    "title": "Imininingwane Yekhasimende",
+    "subtitle": "Sicela unikeze imininingwane yakho yokuxhumana",
+    "firstName": "Igama Lokuqala",
+    "lastName": "Isibongo",
+    "email": "Ikheli Le-imeyili",
+    "phone": "Inombolo Yocingo",
+    "validation": {
+      "firstNameRequired": "Igama lokuqala liyadingeka",
+      "lastNameRequired": "Isibongo siyadingeka",
+      "emailRequired": "I-imeyili iyadingeka",
+      "emailInvalid": "Sicela ufake ikheli le-imeyili elisebenzayo",
+      "phoneRequired": "Inombolo yocingo iyadingeka"
+    }
+  },
+  "memorialDetails": {
+    "title": "Imininingwane Yesikhumbuzo",
+    "subtitle": "Sitshele ngomuntu omhloniphayo",
+    "deceasedName": "Igama Loshonile",
+    "birthDate": "Usuku Lokuzalwa",
+    "deathDate": "Usuku Lokufa",
+    "epitaph": "I-Epitaph / Umlayezo Obalulekile",
+    "epitaphPlaceholder": "Umlayezo womuntu siqu noma ivesi ongayifuni",
+    "validation": {
+      "nameRequired": "Igama loshonile liyadingeka",
+      "birthDateRequired": "Usuku lokuzalwa luyadingeka",
+      "deathDateRequired": "Usuku lokufa luyadingeka",
+      "birthDateInvalid": "Sicela ufake usuku lokuzalwa olusebenzayo",
+      "deathDateInvalid": "Sicela ufake usuku lokufa olusebenzayo",
+      "deathBeforeBirth": "Usuku lokufa alukwazi ukuba ngaphambi kosuku lokuzalwa"
+    }
+  },
+  "orderSummary": {
+    "title": "Isifinyezo Se-oda",
+    "subtitle": "Buyekeza i-oda lakho ngaphambi kokuqinisekisa",
+    "design": "Idizayini",
+    "customisations": "Okokwenza",
+    "memorial": "Imininingwane Yesikhumbuzo",
+    "customer": "Imininingwane Yekhasimende",
+    "delivery": "Imininingwane Yokulethwa",
+    "total": "Isamba Se-oda",
+    "paymentMethod": "Indlela Yokukhokha",
+    "cardPayment": {
+      "title": "Ikhadi Lesikweletu/Ledebhithi",
+      "description": "Khokha ngokunqineka ngekhadi lakho le-Visa noma le-Mastercard",
+      "features": "✓ Ukucubungula ngokushesha • ✓ Ukubethelwa kwe-256-bit SSL • ✓ 3D Okuphephile"
+    },
+    "eftPayment": {
+      "title": "I-EFT Ngokushesha",
+      "description": "Ukudlulisela imali ngqo kusetshenziswa i-internet banking yakho",
+      "features": "✓ Wonke amabhange amakhulu ase-SA • ✓ Ukuqinisekiswa ngokushesha • ✓ Ukugunyaza okuphephile"
+    },
+    "proceedToPayment": "Qhubeka Ekukhokheni",
+    "confirmOrder": "Qinisekisa I-oda",
+    "editOrder": "Hlela I-oda",
+    "security": {
+      "title": "Ukucubungula I-oda Ngokuphephile",
+      "description": "I-oda lakho livikelwe ukubethelwa kwe-SSL nesiqinisekiso sethu sokwaneliseka."
+    }
+  },
+  "payment": {
+    "success": {
+      "title": "Ukukhokha Kuphumelele!",
+      "message": "I-oda lakho liqinisekisiwe futhi liyacutshungulwa.",
+      "orderNumber": "Inombolo Ye-oda",
+      "nextSteps": "Yini eyenzekayo elandelayo:",
+      "step1": "Uzothola isiqinisekiso se-imeyili ngokushesha",
+      "step2": "Sizokuxhumana nawe emahora ayi-24 ukuqinisekisa imininingwane",
+      "step3": "Isikhumbuzo sakho sizosenziwa futhi silethwe ezinsukwini eziyi-7-10",
+      "backToHome": "Buyela Ekhaya"
+    },
+    "cancelled": {
+      "title": "Ukukhokha Kukhanseliwe",
+      "message": "Ukukhokha kwakho kukhanseliwe futhi awukho umali okhokhelwayo.",
+      "tryAgain": "Zama Futhi",
+      "backToHome": "Buyela Ekhaya"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "save": "Save",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "submit": "Submit",
+    "processing": "Processing...",
+    "currency": "R"
+  },
+  "nav": {
+    "home": "Home",
+    "designs": "Designs",
+    "about": "About",
+    "contact": "Contact",
+    "order": "Order Now",
+    "selectLanguage": "Select Language"
+  },
+  "homepage": {
+    "hero": {
+      "title": "Premium Memorial Tombstones",
+      "subtitle": "Made Simple & Affordable",
+      "description": "Transform your insurance payout into a beautiful, lasting memorial. Order online, delivered in 7–10 days with easy installation.",
+      "orderButton": "Order Your Memorial",
+      "viewDesigns": "View Designs"
+    },
+    "services": {
+      "title": "Built to Make It Easy",
+      "subtitle": "Smart solutions designed so every family can honour their loved one quickly, affordably, and without stress.",
+      "service1": {
+        "title": "Premium Granite",
+        "description": "High-quality Rustenburg granite that stands the test of time."
+      },
+      "service2": {
+        "title": "Quick Delivery",
+        "description": "7–10 day nationwide delivery to your door."
+      },
+      "service3": {
+        "title": "Easy Installation",
+        "description": "DIY-friendly with step-by-step guide and video."
+      },
+      "service4": {
+        "title": "Professional Service",
+        "description": "Expert craftsmanship and customer support."
+      },
+      "service5": {
+        "title": "Secure Payment",
+        "description": "Safe online payments with multiple options."
+      },
+      "service6": {
+        "title": "Custom Engraving",
+        "description": "Personalized inscriptions and photo plaques available."
+      }
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "step1": {
+        "title": "Choose a Design",
+        "description": "Select from our catalogue of memorial styles."
+      },
+      "step2": {
+        "title": "Customise Your Memorial",
+        "description": "Add engraving, polishing, and professional installation options."
+      },
+      "step3": {
+        "title": "Personalise & Order",
+        "description": "Add details, apply your policy coupon, and confirm your order."
+      },
+      "step4": {
+        "title": "Receive & Install",
+        "description": "Delivered in 7–10 days with full instructions (DIY or professional installation option)."
+      },
+      "selectDesignButton": "Select Your Design"
+    },
+    "testimonials": {
+      "title": "Our Happy Clients...",
+      "testimonial1": {
+        "text": "Ordering was simple and the instructions made installation easy. Delivered in a week — just in time.",
+        "author": "Nomsa M."
+      },
+      "testimonial2": {
+        "text": "Our family could set it up together — very meaningful. The guidance video made it simple.",
+        "author": "Peter K."
+      },
+      "testimonial3": {
+        "text": "Beautiful granite and design. The coupon code made it stress-free to apply my policy payout.",
+        "author": "Thandi D."
+      }
+    },
+    "faq": {
+      "title": "FAQ Section",
+      "granite": {
+        "question": "Is it real granite?",
+        "answer": "Yes, we use premium Rustenburg granite."
+      },
+      "delivery": {
+        "question": "How long does delivery take?",
+        "answer": "7–10 days nationwide."
+      },
+      "installation": {
+        "question": "How difficult is installation?",
+        "answer": "Very simple with our included guide and video."
+      },
+      "customisation": {
+        "question": "Can I add a photo or engraving?",
+        "answer": "Yes, we offer high-definition UV photo plaques and gold/silver engraving."
+      },
+      "policy": {
+        "question": "How does the policy payout work?",
+        "answer": "You receive a coupon code equal to your benefit, applied at checkout."
+      },
+      "deliveryArea": {
+        "question": "Do you deliver everywhere?",
+        "answer": "Yes — we deliver nationwide, with small surcharges for farms or townships."
+      },
+      "professionalInstall": {
+        "question": "Can you install it for me?",
+        "answer": "Yes, professional installation is available at a fee."
+      }
+    },
+    "cta": {
+      "title": "Create a lasting tribute today.",
+      "button": "Select Your Design",
+      "contact": "Call us or visit your nearest funeral parlour partner."
+    }
+  },
+  "customerDetails": {
+    "title": "Customer Details",
+    "subtitle": "Please provide your contact information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "validation": {
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "phoneRequired": "Phone number is required"
+    }
+  },
+  "memorialDetails": {
+    "title": "Memorial Details",
+    "subtitle": "Tell us about the person you're honoring",
+    "deceasedName": "Name of Deceased",
+    "birthDate": "Birth Date",
+    "deathDate": "Death Date",
+    "epitaph": "Epitaph / Special Message",
+    "epitaphPlaceholder": "Optional personal message or verse",
+    "validation": {
+      "nameRequired": "Name of deceased is required",
+      "birthDateRequired": "Birth date is required",
+      "deathDateRequired": "Death date is required",
+      "birthDateInvalid": "Please enter a valid birth date",
+      "deathDateInvalid": "Please enter a valid death date",
+      "deathBeforeBirth": "Death date cannot be before birth date"
+    }
+  },
+  "orderSummary": {
+    "title": "Order Summary",
+    "subtitle": "Review your order before confirming",
+    "design": "Design",
+    "customisations": "Customisations",
+    "memorial": "Memorial Information",
+    "customer": "Customer Information",
+    "delivery": "Delivery Information",
+    "total": "Order Total",
+    "paymentMethod": "Payment Method",
+    "cardPayment": {
+      "title": "Credit/Debit Card",
+      "description": "Pay securely with your Visa or Mastercard",
+      "features": "✓ Instant processing • ✓ 256-bit SSL encryption • ✓ 3D Secure"
+    },
+    "eftPayment": {
+      "title": "Instant EFT",
+      "description": "Direct bank transfer using your internet banking",
+      "features": "✓ All major SA banks • ✓ Instant verification • ✓ Secure authentication"
+    },
+    "proceedToPayment": "Proceed to Payment",
+    "confirmOrder": "Confirm Order",
+    "editOrder": "Edit Order",
+    "security": {
+      "title": "Secure Order Processing",
+      "description": "Your order is protected by SSL encryption and our satisfaction guarantee."
+    }
+  },
+  "payment": {
+    "success": {
+      "title": "Payment Successful!",
+      "message": "Your order has been confirmed and is being processed.",
+      "orderNumber": "Order Number",
+      "nextSteps": "What happens next:",
+      "step1": "You'll receive an email confirmation shortly",
+      "step2": "We'll contact you within 24 hours to confirm details",
+      "step3": "Your memorial will be crafted and delivered within 7-10 days",
+      "backToHome": "Back to Home"
+    },
+    "cancelled": {
+      "title": "Payment Cancelled",
+      "message": "Your payment was cancelled and no charges were made.",
+      "tryAgain": "Try Again",
+      "backToHome": "Back to Home"
+    }
+  }
+}

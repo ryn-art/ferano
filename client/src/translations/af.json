@@ -1,0 +1,213 @@
+{
+  "common": {
+    "loading": "Laai...",
+    "error": "Fout",
+    "success": "Sukses",
+    "continue": "Voortgaan",
+    "back": "Terug",
+    "cancel": "Kanselleer",
+    "confirm": "Bevestig",
+    "edit": "Wysig",
+    "save": "Stoor",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "close": "Sluit",
+    "submit": "Dien in",
+    "processing": "Verwerk...",
+    "currency": "R"
+  },
+  "nav": {
+    "home": "Tuis",
+    "designs": "Ontwerpe",
+    "about": "Oor Ons",
+    "contact": "Kontak",
+    "order": "Bestel Nou",
+    "selectLanguage": "Kies Taal"
+  },
+  "homepage": {
+    "hero": {
+      "title": "Premium Gedenk Grafstene",
+      "subtitle": "Maklik & Bekostigbaar Gemaak",
+      "description": "Verander jou versekeringuitbetaling in 'n pragtige, blywende gedenkstuk. Bestel aanlyn, afgelewer in 7–10 dae met maklike installasie.",
+      "orderButton": "Bestel Jou Gedenkstuk",
+      "viewDesigns": "Bekyk Ontwerpe"
+    },
+    "services": {
+      "title": "Gebou Om Dit Maklik Te Maak",
+      "subtitle": "Slim oplossings ontwerp sodat elke familie hul geliefde vinnig, bekostigbaar en sonder stres kan eer.",
+      "service1": {
+        "title": "Premium Graniet",
+        "description": "Hoë-kwaliteit Rustenburg graniet wat die toets van tyd deurstaan."
+      },
+      "service2": {
+        "title": "Vinnige Aflewering",
+        "description": "7–10 dag landswye aflewering by jou deur."
+      },
+      "service3": {
+        "title": "Maklike Installasie",
+        "description": "DIY-vriendelik met stap-vir-stap gids en video."
+      },
+      "service4": {
+        "title": "Professionele Diens",
+        "description": "Kundige vakmanskap en kliënte ondersteuning."
+      },
+      "service5": {
+        "title": "Veilige Betaling",
+        "description": "Veilige aanlynbetalings met veelvuldige opsies."
+      },
+      "service6": {
+        "title": "Persoonlike Gravure",
+        "description": "Gepersonaliseerde inskripsies en foto plakies beskikbaar."
+      }
+    },
+    "howItWorks": {
+      "title": "Hoe Dit Werk",
+      "step1": {
+        "title": "Kies 'n Ontwerp",
+        "description": "Kies uit ons katalogus van gedenk style."
+      },
+      "step2": {
+        "title": "Maak Jou Gedenkstuk",
+        "description": "Voeg gravure, polering en professionele installasie opsies by."
+      },
+      "step3": {
+        "title": "Personaliseer & Bestel",
+        "description": "Voeg besonderhede by, pas jou polisie koepon toe en bevestig jou bestelling."
+      },
+      "step4": {
+        "title": "Ontvang & Installeer",
+        "description": "Afgelewer in 7–10 dae met volledige instruksies (DIY of professionele installasie opsie)."
+      },
+      "selectDesignButton": "Kies Jou Ontwerp"
+    },
+    "testimonials": {
+      "title": "Ons Gelukkige Kliënte...",
+      "testimonial1": {
+        "text": "Bestelling was eenvoudig en die instruksies het installasie maklik gemaak. Afgelewer in 'n week — net betyds.",
+        "author": "Nomsa M."
+      },
+      "testimonial2": {
+        "text": "Ons familie kon dit saam opsit — baie betekenisvol. Die gids video het dit eenvoudig gemaak.",
+        "author": "Peter K."
+      },
+      "testimonial3": {
+        "text": "Pragtige graniet en ontwerp. Die koepon kode het dit stresvry gemaak om my polisie uitbetaling toe te pas.",
+        "author": "Thandi D."
+      }
+    },
+    "faq": {
+      "title": "Gereelde Vrae",
+      "granite": {
+        "question": "Is dit regte graniet?",
+        "answer": "Ja, ons gebruik premium Rustenburg graniet."
+      },
+      "delivery": {
+        "question": "Hoe lank neem aflewering?",
+        "answer": "7–10 dae landswyd."
+      },
+      "installation": {
+        "question": "Hoe moeilik is installasie?",
+        "answer": "Baie eenvoudig met ons ingesluite gids en video."
+      },
+      "customisation": {
+        "question": "Kan ek 'n foto of gravure byvoeg?",
+        "answer": "Ja, ons bied hoë-definisie UV foto plakies en goud/silwer gravure."
+      },
+      "policy": {
+        "question": "Hoe werk die polisie uitbetaling?",
+        "answer": "Jy ontvang 'n koepon kode gelyk aan jou voordeel, toegepas by uitreken."
+      },
+      "deliveryArea": {
+        "question": "Lewer julle oral?",
+        "answer": "Ja — ons lewer landswyd, met klein bykoste vir plase of dorpe."
+      },
+      "professionalInstall": {
+        "question": "Kan julle dit vir my installeer?",
+        "answer": "Ja, professionele installasie is beskikbaar teen 'n fooi."
+      }
+    },
+    "cta": {
+      "title": "Skep 'n blywende huldeblyk vandag.",
+      "button": "Kies Jou Ontwerp",
+      "contact": "Bel ons of besoek jou naaste begrafnisonderneming vennoot."
+    }
+  },
+  "customerDetails": {
+    "title": "Kliënt Besonderhede",
+    "subtitle": "Verskaf asseblief jou kontakinligting",
+    "firstName": "Voornaam",
+    "lastName": "Van",
+    "email": "E-pos Adres",
+    "phone": "Telefoon Nommer",
+    "validation": {
+      "firstNameRequired": "Voornaam is vereis",
+      "lastNameRequired": "Van is vereis",
+      "emailRequired": "E-pos is vereis",
+      "emailInvalid": "Verskaf asseblief 'n geldige e-pos adres",
+      "phoneRequired": "Telefoon nommer is vereis"
+    }
+  },
+  "memorialDetails": {
+    "title": "Gedenk Besonderhede",
+    "subtitle": "Vertel ons van die persoon wat jy eer",
+    "deceasedName": "Naam van Oorledene",
+    "birthDate": "Geboorte Datum",
+    "deathDate": "Sterfte Datum",
+    "epitaph": "Epitaaf / Spesiale Boodskap",
+    "epitaphPlaceholder": "Opsionele persoonlike boodskap of vers",
+    "validation": {
+      "nameRequired": "Naam van oorledene is vereis",
+      "birthDateRequired": "Geboorte datum is vereis",
+      "deathDateRequired": "Sterfte datum is vereis",
+      "birthDateInvalid": "Verskaf asseblief 'n geldige geboorte datum",
+      "deathDateInvalid": "Verskaf asseblief 'n geldige sterfte datum",
+      "deathBeforeBirth": "Sterfte datum kan nie voor geboorte datum wees nie"
+    }
+  },
+  "orderSummary": {
+    "title": "Bestelling Opsomming",
+    "subtitle": "Hersien jou bestelling voor bevestiging",
+    "design": "Ontwerp",
+    "customisations": "Aanpassings",
+    "memorial": "Gedenk Inligting",
+    "customer": "Kliënt Inligting",
+    "delivery": "Aflewering Inligting",
+    "total": "Bestelling Totaal",
+    "paymentMethod": "Betalings Metode",
+    "cardPayment": {
+      "title": "Krediet/Debiet Kaart",
+      "description": "Betaal veilig met jou Visa of Mastercard",
+      "features": "✓ Onmiddellike verwerking • ✓ 256-bis SSL enkripsie • ✓ 3D Veilig"
+    },
+    "eftPayment": {
+      "title": "Onmiddellike EFT",
+      "description": "Direkte bank oordrag met jou internet bankwese",
+      "features": "✓ Alle groot SA banke • ✓ Onmiddellike verifikasie • ✓ Veilige stawing"
+    },
+    "proceedToPayment": "Gaan Voort na Betaling",
+    "confirmOrder": "Bevestig Bestelling",
+    "editOrder": "Wysig Bestelling",
+    "security": {
+      "title": "Veilige Bestelling Verwerking",
+      "description": "Jou bestelling word beskerm deur SSL enkripsie en ons tevredenheid waarborg."
+    }
+  },
+  "payment": {
+    "success": {
+      "title": "Betaling Suksesvol!",
+      "message": "Jou bestelling is bevestig en word verwerk.",
+      "orderNumber": "Bestelling Nommer",
+      "nextSteps": "Wat gebeur volgende:",
+      "step1": "Jy sal binnekort 'n e-pos bevestiging ontvang",
+      "step2": "Ons sal jou binne 24 uur kontak om besonderhede te bevestig",
+      "step3": "Jou gedenkstuk sal gemaak en afgelewer word binne 7-10 dae",
+      "backToHome": "Terug na Tuis"
+    },
+    "cancelled": {
+      "title": "Betaling Gekanselleer",
+      "message": "Jou betaling is gekanselleer en geen koste is gemaak nie.",
+      "tryAgain": "Probeer Weer",
+      "backToHome": "Terug na Tuis"
+    }
+  }
+}
