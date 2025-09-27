@@ -15,16 +15,16 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
+localPort = 34189
+externalPort = 8008
+
+[[ports]]
 localPort = 36951
 externalPort = 6800
 
 [[ports]]
 localPort = 37909
 externalPort = 6000
-
-[[ports]]
-localPort = 38253
-externalPort = 8080
 
 [[ports]]
 localPort = 42389

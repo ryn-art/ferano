@@ -158,6 +158,20 @@
         "answer": "Ja, professionele installasie is beskikbaar teen 'n fooi."
       }
     },
+    "videoModal": {
+      "description": "Kyk ons stap-vir-stap installasie gids om te leer hoe om jou gedenkstuk behoorlik te installeer.",
+      "toolsNeeded": "Wat jy sal nodig hê:",
+      "tools": {
+        "spade": "Spade vir grawe",
+        "level": "Vlak gereedskap",
+        "sand": "Sand vir vlakmaak van basis",
+        "water": "Water vir skoonmaak",
+        "pins": "Installasie penne (verskaf met gedenkstuk)",
+        "glue": "Gom om kop aan basis te heg (verskaf met gedenkstuk)"
+      },
+      "downloadFallback": "Jou blaaier ondersteun nie die video etiket nie.",
+      "downloadLink": "Laai eerder die installasie video af"
+    },
     "cta": {
       "title": "Skep 'n blywende huldeblyk vandag.",
       "button": "Kies Jou Ontwerp",

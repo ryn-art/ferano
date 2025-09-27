@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useLanguage } from "@/contexts/LanguageContext";
 import installationVideo from "@assets/DIY Installation Video_1758968858423.mp4";
 
 interface VideoModalProps {
@@ -16,6 +17,7 @@ interface VideoModalProps {
 
 export default function VideoModal({ isOpen, onClose, title }: VideoModalProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isOpen && videoRef.current) {
@@ -30,7 +32,7 @@ export default function VideoModal({ isOpen, onClose, title }: VideoModalProps) 
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
-            Watch our step-by-step installation guide to learn how to properly install your memorial stone.
+            {t('homepage.videoModal.description')}
           </DialogDescription>
         </DialogHeader>
         <div className="aspect-video w-full rounded-lg overflow-hidden bg-black">
@@ -44,20 +46,22 @@ export default function VideoModal({ isOpen, onClose, title }: VideoModalProps) 
           >
             <source src={installationVideo} type="video/mp4" />
             <p className="text-white p-4">
-              Your browser does not support the video tag. 
+              {t('homepage.videoModal.downloadFallback')} 
               <a href={installationVideo} download className="underline ml-2">
-                Download the installation video instead
+                {t('homepage.videoModal.downloadLink')}
               </a>
             </p>
           </video>
         </div>
         <div className="bg-slate-50 p-4 rounded-lg mt-4">
-          <h4 className="font-medium mb-2">What you'll need:</h4>
+          <h4 className="font-medium mb-2">{t('homepage.videoModal.toolsNeeded')}</h4>
           <ul className="text-sm space-y-1 text-slate-600">
-            <li>• Spade for digging</li>
-            <li>• Level tool</li>
-            <li>• Sand for leveling base</li>
-            <li>• Water for cleaning</li>
+            <li>• {t('homepage.videoModal.tools.spade')}</li>
+            <li>• {t('homepage.videoModal.tools.level')}</li>
+            <li>• {t('homepage.videoModal.tools.sand')}</li>
+            <li>• {t('homepage.videoModal.tools.water')}</li>
+            <li>• {t('homepage.videoModal.tools.pins')}</li>
+            <li>• {t('homepage.videoModal.tools.glue')}</li>
           </ul>
         </div>
       </DialogContent>

@@ -158,6 +158,20 @@
         "answer": "Yebo, ukufaka kochwepheshe kuyatholakala ngemali."
       }
     },
+    "videoModal": {
+      "description": "Bukela umhlahlandlela wethu wokunyathelo ngokunyathelo ukuze ufunde indlela yokufaka isikhumbuzo sakho ngendlela efanele.",
+      "toolsNeeded": "Okuzodingeka:",
+      "tools": {
+        "spade": "Ispensi sokugebha",
+        "level": "Ithuluzi lokulinganisa",
+        "sand": "Isihlabathi sokulinganisa isisekelo",
+        "water": "Amanzi okuhlanza",
+        "pins": "Izipini zokufaka (zinikezwa nesikhumbuzo)",
+        "glue": "Iglue yokuhlanganisa ikhanda nesisekelo (inikezwa nesikhumbuzo)"
+      },
+      "downloadFallback": "Isiphequluli sakho asisekeli ithegi levidiyo.",
+      "downloadLink": "Esikhundleni sako landa ividiyo yokufaka"
+    },
     "cta": {
       "title": "Dala ukukhumbula okuhlala njalo namhlanje.",
       "button": "Khetha Idizayini Yakho",

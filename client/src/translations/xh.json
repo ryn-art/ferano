@@ -155,8 +155,22 @@
       },
       "professionalInstall": {
         "question": "Ningandifakela?",
-        "answer": "Ewe, ukufakwa kobugcisa kuyafumaneka ngemali."
+        "answer": "Ewe, ukufakwa nobugcisa kuyafumaneka ngemali."
       }
+    },
+    "videoModal": {
+      "description": "Jonga isikhokelo sethu sokunyathela ngokunyathela ukuze ufunde indlela yokufaka isikhumbuzo sakho kakuhle.",
+      "toolsNeeded": "Into oyifunayo:",
+      "tools": {
+        "spade": "Ispatsha sokugrumba",
+        "level": "Isixhobo sokulinganisa",
+        "sand": "Isanti sokulinganisa isiseko",
+        "water": "Amanzi okuhlamba",
+        "pins": "Izikhonkwane zokufaka (zinikezelwa nesikhumbuzo)",
+        "glue": "Incamathelo yokubambelela intloko kwisiseko (inikezelwa nesikhumbuzo)"
+      },
+      "downloadFallback": "Isiphequluli sakho asixhasi ithegi yevidiyo.",
+      "downloadLink": "Endaweni yoko khuphela ividiyo yokufaka"
     },
     "cta": {
       "title": "Yenza isikhumbuzo esihlala njalo namhlanje.",

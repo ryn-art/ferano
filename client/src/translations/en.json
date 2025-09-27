@@ -158,6 +158,20 @@
         "answer": "Yes, professional installation is available at a fee."
       }
     },
+    "videoModal": {
+      "description": "Watch our step-by-step installation guide to learn how to properly install your memorial stone.",
+      "toolsNeeded": "What you'll need:",
+      "tools": {
+        "spade": "Spade for digging",
+        "level": "Level tool",
+        "sand": "Sand for leveling base",
+        "water": "Water for cleaning",
+        "pins": "Installation pins (provided with memorial)",
+        "glue": "Glue to attach head to base (provided with memorial)"
+      },
+      "downloadFallback": "Your browser does not support the video tag.",
+      "downloadLink": "Download the installation video instead"
+    },
     "cta": {
       "title": "Create a lasting tribute today.",
       "button": "Select Your Design",
