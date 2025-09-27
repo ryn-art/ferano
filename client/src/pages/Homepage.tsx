@@ -278,14 +278,14 @@ export default function Homepage() {
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-engraved-name-title">
-                  Engraved Name on Base
+                  {t('homepage.customisation.engravedName.title')}
                 </h3>
                 <p className="font-semibold text-primary mb-3" data-testid="text-engraved-name-cost">
                   +R1,250
                 </p>
                 <div className="space-y-1 text-sm text-muted-foreground">
-                  <p>• Engraved on the front of the base</p>
-                  <p>• Choose between white, gold or silver</p>
+                  <p>{t('homepage.customisation.engravedName.detail1')}</p>
+                  <p>{t('homepage.customisation.engravedName.detail2')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -302,14 +302,14 @@ export default function Homepage() {
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-engraved-pillars-title">
-                  Engraved Pillars
+                  {t('homepage.customisation.engravedPillars.title')}
                 </h3>
                 <p className="font-semibold text-primary mb-3" data-testid="text-engraved-pillars-cost">
                   +R1,350
                 </p>
                 <div className="space-y-1 text-sm text-muted-foreground">
-                  <p>• Gold / silver engraving on both side pillars</p>
-                  <p>• Standard design</p>
+                  <p>{t('homepage.customisation.engravedPillars.detail1')}</p>
+                  <p>{t('homepage.customisation.engravedPillars.detail2')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -326,13 +326,13 @@ export default function Homepage() {
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-polished-back-title">
-                  Polish Back and Sides
+                  {t('homepage.customisation.polishedBack.title')}
                 </h3>
                 <p className="font-semibold text-primary mb-3" data-testid="text-polished-back-cost">
                   +R1,750
                 </p>
                 <div className="space-y-1 text-sm text-muted-foreground">
-                  <p>• Includes back and sides of head, pillars and base</p>
+                  <p>{t('homepage.customisation.polishedBack.detail1')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -349,14 +349,14 @@ export default function Homepage() {
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-professional-installation-title">
-                  Professional Installation
+                  {t('homepage.customisation.installation.title')}
                 </h3>
                 <p className="font-semibold text-primary mb-3" data-testid="text-professional-installation-cost">
                   +R1,950
                 </p>
                 <div className="space-y-1 text-sm text-muted-foreground">
-                  <p>• Professional installation by qualified technicians</p>
-                  <p>• Available within 150km from JHB and 150km from Durban</p>
+                  <p>{t('homepage.customisation.installation.detail1')}</p>
+                  <p>{t('homepage.customisation.installation.detail2')}</p>
                 </div>
               </CardContent>
             </Card>

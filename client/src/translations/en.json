@@ -86,7 +86,26 @@
     },
     "customisation": {
       "title": "Customisation Options",
-      "subtitle": "You can add these customisation options at checkout after selecting your main design"
+      "subtitle": "You can add these customisation options at checkout after selecting your main design",
+      "engravedName": {
+        "title": "Engraved Name on Base",
+        "detail1": "• Engraved on the front of the base",
+        "detail2": "• Choose between white, gold or silver"
+      },
+      "engravedPillars": {
+        "title": "Engraved Pillars",
+        "detail1": "• Gold / silver engraving on both side pillars",
+        "detail2": "• Standard design"
+      },
+      "polishedBack": {
+        "title": "Polish Back and Sides",
+        "detail1": "• Includes back and sides of head, pillars and base"
+      },
+      "installation": {
+        "title": "Professional Installation",
+        "detail1": "• Professional installation by qualified technicians",
+        "detail2": "• Available within 150km from JHB and 150km from Durban"
+      }
     },
     "testimonials": {
       "title": "Our Happy Clients...",

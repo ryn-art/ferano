@@ -86,7 +86,26 @@
     },
     "customisation": {
       "title": "Aanpassing Opsies",
-      "subtitle": "Jy kan hierdie aanpassingsopsies by uitreken byvoeg nadat jy jou hoofontwerp gekies het"
+      "subtitle": "Jy kan hierdie aanpassingsopsies by uitreken byvoeg nadat jy jou hoofontwerp gekies het",
+      "engravedName": {
+        "title": "Gegraveerde Naam op Basis",
+        "detail1": "• Gegraveer op die voorkant van die basis",
+        "detail2": "• Kies tussen wit, goud of silwer"
+      },
+      "engravedPillars": {
+        "title": "Gegraveerde Pilare",
+        "detail1": "• Goud / silwer gravure op beide sy-pilare",
+        "detail2": "• Standaard ontwerp"
+      },
+      "polishedBack": {
+        "title": "Gepoleerde Rugkant en Sykante",
+        "detail1": "• Sluit rugkant en sykante van kop, pilare en basis in"
+      },
+      "installation": {
+        "title": "Professionele Installasie",
+        "detail1": "• Professionele installasie deur gekwalifiseerde tegnici",
+        "detail2": "• Beskikbaar binne 150km van JHB en 150km van Durban"
+      }
     },
     "testimonials": {
       "title": "Ons Gelukkige Kliënte...",

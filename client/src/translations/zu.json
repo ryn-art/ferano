@@ -86,7 +86,26 @@
     },
     "customisation": {
       "title": "Izinketho Zokwenza Ngokwakho",
-      "subtitle": "Ungangeza lezi zinketho zokwenza ngokwakho uma uthenga ngemuva kokuqhela idizayini yakho eyinhloko"
+      "subtitle": "Ungangeza lezi zinketho zokwenza ngokwakho uma uthenga ngemuva kokuqhela idizayini yakho eyinhloko",
+      "engravedName": {
+        "title": "Igama Eligujwe Esisekelweni",
+        "detail1": "• Kugujwe ngaphambili kwesisekelo",
+        "detail2": "• Khetha phakathi komhlophe, igolide noma isiliva"
+      },
+      "engravedPillars": {
+        "title": "Izinsika Ezigujwe",
+        "detail1": "• Igolide / isiliva okugujwe zombili izinsika ezisemaceleni",
+        "detail2": "• Idizayini ejwayelekile"
+      },
+      "polishedBack": {
+        "title": "Phucisa Emuva Naseceleni",
+        "detail1": "• Kuhlanganisa emuva naseceleni kwekhanda, izinsika nesisekelo"
+      },
+      "installation": {
+        "title": "Ukufakwa Kochwepheshe",
+        "detail1": "• Ukufakwa kochwepheshe ngabasebenzi abafundile",
+        "detail2": "• Kuyatholakala ngaphakathi kuka-150km kusuka e-JHB no-150km kusuka e-Durban"
+      }
     },
     "testimonials": {
       "title": "Amakhasimende Ethu Ajabulile...",

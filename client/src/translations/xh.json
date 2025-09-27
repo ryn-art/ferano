@@ -86,7 +86,26 @@
     },
     "customisation": {
       "title": "Iinketho Zokulungisa",
-      "subtitle": "Ungayongeza ezi nketho zokulungisa xa uthenga emva kokukhetha uyilo lwakho oluyintloko"
+      "subtitle": "Ungayongeza ezi nketho zokulungisa xa uthenga emva kokukhetha uyilo lwakho oluyintloko",
+      "engravedName": {
+        "title": "Igama Elikrolwe Kwisiseko",
+        "detail1": "• Likrolwe ngaphambili kwesiseko",
+        "detail2": "• Khetha phakathi komhlophe, igolide okanye isilivere"
+      },
+      "engravedPillars": {
+        "title": "Iintsika Ezikrolweyo",
+        "detail1": "• Igolide / isilivere ekrolwe kuzo zombini iintsika ezisecaleni",
+        "detail2": "• Uyilo olusemgangathweni"
+      },
+      "polishedBack": {
+        "title": "Phucisa Umva Namacala",
+        "detail1": "• Kubandakanya umva namacala entloko, iintsika nesiseko"
+      },
+      "installation": {
+        "title": "Ukufakwa Ngobugcisa",
+        "detail1": "• Ukufakwa ngobugcisa ngabasebenzi abaqeqeshiweyo",
+        "detail2": "• Kuyafumaneka ngaphakathi kwe-150km ukusuka e-JHB kunye ne-150km ukusuka e-Durban"
+      }
     },
     "testimonials": {
       "title": "Abathengi Bethu Abonwabileyo...",
