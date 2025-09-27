@@ -498,11 +498,6 @@ export default function CustomerDetails() {
                           <strong>Collection Hours:</strong> Monday - Friday: 8:00 AM - 4:30 PM<br />
                           <strong>Contact:</strong> 011-894-5678
                         </div>
-                        <div className="mt-3 p-2 bg-blue-100 rounded border border-blue-200">
-                          <strong>📧 Pickup Notification:</strong><br />
-                          We will send you a notification when your memorial is ready for collection.<br />
-                          <strong>Timeline:</strong> Normally 5-6 working days from order confirmation.
-                        </div>
                       </div>
                     </div>
                   )}
