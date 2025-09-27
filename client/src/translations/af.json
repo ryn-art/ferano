@@ -228,7 +228,7 @@
       "title": "Aflewering / Installasie Opsies",
       "factoryPickup": {
         "title": "Fabriek Afhaal",
-        "description": "Haal by ons fabriek af",
+        "description": "Haal by fabriek af",
         "cost": "Geen addisionele koste"
       },
       "delivery": {
