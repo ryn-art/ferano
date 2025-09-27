@@ -56,20 +56,58 @@ export class PayFastAPI {
 
   /**
    * Generate PayFast signature for security
+   * Parameters MUST be in PayFast's specific order, not alphabetically sorted
    */
   private generateSignature(data: Record<string, string>, passphrase?: string): string {
-    // Create parameter string
-    const pfParamString = Object.keys(data)
-      .filter(key => key !== 'signature' && data[key] !== '')
-      .sort()
-      .map(key => `${key}=${encodeURIComponent(data[key].trim()).replace(/%20/g, '+')}`)
-      .join('&');
-
-    // Append passphrase if provided
-    const stringToSign = passphrase ? `${pfParamString}&passphrase=${passphrase}` : pfParamString;
+    // PayFast requires parameters in this exact order
+    const payFastOrder = [
+      'merchant_id',
+      'merchant_key', 
+      'return_url',
+      'cancel_url',
+      'notify_url',
+      'name_first',
+      'name_last',
+      'email_address',
+      'cell_number',
+      'm_payment_id',
+      'amount',
+      'item_name',
+      'item_description',
+      'custom_str1',
+      'custom_str2',
+      'custom_str3',
+      'custom_str4',
+      'custom_str5'
+    ];
     
-    // Generate MD5 hash
-    return crypto.createHash('md5').update(stringToSign).digest('hex');
+    // Build parameter string in correct order, excluding empty values
+    const paramPairs: string[] = [];
+    
+    for (const key of payFastOrder) {
+      if (data[key] && data[key].toString().trim() !== '') {
+        const value = data[key].toString().trim();
+        // PayFast requires spaces as + and uppercase URL encoding
+        const encodedValue = encodeURIComponent(value).replace(/%20/g, '+');
+        paramPairs.push(`${key}=${encodedValue}`);
+      }
+    }
+    
+    const pfParamString = paramPairs.join('&');
+    
+    // Add passphrase last if provided and not empty
+    let stringToSign = pfParamString;
+    if (passphrase && passphrase.trim() !== '') {
+      stringToSign = `${pfParamString}&passphrase=${encodeURIComponent(passphrase.trim())}`;
+    }
+    
+    console.log('PayFast signature string:', stringToSign);
+    
+    // Generate MD5 hash (lowercase)
+    const signature = crypto.createHash('md5').update(stringToSign).digest('hex');
+    console.log('Generated signature:', signature);
+    
+    return signature;
   }
 
   /**
@@ -153,11 +191,26 @@ export class PayFastAPI {
       // Remove signature for validation
       const { signature, ...dataToValidate } = notificationData;
       
-      // Create URL-encoded string for validation
-      const postData = Object.keys(dataToValidate)
-        .sort()
-        .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(dataToValidate[key])}`)
-        .join('&');
+      // Use same parameter ordering as signature generation
+      const payFastOrder = [
+        'merchant_id', 'merchant_key', 'return_url', 'cancel_url', 'notify_url',
+        'name_first', 'name_last', 'email_address', 'cell_number', 'm_payment_id',
+        'amount', 'item_name', 'item_description', 'amount_gross', 'amount_fee',
+        'amount_net', 'pf_payment_id', 'payment_status', 'custom_str1', 'custom_str2',
+        'custom_str3', 'custom_str4', 'custom_str5'
+      ];
+      
+      // Build parameter string in correct order
+      const paramPairs: string[] = [];
+      for (const key of payFastOrder) {
+        if (dataToValidate[key] && dataToValidate[key].toString().trim() !== '') {
+          const value = dataToValidate[key].toString().trim();
+          const encodedValue = encodeURIComponent(value).replace(/%20/g, '+');
+          paramPairs.push(`${key}=${encodedValue}`);
+        }
+      }
+      
+      const postData = paramPairs.join('&');
 
       const validationUrl = this.config.isSandbox 
         ? 'https://sandbox.payfast.co.za/eng/query/validate'
