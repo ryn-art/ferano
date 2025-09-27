@@ -60,6 +60,7 @@ export default function VideoModal({ isOpen, onClose, title }: VideoModalProps) 
             <li>• {t('homepage.videoModal.tools.level')}</li>
             <li>• {t('homepage.videoModal.tools.sand')}</li>
             <li>• {t('homepage.videoModal.tools.water')}</li>
+            <li>• {t('homepage.videoModal.tools.concrete')}</li>
             <li>• {t('homepage.videoModal.tools.pins')}</li>
             <li>• {t('homepage.videoModal.tools.glue')}</li>
           </ul>
