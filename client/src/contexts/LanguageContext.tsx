@@ -1,5 +1,11 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
+// Static imports for translations
+import enTranslations from '../translations/en.json';
+import afTranslations from '../translations/af.json';
+import zuTranslations from '../translations/zu.json';
+import xhTranslations from '../translations/xh.json';
+
 export type SupportedLanguage = 'en' | 'af' | 'zu' | 'xh';
 
 export interface LanguageContextType {
@@ -20,26 +26,15 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
 
   // Load translations when language changes
   useEffect(() => {
-    const loadTranslations = async () => {
-      try {
-        const translationModule = await import(`../translations/${language}.json`);
-        setTranslations(translationModule.default);
-      } catch (error) {
-        console.warn(`Failed to load translations for language: ${language}`, error);
-        // Fallback to English translations
-        if (language !== 'en') {
-          try {
-            const fallbackModule = await import('../translations/en.json');
-            setTranslations(fallbackModule.default);
-          } catch (fallbackError) {
-            console.error('Failed to load fallback translations', fallbackError);
-            setTranslations({});
-          }
-        }
-      }
+    const translationMap = {
+      'en': enTranslations,
+      'af': afTranslations,
+      'zu': zuTranslations,
+      'xh': xhTranslations
     };
 
-    loadTranslations();
+    const selectedTranslations = translationMap[language] || enTranslations;
+    setTranslations(selectedTranslations);
   }, [language]);
 
   // Load saved language preference on mount
