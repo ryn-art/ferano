@@ -15,7 +15,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
-import problemsSolutionsImage from "@assets/problems_solutions_image.png";
+import problemsSolutionsImage from "@assets/Add a subheading_1758961245382.jpg";
 
 // Import customisation images
 import EngravedNameImage from '@assets/image_1758030741988.png';
