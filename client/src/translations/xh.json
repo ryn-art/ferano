@@ -138,7 +138,9 @@
       },
       "installation": {
         "question": "Kunzima kangakanani ukufakwa?",
-        "answer": "Kulula kakhulu ngesiqondiso sethu nevevidiyo esibandakanyiweyo. Jonga ividiyo yethu yokunyathela ngokunyathela ukufakwa: /public-objects/installation-video.mp4"
+        "answer": "Kulula kakhulu ngesiqondiso sethu nevevidiyo esibandakanyiweyo. ",
+        "videoLink": "Jonga ividiyo yethu yokunyathela ngokunyathela ukufakwa",
+        "videoUrl": "/public-objects/installation-video.mp4"
       },
       "customisation": {
         "question": "Ndinganongeza umfanekiso okanye ukukrola?",

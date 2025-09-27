@@ -542,6 +542,15 @@ export default function Homepage() {
                 <AccordionTrigger className="text-left">{t('homepage.faq.installation.question')}</AccordionTrigger>
                 <AccordionContent>
                   {t('homepage.faq.installation.answer')}
+                  <a 
+                    href={t('homepage.faq.installation.videoUrl')} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline font-medium"
+                    data-testid="link-installation-video"
+                  >
+                    {t('homepage.faq.installation.videoLink')}
+                  </a>
                 </AccordionContent>
               </AccordionItem>
               

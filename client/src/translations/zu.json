@@ -138,7 +138,9 @@
       },
       "installation": {
         "question": "Kunzima kangakanani ukufaka?",
-        "answer": "Kulula kakhulu ngomhlahlandlela wethu nevevidiyo ofakiwe. Bukela ividiyo yethu yokufaka isinyathelo ngesinyathelo: /public-objects/installation-video.mp4"
+        "answer": "Kulula kakhulu ngomhlahlandlela wethu nevevidiyo ofakiwe. ",
+        "videoLink": "Bukela ividiyo yethu yokufaka isinyathelo ngesinyathelo",
+        "videoUrl": "/public-objects/installation-video.mp4"
       },
       "customisation": {
         "question": "Ngingangeza isithombe noma ukugubha?",
