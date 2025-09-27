@@ -41,29 +41,29 @@ export default function Header() {
           </div>
 
           {/* Mobile Navigation */}
-          <Sheet>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
-                <Menu className="text-foreground text-xl" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent>
-              <div className="flex flex-col space-y-6 mt-8">
-                <nav className="flex flex-col space-y-6">
-                  {navItems.map((item) => (
-                    <Link key={item.href} href={item.href} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
-                      <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
-                        {item.label}
-                      </span>
-                    </Link>
-                  ))}
-                </nav>
-                <div className="pt-4 border-t border-border">
-                  <LanguageSelector />
+          <div className="flex items-center space-x-4 md:hidden">
+            <LanguageSelector />
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+                  <Menu className="text-foreground text-xl" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent>
+                <div className="flex flex-col space-y-6 mt-8">
+                  <nav className="flex flex-col space-y-6">
+                    {navItems.map((item) => (
+                      <Link key={item.href} href={item.href} data-testid={`link-mobile-${item.label.toLowerCase()}`}>
+                        <span className="text-foreground hover:text-primary transition-colors text-lg cursor-pointer">
+                          {item.label}
+                        </span>
+                      </Link>
+                    ))}
+                  </nav>
                 </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>
