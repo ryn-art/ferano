@@ -80,6 +80,10 @@
       },
       "selectDesignButton": "Khetha Uyilo Lwakho"
     },
+    "designSection": {
+      "subtitle": "Khetha uyilo, yongeza iinkcukacha, uze ufumane yonke into oyidingayo ukuyifaka ngokwakho. Ufuna uncedo? Singakufakela wena.",
+      "browseInstructions": "Sebenzisa ootolo ukujonga uyilo"
+    },
     "testimonials": {
       "title": "Abathengi Bethu Abonwabileyo...",
       "testimonial1": {

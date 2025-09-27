@@ -80,6 +80,10 @@
       },
       "selectDesignButton": "Khetha Idizayini Yakho"
     },
+    "designSection": {
+      "subtitle": "Khetha idizayini, engeza imininingwane, futhi uthole konke okudingayo ukuze ukufake uqobo lwakho. Ufuna usizo? Singakufakela wena.",
+      "browseInstructions": "Sebenzisa imisila ukubheka amadizayini"
+    },
     "testimonials": {
       "title": "Amakhasimende Ethu Ajabulile...",
       "testimonial1": {

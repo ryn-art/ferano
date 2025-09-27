@@ -80,6 +80,10 @@
       },
       "selectDesignButton": "Kies Jou Ontwerp"
     },
+    "designSection": {
+      "subtitle": "Kies 'n ontwerp, voeg besonderhede by, en ontvang alles wat jy nodig het om dit self te installeer. Verkies hulp? Ons kan dit vir jou installeer.",
+      "browseInstructions": "Gebruik pyltjies om ontwerpe te blaai"
+    },
     "testimonials": {
       "title": "Ons Gelukkige Kliënte...",
       "testimonial1": {

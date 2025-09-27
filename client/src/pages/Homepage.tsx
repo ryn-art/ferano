@@ -149,10 +149,10 @@ export default function Homepage() {
             <h1 className="text-[36px] font-bold text-foreground font-serif mb-6" data-testid="text-collection-title">
               {t('homepage.hero.orderButton')}
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">Choose a design, add details, and receive everything you need to install it yourself. <strong>Prefer help?</strong> We can install it for you.</p>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">{t('homepage.designSection.subtitle')}</p>
             <div className="flex items-center justify-center gap-4 text-muted-foreground">
               <ChevronLeft size={24} className="text-primary" />
-              <span className="text-lg font-medium">Use arrows to browse designs</span>
+              <span className="text-lg font-medium">{t('homepage.designSection.browseInstructions')}</span>
               <ChevronRight size={24} className="text-primary" />
             </div>
           </div>

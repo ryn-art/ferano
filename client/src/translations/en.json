@@ -80,6 +80,10 @@
       },
       "selectDesignButton": "Select Your Design"
     },
+    "designSection": {
+      "subtitle": "Choose a design, add details, and receive everything you need to install it yourself. Prefer help? We can install it for you.",
+      "browseInstructions": "Use arrows to browse designs"
+    },
     "testimonials": {
       "title": "Our Happy Clients...",
       "testimonial1": {
