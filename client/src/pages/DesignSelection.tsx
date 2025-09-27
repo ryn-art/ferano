@@ -186,7 +186,7 @@ export default function DesignSelection() {
                         className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
                         data-testid={`button-select-${design.id}`}
                       >
-{t('designSelection.selectDesign')}
+                        {t('designSelection.selectDesign')}
                       </Button>
                     </div>
                   </CardContent>
