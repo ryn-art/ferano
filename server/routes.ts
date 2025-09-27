@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertOrderSchema, orderSummarySchema } from "@shared/schema";
 import { ozowService, type OzowNotification } from "./ozow-service";
+import { payFastAPI, type PayFastNotificationData } from "./payfast";
 import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from "./notification-service";
 import { z } from "zod";
 
@@ -311,6 +312,121 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Initiate PayFast payment
+  app.post("/api/payment/payfast/initiate", async (req, res) => {
+    try {
+      const { orderId } = req.body;
+      
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      // Prepare PayFast payment data
+      const customerName = `${order.customerDetails.firstName} ${order.customerDetails.lastName}`;
+      const baseUrl = process.env.NODE_ENV === 'production' 
+        ? 'https://your-domain.replit.app' 
+        : `http://localhost:${process.env.PORT || 5000}`;
+        
+      const paymentData = payFastAPI.createPaymentData({
+        orderId: order.id,
+        customerName,
+        customerEmail: order.customerDetails.email,
+        amount: order.pricing.totalPrice, // Already in cents
+        itemName: `Memorial Tombstone - ${order.designId}`,
+        itemDescription: `Custom memorial for ${order.memorialDetails.deceasedName}`,
+        returnUrl: `${baseUrl}/payment/success?orderId=${order.id}`,
+        cancelUrl: `${baseUrl}/payment/cancelled?orderId=${order.id}`,
+        notifyUrl: `${baseUrl}/api/payment/payfast/notify`,
+      });
+      
+      // Update order with payment URL
+      await storage.updateOrderPayment(order.id, {
+        paymentUrl: paymentData.payment_url,
+        paymentStatus: 'processing',
+      });
+      
+      res.json({
+        paymentUrl: paymentData.payment_url,
+        paymentData,
+      });
+    } catch (error) {
+      console.error('PayFast payment initiation failed:', error);
+      res.status(500).json({ message: "Failed to initiate payment" });
+    }
+  });
+  
+  // PayFast payment notification webhook
+  app.post("/api/payment/payfast/notify", async (req, res) => {
+    try {
+      const notificationData: PayFastNotificationData = req.body;
+      const sourceIP = req.ip || req.connection.remoteAddress || '';
+      
+      console.log('PayFast notification received:', {
+        orderId: notificationData.m_payment_id,
+        paymentId: notificationData.pf_payment_id,
+        status: notificationData.payment_status,
+        sourceIP,
+      });
+      
+      // Process the notification
+      const result = payFastAPI.processNotification(notificationData, sourceIP);
+      
+      if (!result.isValid) {
+        console.error('Invalid PayFast notification:', result.error);
+        return res.status(400).json({ message: result.error });
+      }
+      
+      const { orderId, paymentId, status } = result;
+      
+      // Update order payment status
+      let paymentStatus: string;
+      let orderStatus: string;
+      
+      if (status === 'completed') {
+        paymentStatus = 'completed';
+        orderStatus = 'confirmed';
+        
+        // Update order with payment completion
+        await storage.updateOrderPayment(orderId, {
+          paymentStatus,
+          payfastTransactionId: paymentId,
+          paymentCompletedAt: new Date().toISOString(),
+        });
+        await storage.updateOrderStatus(orderId, orderStatus);
+        
+        // Send payment completed notification
+        try {
+          const updatedOrder = await storage.getOrderById(orderId);
+          if (updatedOrder) {
+            await sendPaymentCompletedNotification(updatedOrder, paymentId);
+            console.log(`Payment completed notification sent for order ${orderId}`);
+          }
+        } catch (notificationError) {
+          console.error('Failed to send payment completed notification:', notificationError);
+          // Don't fail the webhook processing if notification fails
+        }
+        
+        console.log(`PayFast payment successful for order ${orderId}`);
+      } else {
+        paymentStatus = status; // 'failed' or 'cancelled'
+        
+        await storage.updateOrderPayment(orderId, {
+          paymentStatus,
+          payfastTransactionId: paymentId,
+        });
+        
+        console.log(`PayFast payment ${status} for order ${orderId}`);
+      }
+      
+      // Respond to PayFast
+      res.status(200).send('OK');
+    } catch (error) {
+      console.error('PayFast notification processing failed:', error);
+      res.status(500).json({ message: "Failed to process notification" });
+    }
+  });
+
   // Get payment status for an order
   app.get("/api/payment/status/:orderId", async (req, res) => {
     try {
@@ -325,7 +441,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         orderId: order.id,
         paymentStatus: order.paymentStatus,
         paymentMethod: order.paymentMethod,
-        transactionId: order.transactionId,
+        payfastTransactionId: order.payfastTransactionId,
+        payfastPaymentId: order.payfastPaymentId,
         paymentCompletedAt: order.paymentCompletedAt,
         totalAmount: order.pricing.totalPrice,
       });

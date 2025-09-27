@@ -16,6 +16,8 @@ export interface IStorage {
     paymentMethod?: string;
     paymentStatus?: string;
     transactionId?: string;
+    payfastTransactionId?: string;
+    payfastPaymentId?: string;
     paymentUrl?: string;
     paymentCompletedAt?: string;
   }): Promise<Order | undefined>;
@@ -62,6 +64,8 @@ export class MemStorage implements IStorage {
       paymentMethod: null,
       paymentStatus: "pending",
       transactionId: null,
+      payfastTransactionId: null,
+      payfastPaymentId: null,
       paymentUrl: null,
       paymentCompletedAt: null,
       createdAt: now,
@@ -93,6 +97,8 @@ export class MemStorage implements IStorage {
     paymentMethod?: string;
     paymentStatus?: string;
     transactionId?: string;
+    payfastTransactionId?: string;
+    payfastPaymentId?: string;
     paymentUrl?: string;
     paymentCompletedAt?: string;
   }): Promise<Order | undefined> {
@@ -101,6 +107,8 @@ export class MemStorage implements IStorage {
       if (paymentData.paymentMethod !== undefined) order.paymentMethod = paymentData.paymentMethod;
       if (paymentData.paymentStatus !== undefined) order.paymentStatus = paymentData.paymentStatus;
       if (paymentData.transactionId !== undefined) order.transactionId = paymentData.transactionId;
+      if (paymentData.payfastTransactionId !== undefined) order.payfastTransactionId = paymentData.payfastTransactionId;
+      if (paymentData.payfastPaymentId !== undefined) order.payfastPaymentId = paymentData.payfastPaymentId;
       if (paymentData.paymentUrl !== undefined) order.paymentUrl = paymentData.paymentUrl;
       if (paymentData.paymentCompletedAt !== undefined) {
         order.paymentCompletedAt = new Date(paymentData.paymentCompletedAt);
