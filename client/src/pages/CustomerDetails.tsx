@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocation } from "wouter";
 import { useState, useEffect, useMemo } from "react";
 import { z } from "zod";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -57,6 +58,7 @@ const provinces = [
 ];
 
 export default function CustomerDetails() {
+  const { t } = useLanguage();
   const [, setLocation] = useLocation();
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
   const [selectedCustomizations, setSelectedCustomizations] = useState<any>(null);
@@ -196,10 +198,10 @@ export default function CustomerDetails() {
       <div className="container mx-auto px-2 md:px-4">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-customer-details-title">
-            Customer & Memorial Details
+            {t('customerDetails.title')}
           </h3>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Enter your contact information, memorial details, and delivery preferences to complete your order.
+            {t('customerDetails.subtitle')}
           </p>
         </div>
 
@@ -211,18 +213,18 @@ export default function CustomerDetails() {
               <Card className="bg-granite-50">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-memorial-info-title">
-                    Memorial Information
+                    {t('memorialDetails.title')}
                   </h4>
                   <div className="space-y-6">
                     <div className="grid gap-6">
                       <div>
                         <Label htmlFor="deceasedName" className="text-sm font-medium text-foreground mb-2">
-                          Name of Deceased *
+                          {t('memorialDetails.deceasedName')} *
                         </Label>
                         <Input
                           id="deceasedName"
                           {...form.register("memorialDetails.deceasedName")}
-                          placeholder="Full name for memorial"
+                          placeholder={t('memorialDetails.deceasedNamePlaceholder')}
                           data-testid="input-deceased-name"
                         />
                         {form.formState.errors.memorialDetails?.deceasedName && (
@@ -233,7 +235,7 @@ export default function CustomerDetails() {
                       </div>
                       <div>
                         <Label htmlFor="birthDate" className="text-sm font-medium text-foreground mb-2">
-                          Birth Date *
+                          {t('memorialDetails.birthDate')} *
                         </Label>
                         <DateInput
                           id="birthDate"
@@ -249,7 +251,7 @@ export default function CustomerDetails() {
                       </div>
                       <div>
                         <Label htmlFor="deathDate" className="text-sm font-medium text-foreground mb-2">
-                          Death Date *
+                          {t('memorialDetails.deathDate')} *
                         </Label>
                         <DateInput
                           id="deathDate"
@@ -266,17 +268,17 @@ export default function CustomerDetails() {
                     </div>
                     <div>
                       <Label htmlFor="inscription" className="text-sm font-medium text-foreground mb-2">
-                        Memorial Inscription
+                        {t('memorialDetails.epitaph')}
                       </Label>
                       <Textarea
                         id="inscription"
                         rows={4}
                         {...form.register("memorialDetails.inscription")}
-                        placeholder="Enter memorial text, quotes, or special messages..."
+                        placeholder={t('memorialDetails.epitaphPlaceholder')}
                         data-testid="textarea-inscription"
                       />
                       <p className="text-sm text-muted-foreground mt-2">
-                        Maximum 200 characters recommended for optimal display
+                        {t('memorialDetails.epitaphHelper')}
                       </p>
                     </div>
                     
@@ -284,16 +286,16 @@ export default function CustomerDetails() {
                     {selectedCustomizations?.engravedName && (
                       <div className="p-4 bg-accent rounded-lg border border-primary/20">
                         <Label htmlFor="baseblockText" className="text-sm font-medium text-foreground mb-2">
-                          Baseblock Engraving Text *
+                          {t('memorialDetails.baseblockText')} *
                         </Label>
                         <Input
                           id="baseblockText"
                           {...form.register("memorialDetails.baseblockText")}
-                          placeholder="Enter text to be engraved on the baseblock"
+                          placeholder={t('memorialDetails.baseblockPlaceholder')}
                           data-testid="input-baseblock-text"
                         />
                         <p className="text-sm text-muted-foreground mt-2">
-                          This text will be professionally engraved on the memorial baseblock. Please ensure spelling is correct.
+                          {t('memorialDetails.baseblockHelper')}
                         </p>
                         {form.formState.errors.memorialDetails?.baseblockText && (
                           <p className="text-destructive text-sm mt-1" data-testid="error-baseblock-text">
@@ -304,7 +306,7 @@ export default function CustomerDetails() {
                     )}
                     <div>
                       <Label htmlFor="photo" className="text-sm font-medium text-foreground mb-2">
-                        Memorial Photo
+                        {t('memorialDetails.photo')}
                       </Label>
                       <Input
                         id="photo"
@@ -317,7 +319,7 @@ export default function CustomerDetails() {
                           if (file) {
                             // Check file size (10MB limit)
                             if (file.size > 10 * 1024 * 1024) {
-                              alert('File size too large. Please choose a file under 10MB.');
+                              alert(t('memorialDetails.fileSizeError'));
                               return;
                             }
                             
@@ -335,14 +337,14 @@ export default function CustomerDetails() {
                         <div className="mt-4">
                           <img 
                             src={uploadedImage} 
-                            alt="Uploaded memorial photo preview" 
+                            alt={t('memorialDetails.photoPreview')} 
                             className="w-32 h-32 object-cover rounded-lg border border-border"
                             data-testid="img-uploaded-preview"
                           />
                         </div>
                       )}
                       <p className="text-sm text-muted-foreground mt-2">
-                        Make sure it is the best quality. File size maximum 10 MB
+                        {t('memorialDetails.photoHelper')}
                       </p>
                     </div>
                   </div>
@@ -354,7 +356,7 @@ export default function CustomerDetails() {
                 <Card className="bg-granite-50 hidden md:block">
                   <CardContent className="p-6">
                     <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-preview-title">
-                      Memorial Preview
+                      {t('memorialDetails.preview')}
                     </h4>
                     <div className="relative bg-white rounded-lg p-4 shadow-inner">
                       <div className="relative w-full h-80 flex items-center justify-center">
@@ -366,7 +368,7 @@ export default function CustomerDetails() {
                         />
                       </div>
                       <p className="text-xs text-muted-foreground mt-4 text-center">
-                        Selected design: {selectedDesign.name}
+                        {t('memorialDetails.selectedDesign')}: {selectedDesign.name}
                       </p>
                     </div>
                   </CardContent>
@@ -378,18 +380,18 @@ export default function CustomerDetails() {
             <Card className="bg-granite-50">
               <CardContent className="p-6">
                 <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-customer-info-title">
-                  Your Contact Information
+                  {t('customerDetails.contactTitle')}
                 </h4>
                 <div className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <Label htmlFor="firstName" className="text-sm font-medium text-foreground mb-2">
-                        First Name *
+                        {t('customerDetails.firstName')} *
                       </Label>
                       <Input
                         id="firstName"
                         {...form.register("customerDetails.firstName")}
-                        placeholder="Your first name"
+                        placeholder={t('customerDetails.firstNamePlaceholder')}
                         data-testid="input-first-name"
                       />
                       {form.formState.errors.customerDetails?.firstName && (
@@ -400,12 +402,12 @@ export default function CustomerDetails() {
                     </div>
                     <div>
                       <Label htmlFor="lastName" className="text-sm font-medium text-foreground mb-2">
-                        Last Name *
+                        {t('customerDetails.lastName')} *
                       </Label>
                       <Input
                         id="lastName"
                         {...form.register("customerDetails.lastName")}
-                        placeholder="Your last name"
+                        placeholder={t('customerDetails.lastNamePlaceholder')}
                         data-testid="input-last-name"
                       />
                       {form.formState.errors.customerDetails?.lastName && (
@@ -418,13 +420,13 @@ export default function CustomerDetails() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <Label htmlFor="email" className="text-sm font-medium text-foreground mb-2">
-                        Email Address *
+                        {t('customerDetails.email')} *
                       </Label>
                       <Input
                         id="email"
                         type="email"
                         {...form.register("customerDetails.email")}
-                        placeholder="your.email@example.com"
+                        placeholder={t('customerDetails.emailPlaceholder')}
                         data-testid="input-email"
                       />
                       {form.formState.errors.customerDetails?.email && (
@@ -435,13 +437,13 @@ export default function CustomerDetails() {
                     </div>
                     <div>
                       <Label htmlFor="phone" className="text-sm font-medium text-foreground mb-2">
-                        Phone Number *
+                        {t('customerDetails.phone')} *
                       </Label>
                       <Input
                         id="phone"
                         type="tel"
                         {...form.register("customerDetails.phone")}
-                        placeholder="+27 xx xxx xxxx"
+                        placeholder={t('customerDetails.phonePlaceholder')}
                         data-testid="input-phone"
                       />
                       {form.formState.errors.customerDetails?.phone && (
@@ -459,28 +461,28 @@ export default function CustomerDetails() {
             <Card className="bg-granite-50">
               <CardContent className="p-6">
                 <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-delivery-info-title">
-                  Delivery Information
+                  {t('deliveryDetails.title')}
                 </h4>
                 <div className="space-y-6">
                   {/* Selected Service Type Display */}
                   <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                     <h5 className="text-lg font-medium text-blue-800 mb-2" data-testid="text-selected-service">
-                      Selected Service Type
+                      {t('deliveryDetails.selectedService')}
                     </h5>
                     <p className="text-blue-700 font-medium">
-                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "Factory Pickup"}
-                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "Delivery to Your Door"}
-                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "Delivery & Installation"}
+                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && t('deliveryDetails.factoryPickup')}
+                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && t('deliveryDetails.delivery')}
+                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && t('deliveryDetails.installation')}
                     </p>
                     <div className="text-sm text-blue-700 mt-2 p-2 bg-blue-100 rounded border">
-                      <strong>Timeline:</strong> 
-                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "Normally 5-6 working days"}
-                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "Normally 7-10 days"}
-                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "Normally 10-14 days"}
+                      <strong>{t('deliveryDetails.timeline')}:</strong> 
+                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && t('deliveryDetails.timelineFactoryPickup')}
+                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && t('deliveryDetails.timelineDelivery')}
+                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && t('deliveryDetails.timelineInstallation')}
                       <br />
-                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "We will send you a notification when your memorial is ready for collection."}
-                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "We will send you a notification when your memorial will be delivered."}
-                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "We will send you a notification when your memorial will be installed."}
+                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && t('deliveryDetails.notificationFactoryPickup')}
+                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && t('deliveryDetails.notificationDelivery')}
+                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && t('deliveryDetails.notificationInstallation')}
                     </div>
                   </div>
 
@@ -488,16 +490,16 @@ export default function CustomerDetails() {
                   {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && (
                     <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
                       <h5 className="text-lg font-medium text-green-800 mb-3" data-testid="text-factory-address">
-                        Collection Address
+                        {t('deliveryDetails.collectionAddress')}
                       </h5>
                       <div className="text-sm text-green-700">
-                        <p><strong>Elite Memorials Factory</strong></p>
+                        <p><strong>{t('deliveryDetails.factoryName')}</strong></p>
                         <p>7 Bantjes Road, City Deep</p>
                         <p>Johannesburg, Gauteng 2197</p>
                         <p>South Africa</p>
                         <div className="mt-3 p-2 bg-green-100 rounded">
-                          <strong>Collection Hours:</strong> Monday - Friday: 8:00 AM - 4:30 PM<br />
-                          <strong>Contact:</strong> 011-894-5678
+                          <strong>{t('deliveryDetails.collectionHours')}:</strong> {t('deliveryDetails.collectionHoursTime')}<br />
+                          <strong>{t('deliveryDetails.contact')}:</strong> 011-894-5678
                         </div>
                       </div>
                     </div>
@@ -528,13 +530,13 @@ export default function CustomerDetails() {
                       <div className="grid md:grid-cols-3 gap-6">
                         <div>
                           <Label htmlFor="city" className="text-sm font-medium text-foreground mb-2">
-                            City *
+                            {t('deliveryDetails.city')} *
                           </Label>
                           <Input
                             id="city"
                             value={form.watch("deliveryDetails.city")}
                             onChange={(e) => form.setValue("deliveryDetails.city", e.target.value)}
-                            placeholder="City"
+                            placeholder={t('deliveryDetails.cityPlaceholder')}
                             className="bg-white"
                             data-testid="input-city"
                           />
@@ -546,14 +548,14 @@ export default function CustomerDetails() {
                         </div>
                         <div>
                           <Label htmlFor="province" className="text-sm font-medium text-foreground mb-2">
-                            Province *
+                            {t('deliveryDetails.province')} *
                           </Label>
                           <Select 
                             value={form.watch("deliveryDetails.province")}
                             onValueChange={(value) => form.setValue("deliveryDetails.province", value)}
                           >
                             <SelectTrigger className="bg-white" data-testid="select-province">
-                              <SelectValue placeholder="Select Province" />
+                              <SelectValue placeholder={t('deliveryDetails.provincePlaceholder')} />
                             </SelectTrigger>
                             <SelectContent>
                               {provinces.map((province) => (
@@ -571,13 +573,13 @@ export default function CustomerDetails() {
                         </div>
                         <div>
                           <Label htmlFor="postalCode" className="text-sm font-medium text-foreground mb-2">
-                            Postal Code *
+                            {t('deliveryDetails.postalCode')} *
                           </Label>
                           <Input
                             id="postalCode"
                             value={form.watch("deliveryDetails.postalCode")}
                             onChange={(e) => form.setValue("deliveryDetails.postalCode", e.target.value)}
-                            placeholder="0000"
+                            placeholder={t('deliveryDetails.postalCodePlaceholder')}
                             className="bg-white"
                             data-testid="input-postal-code"
                           />
@@ -595,17 +597,17 @@ export default function CustomerDetails() {
                   {form.watch("deliveryDetails.deliveryMethod") === "installation" && (
                     <div className="space-y-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                       <h5 className="text-lg font-medium text-blue-800" data-testid="text-installation-details">
-                        Installation Details Required
+                        {t('deliveryDetails.installationDetailsRequired')}
                       </h5>
                       <div className="grid md:grid-cols-2 gap-4">
                         <div>
                           <Label htmlFor="graveNumber" className="text-sm font-medium text-foreground mb-2">
-                            Grave Number *
+                            {t('deliveryDetails.graveNumber')} *
                           </Label>
                           <Input
                             id="graveNumber"
                             {...form.register("deliveryDetails.graveNumber")}
-                            placeholder="Enter grave number"
+                            placeholder={t('deliveryDetails.graveNumberPlaceholder')}
                             className="bg-white"
                             data-testid="input-grave-number"
                           />
@@ -617,12 +619,12 @@ export default function CustomerDetails() {
                         </div>
                         <div>
                           <Label htmlFor="contactPersonName" className="text-sm font-medium text-foreground mb-2">
-                            Contact Person Name *
+                            {t('deliveryDetails.contactPersonName')} *
                           </Label>
                           <Input
                             id="contactPersonName"
                             {...form.register("deliveryDetails.contactPersonName")}
-                            placeholder="Name of person who will be at cemetery"
+                            placeholder={t('deliveryDetails.contactPersonNamePlaceholder')}
                             className="bg-white"
                             data-testid="input-contact-name"
                           />
@@ -635,12 +637,12 @@ export default function CustomerDetails() {
                       </div>
                       <div>
                         <Label htmlFor="contactPersonPhone" className="text-sm font-medium text-foreground mb-2">
-                          Contact Person Phone *
+                          {t('deliveryDetails.contactPersonPhone')} *
                         </Label>
                         <Input
                           id="contactPersonPhone"
                           {...form.register("deliveryDetails.contactPersonPhone")}
-                          placeholder="Phone number of contact person"
+                          placeholder={t('deliveryDetails.contactPersonPhonePlaceholder')}
                           className="bg-white"
                           data-testid="input-contact-phone"
                         />
@@ -651,7 +653,7 @@ export default function CustomerDetails() {
                         )}
                       </div>
                       <div className="text-sm text-blue-700 bg-blue-100 p-3 rounded">
-                        <strong>Note:</strong> The contact person must be present at the cemetery during installation to show our team the exact grave location.
+                        <strong>{t('deliveryDetails.installationNote')}:</strong> {t('deliveryDetails.installationNoteText')}
                       </div>
                     </div>
                   )}
@@ -660,13 +662,13 @@ export default function CustomerDetails() {
                   {(form.watch("deliveryDetails.deliveryMethod") === "delivery" || form.watch("deliveryDetails.deliveryMethod") === "installation") && (
                     <div>
                       <Label htmlFor="deliveryNotes" className="text-sm font-medium text-foreground mb-2">
-                        Special Delivery / Installation Requirements
+                        {t('deliveryDetails.specialRequirements')}
                       </Label>
                       <Textarea
                         id="deliveryNotes"
                         rows={3}
                         {...form.register("deliveryDetails.deliveryNotes")}
-                        placeholder="Any special instructions for delivery (e.g., contact cemetery caretaker, specific access requirements)"
+                        placeholder={t('deliveryDetails.specialRequirementsPlaceholder')}
                         data-testid="textarea-delivery-notes"
                       />
                     </div>
@@ -686,11 +688,11 @@ export default function CustomerDetails() {
                     data-testid="checkbox-terms"
                   />
                   <label htmlFor="terms" className="text-sm text-foreground">
-                    I agree to the{" "}
-                    <a href="#" className="text-primary hover:underline">Terms and Conditions</a>{" "}
-                    and{" "}
-                    <a href="#" className="text-primary hover:underline">Privacy Policy</a>. 
-                    I understand that custom memorial orders are final and cannot be cancelled once production has begun. *
+                    {t('customerDetails.termsText')}{" "}
+                    <a href="#" className="text-primary hover:underline">{t('customerDetails.termsAndConditions')}</a>{" "}
+                    {t('customerDetails.and')}{" "}
+                    <a href="#" className="text-primary hover:underline">{t('customerDetails.privacyPolicy')}</a>. 
+                    {t('customerDetails.orderPolicy')} *
                   </label>
                 </div>
                 {form.formState.errors.termsAccepted && (
@@ -709,14 +711,14 @@ export default function CustomerDetails() {
                 onClick={() => setLocation(`/customize/${selectedDesign?.id}`)}
                 data-testid="button-back-to-customization"
               >
-                Back to Customization
+                {t('customerDetails.backToCustomization')}
               </Button>
               <Button 
                 type="submit"
                 className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
                 data-testid="button-review-order"
               >
-                Review Order
+                {t('customerDetails.reviewOrder')}
               </Button>
             </div>
           </form>
