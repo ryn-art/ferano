@@ -139,8 +139,7 @@
       "installation": {
         "question": "How difficult is installation?",
         "answer": "Very simple with our included guide and video. ",
-        "videoLink": "Watch our step-by-step installation video",
-        "videoUrl": "/public-objects/installation-video.mp4"
+        "videoLink": "Watch our step-by-step installation video"
       },
       "customisation": {
         "question": "Can I add a photo or engraving?",

@@ -11,6 +11,7 @@ import {
 import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCircle, X, Palette, Truck, Wrench, UserCheck, CreditCard, Gem, Grid3x3, Edit, Package, Quote } from "lucide-react";
 import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
+import VideoModal from "@/components/VideoModal";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -27,6 +28,7 @@ import InstallationImage from '@assets/ChatGPT Image Sep 22, 2025, 03_21_32 PM_1
 export default function Homepage() {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const { t } = useLanguage();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
@@ -541,16 +543,18 @@ export default function Homepage() {
               <AccordionItem value="installation" data-testid="faq-installation">
                 <AccordionTrigger className="text-left">{t('homepage.faq.installation.question')}</AccordionTrigger>
                 <AccordionContent>
-                  {t('homepage.faq.installation.answer')}
-                  <a 
-                    href={t('homepage.faq.installation.videoUrl')} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 underline font-medium"
-                    data-testid="link-installation-video"
-                  >
-                    {t('homepage.faq.installation.videoLink')}
-                  </a>
+                  <div className="space-y-3">
+                    <p>{t('homepage.faq.installation.answer')}</p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsVideoModalOpen(true)}
+                      className="text-blue-600 border-blue-600 hover:bg-blue-50"
+                      data-testid="button-installation-video"
+                    >
+                      🎬 {t('homepage.faq.installation.videoLink')}
+                    </Button>
+                  </div>
                 </AccordionContent>
               </AccordionItem>
               
@@ -612,6 +616,11 @@ export default function Homepage() {
         alt={imageAlt}
         isOpen={isOpen}
         onClose={closeModal}
+      />
+      <VideoModal
+        isOpen={isVideoModalOpen}
+        onClose={() => setIsVideoModalOpen(false)}
+        title={t('homepage.faq.installation.videoLink')}
       />
     </div>
   );

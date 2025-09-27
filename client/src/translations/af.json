@@ -139,8 +139,7 @@
       "installation": {
         "question": "Hoe moeilik is installasie?",
         "answer": "Baie eenvoudig met ons ingesluite gids en video. ",
-        "videoLink": "Kyk ons stap-vir-stap installasie video",
-        "videoUrl": "/public-objects/installation-video.mp4"
+        "videoLink": "Kyk ons stap-vir-stap installasie video"
       },
       "customisation": {
         "question": "Kan ek 'n foto of gravure byvoeg?",
