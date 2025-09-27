@@ -96,6 +96,7 @@ export default function OrderSummary() {
         const form = document.createElement('form');
         form.method = 'POST';
         form.action = paymentData.paymentUrl;
+        form.target = '_blank'; // Open in new tab to avoid blocking issues
         
         // Add all payment data as hidden form fields
         Object.entries(paymentData.paymentData).forEach(([key, value]) => {
@@ -107,7 +108,34 @@ export default function OrderSummary() {
         });
         
         document.body.appendChild(form);
-        form.submit();
+        
+        // Add error handling for local development
+        try {
+          form.submit();
+          
+          // Show user instructions for local testing
+          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            toast({
+              title: "PayFast Payment Opening",
+              description: "PayFast sandbox is opening in a new tab. If it doesn't open or shows connection errors, this is normal for localhost testing. For full testing, use ngrok or deploy to a staging server.",
+              duration: 8000,
+            });
+          }
+        } catch (error) {
+          console.error('PayFast form submission error:', error);
+          toast({
+            title: "Payment Connection Issue", 
+            description: "There was an issue connecting to PayFast. For local testing, consider using ngrok or testing on a deployed server.",
+            variant: "destructive",
+          });
+        } finally {
+          // Clean up
+          setTimeout(() => {
+            if (form.parentNode) {
+              document.body.removeChild(form);
+            }
+          }, 1000);
+        }
       } else {
         toast({
           title: "Payment Error",

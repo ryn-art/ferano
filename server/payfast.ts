@@ -171,6 +171,12 @@ export class PayFastAPI {
    * Validate notification source (PayFast IP addresses)
    */
   isValidPayFastIP(ipAddress: string): boolean {
+    // For local development, skip IP validation
+    if (this.config.isSandbox && (ipAddress === '127.0.0.1' || ipAddress === '::1' || ipAddress.includes('localhost'))) {
+      console.log('Skipping IP validation for local development');
+      return true;
+    }
+
     // Official PayFast IP addresses as of 2024
     const validIPs = [
       '197.97.145.144',
