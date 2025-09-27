@@ -183,6 +183,10 @@
       "contact": "Bel ons of besoek jou naaste begrafnisonderneming vennoot."
     }
   },
+  "designSelection": {
+    "startingFrom": "Vanaf",
+    "selectDesign": "Kies Ontwerp"
+  },
   "customerDetails": {
     "title": "Kliënt Besonderhede",
     "subtitle": "Verskaf asseblief jou kontakinligting",

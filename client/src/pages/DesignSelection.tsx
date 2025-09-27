@@ -8,10 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
 import { frontImages, type DesignId } from "@/assets/newDesignImages";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function DesignSelection() {
   const [, setLocation] = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const { t } = useLanguage();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
@@ -176,7 +178,7 @@ export default function DesignSelection() {
                     
                     <div className="flex items-center justify-between mt-auto">
                       <div>
-                        <span className="text-sm text-muted-foreground">Starting from</span>
+                        <span className="text-sm text-muted-foreground">{t('designSelection.startingFrom')}</span>
                         <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
                           {formatPrice(design.basePrice)}
                         </div>
@@ -186,7 +188,7 @@ export default function DesignSelection() {
                         className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
                         data-testid={`button-select-${design.id}`}
                       >
-                        Select Design
+{t('designSelection.selectDesign')}
                       </Button>
                     </div>
                   </CardContent>

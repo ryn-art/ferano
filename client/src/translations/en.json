@@ -183,6 +183,10 @@
       "contact": "Call us or visit your nearest funeral parlour partner."
     }
   },
+  "designSelection": {
+    "startingFrom": "Starting from",
+    "selectDesign": "Select Design"
+  },
   "customerDetails": {
     "title": "Customer Details",
     "subtitle": "Please provide your contact information",

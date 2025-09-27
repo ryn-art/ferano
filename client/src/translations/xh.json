@@ -183,6 +183,10 @@
       "contact": "Sitsalele okanye undwendwele umlinganiswa wethu osondeleyo wokungcwaba."
     }
   },
+  "designSelection": {
+    "startingFrom": "Ukuqala kwe",
+    "selectDesign": "Khetha Uyilo"
+  },
   "customerDetails": {
     "title": "Iinkcukacha Zomthengi",
     "subtitle": "Nceda unike iinkcukacha zakho zokudibana",

@@ -183,6 +183,10 @@
       "contact": "Sishayele noma vakashela umlingani wethu oseduze wokungcwaba."
     }
   },
+  "designSelection": {
+    "startingFrom": "Kusuka ku",
+    "selectDesign": "Khetha Idizayini"
+  },
   "customerDetails": {
     "title": "Imininingwane Yekhasimende",
     "subtitle": "Sicela unikeze imininingwane yakho yokuxhumana",
