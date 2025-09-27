@@ -138,14 +138,16 @@ export default function PaymentSuccess() {
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Payment Method:</span>
                 <span className="text-foreground" data-testid="text-payment-method">
-                  {paymentStatus.paymentMethod === 'ozow' ? 'Ozow Instant EFT' : 
+                  {paymentStatus.paymentMethod === 'payfast-card' ? 'PayFast Credit Card' : 
+                   paymentStatus.paymentMethod === 'payfast-eft' ? 'PayFast Instant EFT' :
+                   paymentStatus.paymentMethod === 'bank-transfer' ? 'Bank Transfer' :
                    paymentStatus.paymentMethod || 'Unknown'}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Transaction ID:</span>
                 <span className="text-foreground font-mono" data-testid="text-transaction-id">
-                  {paymentStatus.transactionId || 'N/A'}
+                  {(paymentStatus as any).payfastTransactionId || paymentStatus.transactionId || 'N/A'}
                 </span>
               </div>
               <div className="flex justify-between">

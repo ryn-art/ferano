@@ -15,7 +15,7 @@ import { frontImages, type DesignId } from "@/assets/newDesignImages";
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "ozow">("ozow");
+  const [paymentMethod, setPaymentMethod] = useState<"bank-transfer" | "payfast-card" | "payfast-eft">("payfast-card");
   
   // Load data from sessionStorage
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
@@ -49,9 +49,9 @@ export default function OrderSummary() {
     onSuccess: async (response) => {
       const order = await response.json();
       
-      if (paymentMethod === 'ozow') {
-        // For Ozow payments, initiate payment flow
-        initiateOzowPayment(order.id);
+      if (paymentMethod === 'payfast-card' || paymentMethod === 'payfast-eft') {
+        // For PayFast payments, initiate payment flow
+        initiatePayFastPayment(order.id);
       } else {
         // For other payment methods, show success and redirect
         toast({
@@ -81,17 +81,33 @@ export default function OrderSummary() {
     },
   });
 
-  const initiateOzowPayment = async (orderId: string) => {
+  const initiatePayFastPayment = async (orderId: string) => {
     try {
-      const response = await apiRequest("POST", `/api/payment/initiate/${orderId}`);
+      const response = await apiRequest("POST", `/api/payment/payfast/initiate`, {
+        orderId
+      });
       const paymentData = await response.json();
       
       if (paymentData.paymentUrl) {
         // Store order ID for reference when user returns
         sessionStorage.setItem('currentOrderId', orderId);
         
-        // Redirect to Ozow payment page
-        window.location.href = paymentData.paymentUrl;
+        // For PayFast, we need to submit a form with the payment data
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = paymentData.paymentUrl;
+        
+        // Add all payment data as hidden form fields
+        Object.entries(paymentData.paymentData).forEach(([key, value]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = value as string;
+          form.appendChild(input);
+        });
+        
+        document.body.appendChild(form);
+        form.submit();
       } else {
         toast({
           title: "Payment Error",
@@ -423,14 +439,72 @@ export default function OrderSummary() {
                     <h5 className="font-semibold text-foreground mb-3" data-testid="text-payment-method-title">
                       Payment Method
                     </h5>
-                    <div className="p-4 border border-primary rounded-lg bg-primary/5">
-                      <div className="font-medium text-foreground mb-2">Ozow EFT Payment</div>
-                      <div className="text-sm text-muted-foreground mb-3">
-                        Secure instant EFT payment using your internet banking
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        ✓ Instant verification • ✓ All major SA banks supported • ✓ Secure 2FA
-                      </div>
+                    <div className="space-y-3">
+                      {/* PayFast Card Payment */}
+                      <label className="flex items-start space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="payfast-card"
+                          checked={paymentMethod === 'payfast-card'}
+                          onChange={(e) => setPaymentMethod(e.target.value as any)}
+                          className="mt-1"
+                          data-testid="radio-payfast-card"
+                        />
+                        <div className="flex-1 p-4 border border-border rounded-lg hover:border-primary transition-colors">
+                          <div className="font-medium text-foreground mb-2">Credit/Debit Card</div>
+                          <div className="text-sm text-muted-foreground mb-2">
+                            Pay securely with your Visa or Mastercard
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            ✓ Instant processing • ✓ 256-bit SSL encryption • ✓ 3D Secure
+                          </div>
+                        </div>
+                      </label>
+                      
+                      {/* PayFast EFT Payment */}
+                      <label className="flex items-start space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="payfast-eft"
+                          checked={paymentMethod === 'payfast-eft'}
+                          onChange={(e) => setPaymentMethod(e.target.value as any)}
+                          className="mt-1"
+                          data-testid="radio-payfast-eft"
+                        />
+                        <div className="flex-1 p-4 border border-border rounded-lg hover:border-primary transition-colors">
+                          <div className="font-medium text-foreground mb-2">Instant EFT</div>
+                          <div className="text-sm text-muted-foreground mb-2">
+                            Direct bank transfer using your internet banking
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            ✓ All major SA banks • ✓ Instant verification • ✓ Secure authentication
+                          </div>
+                        </div>
+                      </label>
+                      
+                      {/* Bank Transfer */}
+                      <label className="flex items-start space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="bank-transfer"
+                          checked={paymentMethod === 'bank-transfer'}
+                          onChange={(e) => setPaymentMethod(e.target.value as any)}
+                          className="mt-1"
+                          data-testid="radio-bank-transfer"
+                        />
+                        <div className="flex-1 p-4 border border-border rounded-lg hover:border-primary transition-colors">
+                          <div className="font-medium text-foreground mb-2">Manual Bank Transfer</div>
+                          <div className="text-sm text-muted-foreground mb-2">
+                            Transfer funds directly to our bank account
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            ✓ No processing fees • ✓ 1-3 business days • ✓ Bank details provided
+                          </div>
+                        </div>
+                      </label>
                     </div>
                   </div>
 
@@ -443,7 +517,7 @@ export default function OrderSummary() {
                       data-testid="button-confirm-order"
                     >
                       {createOrderMutation.isPending ? "Processing..." : 
-                       paymentMethod === 'ozow' ? "Proceed to Payment" : "Confirm Order"}
+                       (paymentMethod === 'payfast-card' || paymentMethod === 'payfast-eft') ? "Proceed to Payment" : "Confirm Order"}
                     </Button>
                     <Button 
                       variant="outline"
