@@ -20,47 +20,71 @@ export interface LanguageProviderProps {
   children: ReactNode;
 }
 
+// Translation map for quick lookup
+const translationMap = {
+  'en': enTranslations,
+  'af': afTranslations,
+  'zu': zuTranslations,
+  'xh': xhTranslations
+};
+
+// Get initial language synchronously
+const getInitialLanguage = (): SupportedLanguage => {
+  try {
+    const saved = localStorage.getItem('preferredLanguage') as SupportedLanguage;
+    return (saved && translationMap[saved]) ? saved : 'en';
+  } catch {
+    return 'en';
+  }
+};
+
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-  const [language, setLanguageState] = useState<SupportedLanguage>('en');
-  const [translations, setTranslations] = useState<Record<string, any>>({});
+  // Initialize synchronously with actual translations
+  const [language, setLanguageState] = useState<SupportedLanguage>(getInitialLanguage);
+  const [translations, setTranslations] = useState<Record<string, any>>(() => {
+    const initialLang = getInitialLanguage();
+    return translationMap[initialLang] || enTranslations;
+  });
 
-  // Load translations when language changes
+  // Update translations when language changes
   useEffect(() => {
-    const translationMap = {
-      'en': enTranslations,
-      'af': afTranslations,
-      'zu': zuTranslations,
-      'xh': xhTranslations
-    };
-
     const selectedTranslations = translationMap[language] || enTranslations;
     setTranslations(selectedTranslations);
   }, [language]);
 
-  // Load saved language preference on mount
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('preferredLanguage') as SupportedLanguage;
-    if (savedLanguage && ['en', 'af', 'zu', 'xh'].includes(savedLanguage)) {
-      setLanguageState(savedLanguage);
-    }
-  }, []);
-
   const setLanguage = (lang: SupportedLanguage) => {
     setLanguageState(lang);
-    localStorage.setItem('preferredLanguage', lang);
+    try {
+      localStorage.setItem('preferredLanguage', lang);
+    } catch {
+      // Handle localStorage errors gracefully
+    }
   };
 
-  // Translation function with dot notation support
+  // Enhanced translation function with English fallback
   const t = (key: string): string => {
     const keys = key.split('.');
     let value = translations;
 
+    // Try to find in current language
     for (const k of keys) {
       if (value && typeof value === 'object' && k in value) {
         value = value[k];
       } else {
-        console.warn(`Translation key not found: ${key}`);
-        return key; // Return the key itself if translation is not found
+        // Fallback to English if not in current language
+        let fallbackValue: any = enTranslations;
+        const fallbackKeys = key.split('.');
+        
+        for (const fk of fallbackKeys) {
+          if (fallbackValue && typeof fallbackValue === 'object' && fk in fallbackValue) {
+            fallbackValue = fallbackValue[fk];
+          } else {
+            console.warn(`Translation key not found: ${key}`);
+            return key;
+          }
+        }
+        
+        return typeof fallbackValue === 'string' ? fallbackValue : key;
       }
     }
 
