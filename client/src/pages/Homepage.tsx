@@ -477,7 +477,7 @@ export default function Homepage() {
       <section className="py-6 md:py-16 bg-muted">
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">Our Happy Clients...</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-testimonials-title">{t('homepage.testimonials.title')}</h2>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -485,9 +485,9 @@ export default function Homepage() {
               <CardContent className="p-0">
                 <Quote className="text-primary mx-auto mb-4" size={32} />
                 <p className="text-muted-foreground mb-4 italic">
-                  "Ordering was simple and the instructions made installation easy. Delivered in a week — just in time."
+                  "{t('homepage.testimonials.testimonial1.text')}"
                 </p>
-                <p className="text-foreground font-semibold">— Nomsa M.</p>
+                <p className="text-foreground font-semibold">— {t('homepage.testimonials.testimonial1.author')}</p>
               </CardContent>
             </Card>
             
@@ -495,9 +495,9 @@ export default function Homepage() {
               <CardContent className="p-0">
                 <Quote className="text-primary mx-auto mb-4" size={32} />
                 <p className="text-muted-foreground mb-4 italic">
-                  "Our family could set it up together — very meaningful. The guidance video made it simple."
+                  "{t('homepage.testimonials.testimonial2.text')}"
                 </p>
-                <p className="text-foreground font-semibold">— Peter K.</p>
+                <p className="text-foreground font-semibold">— {t('homepage.testimonials.testimonial2.author')}</p>
               </CardContent>
             </Card>
             
@@ -505,9 +505,9 @@ export default function Homepage() {
               <CardContent className="p-0">
                 <Quote className="text-primary mx-auto mb-4" size={32} />
                 <p className="text-muted-foreground mb-4 italic">
-                  "Beautiful granite and design. The coupon code made it stress-free to apply my policy payout."
+                  "{t('homepage.testimonials.testimonial3.text')}"
                 </p>
-                <p className="text-foreground font-semibold">— Thandi D.</p>
+                <p className="text-foreground font-semibold">— {t('homepage.testimonials.testimonial3.author')}</p>
               </CardContent>
             </Card>
           </div>
