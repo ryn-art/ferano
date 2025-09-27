@@ -47,15 +47,6 @@ function App() {
                 <Footer />
               </div>
             </Route>
-            <Route path="/catalog">
-              <div className="min-h-screen flex flex-col">
-                <Header />
-                <main className="flex-1">
-                  <DesignSelection />
-                </main>
-                <Footer />
-              </div>
-            </Route>
             <Route path="/contact">
               <div className="min-h-screen flex flex-col">
                 <Header />
