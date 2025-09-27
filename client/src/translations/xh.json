@@ -84,6 +84,10 @@
       "subtitle": "Khetha uyilo, yongeza iinkcukacha, uze ufumane yonke into oyidingayo ukuyifaka ngokwakho. Ufuna uncedo? Singakufakela wena.",
       "browseInstructions": "Sebenzisa ootolo ukujonga uyilo"
     },
+    "customisation": {
+      "title": "Iinketho Zokulungisa",
+      "subtitle": "Ungayongeza ezi nketho zokulungisa xa uthenga emva kokukhetha uyilo lwakho oluyintloko"
+    },
     "testimonials": {
       "title": "Abathengi Bethu Abonwabileyo...",
       "testimonial1": {

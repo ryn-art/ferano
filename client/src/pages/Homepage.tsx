@@ -259,9 +259,9 @@ export default function Homepage() {
       <section className="py-8 md:py-16 bg-muted">
         <div className="container mx-auto px-2 md:px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">Customisation Options</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground font-serif mb-4" data-testid="text-customisation-title">{t('homepage.customisation.title')}</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              You can add these customisation options at checkout after selecting your main design
+              {t('homepage.customisation.subtitle')}
             </p>
           </div>
 
