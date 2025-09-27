@@ -278,5 +278,8 @@
       "tryAgain": "Try Again",
       "backToHome": "Back to Home"
     }
+  },
+  "images": {
+    "problemsSolutions": "/@assets/images/en/problems-solutions.jpg"
   }
 }

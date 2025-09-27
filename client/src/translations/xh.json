@@ -278,5 +278,8 @@
       "tryAgain": "Zama Kwakhona",
       "backToHome": "Buyela Ekhaya"
     }
+  },
+  "images": {
+    "problemsSolutions": "/@assets/images/xh/problems-solutions.jpg"
   }
 }

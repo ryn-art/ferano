@@ -278,5 +278,8 @@
       "tryAgain": "Zama Futhi",
       "backToHome": "Buyela Ekhaya"
     }
+  },
+  "images": {
+    "problemsSolutions": "/@assets/images/zu/problems-solutions.jpg"
   }
 }

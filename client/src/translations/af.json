@@ -278,5 +278,8 @@
       "tryAgain": "Probeer Weer",
       "backToHome": "Terug na Tuis"
     }
+  },
+  "images": {
+    "problemsSolutions": "/@assets/images/af/problems-solutions.jpg"
   }
 }
