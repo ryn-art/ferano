@@ -480,6 +480,10 @@ export default function CustomerDetails() {
                       {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "Normally 5-6 working days"}
                       {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "Normally 7-10 days"}
                       {form.watch("deliveryDetails.deliveryMethod") === "installation" && "Normally 10-14 days"}
+                      <br />
+                      {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && "We will send you a notification when your memorial is ready for collection."}
+                      {form.watch("deliveryDetails.deliveryMethod") === "delivery" && "We will send you a notification when your memorial will be delivered."}
+                      {form.watch("deliveryDetails.deliveryMethod") === "installation" && "We will send you a notification when your memorial will be installed."}
                     </div>
                   </div>
 
