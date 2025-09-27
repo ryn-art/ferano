@@ -13,7 +13,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 export default function DesignSelection() {
   const [, setLocation] = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
@@ -129,6 +129,7 @@ export default function DesignSelection() {
               className="flex overflow-x-auto design-scroll pb-4 gap-6" 
               style={{ scrollSnapType: "x mandatory" }}
               data-testid="design-gallery"
+              key={language}
             >
               {filteredDesigns.map((design) => (
                 <Card 
