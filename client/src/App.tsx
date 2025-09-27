@@ -19,43 +19,6 @@ import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import NotFound from "@/pages/not-found";
 
-// Admin Layout Component (no header/footer for admin pages)
-function AdminLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="min-h-screen">
-      {children}
-    </div>
-  );
-}
-
-function Router() {
-  return (
-    <Switch>
-      {/* Admin Routes - No header/footer */}
-      <Route path="/admin/login">
-        <AdminLayout><AdminLogin /></AdminLayout>
-      </Route>
-      <Route path="/admin/dashboard">
-        <AdminLayout><AdminDashboard /></AdminLayout>
-      </Route>
-      
-      {/* Public Routes - With header/footer */}
-      <Route path="/" component={Homepage} />
-      <Route path="/catalog" component={Catalog} />
-      <Route path="/contact" component={Contact} />
-      <Route path="/customize/:designId">
-        {(params) => <Customization designId={params.designId} />}
-      </Route>
-      <Route path="/customer-details" component={CustomerDetails} />
-      <Route path="/order-summary" component={OrderSummary} />
-      <Route path="/payment/success" component={PaymentSuccess} />
-      <Route path="/payment/cancelled" component={PaymentCancelled} />
-      <Route path="/payment/error" component={PaymentError} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -63,16 +26,106 @@ function App() {
         <TooltipProvider>
           <Switch>
             {/* Admin routes - no header/footer */}
-            <Route path="/admin*">
-              <Router />
+            <Route path="/admin/login">
+              <div className="min-h-screen">
+                <AdminLogin />
+              </div>
+            </Route>
+            <Route path="/admin/dashboard">
+              <div className="min-h-screen">
+                <AdminDashboard />
+              </div>
             </Route>
             
             {/* Public routes - with header/footer */}
+            <Route path="/">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <Homepage />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/catalog">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <Catalog />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/contact">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <Contact />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/customize/:designId">
+              {(params) => (
+                <div className="min-h-screen flex flex-col">
+                  <Header />
+                  <main className="flex-1">
+                    <Customization designId={params.designId} />
+                  </main>
+                  <Footer />
+                </div>
+              )}
+            </Route>
+            <Route path="/customer-details">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <CustomerDetails />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/order-summary">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <OrderSummary />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/payment/success">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <PaymentSuccess />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/payment/cancelled">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <PaymentCancelled />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/payment/error">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <PaymentError />
+                </main>
+                <Footer />
+              </div>
+            </Route>
             <Route>
               <div className="min-h-screen flex flex-col">
                 <Header />
                 <main className="flex-1">
-                  <Router />
+                  <NotFound />
                 </main>
                 <Footer />
               </div>
