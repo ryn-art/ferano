@@ -184,6 +184,20 @@
     }
   },
   "designSelection": {
+    "loading": "Kulayisha amadizayini...",
+    "heroTitle": "Ukuhlonipha izikhumbuzo nge",
+    "heroTitleAccent": "Ubuhle Obuhlala Njalo",
+    "heroDescription": "Thola iqoqo lethu lamadizayini angaphezulu e-tombstone ayi-14, ngalinye lenziwe ngokunanzelela okuphezulu kanye nokunakwa kwemininingwane. Kusuka kwamasiko kuya ezindleleni zesimanje, thola isikhumbuzo esiphelele sokuhlonipha othandekayo.",
+    "viewDesigns": "Buka Amadizayini Ethu",
+    "learnMore": "Funda Kabanzi",
+    "collectionTitle": "Iqoqo Ledizayini Elihle",
+    "collectionDescription": "Idizayini ngayinye eqoqweni lethu imele iminyaka yobuciko nokunakwa kwemininingwane. Phequlula uhla lwethu oluphelele lwamadizayini e-tombstone aphezulu.",
+    "browseInstructions": "Sebenzisa imicibisholo ukuze ubheke amadizayini",
+    "categories": {
+      "all": "Onke Amadizayini",
+      "modern": "Esimanjemanje",
+      "custom": "Okwenziwe Ngokufiso"
+    },
     "startingFrom": "Kusuka ku",
     "selectDesign": "Khetha Idizayini"
   },

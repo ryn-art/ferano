@@ -184,6 +184,20 @@
     }
   },
   "designSelection": {
+    "loading": "Kulayishwa uyilo...",
+    "heroTitle": "Ukuhlonipha iinkumbulo ngo",
+    "heroTitleAccent": "Ubuhle Obungunaphakade",
+    "heroDescription": "Fumanisa ingqokelela yethu yeeyilo ezili-14 ezikumgangatho ophezulu we-tombstone, nganye yenziwe ngononophelo oluphezulu kunye nengqalelo kwiinkcukacha. Ukusuka kwizinto zemveli ukuya kwiindlela zangoku, fumana isikhumbuzo esifanelekileyo sokuhlonipha othandekayo.",
+    "viewDesigns": "Jonga Uyilo Lwethu",
+    "learnMore": "Funda Ngakumbi",
+    "collectionTitle": "Ingqokelela Yoyilo Oluphezulu",
+    "collectionDescription": "Uyilo ngalunye kwingqokelela yethu lumele iminyaka yobugcisa kunye nengqalelo kwiinkcukacha. Khangela uluhlu lwethu olupheleleyo loyilo lwe-tombstone olukumgangatho ophezulu.",
+    "browseInstructions": "Sebenzisa iintolo ukuze ujongane noyilo",
+    "categories": {
+      "all": "Yonke Uyilo",
+      "modern": "Yanamhlanje",
+      "custom": "Olwenziwe Ngokwesifiso"
+    },
     "startingFrom": "Ukuqala kwe",
     "selectDesign": "Khetha Uyilo"
   },

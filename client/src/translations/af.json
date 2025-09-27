@@ -184,6 +184,20 @@
     }
   },
   "designSelection": {
+    "loading": "Laai ontwerpe...",
+    "heroTitle": "Eer herinneringe met",
+    "heroTitleAccent": "Tydlose Elegansie",
+    "heroDescription": "Ontdek ons versameling van 14 premium grafsteenontwerpe, elkeen vervaardig met die uiterste sorg en aandag aan detail. Van klassieke tot kontemporêre style, vind die perfekte gedenkteken om jou geliefde te eer.",
+    "viewDesigns": "Bekyk Ons Ontwerpe",
+    "learnMore": "Leer Meer",
+    "collectionTitle": "Premium Ontwerp Versameling",
+    "collectionDescription": "Elke ontwerp in ons versameling verteenwoordig jare van vakmanskap en aandag aan detail. Blaai deur ons volledige reeks van premium grafsteenontwerpe.",
+    "browseInstructions": "Gebruik pyltjies om ontwerpe te blaai",
+    "categories": {
+      "all": "Alle Ontwerpe",
+      "modern": "Modern",
+      "custom": "Aangepas"
+    },
     "startingFrom": "Vanaf",
     "selectDesign": "Kies Ontwerp"
   },

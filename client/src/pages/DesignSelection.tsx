@@ -24,9 +24,9 @@ export default function DesignSelection() {
     : designs.filter(design => design.category === selectedCategory);
 
   const categories = [
-    { id: "all", label: "All Designs" },
-    { id: "modern", label: "Modern" },
-    { id: "custom", label: "Custom" },
+    { id: "all", label: t('designSelection.categories.all') },
+    { id: "modern", label: t('designSelection.categories.modern') },
+    { id: "custom", label: t('designSelection.categories.custom') },
   ];
 
   const scrollDesigns = (direction: "left" | "right") => {
@@ -49,7 +49,7 @@ export default function DesignSelection() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading designs...</p>
+          <p className="text-muted-foreground">{t('designSelection.loading')}</p>
         </div>
       </div>
     );
@@ -61,11 +61,10 @@ export default function DesignSelection() {
       <section className="bg-gradient-to-b from-granite-50 to-background py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6">
-            Honoring Memories with <span className="text-primary">Timeless Elegance</span>
+            {t('designSelection.heroTitle')} <span className="text-primary">{t('designSelection.heroTitleAccent')}</span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Discover our collection of 14 premium tombstone designs, each crafted with the utmost care and attention to detail. 
-            From classic to contemporary styles, find the perfect memorial to honor your loved one.
+            {t('designSelection.heroDescription')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
@@ -73,14 +72,14 @@ export default function DesignSelection() {
               className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3"
               data-testid="button-view-designs"
             >
-              View Our Designs
+{t('designSelection.viewDesigns')}
             </Button>
             <Button 
               variant="outline" 
               className="border-border hover:bg-accent text-foreground px-8 py-3"
               data-testid="button-learn-more"
             >
-              Learn More
+{t('designSelection.learnMore')}
             </Button>
           </div>
         </div>
@@ -91,15 +90,14 @@ export default function DesignSelection() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-collection-title">
-              Premium Design Collection
+              {t('designSelection.collectionTitle')}
             </h3>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
-              Each design in our collection represents years of craftsmanship and attention to detail. 
-              Browse our complete range of premium tombstone designs.
+              {t('designSelection.collectionDescription')}
             </p>
             <div className="flex items-center justify-center gap-4 text-muted-foreground">
               <ChevronLeft size={24} className="text-primary" />
-              <span className="text-lg font-medium">Use arrows to browse designs</span>
+              <span className="text-lg font-medium">{t('designSelection.browseInstructions')}</span>
               <ChevronRight size={24} className="text-primary" />
             </div>
           </div>

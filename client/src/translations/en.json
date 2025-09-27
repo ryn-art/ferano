@@ -184,6 +184,20 @@
     }
   },
   "designSelection": {
+    "loading": "Loading designs...",
+    "heroTitle": "Honoring Memories with",
+    "heroTitleAccent": "Timeless Elegance",
+    "heroDescription": "Discover our collection of 14 premium tombstone designs, each crafted with the utmost care and attention to detail. From classic to contemporary styles, find the perfect memorial to honor your loved one.",
+    "viewDesigns": "View Our Designs",
+    "learnMore": "Learn More",
+    "collectionTitle": "Premium Design Collection",
+    "collectionDescription": "Each design in our collection represents years of craftsmanship and attention to detail. Browse our complete range of premium tombstone designs.",
+    "browseInstructions": "Use arrows to browse designs",
+    "categories": {
+      "all": "All Designs",
+      "modern": "Modern",
+      "custom": "Custom"
+    },
     "startingFrom": "Starting from",
     "selectDesign": "Select Design"
   },
