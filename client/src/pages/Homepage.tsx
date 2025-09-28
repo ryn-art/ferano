@@ -28,7 +28,7 @@ export default function Homepage() {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
@@ -165,75 +165,270 @@ export default function Homepage() {
               style={{ scrollSnapType: "x mandatory" }}
               data-testid="design-gallery"
             >
-              {designs.map((design) => (
-                <Card 
-                  key={design.id}
-                  className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
-                  style={{ scrollSnapAlign: "start", minHeight: "520px" }}
-                  data-testid={`card-design-${design.id}`}
-                >
-                  <div className="relative">
-                    <img 
-                      src={frontImages[design.frontImageUrl as DesignId]}
-                      alt={`${design.name} tombstone design`}
-                      className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                      onClick={() => openModal(frontImages[design.frontImageUrl as DesignId], `${design.name} tombstone design`)}
-                      data-testid={`img-design-${design.id}`}
-                    />
-                    <Badge 
-                      className="absolute top-4 left-4 bg-primary text-primary-foreground"
-                      data-testid={`badge-design-code-${design.id}`}
-                    >
-                      {design.id}
-                    </Badge>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
-                      data-testid={`button-favorite-${design.id}`}
-                    >
-                      <Heart className="text-muted-foreground hover:text-primary" />
-                    </Button>
-                  </div>
-                  <CardContent className="p-6 flex flex-col h-full">
-                    <div className="flex-grow">
-                      <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
-                        {design.name}
-                      </h3>
-                      <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
-                        {design.description}
-                      </p>
-                      
-                      {/* Design Features - Show All Features */}
-                      <div className="mb-4">
-                        <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                          {design.features.map((feature, index) => (
-                            <Badge key={index} variant="secondary" className="text-xs">
-                              {feature}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center justify-between mt-auto">
-                      <div>
-                        <span className="text-sm text-muted-foreground">Starting from</span>
-                        <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
-                          {formatPrice(design.basePrice)}
-                        </div>
-                      </div>
-                      <Button 
-                        onClick={() => selectDesign(design.id)}
-                        className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
-                        data-testid={`button-select-${design.id}`}
+              {/* English Design Cards */}
+              {language === 'en' && (
+                <>
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL001"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL001}
+                        alt="Classic Elegance tombstone design"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL001, "Classic Elegance tombstone design")}
+                        data-testid="img-design-EL001"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL001"
                       >
-                        Select Design
+                        EL001
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL001"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
                       </Button>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL001">
+                          Classic Elegance
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL001">
+                          Timeless tribute with gentle floral backdrop.
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
+                            <Badge variant="secondary" className="text-xs">Elegant gold-trimmed oval frame</Badge>
+                            <Badge variant="secondary" className="text-xs">Delicate floral backdrop</Badge>
+                            <Badge variant="secondary" className="text-xs">Perfect for classic preferences</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Starting from</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL001">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL001')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL001"
+                        >
+                          Select Design
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL002"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL002}
+                        alt="African Legacy tombstone design"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL002, "African Legacy tombstone design")}
+                        data-testid="img-design-EL002"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL002"
+                      >
+                        EL002
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL002"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL002">
+                          African Legacy
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL002">
+                          Celebrating cultural heritage with vibrant symbolism
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Rich earth-tone sunset backdrop</Badge>
+                            <Badge variant="secondary" className="text-xs">Traditional African tribal patterns</Badge>
+                            <Badge variant="secondary" className="text-xs">Cultural motifs and symbols</Badge>
+                            <Badge variant="secondary" className="text-xs">Contemporary interpretation</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Starting from</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL002">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL002')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL002"
+                        >
+                          Select Design
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL003"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL003}
+                        alt="Mountain Majesty tombstone design"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL003, "Mountain Majesty tombstone design")}
+                        data-testid="img-design-EL003"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL003"
+                      >
+                        EL003
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL003"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL003">
+                          Mountain Majesty
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL003">
+                          Nature's grandeur in peaceful reflection.
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
+                            <Badge variant="secondary" className="text-xs">Stunning mountain landscape backdrop</Badge>
+                            <Badge variant="secondary" className="text-xs">Elegant arch-shaped frame</Badge>
+                            <Badge variant="secondary" className="text-xs">Misty, atmospheric setting</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Starting from</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL003">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL003')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL003"
+                        >
+                          Select Design
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL004"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL004}
+                        alt="Golden Blooms tombstone design"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL004, "Golden Blooms tombstone design")}
+                        data-testid="img-design-EL004"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL004"
+                      >
+                        EL004
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL004"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL004">
+                          Golden Blooms
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL004">
+                          Elegant floral grace with timeless beauty.
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
+                            <Badge variant="secondary" className="text-xs">Pure white magnolia blooms</Badge>
+                            <Badge variant="secondary" className="text-xs">Delicate gold leaf accents</Badge>
+                            <Badge variant="secondary" className="text-xs">Soft, elegant composition</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Starting from</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL004">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL004')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL004"
+                        >
+                          Select Design
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
             </div>
 
             {/* Navigation Arrows - Responsive and Prominent */}
