@@ -317,6 +317,23 @@
       "deathBeforeBirth": "Usuku lokufa alukwazi ukuba ngaphambi kosuku lokuzalwa"
     }
   },
+  "locationInput": {
+    "deliveryAddress": "Ikheli Lokulethwa",
+    "useCurrentLocation": "Sebenzisa Indawo Yamanje",
+    "detecting": "Iyabheka...",
+    "startTyping": "Qala ukuthayipha ikheli lakho noma chofoza 'Sebenzisa Indawo Yamanje'",
+    "enterManually": "Sicela ufake ikheli lakho eliphelele lomgwaqo",
+    "addressSuggestions": "Iziphakamiso zekheli zizovela njengoba uthayipha",
+    "enterComplete": "Sicela ufake ikheli lakho eliphelele mathupha",
+    "deliveryNotAvailable": "Ngeshwa, asilethi okwamanje ku-{city}, {province}. Sicela usithinte ukuze kube nezinhlelelo zokuletha ezikhethekile.",
+    "geolocationNotSupported": "I-Geolocation ayisekelwa yisiphequluli sakho",
+    "couldNotGetAddress": "Ayikwazanga ukuthola ikheli endaweni yakho",
+    "googleMapsNotLoaded": "I-Google Maps ayilayishwanga",
+    "locationDenied": "Ukufinyelela endaweni kwenqatshelwe. Sicela unike imvume yendawo.",
+    "locationUnavailable": "Ulwazi lwendawo alutholakali.",
+    "locationTimeout": "Isicelo sendawo siphelelwe isikhathi.",
+    "unknownLocationError": "Iphutha elingaziwa lenzekile ngesikhathi sokuthola indawo."
+  },
   "deliveryDetails": {
     "title": "Imininingwane Yokulethwa",
     "selectedService": "Uhlobo Lwe-sevisi Olukhethiwe",

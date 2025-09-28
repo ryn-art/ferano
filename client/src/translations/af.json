@@ -317,6 +317,23 @@
       "deathBeforeBirth": "Sterfte datum kan nie voor geboorte datum wees nie"
     }
   },
+  "locationInput": {
+    "deliveryAddress": "Aflewering Adres",
+    "useCurrentLocation": "Gebruik Huidige Ligging",
+    "detecting": "Bespeur...",
+    "startTyping": "Begin tik jou adres of klik 'Gebruik Huidige Ligging'",
+    "enterManually": "Voer asseblief jou volledige straatadres in",
+    "addressSuggestions": "Adres voorstelle sal verskyn terwyl jy tik",
+    "enterComplete": "Voer asseblief jou volledige adres handmatig in",
+    "deliveryNotAvailable": "Ongelukkig lewer ons nie tans na {city}, {province} nie. Kontak ons asseblief vir spesiale aflewering reëlings.",
+    "geolocationNotSupported": "Geoligging word nie deur jou blaaier ondersteun nie",
+    "couldNotGetAddress": "Kon nie adres van jou ligging kry nie",
+    "googleMapsNotLoaded": "Google Kaarte nie gelaai nie",
+    "locationDenied": "Ligging toegang geweier. Aktiveer asseblief ligging toestemmings.",
+    "locationUnavailable": "Ligging inligting is nie beskikbaar nie.",
+    "locationTimeout": "Ligging versoek het tyd uitgeloop.",
+    "unknownLocationError": "'n Onbekende fout het voorgekom tydens die kry van ligging."
+  },
   "deliveryDetails": {
     "title": "Aflewering Inligting",
     "selectedService": "Geselekteerde Diens Tipe",

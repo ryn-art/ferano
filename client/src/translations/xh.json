@@ -317,6 +317,23 @@
       "deathBeforeBirth": "Umhla wokubhubha awakwazi ukuba ngaphambi komhla wokuzalwa"
     }
   },
+  "locationInput": {
+    "deliveryAddress": "Idilesi Yokuhanjiswa",
+    "useCurrentLocation": "Sebenzisa Indawo Yangoku",
+    "detecting": "Iyafumanisa...",
+    "startTyping": "Qalisa ukuchwetheza idilesi yakho okanye cofa 'Sebenzisa Indawo Yangoku'",
+    "enterManually": "Nceda ungenise idilesi yakho epheleleyo yesitalato",
+    "addressSuggestions": "Iingcebiso zeedilesi ziya kuvela njengoko uchwetheza",
+    "enterComplete": "Nceda ungenise idilesi yakho epheleleyo ngesandla",
+    "deliveryNotAvailable": "Ngelishwa, asihanjisi ngoku ku-{city}, {province}. Nceda uqhagamshelane nathi ukuze kube nezilungiso ezizodwa zokuhanjiswa.",
+    "geolocationNotSupported": "I-Geolocation ayixhaswanga sisiphequluli sakho",
+    "couldNotGetAddress": "Ayikwazanga ukufumana idilesi kwindawo yakho",
+    "googleMapsNotLoaded": "I-Google Maps ayilayishwanga",
+    "locationDenied": "Ukufikelela kwindawo kwaliwa. Nceda uvule iimvume zendawo.",
+    "locationUnavailable": "Ulwazi lwendawo alufumaneki.",
+    "locationTimeout": "Isicelo sendawo siphelelwe lixesha.",
+    "unknownLocationError": "Imposiso engaziwayo yenzekile xa kufunyanwa indawo."
+  },
   "deliveryDetails": {
     "title": "Iinkcukacha Zokuhanjiswa",
     "selectedService": "Uhlobo Lwenkonzo Elukhethiweyo",

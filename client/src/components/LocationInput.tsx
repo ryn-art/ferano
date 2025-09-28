@@ -4,6 +4,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { MapPin, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface LocationInputProps {
   onAddressChange: (address: string) => void;
@@ -34,6 +35,7 @@ export default function LocationInput({
   currentProvince = '',
   currentPostalCode = ''
 }: LocationInputProps) {
+  const { t } = useLanguage();
   const [isDetectingLocation, setIsDetectingLocation] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [validationMessage, setValidationMessage] = useState<string>('');
@@ -60,7 +62,7 @@ export default function LocationInput({
     );
     
     if (!isValid && city && province) {
-      const message = `Unfortunately, we don't currently deliver to ${city}, ${province}. Please contact us for special delivery arrangements.`;
+      const message = t('locationInput.deliveryNotAvailable').replace('{city}', city).replace('{province}', province);
       setValidationMessage(message);
       onValidationChange?.(false, message);
     } else if (isValid) {
@@ -242,7 +244,7 @@ export default function LocationInput({
 
   const detectCurrentLocation = () => {
     if (!navigator.geolocation) {
-      alert('Geolocation is not supported by your browser');
+      alert(t('locationInput.geolocationNotSupported'));
       return;
     }
 
@@ -351,29 +353,29 @@ export default function LocationInput({
                   }, 100);
                 }
               } else {
-                alert('Could not get address from your location');
+                alert(t('locationInput.couldNotGetAddress'));
               }
             }
           );
         } else {
           setIsDetectingLocation(false);
-          alert('Google Maps not loaded');
+          alert(t('locationInput.googleMapsNotLoaded'));
         }
       },
       (error) => {
         setIsDetectingLocation(false);
         switch (error.code) {
           case error.PERMISSION_DENIED:
-            alert('Location access denied. Please enable location permissions.');
+            alert(t('locationInput.locationDenied'));
             break;
           case error.POSITION_UNAVAILABLE:
-            alert('Location information is unavailable.');
+            alert(t('locationInput.locationUnavailable'));
             break;
           case error.TIMEOUT:
-            alert('Location request timed out.');
+            alert(t('locationInput.locationTimeout'));
             break;
           default:
-            alert('An unknown error occurred while getting location.');
+            alert(t('locationInput.unknownLocationError'));
             break;
         }
       },
@@ -390,7 +392,7 @@ export default function LocationInput({
       <div>
         <div className="flex items-center justify-between mb-2">
           <Label htmlFor="address" className="text-sm font-medium text-foreground">
-            Delivery Address *
+            {t('locationInput.deliveryAddress')} *
           </Label>
           {mapLoaded && (
             <Button
@@ -407,7 +409,7 @@ export default function LocationInput({
               ) : (
                 <MapPin className="w-4 h-4" />
               )}
-              {isDetectingLocation ? 'Detecting...' : 'Use Current Location'}
+              {isDetectingLocation ? t('locationInput.detecting') : t('locationInput.useCurrentLocation')}
             </Button>
           )}
         </div>
@@ -416,12 +418,12 @@ export default function LocationInput({
           ref={addressInputRef}
           value={currentAddress}
           onChange={(e) => onAddressChange(e.target.value)}
-          placeholder={mapLoaded ? "Start typing your address or click 'Use Current Location'" : "Please enter your full street address"}
+          placeholder={mapLoaded ? t('locationInput.startTyping') : t('locationInput.enterManually')}
           data-testid="input-address"
           className="min-h-[2.5rem] bg-white"
         />
         <p className="text-sm text-muted-foreground mt-1">
-          {mapLoaded ? 'Address suggestions will appear as you type' : 'Please enter your complete address manually'}
+          {mapLoaded ? t('locationInput.addressSuggestions') : t('locationInput.enterComplete')}
         </p>
         {validationMessage && (
           <div className="mt-2 p-3 bg-amber-50 border border-amber-200 rounded-md">

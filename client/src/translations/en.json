@@ -317,6 +317,23 @@
       "deathBeforeBirth": "Death date cannot be before birth date"
     }
   },
+  "locationInput": {
+    "deliveryAddress": "Delivery Address",
+    "useCurrentLocation": "Use Current Location",
+    "detecting": "Detecting...",
+    "startTyping": "Start typing your address or click 'Use Current Location'",
+    "enterManually": "Please enter your full street address",
+    "addressSuggestions": "Address suggestions will appear as you type",
+    "enterComplete": "Please enter your complete address manually",
+    "deliveryNotAvailable": "Unfortunately, we don't currently deliver to {city}, {province}. Please contact us for special delivery arrangements.",
+    "geolocationNotSupported": "Geolocation is not supported by your browser",
+    "couldNotGetAddress": "Could not get address from your location",
+    "googleMapsNotLoaded": "Google Maps not loaded",
+    "locationDenied": "Location access denied. Please enable location permissions.",
+    "locationUnavailable": "Location information is unavailable.",
+    "locationTimeout": "Location request timed out.",
+    "unknownLocationError": "An unknown error occurred while getting location."
+  },
   "deliveryDetails": {
     "title": "Delivery Information",
     "selectedService": "Selected Service Type",
