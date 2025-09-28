@@ -429,6 +429,271 @@ export default function Homepage() {
                   </Card>
                 </>
               )}
+
+              {/* Afrikaans Design Cards */}
+              {language === 'af' && (
+                <>
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL001"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL001}
+                        alt="Klassieke Elegansie grafsteen ontwerp"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL001, "Klassieke Elegansie grafsteen ontwerp")}
+                        data-testid="img-design-EL001"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL001"
+                      >
+                        EL001
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL001"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL001">
+                          Klassieke Elegansie
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL001">
+                          Tydlose huldeblyk met sagte blommeryk agtergrond.
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
+                            <Badge variant="secondary" className="text-xs">Elegante goud-versierde ovale raam</Badge>
+                            <Badge variant="secondary" className="text-xs">Delikate blomme agtergrond</Badge>
+                            <Badge variant="secondary" className="text-xs">Perfek vir klassieke voorkeure</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Vanaf</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL001">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL001')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL001"
+                        >
+                          Kies Ontwerp
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL002"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL002}
+                        alt="Afrika Erfenis grafsteen ontwerp"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL002, "Afrika Erfenis grafsteen ontwerp")}
+                        data-testid="img-design-EL002"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL002"
+                      >
+                        EL002
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL002"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL002">
+                          Afrika Erfenis
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL002">
+                          Viering van kulturele erfenis met lewendige simboliek
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Ryk aardtoon sonsondergang agtergrond</Badge>
+                            <Badge variant="secondary" className="text-xs">Tradisionele Afrika stam patrone</Badge>
+                            <Badge variant="secondary" className="text-xs">Kulturele motiefe en simbole</Badge>
+                            <Badge variant="secondary" className="text-xs">Hedendaagse interpretasie</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Vanaf</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL002">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL002')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL002"
+                        >
+                          Kies Ontwerp
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL003"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL003}
+                        alt="Berg Majesteit grafsteen ontwerp"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL003, "Berg Majesteit grafsteen ontwerp")}
+                        data-testid="img-design-EL003"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL003"
+                      >
+                        EL003
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL003"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL003">
+                          Berg Majesteit
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL003">
+                          Natuur se grootsheid in vreedsame refleksie.
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
+                            <Badge variant="secondary" className="text-xs">Pragtige berg landskap agtergrond</Badge>
+                            <Badge variant="secondary" className="text-xs">Elegante boog-vormige raam</Badge>
+                            <Badge variant="secondary" className="text-xs">Mistige, atmosferiese omgewing</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Vanaf</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL003">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL003')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL003"
+                        >
+                          Kies Ontwerp
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card 
+                    className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+                    style={{ scrollSnapAlign: "start", minHeight: "520px" }}
+                    data-testid="card-design-EL004"
+                  >
+                    <div className="relative">
+                      <img 
+                        src={frontImages.EL004}
+                        alt="Goue Blomme grafsteen ontwerp"
+                        className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => openModal(frontImages.EL004, "Goue Blomme grafsteen ontwerp")}
+                        data-testid="img-design-EL004"
+                      />
+                      <Badge 
+                        className="absolute top-4 left-4 bg-primary text-primary-foreground"
+                        data-testid="badge-design-code-EL004"
+                      >
+                        EL004
+                      </Badge>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-full"
+                        data-testid="button-favorite-EL004"
+                      >
+                        <Heart className="text-muted-foreground hover:text-primary" />
+                      </Button>
+                    </div>
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL004">
+                          Goue Blomme
+                        </h3>
+                        <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL004">
+                          Elegante blomme grasie met tydlose skoonheid.
+                        </p>
+                        
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1 min-h-[2rem]">
+                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
+                            <Badge variant="secondary" className="text-xs">Suiwer wit magnolia blomme</Badge>
+                            <Badge variant="secondary" className="text-xs">Delikate goudblaar aksente</Badge>
+                            <Badge variant="secondary" className="text-xs">Sagte, elegante samestelling</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Vanaf</span>
+                          <div className="text-2xl font-bold text-primary" data-testid="text-design-price-EL004">
+                            R3,497
+                          </div>
+                        </div>
+                        <Button 
+                          onClick={() => selectDesign('EL004')}
+                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          data-testid="button-select-EL004"
+                        >
+                          Kies Ontwerp
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
             </div>
 
             {/* Navigation Arrows - Responsive and Prominent */}
