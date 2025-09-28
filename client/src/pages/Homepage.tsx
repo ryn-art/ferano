@@ -464,7 +464,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL001">
-                          Klassieke Elegansie
+                          Classic Elegance
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL001">
                           Tydlose huldeblyk met sagte blommeryk agtergrond.
@@ -529,7 +529,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL002">
-                          Afrika Erfenis
+                          African Legacy
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL002">
                           Viering van kulturele erfenis met lewendige simboliek
@@ -594,7 +594,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL003">
-                          Berg Majesteit
+                          Mountain Majesty
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL003">
                           Natuur se grootsheid in vreedsame refleksie.
@@ -659,7 +659,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL004">
-                          Goue Blomme
+                          Golden Blooms
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL004">
                           Elegante blomme grasie met tydlose skoonheid.
@@ -706,9 +706,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL001}
-                        alt="Ubuhle Bendabuko tombstone design"
+                        alt="Classic Elegance tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL001, "Ubuhle Bendabuko tombstone design")}
+                        onClick={() => openModal(frontImages.EL001, "Classic Elegance tombstone design")}
                         data-testid="img-design-EL001"
                       />
                       <Badge 
@@ -729,7 +729,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL001">
-                          Ubuhle Bendabuko
+                          Classic Elegance
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL001">
                           Ukukhumbula okungenamuntu ngezamabhongo.
@@ -771,9 +771,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL002}
-                        alt="Ifa le-Afrika tombstone design"
+                        alt="African Legacy tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL002, "Ifa le-Afrika tombstone design")}
+                        onClick={() => openModal(frontImages.EL002, "African Legacy tombstone design")}
                         data-testid="img-design-EL002"
                       />
                       <Badge 
@@ -794,7 +794,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL002">
-                          Ifa le-Afrika
+                          African Legacy
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL002">
                           Ukugubha amasiko ngezimpawu ezikhangayo
@@ -836,9 +836,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL003}
-                        alt="Ubukhosi Bentaba tombstone design"
+                        alt="Mountain Majesty tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL003, "Ubukhosi Bentaba tombstone design")}
+                        onClick={() => openModal(frontImages.EL003, "Mountain Majesty tombstone design")}
                         data-testid="img-design-EL003"
                       />
                       <Badge 
@@ -859,7 +859,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL003">
-                          Ubukhosi Bentaba
+                          Mountain Majesty
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL003">
                           Ubuhle bemvelo ekucabangeni okuthulile.
@@ -901,9 +901,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL004}
-                        alt="Izimbali Zegolide tombstone design"
+                        alt="Golden Blooms tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL004, "Izimbali Zegolide tombstone design")}
+                        onClick={() => openModal(frontImages.EL004, "Golden Blooms tombstone design")}
                         data-testid="img-design-EL004"
                       />
                       <Badge 
@@ -924,7 +924,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL004">
-                          Izimbali Zegolide
+                          Golden Blooms
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL004">
                           Ubuhle bezimbali obungenakulahleka.
@@ -971,9 +971,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL001}
-                        alt="Ubuhle Bemveli tombstone design"
+                        alt="Classic Elegance tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL001, "Ubuhle Bemveli tombstone design")}
+                        onClick={() => openModal(frontImages.EL001, "Classic Elegance tombstone design")}
                         data-testid="img-design-EL001"
                       />
                       <Badge 
@@ -994,7 +994,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL001">
-                          Ubuhle Bemveli
+                          Classic Elegance
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL001">
                           Ukutyhileka kwexesha ngabuntsundu.
@@ -1036,9 +1036,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL002}
-                        alt="Ilifa le-Afrika tombstone design"
+                        alt="African Legacy tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL002, "Ilifa le-Afrika tombstone design")}
+                        onClick={() => openModal(frontImages.EL002, "African Legacy tombstone design")}
                         data-testid="img-design-EL002"
                       />
                       <Badge 
@@ -1059,7 +1059,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL002">
-                          Ilifa le-Afrika
+                          African Legacy
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL002">
                           Ukubhiyozela amasiko ngeempawu ezibonakalayo
@@ -1101,9 +1101,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL003}
-                        alt="Ubukhosi Bentaba tombstone design"
+                        alt="Mountain Majesty tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL003, "Ubukhosi Bentaba tombstone design")}
+                        onClick={() => openModal(frontImages.EL003, "Mountain Majesty tombstone design")}
                         data-testid="img-design-EL003"
                       />
                       <Badge 
@@ -1124,7 +1124,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL003">
-                          Ubukhosi Bentaba
+                          Mountain Majesty
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL003">
                           Ubukhulu bendalo ekucingeni okuthethe.
@@ -1166,9 +1166,9 @@ export default function Homepage() {
                     <div className="relative">
                       <img 
                         src={frontImages.EL004}
-                        alt="Iintyatyambo Zegolide tombstone design"
+                        alt="Golden Blooms tombstone design"
                         className="w-full h-auto object-contain bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => openModal(frontImages.EL004, "Iintyatyambo Zegolide tombstone design")}
+                        onClick={() => openModal(frontImages.EL004, "Golden Blooms tombstone design")}
                         data-testid="img-design-EL004"
                       />
                       <Badge 
@@ -1189,7 +1189,7 @@ export default function Homepage() {
                     <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex-grow">
                         <h3 className="text-xl font-semibold text-foreground mb-2" data-testid="text-design-name-EL004">
-                          Iintyatyambo Zegolide
+                          Golden Blooms
                         </h3>
                         <p className="text-muted-foreground mb-4" data-testid="text-design-description-EL004">
                           Ubuhle beentyatyambo obungenakuphela.
