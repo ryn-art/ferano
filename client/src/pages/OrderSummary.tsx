@@ -252,9 +252,16 @@ export default function OrderSummary() {
                     </h4>
                     <div className="space-y-3">
                       {customizations.engravedName && (
-                        <div className="flex justify-between items-center" data-testid="customization-engraved-name">
-                          <span className="text-foreground">{t('orderSummaryPage.engravedNameBase')}</span>
-                          <span className="font-semibold text-primary">{formatPrice(pricing.engravedNamePrice)}</span>
+                        <div className="space-y-1">
+                          <div className="flex justify-between items-center" data-testid="customization-engraved-name">
+                            <span className="text-foreground">{t('orderSummaryPage.engravedNameBase')}</span>
+                            <span className="font-semibold text-primary">{formatPrice(pricing.engravedNamePrice)}</span>
+                          </div>
+                          {customizations.engravingColor && (
+                            <div className="ml-4 text-sm text-muted-foreground" data-testid="text-engraving-color">
+                              {t('orderSummaryPage.engravingColor')}: <span className="font-medium capitalize">{customizations.engravingColor}</span>
+                            </div>
+                          )}
                         </div>
                       )}
                       {customizations.engravedPillars && (
