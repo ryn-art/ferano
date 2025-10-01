@@ -11,10 +11,12 @@ import { apiRequest } from "@/lib/queryClient";
 import { formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { type TombstoneDesign, type Customizations, type MemorialDetails, type DeliveryDetails, type CustomerDetails } from "@shared/schema";
 import { frontImages, type DesignId } from "@/assets/newDesignImages";
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function OrderSummary() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [paymentMethod, setPaymentMethod] = useState<"payfast-card" | "payfast-eft">("payfast-card");
   
   // Load data from sessionStorage
@@ -55,8 +57,8 @@ export default function OrderSummary() {
       } else {
         // For other payment methods, show success and redirect
         toast({
-          title: "Order Confirmed!",
-          description: `Your order #${order.id} has been submitted successfully. We'll contact you within 24 hours to confirm details.`,
+          title: t('orderSummaryPage.orderConfirmedTitle'),
+          description: t('orderSummaryPage.orderConfirmedMsg').replace('{orderId}', order.id),
         });
         
         // Clear sessionStorage
@@ -73,8 +75,8 @@ export default function OrderSummary() {
     },
     onError: (error) => {
       toast({
-        title: "Order Failed",
-        description: "There was an error processing your order. Please try again.",
+        title: t('orderSummaryPage.orderFailedTitle'),
+        description: t('orderSummaryPage.orderFailedMsg'),
         variant: "destructive",
       });
       console.error("Order creation failed:", error);
@@ -138,16 +140,16 @@ export default function OrderSummary() {
         }
       } else {
         toast({
-          title: "Payment Error",
-          description: "Unable to initiate payment. Please try again.",
+          title: t('orderSummaryPage.paymentError'),
+          description: t('orderSummaryPage.paymentErrorMsg'),
           variant: "destructive",
         });
       }
     } catch (error) {
       console.error('Payment initiation failed:', error);
       toast({
-        title: "Payment Error",
-        description: "Unable to initiate payment. Please try again.",
+        title: t('orderSummaryPage.paymentError'),
+        description: t('orderSummaryPage.paymentErrorMsg'),
         variant: "destructive",
       });
     }
@@ -156,8 +158,8 @@ export default function OrderSummary() {
   const confirmOrder = () => {
     if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails || !customerDetails) {
       toast({
-        title: "Missing Information",
-        description: "Please complete all previous steps before confirming your order.",
+        title: t('orderSummaryPage.missingInfo'),
+        description: t('orderSummaryPage.missingInfoMsg'),
         variant: "destructive",
       });
       return;
@@ -181,9 +183,9 @@ export default function OrderSummary() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <p className="text-muted-foreground mb-4">Order information is incomplete.</p>
+          <p className="text-muted-foreground mb-4">{t('orderSummaryPage.orderIncomplete')}</p>
           <Button onClick={() => setLocation('/')} data-testid="button-start-over">
-            Start Over
+            {t('orderSummaryPage.startOver')}
           </Button>
         </div>
       </div>
@@ -199,9 +201,9 @@ export default function OrderSummary() {
       <div className="container mx-auto px-2 md:px-4">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-bold text-foreground font-serif mb-4" data-testid="text-order-summary-title">
-            Order Summary
+            {t('orderSummaryPage.pageTitle')}
           </h3>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Please review your order details before confirming payment.</p>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{t('orderSummaryPage.pageSubtitle')}</p>
         </div>
 
         <div className="max-w-4xl mx-auto">
@@ -214,7 +216,7 @@ export default function OrderSummary() {
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-selected-design-title">
-                    Selected Design
+                    {t('orderSummaryPage.selectedDesignTitle')}
                   </h4>
                   <div className="flex gap-4">
                     <img 
@@ -228,7 +230,7 @@ export default function OrderSummary() {
                         {selectedDesign.name}
                       </h5>
                       <p className="text-sm text-muted-foreground" data-testid="text-order-design-code">
-                        Design Code: {selectedDesign.id}
+                        {t('orderSummaryPage.designCode')} {selectedDesign.id}
                       </p>
                       <p className="text-sm text-muted-foreground mt-1" data-testid="text-order-design-description">
                         {selectedDesign.description}
@@ -246,24 +248,24 @@ export default function OrderSummary() {
                 <Card className="bg-card shadow-lg">
                   <CardContent className="p-6">
                     <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-customizations-title">
-                      Customizations
+                      {t('orderSummaryPage.customizationsTitle')}
                     </h4>
                     <div className="space-y-3">
                       {customizations.engravedName && (
                         <div className="flex justify-between items-center" data-testid="customization-engraved-name">
-                          <span className="text-foreground">Engraved Name on Base</span>
+                          <span className="text-foreground">{t('orderSummaryPage.engravedNameBase')}</span>
                           <span className="font-semibold text-primary">{formatPrice(pricing.engravedNamePrice)}</span>
                         </div>
                       )}
                       {customizations.engravedPillars && (
                         <div className="flex justify-between items-center" data-testid="customization-engraved-pillars">
-                          <span className="text-foreground">Engraved Pillars</span>
+                          <span className="text-foreground">{t('orderSummaryPage.engravedPillars')}</span>
                           <span className="font-semibold text-primary">{formatPrice(pricing.engravedPillarsPrice)}</span>
                         </div>
                       )}
                       {customizations.polishedBack && (
                         <div className="flex justify-between items-center" data-testid="customization-polished-back">
-                          <span className="text-foreground">Polish back and sides</span>
+                          <span className="text-foreground">{t('orderSummaryPage.polishedBackSides')}</span>
                           <span className="font-semibold text-primary">{formatPrice(pricing.polishedBackPrice)}</span>
                         </div>
                       )}
@@ -276,33 +278,33 @@ export default function OrderSummary() {
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-memorial-info-title">
-                    Memorial Information
+                    {t('orderSummaryPage.memorialInfoTitle')}
                   </h4>
                   <div className="space-y-4">
                     <div className="text-sm space-y-2">
                       <p className="text-muted-foreground" data-testid="text-memorial-deceased-name">
-                        <span className="font-medium text-foreground">Name:</span> {memorialDetails.deceasedName}
+                        <span className="font-medium text-foreground">{t('orderSummaryPage.name')}</span> {memorialDetails.deceasedName}
                       </p>
                       <p className="text-muted-foreground" data-testid="text-memorial-birth-date">
-                        <span className="font-medium text-foreground">Birth date:</span> {memorialDetails.birthDate}
+                        <span className="font-medium text-foreground">{t('orderSummaryPage.birthDate')}</span> {memorialDetails.birthDate}
                       </p>
                       <p className="text-muted-foreground" data-testid="text-memorial-death-date">
-                        <span className="font-medium text-foreground">Death date:</span> {memorialDetails.deathDate}
+                        <span className="font-medium text-foreground">{t('orderSummaryPage.deathDate')}</span> {memorialDetails.deathDate}
                       </p>
                       {memorialDetails.inscription && (
                         <p className="text-muted-foreground" data-testid="text-memorial-inscription">
-                          <span className="font-medium text-foreground">Inscription:</span> "{memorialDetails.inscription}"
+                          <span className="font-medium text-foreground">{t('orderSummaryPage.inscription')}</span> "{memorialDetails.inscription}"
                         </p>
                       )}
                       {(memorialDetails as any).baseblockText && (
                         <p className="text-muted-foreground" data-testid="text-memorial-baseblock">
-                          <span className="font-medium text-foreground">Baseblock Engraving:</span> "{(memorialDetails as any).baseblockText}"
+                          <span className="font-medium text-foreground">{t('orderSummaryPage.baseblockEngraving')}</span> "{(memorialDetails as any).baseblockText}"
                         </p>
                       )}
                     </div>
                     {(memorialDetails as any).uploadedImage && (
                       <div>
-                        <p className="text-sm font-medium text-foreground mb-2">Memorial Photo:</p>
+                        <p className="text-sm font-medium text-foreground mb-2">{t('orderSummaryPage.memorialPhoto')}</p>
                         <img 
                           src={(memorialDetails as any).uploadedImage} 
                           alt="Memorial photo" 
@@ -319,18 +321,18 @@ export default function OrderSummary() {
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-customer-info-title">
-                    Customer Information
+                    {t('orderSummaryPage.customerInfoTitle')}
                   </h4>
                   <div className="space-y-4">
                     <div className="text-sm space-y-2">
                       <p className="text-muted-foreground" data-testid="text-customer-name">
-                        <span className="font-medium text-foreground">Name:</span> {customerDetails.firstName} {customerDetails.lastName}
+                        <span className="font-medium text-foreground">{t('orderSummaryPage.name')}</span> {customerDetails.firstName} {customerDetails.lastName}
                       </p>
                       <p className="text-muted-foreground" data-testid="text-customer-email">
-                        <span className="font-medium text-foreground">Email:</span> {customerDetails.email}
+                        <span className="font-medium text-foreground">{t('orderSummaryPage.email')}</span> {customerDetails.email}
                       </p>
                       <p className="text-muted-foreground" data-testid="text-customer-phone">
-                        <span className="font-medium text-foreground">Phone:</span> {customerDetails.phone}
+                        <span className="font-medium text-foreground">{t('orderSummaryPage.phone')}</span> {customerDetails.phone}
                       </p>
                     </div>
                   </div>
@@ -341,13 +343,13 @@ export default function OrderSummary() {
               <Card className="bg-card shadow-lg">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-4" data-testid="text-delivery-info-title">
-                    Delivery / Installation info
+                    {t('orderSummaryPage.deliveryInfoTitle')}
                   </h4>
                   <div className="text-sm space-y-2">
                     {deliveryDetails.deliveryMethod === 'factory-pickup' ? (
                       <>
                         <p className="text-foreground font-medium" data-testid="text-factory-pickup">
-                          Factory Pickup
+                          {t('orderSummaryPage.factoryPickup')}
                         </p>
                         <div className="bg-accent p-4 rounded-lg">
                           <p className="text-foreground font-medium">Elite Memorials Factory</p>
@@ -356,18 +358,17 @@ export default function OrderSummary() {
                           <p className="text-muted-foreground">South Africa</p>
                           <div className="mt-3 space-y-1">
                             <p className="text-muted-foreground">
-                              <span className="font-medium">Collection Hours:</span> Monday - Friday, 8:00 AM - 4:30 PM
+                              <span className="font-medium">{t('orderSummaryPage.collectionHours')}</span> {t('orderSummaryPage.mondayFriday')}
                             </p>
                             <p className="text-muted-foreground">
-                              <span className="font-medium">Contact:</span> 087 806 1678
+                              <span className="font-medium">{t('orderSummaryPage.contact')}</span> 087 806 1678
                             </p>
                           </div>
                         </div>
                         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                          <p className="text-blue-800 font-medium">📋 Pickup Notification</p>
+                          <p className="text-blue-800 font-medium">{t('orderSummaryPage.pickupNotification')}</p>
                           <p className="text-blue-700 text-sm mt-1">
-                            We will send you a notification when your memorial is ready for collection.
-                            Timeline: Normally 5-6 working days from order confirmation.
+                            {t('orderSummaryPage.pickupTimeline')}
                           </p>
                         </div>
                       </>
@@ -380,22 +381,22 @@ export default function OrderSummary() {
                           {deliveryDetails.city}, {deliveryDetails.province} {deliveryDetails.postalCode}
                         </p>
                         <p className="text-muted-foreground">
-                          <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? 'Installation Fee:' : 'Delivery Fee:'}</span> {formatPrice(pricing.deliveryPrice)}
+                          <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? t('orderSummaryPage.installationFee') : t('orderSummaryPage.deliveryFee')}</span> {formatPrice(pricing.deliveryPrice)}
                         </p>
                         <p className="text-muted-foreground">
-                          <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? 'Estimated Installation:' : 'Estimated Delivery:'}</span> {deliveryDetails.deliveryMethod === 'installation' ? '10 to 14 days' : '7 to 10 days from order placement'}
+                          <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? t('orderSummaryPage.estimatedInstallation') : t('orderSummaryPage.estimatedDelivery')}</span> {deliveryDetails.deliveryMethod === 'installation' ? t('orderSummaryPage.10to14Days') : t('orderSummaryPage.7to10Days')}
                         </p>
                         {deliveryDetails.deliveryMethod === 'installation' && deliveryDetails.graveNumber && (
                           <div className="bg-accent p-4 rounded-lg mt-3">
-                            <p className="text-foreground font-medium mb-2">Installation Details</p>
+                            <p className="text-foreground font-medium mb-2">{t('orderSummaryPage.installationDetails')}</p>
                             <p className="text-muted-foreground text-sm">
-                              <span className="font-medium">Grave Number:</span> {deliveryDetails.graveNumber}
+                              <span className="font-medium">{t('orderSummaryPage.graveNumber')}</span> {deliveryDetails.graveNumber}
                             </p>
                             <p className="text-muted-foreground text-sm">
-                              <span className="font-medium">Contact Person:</span> {deliveryDetails.contactPersonName}
+                              <span className="font-medium">{t('orderSummaryPage.contactPerson')}</span> {deliveryDetails.contactPersonName}
                             </p>
                             <p className="text-muted-foreground text-sm">
-                              <span className="font-medium">Contact Phone:</span> {deliveryDetails.contactPersonPhone}
+                              <span className="font-medium">{t('orderSummaryPage.contactPhone')}</span> {deliveryDetails.contactPersonPhone}
                             </p>
                           </div>
                         )}
@@ -411,19 +412,19 @@ export default function OrderSummary() {
               <Card className="bg-card shadow-lg sticky top-6">
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-foreground mb-6" data-testid="text-order-total-title">
-                    Order Total
+                    {t('orderSummaryPage.orderTotalTitle')}
                   </h4>
                   
                   <div className="space-y-3 mb-6">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Design ({selectedDesign.id})</span>
+                      <span className="text-muted-foreground">{t('orderSummaryPage.design')} ({selectedDesign.id})</span>
                       <span className="text-foreground" data-testid="text-total-design-price">
                         {formatPrice(pricing.basePrice)}
                       </span>
                     </div>
                     {customizations.engravedName && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Engraved Name</span>
+                        <span className="text-muted-foreground">{t('orderSummaryPage.engravedName')}</span>
                         <span className="text-foreground" data-testid="text-total-engraved-name">
                           {formatPrice(pricing.engravedNamePrice)}
                         </span>
@@ -431,7 +432,7 @@ export default function OrderSummary() {
                     )}
                     {customizations.engravedPillars && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Engraved Pillars</span>
+                        <span className="text-muted-foreground">{t('orderSummaryPage.engravedPillars')}</span>
                         <span className="text-foreground" data-testid="text-total-engraved-pillars">
                           {formatPrice(pricing.engravedPillarsPrice)}
                         </span>
@@ -439,7 +440,7 @@ export default function OrderSummary() {
                     )}
                     {customizations.polishedBack && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Polish back and sides</span>
+                        <span className="text-muted-foreground">{t('orderSummaryPage.polishedBackSides')}</span>
                         <span className="text-foreground" data-testid="text-total-polished-back">
                           {formatPrice(pricing.polishedBackPrice)}
                         </span>
@@ -447,7 +448,7 @@ export default function OrderSummary() {
                     )}
                     {pricing.deliveryPrice > 0 && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">{deliveryDetails.deliveryMethod === 'installation' ? 'Installation' : 'Delivery'}</span>
+                        <span className="text-muted-foreground">{deliveryDetails.deliveryMethod === 'installation' ? t('orderSummaryPage.installation') : t('orderSummaryPage.delivery')}</span>
                         <span className="text-foreground" data-testid="text-total-delivery">
                           {formatPrice(pricing.deliveryPrice)}
                         </span>
@@ -455,7 +456,7 @@ export default function OrderSummary() {
                     )}
                     <hr className="border-border" />
                     <div className="flex justify-between text-lg font-semibold">
-                      <span className="text-foreground">Total</span>
+                      <span className="text-foreground">{t('orderSummaryPage.total')}</span>
                       <span className="text-primary" data-testid="text-grand-total">
                         {formatPrice(pricing.totalPrice)}
                       </span>
@@ -465,7 +466,7 @@ export default function OrderSummary() {
                   {/* Payment Options */}
                   <div className="mb-6">
                     <h5 className="font-semibold text-foreground mb-3" data-testid="text-payment-method-title">
-                      Payment Method
+                      {t('orderSummaryPage.paymentMethodTitle')}
                     </h5>
                     <div className="space-y-3">
                       {/* PayFast Card Payment */}
@@ -480,12 +481,12 @@ export default function OrderSummary() {
                           data-testid="radio-payfast-card"
                         />
                         <div className="flex-1 p-4 border border-border rounded-lg hover:border-primary transition-colors">
-                          <div className="font-medium text-foreground mb-2">Credit/Debit Card</div>
+                          <div className="font-medium text-foreground mb-2">{t('orderSummaryPage.creditDebitCard')}</div>
                           <div className="text-sm text-muted-foreground mb-2">
-                            Pay securely with your Visa or Mastercard
+                            {t('orderSummaryPage.paySecurelyCard')}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            ✓ Instant processing • ✓ 256-bit SSL encryption • ✓ 3D Secure
+                            ✓ {t('orderSummaryPage.instantProcessing')} • ✓ 256-bit SSL encryption • ✓ 3D Secure
                           </div>
                         </div>
                       </label>
@@ -502,12 +503,12 @@ export default function OrderSummary() {
                           data-testid="radio-payfast-eft"
                         />
                         <div className="flex-1 p-4 border border-border rounded-lg hover:border-primary transition-colors">
-                          <div className="font-medium text-foreground mb-2">Instant EFT</div>
+                          <div className="font-medium text-foreground mb-2">{t('orderSummaryPage.instantEFT')}</div>
                           <div className="text-sm text-muted-foreground mb-2">
-                            Direct bank transfer using your internet banking
+                            {t('orderSummaryPage.payWithEFT')}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            ✓ All major SA banks • ✓ Instant verification • ✓ Secure authentication
+                            {t('orderSummaryPage.eftFeatures')}
                           </div>
                         </div>
                       </label>
@@ -523,8 +524,8 @@ export default function OrderSummary() {
                       className="w-full bg-primary hover:bg-green-700 text-primary-foreground"
                       data-testid="button-confirm-order"
                     >
-                      {createOrderMutation.isPending ? "Processing..." : 
-                       (paymentMethod === 'payfast-card' || paymentMethod === 'payfast-eft') ? "Proceed to Payment" : "Confirm Order"}
+                      {createOrderMutation.isPending ? t('common.processing') : 
+                       (paymentMethod === 'payfast-card' || paymentMethod === 'payfast-eft') ? t('orderSummaryPage.proceedToPayment') : t('orderSummaryPage.confirmOrder')}
                     </Button>
                     <Button 
                       variant="outline"
@@ -532,7 +533,7 @@ export default function OrderSummary() {
                       onClick={() => setLocation('/customer-details')}
                       data-testid="button-edit-order"
                     >
-                      Edit Order
+                      {t('orderSummaryPage.editOrder')}
                     </Button>
                   </div>
 
@@ -542,10 +543,10 @@ export default function OrderSummary() {
                       <Shield className="text-primary mt-0.5" size={16} />
                       <div className="text-sm">
                         <p className="font-medium text-foreground mb-1" data-testid="text-security-title">
-                          Secure Order Processing
+                          {t('orderSummaryPage.secureOrderProcessing')}
                         </p>
                         <p className="text-muted-foreground" data-testid="text-security-description">
-                          Your order is protected by SSL encryption and our satisfaction guarantee.
+                          {t('orderSummaryPage.secureOrderMsg')}
                         </p>
                       </div>
                     </div>
