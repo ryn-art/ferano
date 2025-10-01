@@ -207,6 +207,12 @@
     "selectedDesign": "Gekose Ontwerp",
     "customizationOptions": "Aanpassingsopsies",
     "loading": "Laai ontwerpbesonderhede...",
+    "engravingColor": "Gravure Kleur",
+    "chooseColor": "Kies kleur",
+    "colorWhite": "Wit",
+    "colorGold": "Goud",
+    "colorSilver": "Silwer",
+    "engravingColorRequired": "Kies asseblief 'n gravure kleur",
     "options": {
       "engravedName": {
         "title": "Naam op Basis Gegraveer",

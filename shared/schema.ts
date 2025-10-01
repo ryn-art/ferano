@@ -137,6 +137,23 @@ export const deliveryDetailsSchema = z.object({
   path: ["deliveryMethod"]
 });
 
+export const customizationsSchema = z.object({
+  engravedName: z.boolean().default(false),
+  engravingColor: z.enum(["white", "gold", "silver"]).optional(),
+  engravedPillars: z.boolean().default(false),
+  polishedBack: z.boolean().default(false),
+  couponCode: z.string().optional(),
+  deliveryMethod: z.enum(["factory-pickup", "delivery", "installation"]).default("factory-pickup"),
+}).refine((data) => {
+  // If engraved name is selected, engraving color is required
+  if (data.engravedName && !data.engravingColor) {
+    return false;
+  }
+  return true;
+}, {
+  message: "Engraving color is required when Engraved Name on Base is selected",
+  path: ["engravingColor"]
+});
 
 export const insertOrderSchema = createInsertSchema(orders).omit({
   id: true,

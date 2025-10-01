@@ -207,6 +207,12 @@
     "selectedDesign": "Uyilo Olukhethiwe",
     "customizationOptions": "Izinketho Zokulungisa",
     "loading": "Kulayishwa imininingwane yoyilo...",
+    "engravingColor": "Umbala Wokukrola",
+    "chooseColor": "Khetha umbala",
+    "colorWhite": "Mhlophe",
+    "colorGold": "Igolide",
+    "colorSilver": "Isilivere",
+    "engravingColorRequired": "Sicela ukhethe umbala wokukrola",
     "options": {
       "engravedName": {
         "title": "Igama Elikrolwe Kwisiseko",

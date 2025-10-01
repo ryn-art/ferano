@@ -207,6 +207,12 @@
     "selectedDesign": "Selected Design",
     "customizationOptions": "Customization Options",
     "loading": "Loading design details...",
+    "engravingColor": "Engraving Color",
+    "chooseColor": "Choose color",
+    "colorWhite": "White",
+    "colorGold": "Gold",
+    "colorSilver": "Silver",
+    "engravingColorRequired": "Please select an engraving color",
     "options": {
       "engravedName": {
         "title": "Engraved Name on Base",

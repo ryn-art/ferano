@@ -284,24 +284,61 @@ export default function CustomerDetails() {
                     
                     {/* Conditional Baseblock Text Input - Only show if Engraved Name is selected */}
                     {selectedCustomizations?.engravedName && (
-                      <div className="p-4 bg-accent rounded-lg border border-primary/20">
-                        <Label htmlFor="baseblockText" className="text-sm font-medium text-foreground mb-2">
-                          {t('memorialDetails.baseblockText')} *
-                        </Label>
-                        <Input
-                          id="baseblockText"
-                          {...form.register("memorialDetails.baseblockText")}
-                          placeholder={t('memorialDetails.baseblockPlaceholder')}
-                          data-testid="input-baseblock-text"
-                        />
-                        <p className="text-sm text-muted-foreground mt-2">
-                          {t('memorialDetails.baseblockHelper')}
-                        </p>
-                        {form.formState.errors.memorialDetails?.baseblockText && (
-                          <p className="text-destructive text-sm mt-1" data-testid="error-baseblock-text">
-                            {form.formState.errors.memorialDetails.baseblockText.message}
+                      <div className="p-4 bg-accent rounded-lg border border-primary/20 space-y-4">
+                        <div>
+                          <Label htmlFor="baseblockText" className="text-sm font-medium text-foreground mb-2">
+                            {t('memorialDetails.baseblockText')} *
+                          </Label>
+                          <Input
+                            id="baseblockText"
+                            {...form.register("memorialDetails.baseblockText")}
+                            placeholder={t('memorialDetails.baseblockPlaceholder')}
+                            data-testid="input-baseblock-text"
+                          />
+                          <p className="text-sm text-muted-foreground mt-2">
+                            {t('memorialDetails.baseblockHelper')}
                           </p>
-                        )}
+                          {form.formState.errors.memorialDetails?.baseblockText && (
+                            <p className="text-destructive text-sm mt-1" data-testid="error-baseblock-text">
+                              {form.formState.errors.memorialDetails.baseblockText.message}
+                            </p>
+                          )}
+                        </div>
+                        
+                        <div>
+                          <Label htmlFor="engravingColor" className="text-sm font-medium text-foreground mb-2">
+                            {t('customization.engravingColor')} *
+                          </Label>
+                          <Select
+                            value={selectedCustomizations?.engravingColor || ''}
+                            onValueChange={(value) => {
+                              setSelectedCustomizations({
+                                ...selectedCustomizations,
+                                engravingColor: value as "white" | "gold" | "silver"
+                              });
+                            }}
+                          >
+                            <SelectTrigger id="engravingColor" data-testid="select-engraving-color">
+                              <SelectValue placeholder={t('customization.chooseColor')} />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="white" data-testid="option-color-white">
+                                {t('customization.colorWhite')}
+                              </SelectItem>
+                              <SelectItem value="gold" data-testid="option-color-gold">
+                                {t('customization.colorGold')}
+                              </SelectItem>
+                              <SelectItem value="silver" data-testid="option-color-silver">
+                                {t('customization.colorSilver')}
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                          {!selectedCustomizations?.engravingColor && (
+                            <p className="text-destructive text-sm mt-1" data-testid="error-engraving-color">
+                              {t('customization.engravingColorRequired')}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     )}
                     <div>
