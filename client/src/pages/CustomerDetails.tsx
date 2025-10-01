@@ -499,7 +499,7 @@ export default function CustomerDetails() {
                         <p>South Africa</p>
                         <div className="mt-3 p-2 bg-green-100 rounded">
                           <strong>{t('deliveryDetails.collectionHours')}:</strong> {t('deliveryDetails.collectionHoursTime')}<br />
-                          <strong>{t('deliveryDetails.contact')}:</strong> 011-894-5678
+                          <strong>{t('deliveryDetails.contact')}:</strong> 078 095 5187
                         </div>
                       </div>
                     </div>
