@@ -800,7 +800,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Elegant gold dove with olive branch</Badge>
                             <Badge variant="secondary" className="text-xs">Ornate border elements</Badge>
                             <Badge variant="secondary" className="text-xs">Classic yet contemporary styling</Badge>
-                            <Badge variant="secondary" className="text-xs">Gold & Silver Engraving Available</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Engraved directly on granite (gold/silver)</Badge>
                           </div>
                         </div>
                       </div>
@@ -866,7 +866,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Gold embossed hands embracing/holding a cross</Badge>
                             <Badge variant="secondary" className="text-xs">Symbolic spiritual protection design</Badge>
                             <Badge variant="secondary" className="text-xs">Geometric border detail at base</Badge>
-                            <Badge variant="secondary" className="text-xs">Gold & Silver Engraving Available</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Engraved directly on granite (gold/silver)</Badge>
                           </div>
                         </div>
                       </div>
@@ -1719,7 +1719,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Elegante goud duif met olyftak</Badge>
                             <Badge variant="secondary" className="text-xs">Ornate grens elemente</Badge>
                             <Badge variant="secondary" className="text-xs">Klassieke maar kontemporêre styl</Badge>
-                            <Badge variant="secondary" className="text-xs">Goud & Silwer Gravering Beskikbaar</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</Badge>
                           </div>
                         </div>
                       </div>
@@ -1785,7 +1785,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Goud verhewe hande wat 'n kruis omhels</Badge>
                             <Badge variant="secondary" className="text-xs">Simboliese geestelike beskerming ontwerp</Badge>
                             <Badge variant="secondary" className="text-xs">Geometriese grens detail aan basis</Badge>
-                            <Badge variant="secondary" className="text-xs">Goud & Silwer Gravering Beskikbaar</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</Badge>
                           </div>
                         </div>
                       </div>
@@ -2638,7 +2638,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Ijuba legolide elihle nge-olive branch</Badge>
                             <Badge variant="secondary" className="text-xs">Izakhi zomngcele ezihlobisile</Badge>
                             <Badge variant="secondary" className="text-xs">Isitayela sendulo kodwa samanje</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukugravwa kweGolide neNsiliva Kuyatholakala</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</Badge>
                           </div>
                         </div>
                       </div>
@@ -2704,7 +2704,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Izandla zegolide ezibambe isiphambano</Badge>
                             <Badge variant="secondary" className="text-xs">Umklamo wokuvikelwa komoya</Badge>
                             <Badge variant="secondary" className="text-xs">Imininingwane yomngcele wejiyometri phansi</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukugravwa kweGolide neNsiliva Kuyatholakala</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</Badge>
                           </div>
                         </div>
                       </div>
@@ -3557,7 +3557,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Ihobe legolide elihle ngesebe le-olive</Badge>
                             <Badge variant="secondary" className="text-xs">Izinto zomngcele ezihombisiweyo</Badge>
                             <Badge variant="secondary" className="text-xs">Isimbo sakudala kodwa sanamhlanje</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukugravwa kweGolide neSiliva Kuyafumaneka</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</Badge>
                           </div>
                         </div>
                       </div>
@@ -3623,7 +3623,7 @@ export default function Homepage() {
                             <Badge variant="secondary" className="text-xs">Izandla zegolide ezibamba umnqamlezo</Badge>
                             <Badge variant="secondary" className="text-xs">Uyilo lokukhusela ngokwasemoyeni</Badge>
                             <Badge variant="secondary" className="text-xs">Iinkcukacha zomngcele wejiyometri ezantsi</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukugravwa kweGolide neSiliva Kuyafumaneka</Badge>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</Badge>
                           </div>
                         </div>
                       </div>
