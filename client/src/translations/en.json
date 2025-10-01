@@ -211,7 +211,14 @@
       "engravedName": {
         "title": "Engraved Name on Base",
         "description": "Professional engraving of name on the memorial base",
-        "altText": "Engraved Name on Base example"
+        "altText": "Engraved Name on Base example",
+        "colorLabel": "Select Engraving Color",
+        "colorPlaceholder": "Choose color",
+        "colorOptions": {
+          "white": "White",
+          "gold": "Gold",
+          "silver": "Silver"
+        }
       },
       "engravedPillars": {
         "title": "Engraved Pillars",

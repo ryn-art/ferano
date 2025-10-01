@@ -47,6 +47,7 @@ export const orders = pgTable("orders", {
   }>().notNull(),
   customizations: json("customizations").$type<{
     engravedName: boolean;
+    engravingColor?: "white" | "gold" | "silver";
     engravedPillars: boolean;
     polishedBack: boolean;
     couponCode?: string;
@@ -138,6 +139,7 @@ export const deliveryDetailsSchema = z.object({
 
 export const customizationsSchema = z.object({
   engravedName: z.boolean().default(false),
+  engravingColor: z.enum(["white", "gold", "silver"]).optional(),
   engravedPillars: z.boolean().default(false),
   polishedBack: z.boolean().default(false),
   couponCode: z.string().optional(),

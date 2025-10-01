@@ -211,7 +211,14 @@
       "engravedName": {
         "title": "Igama Elikrolwe Kwisiseko",
         "description": "Ukukrola okungokwesiko kwegama kwisiseko sesikhumbuzo",
-        "altText": "Isibonelo segama elikrolwe kwisiseko"
+        "altText": "Isibonelo segama elikrolwe kwisiseko",
+        "colorLabel": "Khetha Umbala Wokukrola",
+        "colorPlaceholder": "Khetha umbala",
+        "colorOptions": {
+          "white": "Mhlophe",
+          "gold": "Igolide",
+          "silver": "Isilivere"
+        }
       },
       "engravedPillars": {
         "title": "Amapilara Akrolwe",

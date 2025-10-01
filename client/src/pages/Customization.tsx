@@ -7,6 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { type TombstoneDesign, type Customizations } from "@shared/schema";
 import { calculatePricing, formatPrice, type PricingBreakdown } from "@/lib/pricing";
 import { frontImages, threeDImages, type DesignId } from "@/assets/newDesignImages";
@@ -61,9 +62,23 @@ export default function Customization({ designId }: CustomizationPageProps) {
   }, [design, customizations]);
 
   const handleCustomizationChange = (field: keyof Customizations, checked: boolean) => {
+    setCustomizations(prev => {
+      const updated = {
+        ...prev,
+        [field]: checked,
+      };
+      // Clear engravingColor if engravedName is unchecked
+      if (field === 'engravedName' && !checked) {
+        updated.engravingColor = undefined;
+      }
+      return updated;
+    });
+  };
+
+  const handleEngravingColorChange = (value: "white" | "gold" | "silver") => {
     setCustomizations(prev => ({
       ...prev,
-      [field]: checked,
+      engravingColor: value,
     }));
   };
 
@@ -208,29 +223,59 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 
                 <div className="space-y-6">
                   {/* Engraved Name Option */}
-                  <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
-                    <div className="flex items-center space-x-3">
-                      <Checkbox 
-                        id="engraved-name"
-                        checked={customizations.engravedName}
-                        onCheckedChange={(checked) => 
-                          handleCustomizationChange('engravedName', checked as boolean)
-                        }
-                        data-testid="checkbox-engraved-name"
-                      />
-                      <img 
-                        src={EngravedNameImage}
-                        alt={t('customization.options.engravedName.altText')}
-                        className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
-                      />
-                      <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
-                        <div className="font-medium text-foreground">{t('customization.options.engravedName.title')}</div>
-                        <div className="text-sm text-muted-foreground">{t('customization.options.engravedName.description')}</div>
-                      </label>
+                  <div>
+                    <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
+                      <div className="flex items-center space-x-3">
+                        <Checkbox 
+                          id="engraved-name"
+                          checked={customizations.engravedName}
+                          onCheckedChange={(checked) => 
+                            handleCustomizationChange('engravedName', checked as boolean)
+                          }
+                          data-testid="checkbox-engraved-name"
+                        />
+                        <img 
+                          src={EngravedNameImage}
+                          alt={t('customization.options.engravedName.altText')}
+                          className="w-16 h-16 object-contain rounded border shadow-sm bg-white"
+                        />
+                        <label htmlFor="engraved-name" className="flex-1 cursor-pointer">
+                          <div className="font-medium text-foreground">{t('customization.options.engravedName.title')}</div>
+                          <div className="text-sm text-muted-foreground">{t('customization.options.engravedName.description')}</div>
+                        </label>
+                      </div>
+                      <span className="font-semibold text-primary" data-testid="text-engraved-name-price">
+                        +R1,250
+                      </span>
                     </div>
-                    <span className="font-semibold text-primary" data-testid="text-engraved-name-price">
-                      +R1,250
-                    </span>
+                    
+                    {/* Engraving Color Selector - Shown only when engravedName is checked */}
+                    {customizations.engravedName && (
+                      <div className="mt-3 ml-4 p-3 bg-muted/50 rounded-lg border border-border">
+                        <Label htmlFor="engraving-color" className="text-sm font-medium mb-2 block">
+                          {t('customization.options.engravedName.colorLabel')}
+                        </Label>
+                        <Select
+                          value={customizations.engravingColor}
+                          onValueChange={handleEngravingColorChange}
+                        >
+                          <SelectTrigger className="w-full" id="engraving-color" data-testid="select-engraving-color">
+                            <SelectValue placeholder={t('customization.options.engravedName.colorPlaceholder')} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="white" data-testid="option-color-white">
+                              {t('customization.options.engravedName.colorOptions.white')}
+                            </SelectItem>
+                            <SelectItem value="gold" data-testid="option-color-gold">
+                              {t('customization.options.engravedName.colorOptions.gold')}
+                            </SelectItem>
+                            <SelectItem value="silver" data-testid="option-color-silver">
+                              {t('customization.options.engravedName.colorOptions.silver')}
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
                   </div>
 
                   {/* Engraved Pillars Option */}

@@ -211,7 +211,14 @@
       "engravedName": {
         "title": "Naam op Basis Gegraveer",
         "description": "Professionele gravering van naam op die gedenktekenbasis",
-        "altText": "Naam op Basis Gegraveer voorbeeld"
+        "altText": "Naam op Basis Gegraveer voorbeeld",
+        "colorLabel": "Kies Gravure Kleur",
+        "colorPlaceholder": "Kies kleur",
+        "colorOptions": {
+          "white": "Wit",
+          "gold": "Goud",
+          "silver": "Silwer"
+        }
       },
       "engravedPillars": {
         "title": "Gegraveerde Pilare",
