@@ -185,6 +185,10 @@ export default function CustomerDetails() {
     sessionStorage.setItem('customerDetails', JSON.stringify(data.customerDetails));
     sessionStorage.setItem('memorialDetails', JSON.stringify(memorialDetailsWithImage));
     sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
+    // Save updated customizations including engravingColor
+    if (selectedCustomizations) {
+      sessionStorage.setItem('customizations', JSON.stringify(selectedCustomizations));
+    }
     setLocation('/order-summary');
     
     // Scroll to top of the order summary page
