@@ -304,9 +304,20 @@ export default function OrderSummary() {
                         </p>
                       )}
                       {(memorialDetails as any).baseblockText && (
-                        <p className="text-muted-foreground" data-testid="text-memorial-baseblock">
-                          <span className="font-medium text-foreground">{t('orderSummaryPage.baseblockEngraving')}</span> "{(memorialDetails as any).baseblockText}"
-                        </p>
+                        <>
+                          <p className="text-muted-foreground" data-testid="text-memorial-baseblock">
+                            <span className="font-medium text-foreground">{t('orderSummaryPage.baseblockEngraving')}</span> "{(memorialDetails as any).baseblockText}"
+                          </p>
+                          {customizations?.engravingColor && (
+                            <p className="text-muted-foreground ml-4" data-testid="text-engraving-color">
+                              <span className="font-medium text-foreground">{t('customization.engravingColor')}:</span> {
+                                customizations.engravingColor === 'white' ? t('customization.colorWhite') :
+                                customizations.engravingColor === 'gold' ? t('customization.colorGold') :
+                                t('customization.colorSilver')
+                              }
+                            </p>
+                          )}
+                        </>
                       )}
                     </div>
                     {(memorialDetails as any).uploadedImage && (
