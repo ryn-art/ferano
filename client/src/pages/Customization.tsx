@@ -189,6 +189,23 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   {t('customization.customizationOptions')}
                 </h4>
                 
+                {/* Special Notice for EL010 and EL011 */}
+                {(design.id === 'EL010' || design.id === 'EL011') && (
+                  <div className="mb-6 p-4 bg-amber-50 border-2 border-amber-400 rounded-lg">
+                    <div className="flex items-start space-x-3">
+                      <span className="text-2xl">⭐</span>
+                      <div>
+                        <p className="font-semibold text-amber-900 mb-1">
+                          Special Design Feature
+                        </p>
+                        <p className="text-sm text-amber-800">
+                          This design features <strong>engraving directly on the granite tombstone surface</strong> (in gold or silver). The design and text are permanently etched into the stone itself, creating a stunning and durable memorial.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
                 <div className="space-y-6">
                   {/* Engraved Name Option */}
                   <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
