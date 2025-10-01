@@ -361,7 +361,7 @@ export default function OrderSummary() {
                               <span className="font-medium">{t('orderSummaryPage.collectionHours')}</span> {t('orderSummaryPage.mondayFriday')}
                             </p>
                             <p className="text-muted-foreground">
-                              <span className="font-medium">{t('orderSummaryPage.contact')}</span> 087 806 1678
+                              <span className="font-medium">{t('orderSummaryPage.contact')}</span> 078 095 5187
                             </p>
                           </div>
                         </div>
