@@ -75,13 +75,6 @@ export default function Customization({ designId }: CustomizationPageProps) {
     });
   };
 
-  const handleEngravingColorChange = (value: "white" | "gold" | "silver") => {
-    setCustomizations(prev => ({
-      ...prev,
-      engravingColor: value,
-    }));
-  };
-
   const handleCouponChange = (value: string) => {
     setCustomizations(prev => ({
       ...prev,
@@ -248,34 +241,6 @@ export default function Customization({ designId }: CustomizationPageProps) {
                         +R1,250
                       </span>
                     </div>
-                    
-                    {/* Engraving Color Selector - Shown only when engravedName is checked */}
-                    {customizations.engravedName && (
-                      <div className="mt-3 ml-4 p-3 bg-muted/50 rounded-lg border border-border">
-                        <Label htmlFor="engraving-color" className="text-sm font-medium mb-2 block">
-                          {t('customization.options.engravedName.colorLabel')}
-                        </Label>
-                        <Select
-                          value={customizations.engravingColor}
-                          onValueChange={handleEngravingColorChange}
-                        >
-                          <SelectTrigger className="w-full" id="engraving-color" data-testid="select-engraving-color">
-                            <SelectValue placeholder={t('customization.options.engravedName.colorPlaceholder')} />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="white" data-testid="option-color-white">
-                              {t('customization.options.engravedName.colorOptions.white')}
-                            </SelectItem>
-                            <SelectItem value="gold" data-testid="option-color-gold">
-                              {t('customization.options.engravedName.colorOptions.gold')}
-                            </SelectItem>
-                            <SelectItem value="silver" data-testid="option-color-silver">
-                              {t('customization.options.engravedName.colorOptions.silver')}
-                            </SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    )}
                   </div>
 
                   {/* Engraved Pillars Option */}
