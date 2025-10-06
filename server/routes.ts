@@ -469,8 +469,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             // Get supplier branding if order has supplierId
             let supplierBranding = undefined;
             if (updatedOrder.supplierId) {
-              const allBrandings = await storage.getAllSupplierBrandings();
-              supplierBranding = allBrandings.find(b => b.supplierId === updatedOrder.supplierId);
+              supplierBranding = await storage.getSupplierBrandingBySupplierId(updatedOrder.supplierId);
             }
             await sendPaymentCompletedNotification(updatedOrder, notification.TransactionId, supplierBranding);
             console.log(`Payment completed notification sent for order ${orderId}`);
@@ -629,8 +628,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             // Get supplier branding if order has supplierId
             let supplierBranding = undefined;
             if (updatedOrder.supplierId) {
-              const allBrandings = await storage.getAllSupplierBrandings();
-              supplierBranding = allBrandings.find(b => b.supplierId === updatedOrder.supplierId);
+              supplierBranding = await storage.getSupplierBrandingBySupplierId(updatedOrder.supplierId);
             }
             await sendPaymentCompletedNotification(updatedOrder, paymentId, supplierBranding);
             console.log(`Payment completed notification sent for order ${orderId}`);
@@ -704,8 +702,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get supplier branding if order has supplierId
       let supplierBranding = undefined;
       if (order.supplierId) {
-        const allBrandings = await storage.getAllSupplierBrandings();
-        supplierBranding = allBrandings.find(b => b.supplierId === order.supplierId);
+        supplierBranding = await storage.getSupplierBrandingBySupplierId(order.supplierId);
       }
 
       let result;

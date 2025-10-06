@@ -2,9 +2,18 @@
 
 ## Overview
 
-Elite Memorials is a comprehensive web application for designing and ordering custom tombstones. The platform provides a user-friendly interface for customers to browse premium tombstone designs, customize features, and complete orders. Built as a modern full-stack application, it combines elegant design presentation with robust order management capabilities.
+Elite Memorials is a comprehensive multi-tenant web application for designing and ordering custom tombstones. The platform provides a user-friendly interface for customers to browse premium tombstone designs, customize features, and complete orders. Built as a modern full-stack application, it combines elegant design presentation with robust order management capabilities.
 
-The application serves the funeral services industry by digitizing the tombstone selection and customization process, making it accessible to customers while maintaining the dignity and respect required for memorial products.
+The application serves the funeral services industry by digitizing the tombstone selection and customization process. A unique multi-tenant architecture allows multiple supplier-branded websites (e.g., cpttombstones.co.za, jhbtombstones.co.za) to point to a single backend deployment (d2dmemorial.co.za), each displaying unique branding while sharing payment infrastructure and order management.
+
+### Multi-Tenant Architecture
+
+The system automatically detects which supplier each order came from based on the domain and routes notifications to supplier-specific email addresses. Each supplier can have:
+- **Custom Domain**: Including wildcard support for development (*.replit.dev)
+- **Brand Colors**: Primary and secondary colors applied dynamically via CSS variables
+- **Contact Information**: Supplier-specific email and phone displayed on the site
+- **Notification Emails**: Orders and payment confirmations sent to supplier-specific email lists
+- **Logo**: Optional custom logo (URL-based)
 
 ## User Preferences
 
@@ -24,16 +33,18 @@ Preferred communication style: Simple, everyday language.
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js server framework
 - **Language**: TypeScript for consistent type safety across the stack
-- **API Design**: RESTful API with clear endpoint structure for designs, pricing, and orders
+- **API Design**: RESTful API with clear endpoint structure for designs, pricing, orders, and supplier branding
 - **Data Storage**: In-memory storage implementation for development, with PostgreSQL-ready schema
 - **Validation**: Zod schemas shared between frontend and backend for consistent validation
+- **Multi-Tenant Middleware**: Domain detection middleware that identifies supplier from request hostname and attaches branding to request context
 
 ### Data Layer
 - **ORM**: Drizzle ORM for type-safe database interactions
 - **Database**: PostgreSQL with Neon serverless hosting
 - **Schema Design**: 
   - Tombstone designs with categories, pricing, and features
-  - Order management with customer details, memorial information, and customizations
+  - Order management with customer details, memorial information, customizations, and supplier tracking
+  - Supplier branding with domain, colors, contact info, and notification emails
   - Pricing structure with base prices and add-on costs
 - **Migrations**: Drizzle Kit for database schema management
 
@@ -48,6 +59,9 @@ Preferred communication style: Simple, everyday language.
 - **Design Categories**: Traditional, Modern, and Custom tombstone classifications
 - **Order Flow**: Multi-step process from design selection to order completion
 - **Customization Options**: Engraved names, pillars, and polished back features
+- **Multi-Tenant Order Tracking**: Orders automatically tagged with supplier ID and name based on originating domain
+- **Supplier-Specific Notifications**: Email notifications (order placed, payment completed) routed to supplier-specific email lists
+- **Admin Supplier Management**: Settings page for CRUD operations on supplier branding configurations
 
 ## External Dependencies
 
