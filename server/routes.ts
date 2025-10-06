@@ -501,6 +501,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint for notifications
+  app.post("/api/test/notifications", async (req, res) => {
+    try {
+      const { type, orderId } = req.body;
+      
+      if (!orderId) {
+        return res.status(400).json({ message: "orderId is required" });
+      }
+
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+
+      let result;
+      switch (type) {
+        case 'order_placed':
+          result = await sendOrderPlacedNotification(order);
+          res.json({ 
+            success: result, 
+            message: result ? "Order placed email sent!" : "Failed to send email",
+            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'info@elitememorials.com'
+          });
+          break;
+          
+        case 'payment_completed':
+          const testTransactionId = `TEST-${Date.now()}`;
+          result = await sendPaymentCompletedNotification(order, testTransactionId);
+          res.json({ 
+            success: result, 
+            message: result ? "Payment completed email sent!" : "Failed to send email",
+            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'info@elitememorials.com',
+            transactionId: testTransactionId
+          });
+          break;
+          
+        default:
+          res.status(400).json({ 
+            message: "Invalid type. Use 'order_placed' or 'payment_completed'" 
+          });
+      }
+    } catch (error: any) {
+      console.error('Test notification error:', error);
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
