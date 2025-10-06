@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertOrderSchema, orderSummarySchema } from "@shared/schema";
+import { insertOrderSchema, orderSummarySchema, insertSupplierBrandingSchema } from "@shared/schema";
 import { ozowService, type OzowNotification } from "./ozow-service";
 import { payFastAPI, type PayFastNotificationData } from "./payfast";
 import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from "./notification-service";
@@ -214,6 +214,104 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(order);
     } catch (error) {
       res.status(500).json({ message: "Failed to update order status" });
+    }
+  });
+
+  // Supplier Branding Routes
+  
+  // Create new supplier branding (admin only)
+  app.post("/api/supplier-branding", requireAdminAuth, async (req, res) => {
+    try {
+      const validated = insertSupplierBrandingSchema.parse(req.body);
+      const branding = await storage.createSupplierBranding(validated);
+      res.status(201).json(branding);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid branding data", errors: error.errors });
+      }
+      console.error("Failed to create supplier branding:", error);
+      res.status(500).json({ message: "Failed to create supplier branding" });
+    }
+  });
+
+  // Get all supplier brandings (admin only)
+  app.get("/api/supplier-branding", requireAdminAuth, async (req, res) => {
+    try {
+      const brandings = await storage.getAllSupplierBranding();
+      res.json(brandings);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch supplier brandings" });
+    }
+  });
+
+  // Get supplier branding by ID (admin only)
+  app.get("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const branding = await storage.getSupplierBrandingById(id);
+      
+      if (!branding) {
+        return res.status(404).json({ message: "Supplier branding not found" });
+      }
+      
+      res.json(branding);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch supplier branding" });
+    }
+  });
+
+  // Update supplier branding (admin only)
+  app.patch("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      const validated = insertSupplierBrandingSchema.partial().parse(req.body);
+      
+      const branding = await storage.updateSupplierBranding(id, validated);
+      
+      if (!branding) {
+        return res.status(404).json({ message: "Supplier branding not found" });
+      }
+      
+      res.json(branding);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid branding data", errors: error.errors });
+      }
+      console.error("Failed to update supplier branding:", error);
+      res.status(500).json({ message: "Failed to update supplier branding" });
+    }
+  });
+
+  // Delete supplier branding (admin only)
+  app.delete("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteSupplierBranding(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Supplier branding not found" });
+      }
+      
+      res.json({ message: "Supplier branding deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete supplier branding" });
+    }
+  });
+
+  // Get supplier branding by domain (public - for frontend)
+  app.get("/api/supplier-branding/by-domain/:domain", async (req, res) => {
+    try {
+      const { domain } = req.params;
+      const branding = await storage.getSupplierBrandingByDomain(domain);
+      
+      if (!branding) {
+        return res.status(404).json({ message: "Supplier branding not found for domain" });
+      }
+      
+      res.json(branding);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch supplier branding by domain" });
     }
   });
 
