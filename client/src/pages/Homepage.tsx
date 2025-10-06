@@ -4223,20 +4223,6 @@ export default function Homepage() {
           </p>
         </div>
       </section>
-      
-      {/* Admin Login Link */}
-      <div className="bg-granite-900 py-4">
-        <div className="container mx-auto px-4 text-center">
-          <a 
-            href="/admin/login" 
-            className="text-granite-400 hover:text-granite-200 text-sm transition-colors"
-            data-testid="link-admin-login"
-          >
-            Admin Login
-          </a>
-        </div>
-      </div>
-
       <ImageModal
         src={imageSrc}
         alt={imageAlt}

@@ -63,6 +63,9 @@ export default function Footer() {
             <a href="#" className="hover:text-primary transition-colors" data-testid="link-cookies">
               Cookie Policy
             </a>
+            <a href="/admin/login" className="hover:text-primary transition-colors" data-testid="link-admin">
+              Admin
+            </a>
           </div>
         </div>
       </div>
