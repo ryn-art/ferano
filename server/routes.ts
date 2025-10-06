@@ -132,7 +132,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       console.log("Order creation request body:", JSON.stringify(req.body, null, 2));
       const orderData = insertOrderSchema.parse(req.body);
-      const order = await storage.createOrder(orderData);
+      
+      // Capture supplier info from headers or query params
+      const supplierId = req.headers['x-supplier-id'] as string || req.query.supplierId as string;
+      const supplierName = req.headers['x-supplier-name'] as string || req.query.supplierName as string;
+      const referralSource = req.headers['x-referral-source'] as string || req.query.referralSource as string;
+      
+      // Create order with supplier tracking
+      const order = await storage.createOrder({
+        ...orderData,
+        supplierId: supplierId || null,
+        supplierName: supplierName || null,
+        referralSource: referralSource || null,
+      });
       
       // Send order placed notification
       try {
@@ -246,7 +258,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await storage.updateOrderPayment(order.id, {
         paymentMethod: 'ozow',
         paymentStatus: 'processing',
-        transactionId: paymentResponse.transactionId,
         paymentUrl: paymentResponse.url,
       });
 
@@ -356,6 +367,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         returnUrl: `${baseUrl}/payment/success?orderId=${order.id}`,
         cancelUrl: `${baseUrl}/payment/cancelled?orderId=${order.id}`,
         notifyUrl: `${baseUrl}/api/payment/payfast/notify`,
+        supplierId: order.supplierId || undefined,
+        supplierName: order.supplierName || undefined,
+        referralSource: order.referralSource || undefined,
       });
       
       // Update order with payment URL
