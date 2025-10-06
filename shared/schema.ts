@@ -17,6 +17,23 @@ export const tombstoneDesigns = pgTable("tombstone_designs", {
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
 });
 
+// Supplier Branding Table
+export const supplierBranding = pgTable("supplier_branding", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  domain: text("domain").notNull().unique(),
+  supplierId: text("supplier_id").notNull().unique(),
+  supplierName: text("supplier_name").notNull(),
+  logoUrl: text("logo_url"),
+  primaryColor: text("primary_color").notNull().default("#8B7355"),
+  secondaryColor: text("secondary_color").notNull().default("#D4AF37"),
+  contactEmail: text("contact_email").notNull(),
+  contactPhone: text("contact_phone").notNull(),
+  notificationEmails: text("notification_emails").array().notNull().default(sql`ARRAY[]::text[]`),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
 // Orders Table
 export const orders = pgTable("orders", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -187,6 +204,12 @@ export const orderSummarySchema = z.object({
   paymentMethod: z.enum(["bank-transfer", "payfast-card", "payfast-eft"]),
 });
 
+export const insertSupplierBrandingSchema = createInsertSchema(supplierBranding).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type TombstoneDesign = typeof tombstoneDesigns.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
@@ -195,6 +218,8 @@ export type MemorialDetails = z.infer<typeof memorialDetailsSchema>;
 export type DeliveryDetails = z.infer<typeof deliveryDetailsSchema>;
 export type Customizations = z.infer<typeof customizationsSchema>;
 export type OrderSummary = z.infer<typeof orderSummarySchema>;
+export type SupplierBranding = typeof supplierBranding.$inferSelect;
+export type InsertSupplierBranding = z.infer<typeof insertSupplierBrandingSchema>;
 
 // Premium Tombstone Designs Data (EL001-EL014) - Using Design IDs for image lookup
 export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [

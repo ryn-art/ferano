@@ -1,4 +1,4 @@
-import { type TombstoneDesign, type Order, type InsertOrder, premiumDesigns } from "@shared/schema";
+import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, premiumDesigns } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -27,17 +27,28 @@ export interface IStorage {
   // ITN tracking for idempotency
   isITNProcessed(itnId: string): Promise<boolean>;
   markITNProcessed(itnId: string): Promise<void>;
+  
+  // Supplier Branding
+  createSupplierBranding(branding: InsertSupplierBranding): Promise<SupplierBranding>;
+  updateSupplierBranding(id: string, branding: Partial<InsertSupplierBranding>): Promise<SupplierBranding | undefined>;
+  getSupplierBrandingByDomain(domain: string): Promise<SupplierBranding | undefined>;
+  getSupplierBrandingById(id: string): Promise<SupplierBranding | undefined>;
+  getSupplierBrandingBySupplierId(supplierId: string): Promise<SupplierBranding | undefined>;
+  getAllSupplierBranding(): Promise<SupplierBranding[]>;
+  deleteSupplierBranding(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
   private designs: Map<string, TombstoneDesign>;
   private orders: Map<string, Order>;
   private processedITNs: Set<string>;
+  private supplierBranding: Map<string, SupplierBranding>;
 
   constructor() {
     this.designs = new Map();
     this.orders = new Map();
     this.processedITNs = new Set();
+    this.supplierBranding = new Map();
     
     // Initialize with premium designs
     premiumDesigns.forEach(design => {
@@ -407,6 +418,66 @@ export class MemStorage implements IStorage {
 
   async markITNProcessed(itnId: string): Promise<void> {
     this.processedITNs.add(itnId);
+  }
+
+  async createSupplierBranding(insertBranding: InsertSupplierBranding): Promise<SupplierBranding> {
+    const id = randomUUID();
+    const now = new Date();
+    const branding: SupplierBranding = {
+      id,
+      domain: insertBranding.domain,
+      supplierId: insertBranding.supplierId,
+      supplierName: insertBranding.supplierName,
+      logoUrl: insertBranding.logoUrl ?? null,
+      primaryColor: insertBranding.primaryColor ?? "#8B7355",
+      secondaryColor: insertBranding.secondaryColor ?? "#D4AF37",
+      contactEmail: insertBranding.contactEmail,
+      contactPhone: insertBranding.contactPhone,
+      notificationEmails: insertBranding.notificationEmails ?? [],
+      isActive: insertBranding.isActive ?? true,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.supplierBranding.set(id, branding);
+    return branding;
+  }
+
+  async updateSupplierBranding(id: string, updates: Partial<InsertSupplierBranding>): Promise<SupplierBranding | undefined> {
+    const branding = this.supplierBranding.get(id);
+    if (branding) {
+      const updated = {
+        ...branding,
+        ...updates,
+        updatedAt: new Date(),
+      };
+      this.supplierBranding.set(id, updated);
+      return updated;
+    }
+    return undefined;
+  }
+
+  async getSupplierBrandingByDomain(domain: string): Promise<SupplierBranding | undefined> {
+    return Array.from(this.supplierBranding.values()).find(
+      branding => branding.domain === domain && branding.isActive
+    );
+  }
+
+  async getSupplierBrandingById(id: string): Promise<SupplierBranding | undefined> {
+    return this.supplierBranding.get(id);
+  }
+
+  async getSupplierBrandingBySupplierId(supplierId: string): Promise<SupplierBranding | undefined> {
+    return Array.from(this.supplierBranding.values()).find(
+      branding => branding.supplierId === supplierId && branding.isActive
+    );
+  }
+
+  async getAllSupplierBranding(): Promise<SupplierBranding[]> {
+    return Array.from(this.supplierBranding.values());
+  }
+
+  async deleteSupplierBranding(id: string): Promise<boolean> {
+    return this.supplierBranding.delete(id);
   }
 }
 
