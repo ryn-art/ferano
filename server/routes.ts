@@ -9,6 +9,15 @@ import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from ".
 import { ObjectStorageService } from "./objectStorage";
 import { z } from "zod";
 
+// Extend Express Request to include supplier branding
+declare global {
+  namespace Express {
+    interface Request {
+      supplierBranding?: import("@shared/schema").SupplierBranding;
+    }
+  }
+}
+
 // Admin authentication middleware
 function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
   const adminToken = process.env.ADMIN_TOKEN;
@@ -25,7 +34,32 @@ function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
+// Domain detection middleware - attaches supplier branding to request
+async function attachSupplierBranding(req: Request, res: Response, next: NextFunction) {
+  try {
+    const hostname = req.hostname;
+    
+    if (hostname && hostname !== 'localhost' && !hostname.match(/^(\d{1,3}\.){3}\d{1,3}$/)) {
+      const branding = await storage.getSupplierBrandingByDomain(hostname);
+      if (branding) {
+        req.supplierBranding = branding;
+        console.log(`Supplier branding detected: ${branding.supplierName} (${branding.domain})`);
+      } else {
+        console.log(`No supplier branding found for domain: ${hostname}`);
+      }
+    }
+    
+    next();
+  } catch (error) {
+    console.error('Storage error while looking up supplier branding:', error);
+    next(error);
+  }
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
+  
+  // Apply domain detection middleware globally
+  app.use(attachSupplierBranding);
   
   // Serve public assets from object storage
   app.get("/public-objects/:filePath(*)", async (req, res) => {
@@ -312,6 +346,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(branding);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch supplier branding by domain" });
+    }
+  });
+
+  // Get current supplier branding from request (public - for frontend)
+  app.get("/api/supplier-branding/current", async (req, res) => {
+    try {
+      if (req.supplierBranding) {
+        return res.json(req.supplierBranding);
+      }
+      
+      return res.status(404).json({ message: "No supplier branding detected for this domain" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch current supplier branding" });
     }
   });
 
