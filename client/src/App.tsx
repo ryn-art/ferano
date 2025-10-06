@@ -18,6 +18,7 @@ import PaymentCancelled from "@/pages/PaymentCancelled";
 import PaymentError from "@/pages/PaymentError";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
+import Settings from "@/pages/Settings";
 import NotFound from "@/pages/not-found";
 
 function App() {
@@ -36,6 +37,11 @@ function App() {
             <Route path="/admin/dashboard">
               <div className="min-h-screen">
                 <AdminDashboard />
+              </div>
+            </Route>
+            <Route path="/admin/settings">
+              <div className="min-h-screen">
+                <Settings />
               </div>
             </Route>
             

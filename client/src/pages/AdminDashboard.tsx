@@ -29,7 +29,8 @@ import {
   Package, 
   DollarSign,
   Users,
-  Clock
+  Clock,
+  Settings as SettingsIcon
 } from "lucide-react";
 import type { Order } from "@shared/schema";
 
@@ -347,6 +348,10 @@ export default function AdminDashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
+              <Button variant="outline" onClick={() => setLocation('/admin/settings')} data-testid="button-settings">
+                <SettingsIcon className="w-4 h-4 mr-2" />
+                Settings
+              </Button>
               <Button variant="outline" onClick={() => setLocation('/')} data-testid="button-view-website">
                 View Website
               </Button>
