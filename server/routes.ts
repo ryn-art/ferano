@@ -268,6 +268,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get current supplier branding from request (public - for frontend)
+  app.get("/api/supplier-branding/current", async (req, res) => {
+    try {
+      if (req.supplierBranding) {
+        return res.json(req.supplierBranding);
+      }
+      
+      return res.status(404).json({ message: "No supplier branding detected for this domain" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch current supplier branding" });
+    }
+  });
+
+  // Get supplier branding by domain (public - for frontend)
+  app.get("/api/supplier-branding/by-domain/:domain", async (req, res) => {
+    try {
+      const { domain } = req.params;
+      const branding = await storage.getSupplierBrandingByDomain(domain);
+      
+      if (!branding) {
+        return res.status(404).json({ message: "Supplier branding not found for domain" });
+      }
+      
+      res.json(branding);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch supplier branding by domain" });
+    }
+  });
+
   // Get all supplier brandings (admin only)
   app.get("/api/supplier-branding", requireAdminAuth, async (req, res) => {
     try {
@@ -330,35 +359,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Supplier branding deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete supplier branding" });
-    }
-  });
-
-  // Get supplier branding by domain (public - for frontend)
-  app.get("/api/supplier-branding/by-domain/:domain", async (req, res) => {
-    try {
-      const { domain } = req.params;
-      const branding = await storage.getSupplierBrandingByDomain(domain);
-      
-      if (!branding) {
-        return res.status(404).json({ message: "Supplier branding not found for domain" });
-      }
-      
-      res.json(branding);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch supplier branding by domain" });
-    }
-  });
-
-  // Get current supplier branding from request (public - for frontend)
-  app.get("/api/supplier-branding/current", async (req, res) => {
-    try {
-      if (req.supplierBranding) {
-        return res.json(req.supplierBranding);
-      }
-      
-      return res.status(404).json({ message: "No supplier branding detected for this domain" });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch current supplier branding" });
     }
   });
 

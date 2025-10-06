@@ -60,6 +60,9 @@ export class MemStorage implements IStorage {
 
     // Add demo orders
     this.initializeDemoOrders();
+    
+    // Add demo supplier brandings
+    this.initializeDemoSupplierBrandings();
   }
 
   private initializeDemoOrders() {
@@ -327,6 +330,75 @@ export class MemStorage implements IStorage {
     });
   }
 
+  private initializeDemoSupplierBrandings() {
+    const demoBrandings: SupplierBranding[] = [
+      {
+        id: randomUUID(),
+        domain: "*.replit.dev",
+        supplierId: "d2d-generic",
+        supplierName: "D2D Memorial (Generic)",
+        logoUrl: null,
+        primaryColor: "#8B7355",
+        secondaryColor: "#D4AF37",
+        contactEmail: "info@d2dmemorial.co.za",
+        contactPhone: "+27 11 555 9999",
+        notificationEmails: ["orders@d2dmemorial.co.za"],
+        isActive: true,
+        createdAt: new Date("2024-01-01"),
+        updatedAt: new Date("2024-01-01"),
+      },
+      {
+        id: randomUUID(),
+        domain: "cpttombstones.co.za",
+        supplierId: "elite-cpt",
+        supplierName: "Cape Town Tombstones",
+        logoUrl: null,
+        primaryColor: "#2C5F7F",
+        secondaryColor: "#D4AF37",
+        contactEmail: "info@cpttombstones.co.za",
+        contactPhone: "+27 21 555 0123",
+        notificationEmails: ["orders@cpttombstones.co.za", "admin@cpttombstones.co.za"],
+        isActive: true,
+        createdAt: new Date("2024-01-15"),
+        updatedAt: new Date("2024-01-15"),
+      },
+      {
+        id: randomUUID(),
+        domain: "jhbtombstones.co.za",
+        supplierId: "elite-jhb",
+        supplierName: "Johannesburg Tombstones",
+        logoUrl: null,
+        primaryColor: "#8B4513",
+        secondaryColor: "#FFD700",
+        contactEmail: "info@jhbtombstones.co.za",
+        contactPhone: "+27 11 555 0456",
+        notificationEmails: ["orders@jhbtombstones.co.za", "manager@jhbtombstones.co.za"],
+        isActive: true,
+        createdAt: new Date("2024-02-01"),
+        updatedAt: new Date("2024-02-01"),
+      },
+      {
+        id: randomUUID(),
+        domain: "durbantombstones.co.za",
+        supplierId: "elite-dbn",
+        supplierName: "Durban Tombstones",
+        logoUrl: null,
+        primaryColor: "#1B4D3E",
+        secondaryColor: "#C0C0C0",
+        contactEmail: "info@durbantombstones.co.za",
+        contactPhone: "+27 31 555 0789",
+        notificationEmails: ["orders@durbantombstones.co.za", "sales@durbantombstones.co.za"],
+        isActive: true,
+        createdAt: new Date("2024-03-10"),
+        updatedAt: new Date("2024-03-10"),
+      },
+    ];
+
+    demoBrandings.forEach(branding => {
+      this.supplierBranding.set(branding.id, branding);
+    });
+  }
+
   async getAllDesigns(): Promise<TombstoneDesign[]> {
     return Array.from(this.designs.values()).filter(design => design.isActive);
   }
@@ -457,9 +529,19 @@ export class MemStorage implements IStorage {
   }
 
   async getSupplierBrandingByDomain(domain: string): Promise<SupplierBranding | undefined> {
-    return Array.from(this.supplierBranding.values()).find(
-      branding => branding.domain === domain && branding.isActive
-    );
+    return Array.from(this.supplierBranding.values()).find(branding => {
+      if (!branding.isActive) return false;
+      
+      if (branding.domain === domain) return true;
+      
+      if (branding.domain.includes('*')) {
+        const pattern = branding.domain.replace(/\./g, '\\.').replace(/\*/g, '.*');
+        const regex = new RegExp(`^${pattern}$`);
+        return regex.test(domain);
+      }
+      
+      return false;
+    });
   }
 
   async getSupplierBrandingById(id: string): Promise<SupplierBranding | undefined> {
