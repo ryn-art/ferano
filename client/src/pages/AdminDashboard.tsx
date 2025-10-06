@@ -171,7 +171,12 @@ const OrderDetailDialog = ({ order }: { order: Order }) => {
           <CardContent className="space-y-2 text-sm">
             <div><strong>Base Price:</strong> {formatPrice(order.pricing.basePrice)}</div>
             {order.customizations.engravedName && (
-              <div><strong>Engraved Name:</strong> {formatPrice(order.pricing.engravedNamePrice)}</div>
+              <>
+                <div><strong>Engraved Name on Base:</strong> {formatPrice(order.pricing.engravedNamePrice)}</div>
+                {order.customizations.engravingColor && (
+                  <div><strong>Engraving Color:</strong> {order.customizations.engravingColor.charAt(0).toUpperCase() + order.customizations.engravingColor.slice(1)}</div>
+                )}
+              </>
             )}
             {order.customizations.engravedPillars && (
               <div><strong>Engraved Pillars:</strong> {formatPrice(order.pricing.engravedPillarsPrice)}</div>
@@ -207,6 +212,26 @@ const OrderDetailDialog = ({ order }: { order: Order }) => {
             )}
           </CardContent>
         </Card>
+
+        {/* Supplier Tracking */}
+        {(order.supplierId || order.supplierName || order.referralSource) && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Supplier Tracking</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              {order.supplierId && (
+                <div><strong>Supplier ID:</strong> {order.supplierId}</div>
+              )}
+              {order.supplierName && (
+                <div><strong>Supplier Name:</strong> {order.supplierName}</div>
+              )}
+              {order.referralSource && (
+                <div><strong>Referral Source:</strong> {order.referralSource}</div>
+              )}
+            </CardContent>
+          </Card>
+        )}
       </div>
     </DialogContent>
   );
@@ -218,6 +243,7 @@ export default function AdminDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [paymentFilter, setPaymentFilter] = useState<string>("all");
+  const [supplierFilter, setSupplierFilter] = useState<string>("all");
 
   // Check admin authentication on component mount
   useEffect(() => {
@@ -262,9 +288,20 @@ export default function AdminDashboard() {
     
     const matchesStatus = statusFilter === "all" || order.status === statusFilter;
     const matchesPayment = paymentFilter === "all" || order.paymentStatus === paymentFilter;
+    const matchesSupplier = supplierFilter === "all" || order.supplierId === supplierFilter;
     
-    return matchesSearch && matchesStatus && matchesPayment;
+    return matchesSearch && matchesStatus && matchesPayment && matchesSupplier;
   }) || [];
+
+  // Get unique suppliers for filter dropdown
+  const uniqueSuppliers = Array.from(
+    new Set(
+      (orders ?? [])
+        .filter(order => order.supplierId)
+        .map(order => ({ id: order.supplierId!, name: order.supplierName || order.supplierId! }))
+        .map(s => JSON.stringify(s))
+    )
+  ).map(s => JSON.parse(s));
 
   // Calculate statistics
   const stats = {
@@ -398,7 +435,7 @@ export default function AdminDashboard() {
                   />
                 </div>
               </div>
-              <div className="flex gap-4">
+              <div className="flex gap-4 flex-wrap">
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
                   <SelectTrigger className="w-48" data-testid="select-status-filter">
                     <Filter className="w-4 h-4 mr-2" />
@@ -427,6 +464,20 @@ export default function AdminDashboard() {
                     <SelectItem value="cancelled">Cancelled</SelectItem>
                   </SelectContent>
                 </Select>
+
+                <Select value={supplierFilter} onValueChange={setSupplierFilter}>
+                  <SelectTrigger className="w-48" data-testid="select-supplier-filter">
+                    <SelectValue placeholder="Filter by supplier" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Suppliers</SelectItem>
+                    {uniqueSuppliers.map((supplier) => (
+                      <SelectItem key={supplier.id} value={supplier.id}>
+                        {supplier.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </CardContent>
@@ -445,7 +496,7 @@ export default function AdminDashboard() {
             ) : filteredOrders.length === 0 ? (
               <div className="text-center py-8">
                 <p className="text-muted-foreground">
-                  {searchQuery || statusFilter !== "all" || paymentFilter !== "all" 
+                  {searchQuery || statusFilter !== "all" || paymentFilter !== "all" || supplierFilter !== "all"
                     ? "No orders match your search criteria."
                     : "No orders found."}
                 </p>
@@ -459,6 +510,7 @@ export default function AdminDashboard() {
                       <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Customer</th>
                       <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Memorial For</th>
                       <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Design</th>
+                      <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Supplier</th>
                       <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Status</th>
                       <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Payment</th>
                       <th className="text-left py-3 px-2 text-sm font-medium text-muted-foreground">Total</th>
@@ -483,6 +535,9 @@ export default function AdminDashboard() {
                         </td>
                         <td className="py-3 px-2 text-sm">
                           {order.designId}
+                        </td>
+                        <td className="py-3 px-2 text-sm text-muted-foreground">
+                          {order.supplierName || order.supplierId || '-'}
                         </td>
                         <td className="py-3 px-2">
                           <StatusBadge status={order.status} />
