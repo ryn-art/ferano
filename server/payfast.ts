@@ -1,18 +1,17 @@
 import crypto from 'crypto';
 
 // PayFast API Configuration
-// PayFast International (.io) uses the same sandbox as PayFast SA (.co.za)
-// Production/published uses .io domain, development uses .co.za sandbox
+// Both sandbox and live payments use payfast.co.za domain
 const PAYFAST_CONFIG = {
   merchantId: process.env.PAYFAST_MERCHANT_ID || '',
   merchantKey: process.env.PAYFAST_MERCHANT_KEY || '',
   passphrase: process.env.PAYFAST_PASSPHRASE || '',
   sandboxUrl: 'https://sandbox.payfast.co.za/eng/process',
-  liveUrl: 'https://www.payfast.io/eng/process',
+  liveUrl: 'https://www.payfast.co.za/eng/process',
   isSandbox: process.env.PAYFAST_MODE === 'sandbox',
 };
 
-console.log(`PayFast Mode: ${PAYFAST_CONFIG.isSandbox ? 'SANDBOX (.co.za)' : 'LIVE (.io)'} (PAYFAST_MODE=${process.env.PAYFAST_MODE || 'not set - using live'})`);
+console.log(`PayFast Mode: ${PAYFAST_CONFIG.isSandbox ? 'SANDBOX' : 'LIVE'} (PAYFAST_MODE=${process.env.PAYFAST_MODE || 'not set - using live'})`);
 
 export interface PayFastPaymentData {
   merchant_id: string;
