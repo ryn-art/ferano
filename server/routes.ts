@@ -522,7 +522,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           res.json({ 
             success: result, 
             message: result ? "Order placed email sent!" : "Failed to send email",
-            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'info@elitememorials.com'
+            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za'
           });
           break;
           
@@ -532,7 +532,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           res.json({ 
             success: result, 
             message: result ? "Payment completed email sent!" : "Failed to send email",
-            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'info@elitememorials.com',
+            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za',
             transactionId: testTransactionId
           });
           break;

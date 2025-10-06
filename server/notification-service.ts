@@ -15,7 +15,7 @@ mailService.setApiKey(process.env.SENDGRID_API_KEY);
 
 // Configuration - add these to your environment variables
 const FROM_EMAIL = process.env.NOTIFICATION_FROM_EMAIL || 'orders@elitememorials.com';
-const TO_EMAIL = process.env.NOTIFICATION_TO_EMAIL || 'info@elitememorials.com';
+const TO_EMAIL = process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za';
 
 interface EmailParams {
   to: string;
