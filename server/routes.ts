@@ -364,11 +364,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         paymentStatus: 'processing',
       });
       
-      console.log('=== PAYFAST DEBUG ===');
-      console.log('Payment URL being sent to client:', paymentData.payment_url);
-      console.log('Full payment data:', paymentData);
-      console.log('=== END DEBUG ===');
-      
       res.json({
         paymentUrl: paymentData.payment_url,
         paymentData,

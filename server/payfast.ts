@@ -1,12 +1,14 @@
 import crypto from 'crypto';
 
 // PayFast API Configuration
+// Note: PayFast International (.io) uses the same sandbox as PayFast SA (.co.za)
+// Only production/live uses the .io domain
 const PAYFAST_CONFIG = {
   merchantId: process.env.PAYFAST_MERCHANT_ID || '',
   merchantKey: process.env.PAYFAST_MERCHANT_KEY || '',
   passphrase: process.env.PAYFAST_PASSPHRASE || '',
-  sandboxUrl: 'https://sandbox.payfast.io/eng/process',
-  liveUrl: 'https://www.payfast.io/eng/process',
+  sandboxUrl: 'https://sandbox.payfast.co.za/eng/process', // Shared sandbox for both .co.za and .io
+  liveUrl: 'https://www.payfast.io/eng/process', // PayFast International production
   isSandbox: process.env.NODE_ENV !== 'production',
 };
 
