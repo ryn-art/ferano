@@ -90,6 +90,11 @@ export default function OrderSummary() {
       });
       const paymentData = await response.json();
       
+      console.log('=== CLIENT PAYFAST DEBUG ===');
+      console.log('Received payment URL:', paymentData.paymentUrl);
+      console.log('Full payment data:', paymentData);
+      console.log('=== END CLIENT DEBUG ===');
+      
       if (paymentData.paymentUrl) {
         // Store order ID for reference when user returns
         sessionStorage.setItem('currentOrderId', orderId);
