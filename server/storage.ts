@@ -75,9 +75,9 @@ export class MemStorage implements IStorage {
       payfastPaymentId: null,
       paymentUrl: null,
       paymentCompletedAt: null,
-      supplierId: null,
-      supplierName: null,
-      referralSource: null,
+      supplierId: insertOrder.supplierId ?? null,
+      supplierName: insertOrder.supplierName ?? null,
+      referralSource: insertOrder.referralSource ?? null,
       createdAt: now,
       updatedAt: now,
     };
