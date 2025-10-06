@@ -126,6 +126,9 @@ export class PayFastAPI {
     returnUrl: string;
     cancelUrl: string;
     notifyUrl: string;
+    supplierId?: string;
+    supplierName?: string;
+    referralSource?: string;
   }): PayFastPaymentData & { signature: string; payment_url: string } {
     const [firstName, ...lastNameParts] = orderData.customerName.split(' ');
     const lastName = lastNameParts.join(' ') || firstName;
@@ -144,6 +147,17 @@ export class PayFastAPI {
       item_name: orderData.itemName,
       item_description: orderData.itemDescription,
     };
+    
+    // Add supplier tracking via custom fields
+    if (orderData.supplierId) {
+      paymentData.custom_str1 = orderData.supplierId;
+    }
+    if (orderData.supplierName) {
+      paymentData.custom_str2 = orderData.supplierName;
+    }
+    if (orderData.referralSource) {
+      paymentData.custom_str3 = orderData.referralSource;
+    }
 
     // Generate signature
     const signature = this.generateSignature(paymentData as unknown as Record<string, string>, this.config.passphrase);
