@@ -448,11 +448,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         paymentStatus = 'completed';
         orderStatus = 'confirmed';
         
-        // Update order with payment completion
+        // Extract supplier tracking from custom fields
+        const supplierId = notificationData.custom_str1 || undefined;
+        const supplierName = notificationData.custom_str2 || undefined;
+        const referralSource = notificationData.custom_str3 || undefined;
+        
+        // Update order with payment completion and supplier tracking
         await storage.updateOrderPayment(orderId, {
           paymentStatus,
           payfastTransactionId: paymentId,
           paymentCompletedAt: new Date().toISOString(),
+          supplierId,
+          supplierName,
+          referralSource,
         });
         await storage.updateOrderStatus(orderId, orderStatus);
         
