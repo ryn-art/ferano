@@ -5,8 +5,8 @@ const PAYFAST_CONFIG = {
   merchantId: process.env.PAYFAST_MERCHANT_ID || '',
   merchantKey: process.env.PAYFAST_MERCHANT_KEY || '',
   passphrase: process.env.PAYFAST_PASSPHRASE || '',
-  sandboxUrl: 'https://sandbox.payfast.co.za/eng/process',
-  liveUrl: 'https://www.payfast.co.za/eng/process',
+  sandboxUrl: 'https://sandbox.payfast.io/eng/process',
+  liveUrl: 'https://www.payfast.io/eng/process',
   isSandbox: process.env.NODE_ENV !== 'production',
 };
 
@@ -219,8 +219,8 @@ export class PayFastAPI {
       const postData = paramPairs.join('&');
 
       const validationUrl = this.config.isSandbox 
-        ? 'https://sandbox.payfast.co.za/eng/query/validate'
-        : 'https://www.payfast.co.za/eng/query/validate';
+        ? 'https://sandbox.payfast.io/eng/query/validate'
+        : 'https://www.payfast.io/eng/query/validate';
 
       const response = await fetch(validationUrl, {
         method: 'POST',
