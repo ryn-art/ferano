@@ -1,5 +1,5 @@
 import { MailService } from '@sendgrid/mail';
-import type { Order } from '../shared/schema.js';
+import type { Order, SupplierBranding } from '../shared/schema.js';
 
 // Utility function to format price in South African Rand
 function formatPrice(priceInCents: number): string {
@@ -346,22 +346,40 @@ function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: str
   `;
 }
 
-export async function sendOrderPlacedNotification(order: Order): Promise<boolean> {
+export async function sendOrderPlacedNotification(order: Order, supplierBranding?: SupplierBranding): Promise<boolean> {
   const emailTemplate = generateOrderPlacedEmailTemplate(order);
   
+  // Use supplier-specific notification emails if available, otherwise fallback to generic
+  let recipients = TO_EMAIL;
+  if (supplierBranding && supplierBranding.notificationEmails.length > 0) {
+    recipients = supplierBranding.notificationEmails.join(',');
+    console.log(`Sending order notification to supplier emails: ${recipients}`);
+  } else {
+    console.log(`Sending order notification to generic email: ${recipients}`);
+  }
+  
   return await sendEmail({
-    to: TO_EMAIL,
+    to: recipients,
     from: FROM_EMAIL,
     subject: `🏛️ New Memorial Order #${order.id} - ${order.memorialDetails.deceasedName}`,
     html: emailTemplate,
   });
 }
 
-export async function sendPaymentCompletedNotification(order: Order, transactionId?: string): Promise<boolean> {
+export async function sendPaymentCompletedNotification(order: Order, transactionId?: string, supplierBranding?: SupplierBranding): Promise<boolean> {
   const emailTemplate = generatePaymentCompletedEmailTemplate(order, transactionId);
   
+  // Use supplier-specific notification emails if available, otherwise fallback to generic
+  let recipients = TO_EMAIL;
+  if (supplierBranding && supplierBranding.notificationEmails.length > 0) {
+    recipients = supplierBranding.notificationEmails.join(',');
+    console.log(`Sending payment notification to supplier emails: ${recipients}`);
+  } else {
+    console.log(`Sending payment notification to generic email: ${recipients}`);
+  }
+  
   return await sendEmail({
-    to: TO_EMAIL,
+    to: recipients,
     from: FROM_EMAIL,
     subject: `✅ Payment Confirmed - Order #${order.id} - ${formatPrice(order.pricing.totalPrice)}`,
     html: emailTemplate,

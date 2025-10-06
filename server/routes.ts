@@ -167,22 +167,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log("Order creation request body:", JSON.stringify(req.body, null, 2));
       const orderData = insertOrderSchema.parse(req.body);
       
-      // Capture supplier info from headers or query params
-      const supplierId = req.headers['x-supplier-id'] as string || req.query.supplierId as string;
-      const supplierName = req.headers['x-supplier-name'] as string || req.query.supplierName as string;
-      const referralSource = req.headers['x-referral-source'] as string || req.query.referralSource as string;
+      // Auto-detect supplier from domain (via domain detection middleware)
+      const supplierBranding = (req as any).supplierBranding;
+      let supplierId = null;
+      let supplierName = null;
+      let referralSource = req.headers['x-referral-source'] as string || req.query.referralSource as string || null;
+      
+      if (supplierBranding) {
+        supplierId = supplierBranding.supplierId;
+        supplierName = supplierBranding.supplierName;
+        console.log(`Order auto-assigned to supplier: ${supplierName} (${supplierId})`);
+      }
       
       // Create order with supplier tracking
       const order = await storage.createOrder({
         ...orderData,
-        supplierId: supplierId || null,
-        supplierName: supplierName || null,
-        referralSource: referralSource || null,
+        supplierId,
+        supplierName,
+        referralSource,
       });
       
       // Send order placed notification
       try {
-        await sendOrderPlacedNotification(order);
+        await sendOrderPlacedNotification(order, supplierBranding);
         console.log(`Order placed notification sent for order ${order.id}`);
       } catch (notificationError) {
         console.error('Failed to send order placed notification:', notificationError);
@@ -459,7 +466,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           const updatedOrder = await storage.getOrderById(orderId);
           if (updatedOrder) {
-            await sendPaymentCompletedNotification(updatedOrder, notification.TransactionId);
+            // Get supplier branding if order has supplierId
+            let supplierBranding = undefined;
+            if (updatedOrder.supplierId) {
+              const allBrandings = await storage.getAllSupplierBrandings();
+              supplierBranding = allBrandings.find(b => b.supplierId === updatedOrder.supplierId);
+            }
+            await sendPaymentCompletedNotification(updatedOrder, notification.TransactionId, supplierBranding);
             console.log(`Payment completed notification sent for order ${orderId}`);
           }
         } catch (notificationError) {
@@ -613,7 +626,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           const updatedOrder = await storage.getOrderById(orderId);
           if (updatedOrder) {
-            await sendPaymentCompletedNotification(updatedOrder, paymentId);
+            // Get supplier branding if order has supplierId
+            let supplierBranding = undefined;
+            if (updatedOrder.supplierId) {
+              const allBrandings = await storage.getAllSupplierBrandings();
+              supplierBranding = allBrandings.find(b => b.supplierId === updatedOrder.supplierId);
+            }
+            await sendPaymentCompletedNotification(updatedOrder, paymentId, supplierBranding);
             console.log(`Payment completed notification sent for order ${orderId}`);
           }
         } catch (notificationError) {
@@ -682,24 +701,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Order not found" });
       }
 
+      // Get supplier branding if order has supplierId
+      let supplierBranding = undefined;
+      if (order.supplierId) {
+        const allBrandings = await storage.getAllSupplierBrandings();
+        supplierBranding = allBrandings.find(b => b.supplierId === order.supplierId);
+      }
+
       let result;
       switch (type) {
         case 'order_placed':
-          result = await sendOrderPlacedNotification(order);
+          result = await sendOrderPlacedNotification(order, supplierBranding);
           res.json({ 
             success: result, 
             message: result ? "Order placed email sent!" : "Failed to send email",
-            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za'
+            sentTo: supplierBranding?.notificationEmails.join(', ') || process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za'
           });
           break;
           
         case 'payment_completed':
           const testTransactionId = `TEST-${Date.now()}`;
-          result = await sendPaymentCompletedNotification(order, testTransactionId);
+          result = await sendPaymentCompletedNotification(order, testTransactionId, supplierBranding);
           res.json({ 
             success: result, 
             message: result ? "Payment completed email sent!" : "Failed to send email",
-            sentTo: process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za',
+            sentTo: supplierBranding?.notificationEmails.join(', ') || process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za',
             transactionId: testTransactionId
           });
           break;
