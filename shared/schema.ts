@@ -69,6 +69,9 @@ export const orders = pgTable("orders", {
   payfastPaymentId: text("payfast_payment_id"), // PayFast payment ID
   paymentUrl: text("payment_url"), // PayFast payment redirect URL
   paymentCompletedAt: timestamp("payment_completed_at"),
+  supplierId: text("supplier_id"), // Unique identifier for website/supplier
+  supplierName: text("supplier_name"), // Human-readable supplier name
+  referralSource: text("referral_source"), // Referral source (e.g., google-ads, facebook)
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
