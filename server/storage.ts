@@ -15,11 +15,13 @@ export interface IStorage {
   updateOrderPayment(id: string, paymentData: {
     paymentMethod?: string;
     paymentStatus?: string;
-    transactionId?: string;
     payfastTransactionId?: string;
     payfastPaymentId?: string;
     paymentUrl?: string;
     paymentCompletedAt?: string;
+    supplierId?: string;
+    supplierName?: string;
+    referralSource?: string;
   }): Promise<Order | undefined>;
   
   // ITN tracking for idempotency
@@ -69,11 +71,13 @@ export class MemStorage implements IStorage {
       status: insertOrder.status || "pending",
       paymentMethod: null,
       paymentStatus: "pending",
-      transactionId: null,
       payfastTransactionId: null,
       payfastPaymentId: null,
       paymentUrl: null,
       paymentCompletedAt: null,
+      supplierId: null,
+      supplierName: null,
+      referralSource: null,
       createdAt: now,
       updatedAt: now,
     };
@@ -102,23 +106,27 @@ export class MemStorage implements IStorage {
   async updateOrderPayment(id: string, paymentData: {
     paymentMethod?: string;
     paymentStatus?: string;
-    transactionId?: string;
     payfastTransactionId?: string;
     payfastPaymentId?: string;
     paymentUrl?: string;
     paymentCompletedAt?: string;
+    supplierId?: string;
+    supplierName?: string;
+    referralSource?: string;
   }): Promise<Order | undefined> {
     const order = this.orders.get(id);
     if (order) {
       if (paymentData.paymentMethod !== undefined) order.paymentMethod = paymentData.paymentMethod;
       if (paymentData.paymentStatus !== undefined) order.paymentStatus = paymentData.paymentStatus;
-      if (paymentData.transactionId !== undefined) order.transactionId = paymentData.transactionId;
       if (paymentData.payfastTransactionId !== undefined) order.payfastTransactionId = paymentData.payfastTransactionId;
       if (paymentData.payfastPaymentId !== undefined) order.payfastPaymentId = paymentData.payfastPaymentId;
       if (paymentData.paymentUrl !== undefined) order.paymentUrl = paymentData.paymentUrl;
       if (paymentData.paymentCompletedAt !== undefined) {
         order.paymentCompletedAt = new Date(paymentData.paymentCompletedAt);
       }
+      if (paymentData.supplierId !== undefined) order.supplierId = paymentData.supplierId;
+      if (paymentData.supplierName !== undefined) order.supplierName = paymentData.supplierName;
+      if (paymentData.referralSource !== undefined) order.referralSource = paymentData.referralSource;
       order.updatedAt = new Date();
       this.orders.set(id, order);
     }
