@@ -137,6 +137,8 @@ export default function Settings() {
   };
 
   const onSubmit = (data: SupplierBrandingFormData) => {
+    console.log("Form submitted:", data);
+    console.log("Form errors:", form.formState.errors);
     if (editingSupplier) {
       updateMutation.mutate({ id: editingSupplier.id, data });
     } else {
