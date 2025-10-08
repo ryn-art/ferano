@@ -22,6 +22,12 @@ interface EmailParams {
   from: string;
   subject: string;
   html: string;
+  attachments?: Array<{
+    content: string;
+    filename: string;
+    type: string;
+    disposition: string;
+  }>;
 }
 
 async function sendEmail(params: EmailParams): Promise<boolean> {
@@ -31,6 +37,7 @@ async function sendEmail(params: EmailParams): Promise<boolean> {
       from: params.from,
       subject: params.subject,
       html: params.html,
+      attachments: params.attachments || [],
     });
     console.log(`Email sent successfully: ${params.subject}`);
     return true;
@@ -136,6 +143,21 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
             <div class="detail-row">
                 <span class="label">Inscription:</span>
                 <span class="value">"${order.memorialDetails.inscription}"</span>
+            </div>
+            ` : ''}
+            ${order.memorialDetails.baseblockText ? `
+            <div class="detail-row">
+                <span class="label">Baseblock Engraving Text:</span>
+                <span class="value">"${order.memorialDetails.baseblockText}"</span>
+            </div>
+            ` : ''}
+            ${(order.memorialDetails as any).uploadedImage ? `
+            <div style="margin-top: 15px;">
+                <span class="label">📷 Uploaded Photo for Memorial:</span>
+                <div style="margin-top: 10px; text-align: center;">
+                    <img src="${(order.memorialDetails as any).uploadedImage}" alt="Memorial Photo" style="max-width: 400px; max-height: 400px; border: 2px solid #d4af37; border-radius: 8px;" />
+                    <p style="margin-top: 5px; font-size: 12px; color: #666;">Photo attached to email as separate file</p>
+                </div>
             </div>
             ` : ''}
         </div>
@@ -358,11 +380,38 @@ export async function sendOrderPlacedNotification(order: Order, supplierBranding
     console.log(`Sending order notification to generic email: ${recipients}`);
   }
   
+  // Prepare attachments array
+  const attachments: Array<{content: string; filename: string; type: string; disposition: string}> = [];
+  
+  // Add uploaded image as attachment if it exists
+  const uploadedImage = (order.memorialDetails as any).uploadedImage;
+  if (uploadedImage && uploadedImage.startsWith('data:image/')) {
+    try {
+      // Extract base64 content and image type
+      const matches = uploadedImage.match(/^data:image\/(\w+);base64,(.+)$/);
+      if (matches && matches.length === 3) {
+        const imageType = matches[1]; // jpeg, png, etc.
+        const base64Content = matches[2];
+        
+        attachments.push({
+          content: base64Content,
+          filename: `memorial-photo-${order.id}.${imageType}`,
+          type: `image/${imageType}`,
+          disposition: 'attachment'
+        });
+        console.log(`Added uploaded image attachment: memorial-photo-${order.id}.${imageType}`);
+      }
+    } catch (error) {
+      console.error('Failed to process uploaded image for email attachment:', error);
+    }
+  }
+  
   return await sendEmail({
     to: recipients,
     from: FROM_EMAIL,
     subject: `🏛️ New Memorial Order #${order.id} - ${order.memorialDetails.deceasedName}`,
     html: emailTemplate,
+    attachments: attachments.length > 0 ? attachments : undefined,
   });
 }
 
