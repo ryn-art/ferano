@@ -16,7 +16,7 @@ if (smtpConfigured) {
   transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: parseInt(process.env.SMTP_PORT!),
-    secure: false, // true for 465, false for other ports like 587
+    secure: true, // SSL enabled for port 465
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
