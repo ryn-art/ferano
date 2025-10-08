@@ -472,7 +472,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Prepare payment request
-      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const baseUrl = process.env.NODE_ENV === 'production' 
+        ? 'https://shop.elitememorials.co.za' 
+        : `http://localhost:${process.env.PORT || 5000}`;
       const paymentRequest = {
         amount: order.pricing.totalPrice, // Amount is already in cents
         currency: 'ZAR',
@@ -599,7 +601,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Prepare PayFast payment data
       const customerName = `${order.customerDetails.firstName} ${order.customerDetails.lastName}`;
       const baseUrl = process.env.NODE_ENV === 'production' 
-        ? 'https://store.elitememorials.co.za' 
+        ? 'https://shop.elitememorials.co.za' 
         : `http://localhost:${process.env.PORT || 5000}`;
         
       const paymentData = payFastAPI.createPaymentData({
