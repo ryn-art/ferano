@@ -12,9 +12,17 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
+  const headers: Record<string, string> = data ? { "Content-Type": "application/json" } : {};
+  
+  // Include admin token if available (for development/admin features)
+  const adminToken = import.meta.env.VITE_ADMIN_TOKEN || 'Admindiy@123';
+  if (adminToken) {
+    headers['x-admin-token'] = adminToken;
+  }
+  
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
@@ -29,7 +37,16 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    const headers: Record<string, string> = {};
+    
+    // Include admin token if available (for development/admin features)
+    const adminToken = import.meta.env.VITE_ADMIN_TOKEN || 'Admindiy@123';
+    if (adminToken) {
+      headers['x-admin-token'] = adminToken;
+    }
+    
     const res = await fetch(queryKey.join("/") as string, {
+      headers,
       credentials: "include",
     });
 
