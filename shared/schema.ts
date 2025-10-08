@@ -28,6 +28,7 @@ export const supplierBranding = pgTable("supplier_branding", {
   secondaryColor: text("secondary_color").notNull().default("#D4AF37"),
   contactEmail: text("contact_email").notNull(),
   contactPhone: text("contact_phone").notNull(),
+  contactAddress: text("contact_address"),
   notificationEmails: text("notification_emails").array().notNull().default(sql`ARRAY[]::text[]`),
   isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),

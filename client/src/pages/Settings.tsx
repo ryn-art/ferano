@@ -25,6 +25,7 @@ const supplierBrandingFormSchema = z.object({
   secondaryColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Must be a valid hex color"),
   contactEmail: z.string().email("Must be a valid email"),
   contactPhone: z.string().min(1, "Phone is required"),
+  contactAddress: z.string().nullable().optional(),
   notificationEmails: z.string().min(1, "At least one notification email is required"),
   isActive: z.boolean(),
 });
@@ -67,6 +68,7 @@ export default function Settings() {
       secondaryColor: "#D4AF37",
       contactEmail: "",
       contactPhone: "",
+      contactAddress: null,
       notificationEmails: "",
       isActive: true,
     },
@@ -216,6 +218,7 @@ export default function Settings() {
         secondaryColor: supplier.secondaryColor,
         contactEmail: supplier.contactEmail,
         contactPhone: supplier.contactPhone,
+        contactAddress: supplier.contactAddress,
         notificationEmails: supplier.notificationEmails.join(", "),
         isActive: supplier.isActive,
       });
@@ -450,6 +453,28 @@ export default function Settings() {
                       )}
                     />
                   </div>
+
+                  <FormField
+                    control={form.control}
+                    name="contactAddress"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Contact Address</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="123 Main Street&#10;Johannesburg, 2000"
+                            {...field}
+                            value={field.value || ""}
+                            data-testid="input-contact-address"
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          Use line breaks for multi-line addresses
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
                   <FormField
                     control={form.control}

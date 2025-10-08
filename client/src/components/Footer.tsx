@@ -10,6 +10,7 @@ export default function Footer() {
   const logoAlt = branding?.supplierName ? `${branding.supplierName} Logo` : "Elite Memorials Logo";
   const contactPhone = branding?.contactPhone || "078 095 5187";
   const contactEmail = branding?.contactEmail || "info@elitememorials.co.za";
+  const contactAddress = branding?.contactAddress || "7 Bantjes Road, City Deep\nJohannesburg, South Africa";
   const companyName = branding?.supplierName || "Elite Memorials";
 
   return (
@@ -49,9 +50,8 @@ export default function Footer() {
               </div>
               <div className="flex items-start space-x-2">
                 <MapPin className="text-primary mt-1" size={16} />
-                <span data-testid="text-address">
-                  7 Bantjes Road, City Deep<br />
-                  Johannesburg, South Africa
+                <span data-testid="text-address" style={{ whiteSpace: 'pre-line' }}>
+                  {contactAddress}
                 </span>
               </div>
             </div>
