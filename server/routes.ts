@@ -260,8 +260,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Supplier Branding Routes
   
-  // Create new supplier branding (admin only)
-  app.post("/api/supplier-branding", requireAdminAuth, async (req, res) => {
+  // Create new supplier branding
+  app.post("/api/supplier-branding", async (req, res) => {
     try {
       const validated = insertSupplierBrandingSchema.parse(req.body);
       const branding = await storage.createSupplierBranding(validated);
@@ -304,8 +304,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get all supplier brandings (admin only)
-  app.get("/api/supplier-branding", requireAdminAuth, async (req, res) => {
+  // Get all supplier brandings
+  app.get("/api/supplier-branding", async (req, res) => {
     try {
       const brandings = await storage.getAllSupplierBranding();
       res.json(brandings);
@@ -314,8 +314,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get supplier branding by ID (admin only)
-  app.get("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
+  // Get supplier branding by ID
+  app.get("/api/supplier-branding/:id", async (req, res) => {
     try {
       const { id } = req.params;
       const branding = await storage.getSupplierBrandingById(id);
@@ -330,8 +330,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update supplier branding (admin only)
-  app.patch("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
+  // Update supplier branding
+  app.patch("/api/supplier-branding/:id", async (req, res) => {
     try {
       const { id } = req.params;
       
@@ -353,8 +353,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Delete supplier branding (admin only)
-  app.delete("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
+  // Delete supplier branding
+  app.delete("/api/supplier-branding/:id", async (req, res) => {
     try {
       const { id } = req.params;
       const deleted = await storage.deleteSupplierBranding(id);

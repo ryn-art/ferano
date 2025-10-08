@@ -37,7 +37,7 @@ export default function Settings() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const { data: suppliers = [], isLoading } = useQuery<SupplierBranding[]>({
-    queryKey: ["/api/admin/supplier-branding"],
+    queryKey: ["/api/supplier-branding"],
   });
 
   const form = useForm<SupplierBrandingFormData>({
@@ -62,10 +62,10 @@ export default function Settings() {
         ...data,
         notificationEmails: data.notificationEmails.split(",").map(e => e.trim()),
       };
-      return apiRequest("POST", "/api/admin/supplier-branding", payload);
+      return apiRequest("POST", "/api/supplier-branding", payload);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/supplier-branding"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
       toast({ title: "Supplier created successfully" });
       setIsDialogOpen(false);
       form.reset();
@@ -81,10 +81,10 @@ export default function Settings() {
         ...data,
         notificationEmails: data.notificationEmails.split(",").map(e => e.trim()),
       };
-      return apiRequest("PATCH", `/api/admin/supplier-branding/${id}`, payload);
+      return apiRequest("PATCH", `/api/supplier-branding/${id}`, payload);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/supplier-branding"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
       toast({ title: "Supplier updated successfully" });
       setIsDialogOpen(false);
       setEditingSupplier(null);
@@ -97,10 +97,10 @@ export default function Settings() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      return apiRequest("DELETE", `/api/admin/supplier-branding/${id}`);
+      return apiRequest("DELETE", `/api/supplier-branding/${id}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/supplier-branding"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
       toast({ title: "Supplier deleted successfully" });
     },
     onError: () => {
