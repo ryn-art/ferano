@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertOrderSchema, orderSummarySchema, insertSupplierBrandingSchema } from "@shared/schema";
+import { insertOrderSchema, orderSummarySchema, insertSupplierBrandingSchema, insertCustomizationPricingSchema } from "@shared/schema";
 import { ozowService, type OzowNotification } from "./ozow-service";
 import { payFastAPI, type PayFastNotificationData } from "./payfast";
 import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from "./notification-service";
@@ -363,6 +363,84 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Supplier branding deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete supplier branding" });
+    }
+  });
+
+  // Get all customization pricing
+  app.get("/api/customization-pricing", async (req, res) => {
+    try {
+      const pricing = await storage.getAllCustomizationPricing();
+      res.json(pricing);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch customization pricing" });
+    }
+  });
+
+  // Get customization pricing by ID (admin only)
+  app.get("/api/customization-pricing/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const pricing = await storage.getCustomizationPricingById(id);
+      
+      if (!pricing) {
+        return res.status(404).json({ message: "Pricing not found" });
+      }
+      
+      res.json(pricing);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch pricing" });
+    }
+  });
+
+  // Create customization pricing (admin only)
+  app.post("/api/customization-pricing", requireAdminAuth, async (req, res) => {
+    try {
+      const validated = insertCustomizationPricingSchema.parse(req.body);
+      const pricing = await storage.createCustomizationPricing(validated);
+      res.status(201).json(pricing);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid pricing data", errors: error.errors });
+      }
+      console.error("Failed to create customization pricing:", error);
+      res.status(500).json({ message: "Failed to create customization pricing" });
+    }
+  });
+
+  // Update customization pricing (admin only)
+  app.patch("/api/customization-pricing/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const validated = insertCustomizationPricingSchema.partial().parse(req.body);
+      const pricing = await storage.updateCustomizationPricing(id, validated);
+      
+      if (!pricing) {
+        return res.status(404).json({ message: "Pricing not found" });
+      }
+      
+      res.json(pricing);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid pricing data", errors: error.errors });
+      }
+      console.error("Failed to update customization pricing:", error);
+      res.status(500).json({ message: "Failed to update customization pricing" });
+    }
+  });
+
+  // Delete customization pricing (admin only)
+  app.delete("/api/customization-pricing/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteCustomizationPricing(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Pricing not found" });
+      }
+      
+      res.json({ message: "Pricing deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete pricing" });
     }
   });
 
