@@ -1,4 +1,4 @@
-import { MailService } from '@sendgrid/mail';
+import nodemailer from 'nodemailer';
 import type { Order, SupplierBranding } from '../shared/schema.js';
 
 // Utility function to format price in South African Rand
@@ -6,15 +6,27 @@ function formatPrice(priceInCents: number): string {
   return `R${(priceInCents / 100).toLocaleString()}`;
 }
 
-if (!process.env.SENDGRID_API_KEY) {
-  throw new Error("SENDGRID_API_KEY environment variable must be set");
+// Validate SMTP configuration
+if (!process.env.SMTP_HOST || !process.env.SMTP_PORT || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+  throw new Error("SMTP configuration missing. Required: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS");
 }
 
-const mailService = new MailService();
-mailService.setApiKey(process.env.SENDGRID_API_KEY);
+// Create SMTP transporter
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: parseInt(process.env.SMTP_PORT),
+  secure: false, // true for 465, false for other ports like 587
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+  tls: {
+    rejectUnauthorized: false // Allow self-signed certificates
+  }
+});
 
 // Configuration - add these to your environment variables
-const FROM_EMAIL = process.env.NOTIFICATION_FROM_EMAIL || 'orders@elitememorials.com';
+const FROM_EMAIL = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'ryn@elitememorials.co.za';
 const TO_EMAIL = process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za';
 
 interface EmailParams {
@@ -32,9 +44,9 @@ interface EmailParams {
 
 async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
-    await mailService.send({
-      to: params.to,
+    await transporter.sendMail({
       from: params.from,
+      to: params.to,
       subject: params.subject,
       html: params.html,
       attachments: params.attachments || [],
