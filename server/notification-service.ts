@@ -273,7 +273,7 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
         <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
             <p><strong>Elite Memorials</strong><br>
             Premium Memorial Services<br>
-            📞 087 806 1678 | 📧 info@elitememorials.com</p>
+            📞 078 095 5187 | 📧 info@elitememorials.co.za</p>
         </div>
     </body>
     </html>
@@ -384,7 +384,7 @@ function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: str
         <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
             <p><strong>Elite Memorials</strong><br>
             Premium Memorial Services<br>
-            📞 087 806 1678 | 📧 info@elitememorials.com</p>
+            📞 078 095 5187 | 📧 info@elitememorials.co.za</p>
         </div>
     </body>
     </html>
