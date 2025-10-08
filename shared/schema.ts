@@ -34,6 +34,18 @@ export const supplierBranding = pgTable("supplier_branding", {
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
 
+// Customization Pricing Table
+export const customizationPricing = pgTable("customization_pricing", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  itemType: text("item_type").notNull().unique(), // engraved_name, engraved_pillars, polished_back, delivery, installation
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  price: integer("price").notNull(), // Price in cents
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
 // Orders Table
 export const orders = pgTable("orders", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -210,6 +222,12 @@ export const insertSupplierBrandingSchema = createInsertSchema(supplierBranding)
   updatedAt: true,
 });
 
+export const insertCustomizationPricingSchema = createInsertSchema(customizationPricing).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type TombstoneDesign = typeof tombstoneDesigns.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
@@ -220,6 +238,8 @@ export type Customizations = z.infer<typeof customizationsSchema>;
 export type OrderSummary = z.infer<typeof orderSummarySchema>;
 export type SupplierBranding = typeof supplierBranding.$inferSelect;
 export type InsertSupplierBranding = z.infer<typeof insertSupplierBrandingSchema>;
+export type CustomizationPricing = typeof customizationPricing.$inferSelect;
+export type InsertCustomizationPricing = z.infer<typeof insertCustomizationPricingSchema>;
 
 // Premium Tombstone Designs Data (EL001-EL014) - Using Design IDs for image lookup
 export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [
