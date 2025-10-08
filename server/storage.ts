@@ -1,4 +1,4 @@
-import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, premiumDesigns, tombstoneDesigns, orders, supplierBranding } from "@shared/schema";
+import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, type CustomizationPricing, type InsertCustomizationPricing, premiumDesigns, tombstoneDesigns, orders, supplierBranding, customizationPricing } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from './db';
 import { eq, and } from 'drizzle-orm';
@@ -38,6 +38,14 @@ export interface IStorage {
   getSupplierBrandingBySupplierId(supplierId: string): Promise<SupplierBranding | undefined>;
   getAllSupplierBranding(): Promise<SupplierBranding[]>;
   deleteSupplierBranding(id: string): Promise<boolean>;
+  
+  // Customization Pricing
+  getAllCustomizationPricing(): Promise<CustomizationPricing[]>;
+  getCustomizationPricingById(id: string): Promise<CustomizationPricing | undefined>;
+  getCustomizationPricingByItemType(itemType: string): Promise<CustomizationPricing | undefined>;
+  updateCustomizationPricing(id: string, updates: Partial<InsertCustomizationPricing>): Promise<CustomizationPricing | undefined>;
+  createCustomizationPricing(pricing: InsertCustomizationPricing): Promise<CustomizationPricing>;
+  deleteCustomizationPricing(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -568,6 +576,31 @@ export class MemStorage implements IStorage {
   async deleteSupplierBranding(id: string): Promise<boolean> {
     return this.supplierBranding.delete(id);
   }
+
+  // Customization Pricing (not implemented in MemStorage - use DbStorage)
+  async getAllCustomizationPricing(): Promise<CustomizationPricing[]> {
+    throw new Error("Customization pricing not implemented in MemStorage. Use DbStorage.");
+  }
+
+  async getCustomizationPricingById(id: string): Promise<CustomizationPricing | undefined> {
+    throw new Error("Customization pricing not implemented in MemStorage. Use DbStorage.");
+  }
+
+  async getCustomizationPricingByItemType(itemType: string): Promise<CustomizationPricing | undefined> {
+    throw new Error("Customization pricing not implemented in MemStorage. Use DbStorage.");
+  }
+
+  async updateCustomizationPricing(id: string, updates: Partial<InsertCustomizationPricing>): Promise<CustomizationPricing | undefined> {
+    throw new Error("Customization pricing not implemented in MemStorage. Use DbStorage.");
+  }
+
+  async createCustomizationPricing(pricing: InsertCustomizationPricing): Promise<CustomizationPricing> {
+    throw new Error("Customization pricing not implemented in MemStorage. Use DbStorage.");
+  }
+
+  async deleteCustomizationPricing(id: string): Promise<boolean> {
+    throw new Error("Customization pricing not implemented in MemStorage. Use DbStorage.");
+  }
 }
 
 // Database-backed storage implementation
@@ -717,6 +750,47 @@ export class DbStorage implements IStorage {
 
   async deleteSupplierBranding(id: string): Promise<boolean> {
     const result = await db.delete(supplierBranding).where(eq(supplierBranding.id, id));
+    return result.rowCount ? result.rowCount > 0 : false;
+  }
+
+  // Customization Pricing
+  async getAllCustomizationPricing(): Promise<CustomizationPricing[]> {
+    return await db.query.customizationPricing.findMany({
+      where: eq(customizationPricing.isActive, true),
+    });
+  }
+
+  async getCustomizationPricingById(id: string): Promise<CustomizationPricing | undefined> {
+    return await db.query.customizationPricing.findFirst({
+      where: eq(customizationPricing.id, id),
+    });
+  }
+
+  async getCustomizationPricingByItemType(itemType: string): Promise<CustomizationPricing | undefined> {
+    return await db.query.customizationPricing.findFirst({
+      where: and(
+        eq(customizationPricing.itemType, itemType),
+        eq(customizationPricing.isActive, true)
+      ),
+    });
+  }
+
+  async updateCustomizationPricing(id: string, updates: Partial<InsertCustomizationPricing>): Promise<CustomizationPricing | undefined> {
+    const [updated] = await db
+      .update(customizationPricing)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(customizationPricing.id, id))
+      .returning();
+    return updated;
+  }
+
+  async createCustomizationPricing(insertPricing: InsertCustomizationPricing): Promise<CustomizationPricing> {
+    const [pricing] = await db.insert(customizationPricing).values(insertPricing).returning();
+    return pricing;
+  }
+
+  async deleteCustomizationPricing(id: string): Promise<boolean> {
+    const result = await db.delete(customizationPricing).where(eq(customizationPricing.id, id));
     return result.rowCount ? result.rowCount > 0 : false;
   }
 }
