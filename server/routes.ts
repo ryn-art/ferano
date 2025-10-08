@@ -121,13 +121,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Design not found" });
       }
 
+      // Helper function to get price from database
+      const getPrice = async (itemType: string): Promise<number> => {
+        const pricing = await storage.getCustomizationPricingByItemType(itemType);
+        return pricing?.price ?? 0;
+      };
+
       let deliveryPrice = 0;
       
-      // Set delivery/installation price based on selected method
+      // Set delivery/installation price based on selected method from database
       if (customizations.deliveryMethod === 'delivery') {
-        deliveryPrice = 75000; // R750 in cents for delivery
+        deliveryPrice = await getPrice('delivery');
       } else if (customizations.deliveryMethod === 'installation') {
-        deliveryPrice = 195000; // R1,950 in cents for professional installation
+        deliveryPrice = await getPrice('installation');
       } else {
         // Factory pickup: no additional cost
         deliveryPrice = 0;
@@ -137,9 +143,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let engravedPillarsPrice = 0;
       let polishedBackPrice = 0;
 
-      if (customizations.engravedName) engravedNamePrice = 125000; // R1,250
-      if (customizations.engravedPillars) engravedPillarsPrice = 135000; // R1,350
-      if (customizations.polishedBack) polishedBackPrice = 175000; // R1,750
+      if (customizations.engravedName) {
+        engravedNamePrice = await getPrice('engraved_name');
+      }
+      if (customizations.engravedPillars) {
+        engravedPillarsPrice = await getPrice('engraved_pillars');
+      }
+      if (customizations.polishedBack) {
+        polishedBackPrice = await getPrice('polished_back');
+      }
 
       const totalPrice = design.basePrice + engravedNamePrice + engravedPillarsPrice + polishedBackPrice + deliveryPrice;
 
@@ -154,6 +166,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json(pricing);
     } catch (error) {
+      console.error('Failed to calculate pricing:', error);
       res.status(500).json({ message: "Failed to calculate pricing" });
     }
   });

@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette } from "lucide-react";
-import type { SupplierBranding } from "@shared/schema";
+import type { SupplierBranding, CustomizationPricing } from "@shared/schema";
 
 const supplierBrandingFormSchema = z.object({
   domain: z.string().min(1, "Domain is required"),
@@ -31,13 +31,29 @@ const supplierBrandingFormSchema = z.object({
 
 type SupplierBrandingFormData = z.infer<typeof supplierBrandingFormSchema>;
 
+const customizationPricingFormSchema = z.object({
+  itemType: z.string().min(1, "Item type is required"),
+  name: z.string().min(1, "Name is required"),
+  description: z.string().min(1, "Description is required"),
+  price: z.number().min(0, "Price must be positive"),
+  isActive: z.boolean(),
+});
+
+type CustomizationPricingFormData = z.infer<typeof customizationPricingFormSchema>;
+
 export default function Settings() {
   const { toast } = useToast();
   const [editingSupplier, setEditingSupplier] = useState<SupplierBranding | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [editingPricing, setEditingPricing] = useState<CustomizationPricing | null>(null);
+  const [isPricingDialogOpen, setIsPricingDialogOpen] = useState(false);
 
   const { data: suppliers = [], isLoading } = useQuery<SupplierBranding[]>({
     queryKey: ["/api/supplier-branding"],
+  });
+
+  const { data: pricingItems = [], isLoading: isPricingLoading } = useQuery<CustomizationPricing[]>({
+    queryKey: ["/api/customization-pricing"],
   });
 
   const form = useForm<SupplierBrandingFormData>({
@@ -107,6 +123,86 @@ export default function Settings() {
       toast({ title: "Failed to delete supplier", variant: "destructive" });
     },
   });
+
+  const pricingForm = useForm<CustomizationPricingFormData>({
+    resolver: zodResolver(customizationPricingFormSchema),
+    defaultValues: {
+      itemType: "",
+      name: "",
+      description: "",
+      price: 0,
+      isActive: true,
+    },
+  });
+
+  const createPricingMutation = useMutation({
+    mutationFn: async (data: CustomizationPricingFormData) => {
+      return apiRequest("POST", "/api/customization-pricing", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/customization-pricing"] });
+      toast({ title: "Pricing created successfully" });
+      setIsPricingDialogOpen(false);
+      pricingForm.reset();
+    },
+    onError: () => {
+      toast({ title: "Failed to create pricing", variant: "destructive" });
+    },
+  });
+
+  const updatePricingMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: CustomizationPricingFormData }) => {
+      return apiRequest("PATCH", `/api/customization-pricing/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/customization-pricing"] });
+      toast({ title: "Pricing updated successfully" });
+      setIsPricingDialogOpen(false);
+      setEditingPricing(null);
+      pricingForm.reset();
+    },
+    onError: () => {
+      toast({ title: "Failed to update pricing", variant: "destructive" });
+    },
+  });
+
+  const deletePricingMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/customization-pricing/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/customization-pricing"] });
+      toast({ title: "Pricing deleted successfully" });
+    },
+    onError: () => {
+      toast({ title: "Failed to delete pricing", variant: "destructive" });
+    },
+  });
+
+  const handleOpenPricingDialog = (pricing?: CustomizationPricing) => {
+    if (pricing) {
+      setEditingPricing(pricing);
+      pricingForm.reset({
+        itemType: pricing.itemType,
+        name: pricing.name,
+        description: pricing.description,
+        price: pricing.price,
+        isActive: pricing.isActive,
+      });
+    } else {
+      setEditingPricing(null);
+      pricingForm.reset();
+    }
+    setIsPricingDialogOpen(true);
+  };
+
+  const handlePricingSubmit = (data: CustomizationPricingFormData) => {
+    if (editingPricing) {
+      updatePricingMutation.mutate({ id: editingPricing.id, data });
+    } else {
+      createPricingMutation.mutate(data);
+    }
+  };
 
   const handleOpenDialog = (supplier?: SupplierBranding) => {
     if (supplier) {
@@ -494,6 +590,213 @@ export default function Settings() {
                           onClick={() => deleteMutation.mutate(supplier.id)}
                           disabled={deleteMutation.isPending}
                           data-testid={`button-delete-${supplier.id}`}
+                        >
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Customization Pricing Management */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle>Customization Pricing</CardTitle>
+              <CardDescription>
+                Manage pricing for tombstone customizations and delivery options
+              </CardDescription>
+            </div>
+            <Dialog open={isPricingDialogOpen} onOpenChange={setIsPricingDialogOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={() => handleOpenPricingDialog()} data-testid="button-add-pricing">
+                  <Plus className="mr-2 h-4 w-4" />
+                  Add Pricing
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[600px]">
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingPricing ? "Edit Pricing" : "Add New Pricing"}
+                  </DialogTitle>
+                  <DialogDescription>
+                    {editingPricing ? "Update pricing details" : "Add a new customization pricing item"}
+                  </DialogDescription>
+                </DialogHeader>
+                <Form {...pricingForm}>
+                  <form onSubmit={pricingForm.handleSubmit(handlePricingSubmit)} className="space-y-4">
+                    <FormField
+                      control={pricingForm.control}
+                      name="itemType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Item Type</FormLabel>
+                          <FormControl>
+                            <Input {...field} placeholder="e.g., engraved_name" data-testid="input-itemType" />
+                          </FormControl>
+                          <FormDescription>
+                            Unique identifier for this pricing item
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={pricingForm.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Name</FormLabel>
+                          <FormControl>
+                            <Input {...field} placeholder="e.g., Engraved Name on Base" data-testid="input-name" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={pricingForm.control}
+                      name="description"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Description</FormLabel>
+                          <FormControl>
+                            <Textarea {...field} placeholder="Enter description" data-testid="input-description" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={pricingForm.control}
+                      name="price"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Price (in cents)</FormLabel>
+                          <FormControl>
+                            <Input
+                              {...field}
+                              type="number"
+                              placeholder="e.g., 125000 for R1,250"
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                              data-testid="input-price"
+                            />
+                          </FormControl>
+                          <FormDescription>
+                            Enter price in cents (e.g., 125000 = R1,250)
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={pricingForm.control}
+                      name="isActive"
+                      render={({ field }) => (
+                        <FormItem className="flex items-center justify-between rounded-lg border p-4">
+                          <div className="space-y-0.5">
+                            <FormLabel className="text-base">Active</FormLabel>
+                            <FormDescription>
+                              Enable this pricing item
+                            </FormDescription>
+                          </div>
+                          <FormControl>
+                            <Switch
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                              data-testid="switch-isActive"
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <div className="flex justify-end gap-4">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setIsPricingDialogOpen(false)}
+                        data-testid="button-cancel-pricing"
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        type="submit"
+                        disabled={createPricingMutation.isPending || updatePricingMutation.isPending}
+                        data-testid="button-save-pricing"
+                      >
+                        {editingPricing ? "Update" : "Create"}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {isPricingLoading ? (
+            <div className="text-center py-8 text-muted-foreground">Loading...</div>
+          ) : pricingItems.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground">
+              No pricing items configured yet
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Item Type</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Price</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {pricingItems.map((item) => (
+                  <TableRow key={item.id} data-testid={`row-pricing-${item.id}`}>
+                    <TableCell className="font-mono text-sm" data-testid={`text-itemType-${item.id}`}>
+                      {item.itemType}
+                    </TableCell>
+                    <TableCell data-testid={`text-name-${item.id}`}>
+                      {item.name}
+                    </TableCell>
+                    <TableCell className="font-medium" data-testid={`text-price-${item.id}`}>
+                      R{(item.price / 100).toLocaleString()}
+                    </TableCell>
+                    <TableCell>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ${
+                          item.isActive
+                            ? "bg-green-100 text-green-700"
+                            : "bg-gray-100 text-gray-700"
+                        }`}
+                        data-testid={`status-${item.id}`}
+                      >
+                        {item.isActive ? "Active" : "Inactive"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleOpenPricingDialog(item)}
+                          data-testid={`button-edit-${item.id}`}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => deletePricingMutation.mutate(item.id)}
+                          disabled={deletePricingMutation.isPending}
+                          data-testid={`button-delete-${item.id}`}
                         >
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
