@@ -43,46 +43,34 @@ export default function PaymentCancelled() {
         <Card className="bg-blue-50 border-blue-200 mb-8">
           <CardContent className="p-6">
             <h3 className="text-lg font-semibold text-blue-800 mb-4">Your Options</h3>
-            <div className="space-y-3 text-blue-700">
-              <div className="flex items-start space-x-3">
-                <ArrowLeft className="mt-0.5 text-blue-600" size={16} />
+            <div className="space-y-4 text-blue-700">
+              <a 
+                href="/order-summary" 
+                className="flex items-start space-x-3 cursor-pointer hover:text-blue-900 transition-colors group"
+                data-testid="link-retry-payment"
+              >
+                <ArrowLeft className="mt-0.5 text-blue-600 group-hover:text-blue-800" size={16} />
                 <div>
-                  <p className="font-medium">Try payment again</p>
+                  <p className="font-medium underline">Try payment again</p>
                   <p className="text-sm text-blue-600">Return to your order summary and complete the payment</p>
                 </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <Home className="mt-0.5 text-blue-600" size={16} />
+              </a>
+              <a 
+                href="/" 
+                className="flex items-start space-x-3 cursor-pointer hover:text-blue-900 transition-colors group"
+                data-testid="link-new-order"
+              >
+                <Home className="mt-0.5 text-blue-600 group-hover:text-blue-800" size={16} />
                 <div>
-                  <p className="font-medium">Start a new order</p>
+                  <p className="font-medium underline">Start a new order</p>
                   <p className="text-sm text-blue-600">Browse our designs and create a new memorial order</p>
                 </div>
-              </div>
+              </a>
             </div>
           </CardContent>
         </Card>
 
-        <div className="text-center space-y-4">
-          <div className="space-x-4">
-            <Button 
-              onClick={() => setLocation('/order-summary')}
-              className="bg-primary hover:bg-green-700 text-primary-foreground"
-              data-testid="button-retry-payment"
-            >
-              <ArrowLeft className="mr-2" size={16} />
-              Try Payment Again
-            </Button>
-            
-            <Button 
-              onClick={() => setLocation('/')}
-              variant="outline"
-              data-testid="button-return-home"
-            >
-              <Home className="mr-2" size={16} />
-              Return Home
-            </Button>
-          </div>
-          
+        <div className="text-center">
           <p className="text-sm text-muted-foreground">
             Need help? Contact us at <a href="mailto:info@elitememorials.co.za" className="text-primary hover:underline">info@elitememorials.co.za</a> or call us at <a href="tel:+27123456789" className="text-primary hover:underline">+27 12 345 6789</a>
           </p>
