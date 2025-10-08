@@ -146,27 +146,63 @@ export const deliveryDetailsSchema = z.object({
   graveNumber: z.string().optional(),
   contactPersonName: z.string().optional(),
   contactPersonPhone: z.string().optional(),
-}).refine((data) => {
+}).superRefine((data, ctx) => {
   // If delivery or installation is selected, require address details
   if (data.deliveryMethod === "delivery" || data.deliveryMethod === "installation") {
-    if (!data.address || data.address.length === 0 || 
-        !data.city || data.city.length === 0 || 
-        !data.province || data.province.length === 0 || 
-        !data.postalCode || data.postalCode.length < 4) {
-      return false;
+    if (!data.address || data.address.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Address is required for delivery/installation",
+        path: ["address"]
+      });
+    }
+    if (!data.city || data.city.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "City is required for delivery/installation",
+        path: ["city"]
+      });
+    }
+    if (!data.province || data.province.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Province is required for delivery/installation",
+        path: ["province"]
+      });
+    }
+    if (!data.postalCode || data.postalCode.length < 4) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Valid postal code is required for delivery/installation",
+        path: ["postalCode"]
+      });
     }
   }
   
   // If installation is selected, require grave number and contact details
   if (data.deliveryMethod === "installation") {
-    return data.graveNumber && data.graveNumber.length > 0 &&
-           data.contactPersonName && data.contactPersonName.length > 0 &&
-           data.contactPersonPhone && data.contactPersonPhone.length > 0;
+    if (!data.graveNumber || data.graveNumber.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Grave number is required for installation",
+        path: ["graveNumber"]
+      });
+    }
+    if (!data.contactPersonName || data.contactPersonName.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Contact person name is required for installation",
+        path: ["contactPersonName"]
+      });
+    }
+    if (!data.contactPersonPhone || data.contactPersonPhone.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Contact person phone is required for installation",
+        path: ["contactPersonPhone"]
+      });
+    }
   }
-  return true;
-}, {
-  message: "Please complete all required fields for the selected service type",
-  path: ["deliveryMethod"]
 });
 
 export const customizationsSchema = z.object({
