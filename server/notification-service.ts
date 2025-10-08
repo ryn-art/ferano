@@ -6,24 +6,29 @@ function formatPrice(priceInCents: number): string {
   return `R${(priceInCents / 100).toLocaleString()}`;
 }
 
-// Validate SMTP configuration
-if (!process.env.SMTP_HOST || !process.env.SMTP_PORT || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-  throw new Error("SMTP configuration missing. Required: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS");
-}
+// Check SMTP configuration - make it optional to prevent deployment crashes
+const smtpConfigured = process.env.SMTP_HOST && process.env.SMTP_PORT && process.env.SMTP_USER && process.env.SMTP_PASS;
 
-// Create SMTP transporter
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: parseInt(process.env.SMTP_PORT),
-  secure: false, // true for 465, false for other ports like 587
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-  tls: {
-    rejectUnauthorized: false // Allow self-signed certificates
-  }
-});
+// Create SMTP transporter only if configuration is available
+let transporter: nodemailer.Transporter | null = null;
+
+if (smtpConfigured) {
+  transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: parseInt(process.env.SMTP_PORT!),
+    secure: false, // true for 465, false for other ports like 587
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+    tls: {
+      rejectUnauthorized: false // Allow self-signed certificates
+    }
+  });
+  console.log('SMTP email service configured successfully');
+} else {
+  console.warn('SMTP configuration not found. Email notifications will be disabled. Please add SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS environment variables to enable email notifications.');
+}
 
 // Configuration - add these to your environment variables
 const FROM_EMAIL = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'ryn@elitememorials.co.za';
@@ -43,6 +48,12 @@ interface EmailParams {
 }
 
 async function sendEmail(params: EmailParams): Promise<boolean> {
+  // Check if SMTP is configured
+  if (!transporter) {
+    console.warn(`Email not sent (SMTP not configured): ${params.subject}`);
+    return false;
+  }
+
   try {
     await transporter.sendMail({
       from: params.from,
