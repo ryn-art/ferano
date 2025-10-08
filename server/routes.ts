@@ -775,6 +775,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint for sending email with mock order data
+  app.post("/api/test/send-mock-email", async (req, res) => {
+    try {
+      // Create mock order data
+      const mockOrder = {
+        id: `TEST-${Date.now()}`,
+        designId: "EL001",
+        status: "pending" as const,
+        paymentStatus: "completed" as const,
+        paymentMethod: "ozow" as const,
+        customerDetails: {
+          firstName: "John",
+          lastName: "Smith",
+          email: "john.smith@example.com",
+          phone: "+27 82 123 4567"
+        },
+        memorialDetails: {
+          deceasedName: "Mary Elizabeth Smith",
+          birthDate: "1945-03-15",
+          deathDate: "2024-10-01",
+          inscription: "Beloved mother, grandmother, and friend. Forever in our hearts.",
+          baseblockText: "Smith Family"
+        },
+        customizations: {
+          engravedName: true,
+          engravedPillars: true,
+          polishedBack: false
+        },
+        deliveryDetails: {
+          deliveryMethod: "installation" as const,
+          address: "123 Memorial Park Drive",
+          city: "Johannesburg",
+          province: "Gauteng",
+          postalCode: "2001",
+          graveNumber: "Section A, Row 12, Plot 34",
+          contactPersonName: "David Smith",
+          contactPersonPhone: "+27 83 456 7890"
+        },
+        pricing: {
+          basePrice: 1500000,
+          engravedNamePrice: 75000,
+          engravedPillarsPrice: 100000,
+          polishedBackPrice: 0,
+          deliveryPrice: 200000,
+          totalPrice: 1875000
+        },
+        supplierId: req.supplierBranding?.id,
+        supplierName: req.supplierBranding?.supplierName || "Elite Memorials"
+      };
+
+      // Send order placed notification
+      const result = await sendOrderPlacedNotification(mockOrder as any, req.supplierBranding);
+      
+      console.log(`Test email result: ${result ? 'SUCCESS' : 'FAILED'}`);
+      console.log(`Recipients: ${req.supplierBranding?.notificationEmails.join(', ') || process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za'}`);
+      
+      res.json({ 
+        success: result, 
+        message: result ? "Test email sent successfully!" : "Failed to send test email. Check server logs for details.",
+        sentTo: req.supplierBranding?.notificationEmails.join(', ') || process.env.NOTIFICATION_TO_EMAIL || 'ryn@elitememorials.co.za',
+        mockOrderId: mockOrder.id
+      });
+    } catch (error: any) {
+      console.error('Test email error:', error);
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   // Test endpoint for notifications
   app.post("/api/test/notifications", async (req, res) => {
     try {
