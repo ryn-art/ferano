@@ -2,10 +2,14 @@ import express, { type Request, Response, NextFunction } from "express";
 import path from "path";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { setupAuth } from "./auth";
 
 const app = express();
 app.use(express.json({ limit: '50mb' })); // Increased limit for image uploads
 app.use(express.urlencoded({ extended: false, limit: '50mb' }));
+
+// Setup authentication (session + passport)
+setupAuth(app);
 
 app.use((req, res, next) => {
   const start = Date.now();

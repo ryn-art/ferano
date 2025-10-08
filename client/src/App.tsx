@@ -19,6 +19,8 @@ import PaymentError from "@/pages/PaymentError";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import Settings from "@/pages/Settings";
+import SupplierLogin from "@/pages/SupplierLogin";
+import SupplierDashboard from "@/pages/SupplierDashboard";
 import NotFound from "@/pages/not-found";
 
 function App() {
@@ -42,6 +44,18 @@ function App() {
             <Route path="/admin/settings">
               <div className="min-h-screen">
                 <Settings />
+              </div>
+            </Route>
+            
+            {/* Supplier routes - no header/footer */}
+            <Route path="/supplier/login">
+              <div className="min-h-screen">
+                <SupplierLogin />
+              </div>
+            </Route>
+            <Route path="/supplier/dashboard">
+              <div className="min-h-screen">
+                <SupplierDashboard />
               </div>
             </Route>
             

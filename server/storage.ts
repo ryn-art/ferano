@@ -2,6 +2,7 @@ import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBrandi
 import { randomUUID } from "crypto";
 import { db } from './db';
 import { eq, and } from 'drizzle-orm';
+import * as bcrypt from 'bcryptjs';
 
 export interface IStorage {
   // Designs
@@ -36,6 +37,7 @@ export interface IStorage {
   getSupplierBrandingByDomain(domain: string): Promise<SupplierBranding | undefined>;
   getSupplierBrandingById(id: string): Promise<SupplierBranding | undefined>;
   getSupplierBrandingBySupplierId(supplierId: string): Promise<SupplierBranding | undefined>;
+  getSupplierBrandingByLoginEmail(loginEmail: string): Promise<SupplierBranding | undefined>;
   getAllSupplierBranding(): Promise<SupplierBranding[]>;
   deleteSupplierBranding(id: string): Promise<boolean>;
   
@@ -346,12 +348,17 @@ export class MemStorage implements IStorage {
       return;
     }
     
+    // Default password for all demo suppliers: "supplier123"
+    const defaultPasswordHash = bcrypt.hashSync("supplier123", 10);
+    
     const demoBrandings: SupplierBranding[] = [
       {
         id: randomUUID(),
         domain: "*.replit.dev",
         supplierId: "d2d-generic",
         supplierName: "D2D Memorial (Generic)",
+        loginEmail: "admin@d2dmemorial.co.za",
+        passwordHash: defaultPasswordHash,
         logoUrl: null,
         primaryColor: "#8B7355",
         secondaryColor: "#D4AF37",
@@ -368,6 +375,8 @@ export class MemStorage implements IStorage {
         domain: "cpttombstones.co.za",
         supplierId: "elite-cpt",
         supplierName: "Cape Town Tombstones",
+        loginEmail: "admin@cpttombstones.co.za",
+        passwordHash: defaultPasswordHash,
         logoUrl: null,
         primaryColor: "#2C5F7F",
         secondaryColor: "#D4AF37",
@@ -384,6 +393,8 @@ export class MemStorage implements IStorage {
         domain: "jhbtombstones.co.za",
         supplierId: "elite-jhb",
         supplierName: "Johannesburg Tombstones",
+        loginEmail: "admin@jhbtombstones.co.za",
+        passwordHash: defaultPasswordHash,
         logoUrl: null,
         primaryColor: "#8B4513",
         secondaryColor: "#FFD700",
@@ -400,6 +411,8 @@ export class MemStorage implements IStorage {
         domain: "durbantombstones.co.za",
         supplierId: "elite-dbn",
         supplierName: "Durban Tombstones",
+        loginEmail: "admin@durbantombstones.co.za",
+        passwordHash: defaultPasswordHash,
         logoUrl: null,
         primaryColor: "#1B4D3E",
         secondaryColor: "#C0C0C0",
@@ -519,6 +532,8 @@ export class MemStorage implements IStorage {
       domain: insertBranding.domain,
       supplierId: insertBranding.supplierId,
       supplierName: insertBranding.supplierName,
+      loginEmail: insertBranding.loginEmail ?? null,
+      passwordHash: insertBranding.passwordHash ?? null,
       logoUrl: insertBranding.logoUrl ?? null,
       primaryColor: insertBranding.primaryColor ?? "#8B7355",
       secondaryColor: insertBranding.secondaryColor ?? "#D4AF37",
@@ -571,6 +586,12 @@ export class MemStorage implements IStorage {
   async getSupplierBrandingBySupplierId(supplierId: string): Promise<SupplierBranding | undefined> {
     return Array.from(this.supplierBranding.values()).find(
       branding => branding.supplierId === supplierId && branding.isActive
+    );
+  }
+
+  async getSupplierBrandingByLoginEmail(loginEmail: string): Promise<SupplierBranding | undefined> {
+    return Array.from(this.supplierBranding.values()).find(
+      branding => branding.loginEmail === loginEmail && branding.isActive
     );
   }
 
@@ -744,6 +765,15 @@ export class DbStorage implements IStorage {
     return await db.query.supplierBranding.findFirst({
       where: and(
         eq(supplierBranding.supplierId, supplierId),
+        eq(supplierBranding.isActive, true)
+      ),
+    });
+  }
+
+  async getSupplierBrandingByLoginEmail(loginEmail: string): Promise<SupplierBranding | undefined> {
+    return await db.query.supplierBranding.findFirst({
+      where: and(
+        eq(supplierBranding.loginEmail, loginEmail),
         eq(supplierBranding.isActive, true)
       ),
     });

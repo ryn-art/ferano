@@ -1,6 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
+import passport from "passport";
 import { storage } from "./storage";
 import { insertOrderSchema, orderSummarySchema, insertSupplierBrandingSchema, insertCustomizationPricingSchema } from "@shared/schema";
 import { ozowService, type OzowNotification } from "./ozow-service";
@@ -894,6 +895,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Test notification error:', error);
       res.status(500).json({ message: error.message });
     }
+  });
+
+  // Authentication routes
+  app.post("/api/auth/supplier/login", (req, res, next) => {
+    passport.authenticate('supplier-local', (err: any, user: any, info: any) => {
+      if (err) {
+        return res.status(500).json({ message: 'Internal server error' });
+      }
+      if (!user) {
+        return res.status(401).json({ message: info?.message || 'Invalid credentials' });
+      }
+      req.logIn(user, (err) => {
+        if (err) {
+          return res.status(500).json({ message: 'Login failed' });
+        }
+        // Return supplier without password hash
+        const { passwordHash, ...supplierData } = user;
+        return res.json(supplierData);
+      });
+    })(req, res, next);
+  });
+
+  app.post("/api/auth/supplier/logout", (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        return res.status(500).json({ message: 'Logout failed' });
+      }
+      res.json({ message: 'Logged out successfully' });
+    });
+  });
+
+  app.get("/api/auth/supplier/me", (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Not authenticated' });
+    }
+    // Return supplier without password hash
+    const { passwordHash, ...supplierData } = req.user as any;
+    res.json(supplierData);
   });
 
   const httpServer = createServer(app);

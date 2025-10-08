@@ -23,6 +23,8 @@ export const supplierBranding = pgTable("supplier_branding", {
   domain: text("domain").notNull().unique(),
   supplierId: text("supplier_id").notNull().unique(),
   supplierName: text("supplier_name").notNull(),
+  loginEmail: text("login_email").unique(),
+  passwordHash: text("password_hash"),
   logoUrl: text("logo_url"),
   primaryColor: text("primary_color").notNull().default("#8B7355"),
   secondaryColor: text("secondary_color").notNull().default("#D4AF37"),
