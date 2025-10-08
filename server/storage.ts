@@ -1,5 +1,7 @@
-import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, premiumDesigns } from "@shared/schema";
+import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, premiumDesigns, tombstoneDesigns, orders, supplierBranding } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { db } from './db';
+import { eq, and } from 'drizzle-orm';
 
 export interface IStorage {
   // Designs
@@ -568,4 +570,155 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Database-backed storage implementation
+export class DbStorage implements IStorage {
+  private processedITNs: Set<string> = new Set();
+
+  // Designs
+  async getAllDesigns(): Promise<TombstoneDesign[]> {
+    return await db.query.tombstoneDesigns.findMany({
+      where: eq(tombstoneDesigns.isActive, true),
+    });
+  }
+
+  async getDesignById(id: string): Promise<TombstoneDesign | undefined> {
+    return await db.query.tombstoneDesigns.findFirst({
+      where: eq(tombstoneDesigns.id, id),
+    });
+  }
+
+  async getDesignsByCategory(category: string): Promise<TombstoneDesign[]> {
+    return await db.query.tombstoneDesigns.findMany({
+      where: and(
+        eq(tombstoneDesigns.isActive, true),
+        eq(tombstoneDesigns.category, category)
+      ),
+    });
+  }
+
+  // Orders
+  async createOrder(insertOrder: InsertOrder): Promise<Order> {
+    const [order] = await db.insert(orders).values(insertOrder).returning();
+    return order;
+  }
+
+  async getOrderById(id: string): Promise<Order | undefined> {
+    return await db.query.orders.findFirst({
+      where: eq(orders.id, id),
+    });
+  }
+
+  async getAllOrders(): Promise<Order[]> {
+    return await db.query.orders.findMany();
+  }
+
+  async updateOrderStatus(id: string, status: string): Promise<Order | undefined> {
+    const [updated] = await db
+      .update(orders)
+      .set({ status, updatedAt: new Date() })
+      .where(eq(orders.id, id))
+      .returning();
+    return updated;
+  }
+
+  async updateOrderPayment(id: string, paymentData: {
+    paymentMethod?: string;
+    paymentStatus?: string;
+    payfastTransactionId?: string;
+    payfastPaymentId?: string;
+    paymentUrl?: string;
+    paymentCompletedAt?: string;
+    supplierId?: string;
+    supplierName?: string;
+    referralSource?: string;
+  }): Promise<Order | undefined> {
+    const updateData: any = {
+      updatedAt: new Date(),
+    };
+    
+    if (paymentData.paymentMethod !== undefined) updateData.paymentMethod = paymentData.paymentMethod;
+    if (paymentData.paymentStatus !== undefined) updateData.paymentStatus = paymentData.paymentStatus;
+    if (paymentData.payfastTransactionId !== undefined) updateData.payfastTransactionId = paymentData.payfastTransactionId;
+    if (paymentData.payfastPaymentId !== undefined) updateData.payfastPaymentId = paymentData.payfastPaymentId;
+    if (paymentData.paymentUrl !== undefined) updateData.paymentUrl = paymentData.paymentUrl;
+    if (paymentData.paymentCompletedAt !== undefined) updateData.paymentCompletedAt = new Date(paymentData.paymentCompletedAt);
+    if (paymentData.supplierId !== undefined) updateData.supplierId = paymentData.supplierId;
+    if (paymentData.supplierName !== undefined) updateData.supplierName = paymentData.supplierName;
+    if (paymentData.referralSource !== undefined) updateData.referralSource = paymentData.referralSource;
+
+    const [updated] = await db
+      .update(orders)
+      .set(updateData)
+      .where(eq(orders.id, id))
+      .returning();
+    return updated;
+  }
+
+  // ITN tracking (using in-memory for now - could be moved to DB if needed)
+  async isITNProcessed(itnId: string): Promise<boolean> {
+    return this.processedITNs.has(itnId);
+  }
+
+  async markITNProcessed(itnId: string): Promise<void> {
+    this.processedITNs.add(itnId);
+  }
+
+  // Supplier Branding
+  async createSupplierBranding(insertBranding: InsertSupplierBranding): Promise<SupplierBranding> {
+    const [branding] = await db.insert(supplierBranding).values(insertBranding).returning();
+    return branding;
+  }
+
+  async updateSupplierBranding(id: string, updates: Partial<InsertSupplierBranding>): Promise<SupplierBranding | undefined> {
+    const [updated] = await db
+      .update(supplierBranding)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(supplierBranding.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getSupplierBrandingByDomain(domain: string): Promise<SupplierBranding | undefined> {
+    const brandings = await db.query.supplierBranding.findMany({
+      where: eq(supplierBranding.isActive, true),
+    });
+    
+    return brandings.find(branding => {
+      if (branding.domain === domain) return true;
+      
+      if (branding.domain.includes('*')) {
+        const pattern = branding.domain.replace(/\./g, '\\.').replace(/\*/g, '.*');
+        const regex = new RegExp(`^${pattern}$`);
+        return regex.test(domain);
+      }
+      
+      return false;
+    });
+  }
+
+  async getSupplierBrandingById(id: string): Promise<SupplierBranding | undefined> {
+    return await db.query.supplierBranding.findFirst({
+      where: eq(supplierBranding.id, id),
+    });
+  }
+
+  async getSupplierBrandingBySupplierId(supplierId: string): Promise<SupplierBranding | undefined> {
+    return await db.query.supplierBranding.findFirst({
+      where: and(
+        eq(supplierBranding.supplierId, supplierId),
+        eq(supplierBranding.isActive, true)
+      ),
+    });
+  }
+
+  async getAllSupplierBranding(): Promise<SupplierBranding[]> {
+    return await db.query.supplierBranding.findMany();
+  }
+
+  async deleteSupplierBranding(id: string): Promise<boolean> {
+    const result = await db.delete(supplierBranding).where(eq(supplierBranding.id, id));
+    return result.rowCount ? result.rowCount > 0 : false;
+  }
+}
+
+export const storage = new DbStorage();
