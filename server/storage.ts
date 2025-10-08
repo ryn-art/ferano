@@ -331,6 +331,11 @@ export class MemStorage implements IStorage {
   }
 
   private initializeDemoSupplierBrandings() {
+    // Only add demo suppliers if none exist (preserve user-created suppliers)
+    if (this.supplierBranding.size > 0) {
+      return;
+    }
+    
     const demoBrandings: SupplierBranding[] = [
       {
         id: randomUUID(),
