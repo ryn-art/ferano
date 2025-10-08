@@ -1,4 +1,4 @@
-import { type Customizations } from "@shared/schema";
+import { type Customizations, type CustomizationPricing } from "@shared/schema";
 
 export interface PricingBreakdown {
   basePrice: number;
@@ -10,14 +10,39 @@ export interface PricingBreakdown {
   totalPrice: number;
 }
 
-export function calculatePricing(basePrice: number, customizations: Customizations): PricingBreakdown {
+// Cache for pricing data to avoid repeated fetches
+let pricingCache: CustomizationPricing[] | null = null;
+
+export async function fetchCustomizationPricing(): Promise<CustomizationPricing[]> {
+  if (pricingCache) {
+    return pricingCache;
+  }
+
+  const response = await fetch('/api/customization-pricing');
+  if (!response.ok) {
+    throw new Error('Failed to fetch pricing data');
+  }
+  
+  pricingCache = await response.json();
+  return pricingCache;
+}
+
+export function getPriceByItemType(pricingData: CustomizationPricing[], itemType: string): number {
+  const item = pricingData.find(p => p.itemType === itemType && p.isActive);
+  return item?.price ?? 0;
+}
+
+export async function calculatePricing(basePrice: number, customizations: Customizations): Promise<PricingBreakdown> {
+  // Fetch pricing data from API
+  const pricingData = await fetchCustomizationPricing();
+  
   let deliveryPrice = 0;
   
   // Set delivery/installation price based on selected method
   if (customizations.deliveryMethod === 'delivery') {
-    deliveryPrice = 75000; // R750 in cents for delivery
+    deliveryPrice = getPriceByItemType(pricingData, 'delivery');
   } else if (customizations.deliveryMethod === 'installation') {
-    deliveryPrice = 195000; // R1,950 in cents for professional installation
+    deliveryPrice = getPriceByItemType(pricingData, 'installation');
   } else {
     // Factory pickup: no additional cost
     deliveryPrice = 0;
@@ -28,9 +53,15 @@ export function calculatePricing(basePrice: number, customizations: Customizatio
   let polishedBackPrice = 0;
   let couponDiscount = 0;
 
-  if (customizations.engravedName) engravedNamePrice = 125000; // R1,250
-  if (customizations.engravedPillars) engravedPillarsPrice = 135000; // R1,350
-  if (customizations.polishedBack) polishedBackPrice = 175000; // R1,750
+  if (customizations.engravedName) {
+    engravedNamePrice = getPriceByItemType(pricingData, 'engraved_name');
+  }
+  if (customizations.engravedPillars) {
+    engravedPillarsPrice = getPriceByItemType(pricingData, 'engraved_pillars');
+  }
+  if (customizations.polishedBack) {
+    polishedBackPrice = getPriceByItemType(pricingData, 'polished_back');
+  }
 
   // Apply coupon discount for "avbobelite" - deducts R2997 (299700 cents)
   if (customizations.couponCode?.toLowerCase() === 'avbobelite') {

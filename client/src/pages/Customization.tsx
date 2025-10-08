@@ -56,8 +56,11 @@ export default function Customization({ designId }: CustomizationPageProps) {
 
   useEffect(() => {
     if (design) {
-      const newPricing = calculatePricing(design.basePrice, customizations);
-      setPricing(newPricing);
+      calculatePricing(design.basePrice, customizations)
+        .then(newPricing => setPricing(newPricing))
+        .catch(error => {
+          console.error('Failed to calculate pricing:', error);
+        });
     }
   }, [design, customizations]);
 
