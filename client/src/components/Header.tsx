@@ -1,9 +1,15 @@
 import { Link } from "wouter";
 import eliteMemorialsLogo from "@assets/Elite Memorials Logo_1758895203394.png";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { useBranding } from "@/contexts/BrandingContext";
 
 export default function Header() {
   const navItems: Array<{ href: string; label: string }> = [];
+  const { branding } = useBranding();
+
+  // Use supplier logo if available, otherwise use default
+  const logoSrc = branding?.logoUrl || eliteMemorialsLogo;
+  const logoAlt = branding?.supplierName ? `${branding.supplierName} Logo` : "Elite Memorials Logo";
 
   return (
     <header className="bg-card border-b border-border shadow-sm" data-testid="header">
@@ -12,9 +18,10 @@ export default function Header() {
           <Link href="/" data-testid="link-home">
             <div className="flex items-center cursor-pointer">
               <img 
-                src={eliteMemorialsLogo} 
-                alt="Elite Memorials Logo" 
+                src={logoSrc} 
+                alt={logoAlt} 
                 className="w-32 h-24 object-contain"
+                data-testid="img-logo"
               />
             </div>
           </Link>
