@@ -1,5 +1,5 @@
 import { db } from './db';
-import { tombstoneDesigns, supplierBranding, premiumDesigns } from '@shared/schema';
+import { tombstoneDesigns, supplierBranding, customizationPricing, premiumDesigns } from '@shared/schema';
 import { eq } from 'drizzle-orm';
 
 async function seed() {
@@ -43,6 +43,59 @@ async function seed() {
     console.log('✅ Seeded default supplier branding');
   } else {
     console.log(`ℹ️  Skipping suppliers - ${existingSuppliers.length} already exist`);
+  }
+
+  // Check if customization pricing exists
+  const existingPricing = await db.query.customizationPricing.findMany();
+  
+  if (existingPricing.length === 0) {
+    console.log('💰 Seeding customization pricing...');
+    
+    const pricingData = [
+      {
+        itemType: 'engraved_name',
+        name: 'Engraved Name on Base',
+        description: 'Professional engraving of name on the base block',
+        price: 125000, // R1,250 in cents
+        isActive: true,
+      },
+      {
+        itemType: 'engraved_pillars',
+        name: 'Engraved Pillars',
+        description: 'Decorative engraved pillar columns',
+        price: 135000, // R1,350 in cents
+        isActive: true,
+      },
+      {
+        itemType: 'polished_back',
+        name: 'Polished Back',
+        description: 'Premium polished finish on the reverse side',
+        price: 175000, // R1,750 in cents
+        isActive: true,
+      },
+      {
+        itemType: 'delivery',
+        name: 'Delivery Service',
+        description: 'Professional delivery to your location',
+        price: 75000, // R750 in cents
+        isActive: true,
+      },
+      {
+        itemType: 'installation',
+        name: 'Professional Installation',
+        description: 'Complete installation service at the burial site',
+        price: 195000, // R1,950 in cents
+        isActive: true,
+      },
+    ];
+
+    for (const pricing of pricingData) {
+      await db.insert(customizationPricing).values(pricing);
+    }
+    
+    console.log(`✅ Seeded ${pricingData.length} customization pricing items`);
+  } else {
+    console.log(`ℹ️  Skipping pricing - ${existingPricing.length} items already exist`);
   }
 
   console.log('✨ Database seed complete!');
