@@ -72,7 +72,7 @@ export default function PaymentCancelled() {
 
         <div className="text-center">
           <p className="text-sm text-muted-foreground">
-            Need help? Contact us at <a href="mailto:info@elitememorials.co.za" className="text-primary hover:underline">info@elitememorials.co.za</a> or call us at <a href="tel:+27123456789" className="text-primary hover:underline">+27 12 345 6789</a>
+            Need help? Contact us at <a href="mailto:info@elitememorials.co.za" className="text-primary hover:underline">info@elitememorials.co.za</a> or call us at <a href="tel:0780955187" className="text-primary hover:underline">078 095 5187</a>
           </p>
         </div>
       </div>

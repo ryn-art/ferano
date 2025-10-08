@@ -100,7 +100,7 @@ export default function PaymentError() {
             <p className="text-sm text-blue-800 font-medium mb-2">Need immediate assistance?</p>
             <div className="text-sm text-blue-700 space-y-1">
               <p>📧 Email: <a href="mailto:info@elitememorials.co.za" className="text-blue-600 hover:underline">info@elitememorials.co.za</a></p>
-              <p>📞 Phone: <a href="tel:+27123456789" className="text-blue-600 hover:underline">+27 12 345 6789</a></p>
+              <p>📞 Phone: <a href="tel:0780955187" className="text-blue-600 hover:underline">078 095 5187</a></p>
               <p>🕒 Support Hours: Monday - Friday, 8:00 AM - 5:00 PM SAST</p>
             </div>
           </Card>
