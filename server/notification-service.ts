@@ -42,8 +42,8 @@ interface EmailParams {
   attachments?: Array<{
     content: string;
     filename: string;
-    type: string;
-    disposition: string;
+    contentType: string;
+    encoding: string;
   }>;
 }
 
@@ -415,7 +415,7 @@ export async function sendOrderPlacedNotification(order: Order, supplierBranding
   }
   
   // Prepare attachments array
-  const attachments: Array<{content: string; filename: string; type: string; disposition: string}> = [];
+  const attachments: Array<{content: string; filename: string; contentType: string; encoding: string}> = [];
   
   // Add uploaded image as attachment if it exists
   const uploadedImage = (order.memorialDetails as any).uploadedImage;
@@ -430,8 +430,8 @@ export async function sendOrderPlacedNotification(order: Order, supplierBranding
         attachments.push({
           content: base64Content,
           filename: `memorial-photo-${order.id}.${imageType}`,
-          type: `image/${imageType}`,
-          disposition: 'attachment'
+          contentType: `image/${imageType}`,
+          encoding: 'base64'
         });
         console.log(`Added uploaded image attachment: memorial-photo-${order.id}.${imageType}`);
       }
