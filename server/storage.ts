@@ -365,7 +365,7 @@ export class MemStorage implements IStorage {
         contactEmail: "info@d2dmemorial.co.za",
         contactPhone: "+27 11 555 9999",
         contactAddress: "123 Memorial Street\nJohannesburg, 2000",
-        notificationEmails: ["orders@d2dmemorial.co.za"],
+        notificationEmails: ["ryn@royaltombstones.co.za"],
         isActive: true,
         createdAt: new Date("2024-01-01"),
         updatedAt: new Date("2024-01-01"),
