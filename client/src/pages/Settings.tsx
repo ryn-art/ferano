@@ -87,6 +87,7 @@ export default function Settings() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding/current"] });
       toast({ title: "Supplier created successfully" });
       setIsDialogOpen(false);
       form.reset();
@@ -106,6 +107,7 @@ export default function Settings() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding/current"] });
       toast({ title: "Supplier updated successfully" });
       setIsDialogOpen(false);
       setEditingSupplier(null);
@@ -365,8 +367,9 @@ export default function Settings() {
                                   try {
                                     const response = await apiRequest("PUT", "/api/supplier-logos", {
                                       logoURL: uploadURL,
-                                    }) as unknown as { objectPath: string };
-                                    const objectPath = response.objectPath;
+                                    });
+                                    const data = await response.json() as { objectPath: string };
+                                    const objectPath = data.objectPath;
                                     setUploadedLogoUrl(objectPath);
                                     form.setValue("logoUrl", objectPath, { shouldDirty: true, shouldValidate: true });
                                     toast({ title: "Logo uploaded successfully" });
