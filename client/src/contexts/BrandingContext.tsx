@@ -24,7 +24,12 @@ export const BrandingProvider: React.FC<BrandingProviderProps> = ({ children }) 
   });
 
   useEffect(() => {
-    if (branding && branding.id !== appliedBranding?.id) {
+    if (branding && (
+      branding.id !== appliedBranding?.id ||
+      branding.primaryColor !== appliedBranding?.primaryColor ||
+      branding.secondaryColor !== appliedBranding?.secondaryColor ||
+      branding.logoUrl !== appliedBranding?.logoUrl
+    )) {
       setAppliedBranding(branding);
       
       const root = document.documentElement;
