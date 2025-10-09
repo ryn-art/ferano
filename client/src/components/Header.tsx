@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import eliteMemorialsLogo from "@assets/Elite Memorials Logo_1758895203394.png";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { useBranding } from "@/contexts/BrandingContext";
 
@@ -7,9 +6,9 @@ export default function Header() {
   const navItems: Array<{ href: string; label: string }> = [];
   const { branding } = useBranding();
 
-  // Use supplier logo if available, otherwise use default
-  const logoSrc = branding?.logoUrl || eliteMemorialsLogo;
-  const logoAlt = branding?.supplierName ? `${branding.supplierName} Logo` : "Elite Memorials Logo";
+  // Use supplier branding if available, otherwise show generic text
+  const supplierName = branding?.supplierName || "Memorial Services";
+  const hasLogo = !!branding?.logoUrl;
 
   return (
     <header className="bg-card border-b border-border shadow-sm" data-testid="header">
@@ -17,12 +16,18 @@ export default function Header() {
         <div className="flex items-center justify-between">
           <Link href="/" data-testid="link-home">
             <div className="flex items-center cursor-pointer">
-              <img 
-                src={logoSrc} 
-                alt={logoAlt} 
-                className="w-32 h-24 object-contain"
-                data-testid="img-logo"
-              />
+              {hasLogo ? (
+                <img 
+                  src={branding.logoUrl} 
+                  alt={`${supplierName} Logo`} 
+                  className="w-32 h-24 object-contain"
+                  data-testid="img-logo"
+                />
+              ) : (
+                <div className="text-2xl font-bold text-primary" data-testid="text-logo">
+                  {supplierName}
+                </div>
+              )}
             </div>
           </Link>
           
