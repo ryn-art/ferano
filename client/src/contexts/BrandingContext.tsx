@@ -58,6 +58,9 @@ export const BrandingProvider: React.FC<BrandingProviderProps> = ({ children }) 
   });
 
   useEffect(() => {
+    // Always ensure we have default colors even if branding fails to load
+    const root = document.documentElement;
+    
     if (branding && (
       branding.id !== appliedBranding?.id ||
       branding.primaryColor !== appliedBranding?.primaryColor ||
@@ -66,18 +69,33 @@ export const BrandingProvider: React.FC<BrandingProviderProps> = ({ children }) 
     )) {
       setAppliedBranding(branding);
       
-      const root = document.documentElement;
-      
       // Convert hex colors to HSL and set the actual CSS variables that Tailwind uses
       const primaryHSL = hexToHSL(branding.primaryColor);
       const secondaryHSL = hexToHSL(branding.secondaryColor);
       
       root.style.setProperty('--primary', primaryHSL);
+      root.style.setProperty('--primary-foreground', '0 0% 100%');
       root.style.setProperty('--secondary', secondaryHSL);
+      root.style.setProperty('--secondary-foreground', '215 25% 27%');
       root.style.setProperty('--accent', primaryHSL);
+      root.style.setProperty('--accent-foreground', '0 0% 100%');
       root.style.setProperty('--ring', primaryHSL);
       
       console.log(`Applied branding for: ${branding.supplierName} (Primary: ${primaryHSL}, Secondary: ${secondaryHSL})`);
+    } else if (!branding && !appliedBranding) {
+      // Set default colors if no branding is available
+      const defaultPrimaryHSL = hexToHSL('#8B7355'); // Default granite brown
+      const defaultSecondaryHSL = hexToHSL('#D4AF37'); // Default gold
+      
+      root.style.setProperty('--primary', defaultPrimaryHSL);
+      root.style.setProperty('--primary-foreground', '0 0% 100%');
+      root.style.setProperty('--secondary', defaultSecondaryHSL);
+      root.style.setProperty('--secondary-foreground', '215 25% 27%');
+      root.style.setProperty('--accent', defaultPrimaryHSL);
+      root.style.setProperty('--accent-foreground', '0 0% 100%');
+      root.style.setProperty('--ring', defaultPrimaryHSL);
+      
+      console.log('Applied default branding colors (no supplier branding available)');
     }
   }, [branding, appliedBranding]);
 
