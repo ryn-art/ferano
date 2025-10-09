@@ -13,7 +13,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette, Upload, X } from "lucide-react";
+import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette, Upload, X, Home } from "lucide-react";
+import { Link } from "wouter";
 import type { SupplierBranding, CustomizationPricing } from "@shared/schema";
 import { ObjectUploader } from "@/components/ObjectUploader";
 import type { UploadResult } from "@uppy/core";
@@ -253,6 +254,15 @@ export default function Settings() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <div className="mb-6">
+        <Link href="/">
+          <Button variant="outline" data-testid="button-back-home">
+            <Home className="h-4 w-4 mr-2" />
+            Back to Home
+          </Button>
+        </Link>
+      </div>
+      
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>

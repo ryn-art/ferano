@@ -73,6 +73,9 @@ export function ObjectUploader({
       })
       .on("complete", (result) => {
         onComplete?.(result);
+        // Reset Uppy state to allow re-uploading
+        uppy.cancelAll();
+        setShowModal(false);
       })
   );
 
