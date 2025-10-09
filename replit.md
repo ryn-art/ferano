@@ -59,9 +59,10 @@ Preferred communication style: Simple, everyday language.
 - **Design Categories**: Traditional, Modern, and Custom tombstone classifications
 - **Order Flow**: Multi-step process from design selection to order completion
 - **Customization Options**: Engraved names, pillars, and polished back features
+- **Photo Upload**: Customers can upload photos of the deceased (up to 10MB), stored as base64 data URLs
 - **Multi-Tenant Order Tracking**: Orders automatically tagged with supplier ID and name based on originating domain
-- **Supplier-Specific Notifications**: Email notifications (order placed, payment completed) routed to supplier-specific email lists
-- **Admin Supplier Management**: Settings page for CRUD operations on supplier branding configurations
+- **Supplier-Specific Notifications**: Email notifications (order placed, payment completed) routed to supplier-specific email lists with uploaded photos attached as email attachments
+- **Admin Supplier Management**: Settings page for CRUD operations on supplier branding configurations with file upload support for supplier logos
 
 ## External Dependencies
 
