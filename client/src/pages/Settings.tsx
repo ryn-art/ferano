@@ -13,8 +13,10 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette } from "lucide-react";
+import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette, Upload, X } from "lucide-react";
 import type { SupplierBranding, CustomizationPricing } from "@shared/schema";
+import { ObjectUploader } from "@/components/ObjectUploader";
+import type { UploadResult } from "@uppy/core";
 
 const supplierBrandingFormSchema = z.object({
   domain: z.string().min(1, "Domain is required"),
@@ -48,6 +50,7 @@ export default function Settings() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingPricing, setEditingPricing] = useState<CustomizationPricing | null>(null);
   const [isPricingDialogOpen, setIsPricingDialogOpen] = useState(false);
+  const [uploadedLogoUrl, setUploadedLogoUrl] = useState<string | null>(null);
 
   const { data: suppliers = [], isLoading } = useQuery<SupplierBranding[]>({
     queryKey: ["/api/supplier-branding"],
@@ -209,6 +212,7 @@ export default function Settings() {
   const handleOpenDialog = (supplier?: SupplierBranding) => {
     if (supplier) {
       setEditingSupplier(supplier);
+      setUploadedLogoUrl(supplier.logoUrl || null);
       form.reset({
         domain: supplier.domain,
         supplierId: supplier.supplierId,
@@ -224,6 +228,7 @@ export default function Settings() {
       });
     } else {
       setEditingSupplier(null);
+      setUploadedLogoUrl(null);
       form.reset();
     }
     setIsDialogOpen(true);
@@ -232,6 +237,7 @@ export default function Settings() {
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
     setEditingSupplier(null);
+    setUploadedLogoUrl(null);
     form.reset();
   };
 
@@ -337,15 +343,78 @@ export default function Settings() {
                     name="logoUrl"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Logo URL (Optional)</FormLabel>
+                        <FormLabel>Logo (Optional)</FormLabel>
                         <FormControl>
-                          <Input
-                            placeholder="https://example.com/logo.png"
-                            {...field}
-                            value={field.value || ""}
-                            data-testid="input-logo-url"
-                          />
+                          <div className="space-y-2">
+                            <ObjectUploader
+                              maxNumberOfFiles={1}
+                              maxFileSize={5242880}
+                              onGetUploadParameters={async () => {
+                                const data = await apiRequest("POST", "/api/objects/upload", {}) as unknown as { uploadURL: string };
+                                return {
+                                  method: "PUT" as const,
+                                  url: data.uploadURL,
+                                };
+                              }}
+                              onComplete={async (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
+                                if (result.successful && result.successful.length > 0) {
+                                  const uploadedFile = result.successful[0];
+                                  const uploadURL = uploadedFile.uploadURL;
+                                  
+                                  try {
+                                    const response = await apiRequest("PUT", "/api/supplier-logos", {
+                                      logoURL: uploadURL,
+                                    }) as unknown as { objectPath: string };
+                                    const objectPath = response.objectPath;
+                                    setUploadedLogoUrl(objectPath);
+                                    form.setValue("logoUrl", objectPath, { shouldDirty: true, shouldValidate: true });
+                                    toast({ title: "Logo uploaded successfully" });
+                                  } catch (error) {
+                                    console.error("Failed to set logo ACL:", error);
+                                    toast({ 
+                                      title: "Failed to process logo", 
+                                      variant: "destructive" 
+                                    });
+                                  }
+                                }
+                              }}
+                              buttonClassName="w-full"
+                            >
+                              <Upload className="h-4 w-4 mr-2" />
+                              Upload Logo
+                            </ObjectUploader>
+                            {(field.value || uploadedLogoUrl) && (
+                              <div className="flex items-center gap-2 p-2 border rounded-md">
+                                <img 
+                                  src={field.value || uploadedLogoUrl || ""} 
+                                  alt="Logo preview" 
+                                  className="h-12 w-auto object-contain"
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = 'none';
+                                  }}
+                                />
+                                <span className="text-sm text-muted-foreground flex-1 truncate">
+                                  {field.value || uploadedLogoUrl}
+                                </span>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => {
+                                    field.onChange(null);
+                                    setUploadedLogoUrl(null);
+                                  }}
+                                  data-testid="button-remove-logo"
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            )}
+                          </div>
                         </FormControl>
+                        <FormDescription>
+                          Upload a logo image (max 5MB)
+                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}

@@ -87,8 +87,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get presigned URL for uploading images
-  app.post("/api/objects/upload", async (req, res) => {
+  // Get presigned URL for uploading images (admin only)
+  app.post("/api/objects/upload", requireAdminAuth, async (req, res) => {
     const objectStorageService = new ObjectStorageService();
     try {
       const uploadURL = await objectStorageService.getObjectEntityUploadURL();
@@ -99,8 +99,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Set ACL policy for uploaded supplier logo
-  app.put("/api/supplier-logos", async (req, res) => {
+  // Set ACL policy for uploaded supplier logo (admin only)
+  app.put("/api/supplier-logos", requireAdminAuth, async (req, res) => {
     if (!req.body.logoURL) {
       return res.status(400).json({ error: "logoURL is required" });
     }
