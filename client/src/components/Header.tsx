@@ -18,7 +18,7 @@ export default function Header() {
             <div className="flex items-center cursor-pointer">
               {hasLogo ? (
                 <img 
-                  src={branding.logoUrl} 
+                  src={branding.logoUrl!} 
                   alt={`${supplierName} Logo`} 
                   className="w-32 h-24 object-contain"
                   data-testid="img-logo"

@@ -1,17 +1,16 @@
 import { Facebook, Instagram, Twitter, Phone, Mail, MapPin } from "lucide-react";
-import eliteMemorialsFooterLogo from "@assets/Untitled design (7)_1758895351481.png";
 import { useBranding } from "@/contexts/BrandingContext";
 
 export default function Footer() {
   const { branding } = useBranding();
 
   // Use supplier branding if available, otherwise use defaults
-  const logoSrc = branding?.logoUrl || eliteMemorialsFooterLogo;
-  const logoAlt = branding?.supplierName ? `${branding.supplierName} Logo` : "Elite Memorials Logo";
+  const hasLogo = !!branding?.logoUrl;
   const contactPhone = branding?.contactPhone || "078 095 5187";
-  const contactEmail = branding?.contactEmail || "info@elitememorials.co.za";
-  const contactAddress = branding?.contactAddress || "7 Bantjes Road, City Deep\nJohannesburg, South Africa";
-  const companyName = branding?.supplierName || "Elite Memorials";
+  const contactEmail = branding?.contactEmail || "info@memorialservices.co.za";
+  const contactAddress = branding?.contactAddress || "Memorial Services\nSouth Africa";
+  const companyName = branding?.supplierName || "Memorial Services";
+  const tagline = "Crafting beautiful memorials with dignity, respect, and unmatched quality.";
 
   return (
     <footer className="bg-granite-800 text-granite-100 py-8 md:py-12" data-testid="footer">
@@ -20,15 +19,21 @@ export default function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <img 
-                src={logoSrc} 
-                alt={logoAlt} 
-                className="object-contain" 
-                style={{width: '139px', height: '130px'}}
-                data-testid="img-footer-logo"
-              />
+              {hasLogo ? (
+                <img 
+                  src={branding.logoUrl!} 
+                  alt={`${companyName} Logo`} 
+                  className="object-contain" 
+                  style={{width: '139px', height: '130px'}}
+                  data-testid="img-footer-logo"
+                />
+              ) : (
+                <div className="text-3xl font-bold text-primary" data-testid="text-footer-logo">
+                  {companyName}
+                </div>
+              )}
             </div>
-            <p className="text-granite-300 mb-4">Crafting beautiful memorials with dignity, respect, and unmatched quality.</p>
+            <p className="text-granite-300 mb-4">{tagline}</p>
             <div className="flex space-x-4">
               <Facebook className="text-granite-300 hover:text-primary cursor-pointer" size={20} data-testid="link-facebook" />
               <Instagram className="text-granite-300 hover:text-primary cursor-pointer" size={20} data-testid="link-instagram" />
