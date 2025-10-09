@@ -897,6 +897,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Supplier-specific orders endpoint (authenticated suppliers only)
+  app.get("/api/supplier/orders", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: 'Not authenticated' });
+    }
+    
+    try {
+      const supplier = req.user as any;
+      const allOrders = await storage.getAllOrders();
+      const supplierOrders = allOrders.filter(order => order.supplierId === supplier.supplierId);
+      res.json(supplierOrders);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch orders" });
+    }
+  });
+
   // Authentication routes
   app.post("/api/auth/supplier/login", (req, res, next) => {
     passport.authenticate('supplier-local', (err: any, user: any, info: any) => {

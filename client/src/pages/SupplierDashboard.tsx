@@ -28,13 +28,10 @@ export default function SupplierDashboard() {
   }, [supplier, supplierLoading, setLocation]);
 
   // Get orders for this supplier
-  const { data: orders = [], isLoading: ordersLoading } = useQuery<Order[]>({
-    queryKey: ['/api/orders'],
+  const { data: supplierOrders = [], isLoading: ordersLoading } = useQuery<Order[]>({
+    queryKey: ['/api/supplier/orders'],
     enabled: !!supplier,
   });
-
-  // Filter orders for this supplier
-  const supplierOrders = orders.filter(order => order.supplierId === supplier?.supplierId);
 
   // Logout mutation
   const logoutMutation = useMutation({
