@@ -823,7 +823,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           totalPrice: 1875000
         },
         supplierId: req.supplierBranding?.id,
-        supplierName: req.supplierBranding?.supplierName || "Elite Memorials"
+        supplierName: req.supplierBranding?.supplierName || "Memorial Services"
       };
 
       // Send order placed notification
