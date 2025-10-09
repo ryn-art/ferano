@@ -150,12 +150,19 @@ export class ObjectStorageService {
     const { bucketName, objectName } = parseObjectPath(fullPath);
 
     // Sign URL for PUT method with TTL
-    return signObjectURL({
-      bucketName,
-      objectName,
-      method: "PUT",
-      ttlSec: 900,
-    });
+    try {
+      const signedURL = await signObjectURL({
+        bucketName,
+        objectName,
+        method: "PUT",
+        ttlSec: 900,
+      });
+      console.log("Successfully generated signed URL for upload");
+      return signedURL;
+    } catch (error) {
+      console.error("Failed to generate signed URL:", error);
+      throw error;
+    }
   }
 
   // Gets the object entity file from the object path.

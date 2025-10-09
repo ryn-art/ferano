@@ -91,11 +91,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/objects/upload", async (req, res) => {
     const objectStorageService = new ObjectStorageService();
     try {
+      console.log("Generating upload URL...");
       const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      console.log("Upload URL generated successfully");
       res.json({ uploadURL });
     } catch (error) {
       console.error("Error generating upload URL:", error);
-      res.status(500).json({ error: "Failed to generate upload URL" });
+      const errorMessage = error instanceof Error ? error.message : "Failed to generate upload URL";
+      res.status(500).json({ error: errorMessage, details: String(error) });
     }
   });
 
