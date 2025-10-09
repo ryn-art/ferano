@@ -9,32 +9,32 @@
   --card-foreground: hsl(215, 25%, 27%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(215, 25%, 27%);
-  --primary: hsl(154, 89%, 28%);
+  --primary: hsl(215, 70%, 35%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(210, 40%, 96%);
+  --secondary: hsl(215, 70%, 90%);
   --secondary-foreground: hsl(215, 25%, 27%);
   --muted: hsl(210, 40%, 96%);
   --muted-foreground: hsl(215, 13%, 65%);
-  --accent: hsl(210, 40%, 94%);
-  --accent-foreground: hsl(215, 25%, 27%);
+  --accent: hsl(215, 70%, 45%);
+  --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 100%);
   --border: hsl(214, 32%, 91%);
   --input: hsl(214, 32%, 91%);
-  --ring: hsl(154, 89%, 28%);
-  --chart-1: hsl(154, 89%, 28%);
-  --chart-2: hsl(159, 100%, 36%);
-  --chart-3: hsl(42, 93%, 56%);
-  --chart-4: hsl(147, 78%, 42%);
-  --chart-5: hsl(341, 75%, 51%);
+  --ring: hsl(215, 70%, 35%);
+  --chart-1: hsl(215, 70%, 35%);
+  --chart-2: hsl(215, 70%, 45%);
+  --chart-3: hsl(215, 70%, 55%);
+  --chart-4: hsl(215, 70%, 65%);
+  --chart-5: hsl(215, 70%, 75%);
   --sidebar: hsl(210, 40%, 96%);
   --sidebar-foreground: hsl(215, 25%, 27%);
-  --sidebar-primary: hsl(154, 89%, 28%);
+  --sidebar-primary: hsl(215, 70%, 35%);
   --sidebar-primary-foreground: hsl(0, 0%, 100%);
   --sidebar-accent: hsl(210, 40%, 94%);
   --sidebar-accent-foreground: hsl(215, 25%, 27%);
   --sidebar-border: hsl(214, 32%, 91%);
-  --sidebar-ring: hsl(154, 89%, 28%);
+  --sidebar-ring: hsl(215, 70%, 35%);
   --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
   --font-mono: Menlo, monospace;
@@ -49,9 +49,6 @@
   --granite-700: hsl(210, 15%, 32%);
   --granite-800: hsl(210, 18%, 25%);
   --granite-900: hsl(215, 25%, 18%);
-  --avbob-green: hsl(154, 89%, 28%);
-  --avbob-green-dark: hsl(154, 89%, 22%);
-  --avbob-green-light: hsl(154, 89%, 35%);
 }
 
 .dark {
@@ -61,7 +58,7 @@
   --card-foreground: hsl(0, 0%, 85%);
   --popover: hsl(0, 0%, 0%);
   --popover-foreground: hsl(200, 7%, 91%);
-  --primary: hsl(154, 89%, 28%);
+  --primary: hsl(215, 70%, 45%);
   --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(215, 25%, 18%);
   --secondary-foreground: hsl(200, 7%, 91%);
