@@ -125,7 +125,7 @@ export default function Homepage() {
             {/* Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button 
-                className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" 
+                className="bg-primary hover:bg-primary/90 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" 
                 onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
                 data-testid="button-start-order"
               >
@@ -224,7 +224,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL001')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL001"
                         >
                           Select Design
@@ -289,7 +289,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL002')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL002"
                         >
                           Select Design
@@ -354,7 +354,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL003')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL003"
                         >
                           Select Design
@@ -419,7 +419,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL004')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL004"
                         >
                           Select Design
@@ -484,7 +484,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL005')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL005"
                         >
                           Select Design
@@ -549,7 +549,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL006')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL006"
                         >
                           Select Design
@@ -615,7 +615,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL007')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL007"
                         >
                           Select Design
@@ -682,7 +682,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL008')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL008"
                         >
                           Select Design
@@ -748,7 +748,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL009')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL009"
                         >
                           Select Design
@@ -814,7 +814,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL010')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL010"
                         >
                           Select Design
@@ -880,7 +880,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL011')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL011"
                         >
                           Select Design
@@ -945,7 +945,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL012')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL012"
                         >
                           Select Design
@@ -1009,7 +1009,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL013')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL013"
                         >
                           Select Design
@@ -1073,7 +1073,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL014')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL014"
                         >
                           Select Design
@@ -1143,7 +1143,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL001')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL001"
                         >
                           Kies Ontwerp
@@ -1208,7 +1208,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL002')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL002"
                         >
                           Kies Ontwerp
@@ -1273,7 +1273,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL003')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL003"
                         >
                           Kies Ontwerp
@@ -1338,7 +1338,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL004')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL004"
                         >
                           Kies Ontwerp
@@ -1403,7 +1403,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL005')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL005"
                         >
                           Kies Ontwerp
@@ -1468,7 +1468,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL006')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL006"
                         >
                           Kies Ontwerp
@@ -1534,7 +1534,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL007')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL007"
                         >
                           Kies Ontwerp
@@ -1601,7 +1601,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL008')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL008"
                         >
                           Kies Ontwerp
@@ -1667,7 +1667,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL009')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL009"
                         >
                           Kies Ontwerp
@@ -1733,7 +1733,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL010')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL010"
                         >
                           Kies Ontwerp
@@ -1799,7 +1799,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL011')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL011"
                         >
                           Kies Ontwerp
@@ -1864,7 +1864,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL012')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL012"
                         >
                           Kies Ontwerp
@@ -1928,7 +1928,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL013')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL013"
                         >
                           Kies Ontwerp
@@ -1992,7 +1992,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL014')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL014"
                         >
                           Kies Ontwerp
@@ -2062,7 +2062,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL001')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL001"
                         >
                           Khetha Umklamo
@@ -2127,7 +2127,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL002')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL002"
                         >
                           Khetha Umklamo
@@ -2192,7 +2192,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL003')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL003"
                         >
                           Khetha Umklamo
@@ -2257,7 +2257,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL004')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL004"
                         >
                           Khetha Umklamo
@@ -2322,7 +2322,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL005')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL005"
                         >
                           Khetha Umklamo
@@ -2387,7 +2387,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL006')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL006"
                         >
                           Khetha Umklamo
@@ -2453,7 +2453,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL007')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL007"
                         >
                           Khetha Umklamo
@@ -2520,7 +2520,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL008')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL008"
                         >
                           Khetha Umklamo
@@ -2586,7 +2586,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL009')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL009"
                         >
                           Khetha Umklamo
@@ -2652,7 +2652,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL010')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL010"
                         >
                           Khetha Umklamo
@@ -2718,7 +2718,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL011')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL011"
                         >
                           Khetha Umklamo
@@ -2783,7 +2783,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL012')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL012"
                         >
                           Khetha Umklamo
@@ -2847,7 +2847,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL013')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL013"
                         >
                           Khetha Umklamo
@@ -2911,7 +2911,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL014')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL014"
                         >
                           Khetha Umklamo
@@ -2981,7 +2981,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL001')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL001"
                         >
                           Khetha Uyilo
@@ -3046,7 +3046,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL002')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL002"
                         >
                           Khetha Uyilo
@@ -3111,7 +3111,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL003')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL003"
                         >
                           Khetha Uyilo
@@ -3176,7 +3176,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL004')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL004"
                         >
                           Khetha Uyilo
@@ -3241,7 +3241,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL005')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL005"
                         >
                           Khetha Uyilo
@@ -3306,7 +3306,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL006')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL006"
                         >
                           Khetha Uyilo
@@ -3372,7 +3372,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL007')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL007"
                         >
                           Khetha Uyilo
@@ -3439,7 +3439,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL008')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL008"
                         >
                           Khetha Uyilo
@@ -3505,7 +3505,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL009')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL009"
                         >
                           Khetha Uyilo
@@ -3571,7 +3571,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL010')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL010"
                         >
                           Khetha Uyilo
@@ -3637,7 +3637,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL011')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL011"
                         >
                           Khetha Uyilo
@@ -3702,7 +3702,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL012')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL012"
                         >
                           Khetha Uyilo
@@ -3766,7 +3766,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL013')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL013"
                         >
                           Khetha Uyilo
@@ -3830,7 +3830,7 @@ export default function Homepage() {
                         </div>
                         <Button 
                           onClick={() => selectDesign('EL014')}
-                          className="bg-primary hover:bg-green-700 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 sm:px-6 py-2 text-sm sm:text-base"
                           data-testid="button-select-EL014"
                         >
                           Khetha Uyilo
@@ -3845,7 +3845,7 @@ export default function Homepage() {
             {/* Navigation Arrows - Responsive and Prominent */}
             <Button
               variant="default"
-              className="absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 sm:border-4 border-white"
+              className="absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-6 bg-primary hover:bg-primary/90 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 sm:border-4 border-white"
               onClick={() => scrollDesigns("left")}
               data-testid="button-scroll-left"
             >
@@ -3853,7 +3853,7 @@ export default function Homepage() {
             </Button>
             <Button
               variant="default"
-              className="absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-6 bg-primary hover:bg-green-700 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 sm:border-4 border-white"
+              className="absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-6 bg-primary hover:bg-primary/90 text-primary-foreground shadow-2xl hover:shadow-3xl z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 sm:border-4 border-white"
               onClick={() => scrollDesigns("right")}
               data-testid="button-scroll-right"
             >
@@ -4071,7 +4071,7 @@ export default function Homepage() {
           {/* Select Your Design Button */}
           <div className="text-center mt-12">
             <Button 
-              className="bg-primary hover:bg-green-700 text-primary-foreground px-8 py-3 text-lg font-semibold" 
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg font-semibold" 
               onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
               data-testid="button-select-design-how-it-works"
             >
@@ -4210,7 +4210,7 @@ export default function Homepage() {
           </h2>
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
             <Button 
-              className="bg-primary hover:bg-green-700 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" 
+              className="bg-primary hover:bg-primary/90 text-primary-foreground w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 text-lg font-semibold" 
               onClick={() => document.getElementById('select-design')?.scrollIntoView({ behavior: 'smooth' })}
               data-testid="button-start-order"
             >
