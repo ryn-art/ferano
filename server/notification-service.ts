@@ -55,17 +55,28 @@ async function sendEmail(params: EmailParams): Promise<boolean> {
   }
 
   try {
-    await transporter.sendMail({
+    console.log(`Attempting to send email from ${params.from} to ${params.to}`);
+    console.log(`Subject: ${params.subject}`);
+    console.log(`Attachments: ${params.attachments?.length || 0}`);
+    
+    const info = await transporter.sendMail({
       from: params.from,
       to: params.to,
       subject: params.subject,
       html: params.html,
       attachments: params.attachments || [],
     });
+    
     console.log(`Email sent successfully: ${params.subject}`);
+    console.log(`Message ID: ${info.messageId}`);
+    console.log(`Response: ${info.response}`);
     return true;
   } catch (error) {
     console.error('Email sending failed:', error);
+    if (error instanceof Error) {
+      console.error('Error message:', error.message);
+      console.error('Error stack:', error.stack);
+    }
     return false;
   }
 }
