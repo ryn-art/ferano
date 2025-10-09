@@ -350,7 +350,8 @@ export default function Settings() {
                               maxNumberOfFiles={1}
                               maxFileSize={5242880}
                               onGetUploadParameters={async () => {
-                                const data = await apiRequest("POST", "/api/objects/upload", {}) as unknown as { uploadURL: string };
+                                const response = await apiRequest("POST", "/api/objects/upload", {});
+                                const data = await response.json() as { uploadURL: string };
                                 return {
                                   method: "PUT" as const,
                                   url: data.uploadURL,
