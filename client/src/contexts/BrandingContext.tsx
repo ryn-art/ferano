@@ -66,17 +66,17 @@ export const BrandingProvider: React.FC<BrandingProviderProps> = ({ children }) 
     if (hasChanged) {
       setAppliedBranding(branding);
       
-      // Apply colors to CSS variables
+      // Apply colors to CSS variables with hsl() wrapper
       const root = document.documentElement;
       const primaryHSL = hexToHSL(branding.primaryColor);
       const secondaryHSL = hexToHSL(branding.secondaryColor);
       
-      root.style.setProperty('--primary', primaryHSL);
-      root.style.setProperty('--secondary', secondaryHSL);
-      root.style.setProperty('--accent', primaryHSL);
-      root.style.setProperty('--ring', primaryHSL);
+      root.style.setProperty('--primary', `hsl(${primaryHSL})`);
+      root.style.setProperty('--secondary', `hsl(${secondaryHSL})`);
+      root.style.setProperty('--accent', `hsl(${primaryHSL})`);
+      root.style.setProperty('--ring', `hsl(${primaryHSL})`);
       
-      console.log(`Applied branding: ${branding.supplierName} (Primary: ${primaryHSL}, Secondary: ${secondaryHSL})`);
+      console.log(`Applied branding: ${branding.supplierName} (Primary: hsl(${primaryHSL}), Secondary: hsl(${secondaryHSL}))`);
     }
   }, [branding, appliedBranding]);
 
