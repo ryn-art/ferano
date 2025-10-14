@@ -48,6 +48,10 @@ export function setupAuth(app: Express) {
             return done(null, false, { message: 'Invalid email or password' });
           }
 
+          if (!supplier.isActive) {
+            return done(null, false, { message: 'Account has been deactivated' });
+          }
+
           if (!supplier.passwordHash) {
             return done(null, false, { message: 'Account not configured for login' });
           }

@@ -2,6 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import passport from "passport";
+import * as bcrypt from "bcryptjs";
 import { storage } from "./storage";
 import { insertOrderSchema, orderSummarySchema, insertSupplierBrandingSchema, insertCustomizationPricingSchema } from "@shared/schema";
 import { ozowService, type OzowNotification } from "./ozow-service";
@@ -326,7 +327,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new supplier branding (admin only)
   app.post("/api/supplier-branding", requireAdminAuth, async (req, res) => {
     try {
-      const validated = insertSupplierBrandingSchema.parse(req.body);
+      const { password, ...restData } = req.body;
+      let dataToInsert: any = { ...restData };
+      
+      // Hash password if provided
+      if (password && password.trim() !== "") {
+        const passwordHash = await bcrypt.hash(password, 10);
+        dataToInsert.passwordHash = passwordHash;
+      }
+      
+      const validated = insertSupplierBrandingSchema.parse(dataToInsert);
       const branding = await storage.createSupplierBranding(validated);
       res.status(201).json(branding);
     } catch (error) {
@@ -397,8 +407,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
     try {
       const { id } = req.params;
+      const { password, ...restData } = req.body;
+      let dataToUpdate: any = { ...restData };
       
-      const validated = insertSupplierBrandingSchema.partial().parse(req.body);
+      // Hash password if provided and not empty
+      if (password && password.trim() !== "") {
+        const passwordHash = await bcrypt.hash(password, 10);
+        dataToUpdate.passwordHash = passwordHash;
+      }
+      
+      const validated = insertSupplierBrandingSchema.partial().parse(dataToUpdate);
       
       const branding = await storage.updateSupplierBranding(id, validated);
       
@@ -416,19 +434,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Delete supplier branding (admin only)
+  // Deactivate supplier branding (admin only) - soft delete
   app.delete("/api/supplier-branding/:id", requireAdminAuth, async (req, res) => {
     try {
       const { id } = req.params;
-      const deleted = await storage.deleteSupplierBranding(id);
+      const branding = await storage.updateSupplierBranding(id, { isActive: false });
       
-      if (!deleted) {
+      if (!branding) {
         return res.status(404).json({ message: "Supplier branding not found" });
       }
       
-      res.json({ message: "Supplier branding deleted successfully" });
+      res.json({ message: "Supplier deactivated successfully", branding });
     } catch (error) {
-      res.status(500).json({ message: "Failed to delete supplier branding" });
+      res.status(500).json({ message: "Failed to deactivate supplier branding" });
+    }
+  });
+
+  // Reactivate supplier branding (admin only)
+  app.patch("/api/supplier-branding/:id/reactivate", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const branding = await storage.updateSupplierBranding(id, { isActive: true });
+      
+      if (!branding) {
+        return res.status(404).json({ message: "Supplier branding not found" });
+      }
+      
+      res.json({ message: "Supplier reactivated successfully", branding });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to reactivate supplier branding" });
     }
   });
 

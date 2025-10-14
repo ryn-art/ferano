@@ -13,7 +13,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette, Upload, X, Home } from "lucide-react";
+import { Plus, Pencil, Trash2, Globe, Mail, Phone, Palette, Upload, X, Home, RotateCw } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import type { SupplierBranding, CustomizationPricing } from "@shared/schema";
 import { ObjectUploader } from "@/components/ObjectUploader";
@@ -23,6 +24,8 @@ const supplierBrandingFormSchema = z.object({
   domain: z.string().min(1, "Domain is required"),
   supplierId: z.string().min(1, "Supplier ID is required"),
   supplierName: z.string().min(1, "Supplier name is required"),
+  loginEmail: z.string().email("Must be a valid email").optional().or(z.literal("")),
+  password: z.string().min(6, "Password must be at least 6 characters").optional().or(z.literal("")),
   logoUrl: z.string().nullable().optional(),
   primaryColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Must be a valid hex color"),
   secondaryColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Must be a valid hex color"),
@@ -67,6 +70,8 @@ export default function Settings() {
       domain: "",
       supplierId: "",
       supplierName: "",
+      loginEmail: "",
+      password: "",
       logoUrl: null,
       primaryColor: "#8B7355",
       secondaryColor: "#D4AF37",
@@ -125,10 +130,23 @@ export default function Settings() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
-      toast({ title: "Supplier deleted successfully" });
+      toast({ title: "Supplier deactivated successfully" });
     },
     onError: () => {
-      toast({ title: "Failed to delete supplier", variant: "destructive" });
+      toast({ title: "Failed to deactivate supplier", variant: "destructive" });
+    },
+  });
+
+  const reactivateMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("PATCH", `/api/supplier-branding/${id}/reactivate`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/supplier-branding"] });
+      toast({ title: "Supplier reactivated successfully" });
+    },
+    onError: () => {
+      toast({ title: "Failed to reactivate supplier", variant: "destructive" });
     },
   });
 
@@ -220,6 +238,8 @@ export default function Settings() {
         domain: supplier.domain,
         supplierId: supplier.supplierId,
         supplierName: supplier.supplierName,
+        loginEmail: supplier.loginEmail || "",
+        password: "",
         logoUrl: supplier.logoUrl,
         primaryColor: supplier.primaryColor,
         secondaryColor: supplier.secondaryColor,
@@ -349,6 +369,54 @@ export default function Settings() {
                       </FormItem>
                     )}
                   />
+
+                  <div className="space-y-4 border-t pt-4">
+                    <h3 className="text-sm font-medium">Login Credentials (Optional)</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="loginEmail"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Login Email</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="email"
+                                placeholder="admin@supplier.com"
+                                {...field}
+                                data-testid="input-login-email"
+                              />
+                            </FormControl>
+                            <FormDescription>
+                              Email for supplier dashboard access
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="password"
+                                placeholder={editingSupplier ? "Leave blank to keep current" : "Min 6 characters"}
+                                {...field}
+                                data-testid="input-password"
+                              />
+                            </FormControl>
+                            <FormDescription>
+                              {editingSupplier ? "Only fill to change password" : "Min 6 characters"}
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
 
                   <FormField
                     control={form.control}
@@ -692,15 +760,27 @@ export default function Settings() {
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => deleteMutation.mutate(supplier.id)}
-                          disabled={deleteMutation.isPending}
-                          data-testid={`button-delete-${supplier.id}`}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
+                        {supplier.isActive ? (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => deleteMutation.mutate(supplier.id)}
+                            disabled={deleteMutation.isPending}
+                            data-testid={`button-deactivate-${supplier.id}`}
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => reactivateMutation.mutate(supplier.id)}
+                            disabled={reactivateMutation.isPending}
+                            data-testid={`button-reactivate-${supplier.id}`}
+                          >
+                            <RotateCw className="h-4 w-4 text-green-600" />
+                          </Button>
+                        )}
                       </div>
                     </TableCell>
                   </TableRow>
