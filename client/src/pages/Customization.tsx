@@ -220,7 +220,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                 <div className="space-y-6">
                   {/* Engraved Name Option */}
                   <div>
-                    <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
+                    <div className="flex items-center justify-between p-4 border border-border rounded-lg transition-colors">
                       <div className="flex items-center space-x-3">
                         <Checkbox 
                           id="engraved-name"
@@ -247,7 +247,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   </div>
 
                   {/* Engraved Pillars Option */}
-                  <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
+                  <div className="flex items-center justify-between p-4 border border-border rounded-lg transition-colors">
                     <div className="flex items-center space-x-3">
                       <Checkbox 
                         id="engraved-pillars"
@@ -273,7 +273,7 @@ export default function Customization({ designId }: CustomizationPageProps) {
                   </div>
 
                   {/* Polish back and sides Option */}
-                  <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent transition-colors">
+                  <div className="flex items-center justify-between p-4 border border-border rounded-lg transition-colors">
                     <div className="flex items-center space-x-3">
                       <Checkbox 
                         id="polished-back"

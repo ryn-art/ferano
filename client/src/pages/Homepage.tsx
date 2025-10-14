@@ -207,10 +207,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegant gold-trimmed oval frame</Badge>
-                            <Badge variant="secondary" className="text-xs">Delicate floral backdrop</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfect for classic preferences</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Elegant gold-trimmed oval frame</span>
+                            <span className="text-xs font-semibold">Delicate floral backdrop</span>
+                            <span className="text-xs font-semibold">Perfect for classic preferences</span>
                           </div>
                         </div>
                       </div>
@@ -272,10 +272,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Rich earth-tone sunset backdrop</Badge>
-                            <Badge variant="secondary" className="text-xs">Traditional African tribal patterns</Badge>
-                            <Badge variant="secondary" className="text-xs">Cultural motifs and symbols</Badge>
-                            <Badge variant="secondary" className="text-xs">Contemporary interpretation</Badge>
+                            <span className="text-xs font-semibold">Rich earth-tone sunset backdrop</span>
+                            <span className="text-xs font-semibold">Traditional African tribal patterns</span>
+                            <span className="text-xs font-semibold">Cultural motifs and symbols</span>
+                            <span className="text-xs font-semibold">Contemporary interpretation</span>
                           </div>
                         </div>
                       </div>
@@ -337,10 +337,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Stunning mountain landscape backdrop</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegant arch-shaped frame</Badge>
-                            <Badge variant="secondary" className="text-xs">Misty, atmospheric setting</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Stunning mountain landscape backdrop</span>
+                            <span className="text-xs font-semibold">Elegant arch-shaped frame</span>
+                            <span className="text-xs font-semibold">Misty, atmospheric setting</span>
                           </div>
                         </div>
                       </div>
@@ -402,10 +402,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Pure white magnolia blooms</Badge>
-                            <Badge variant="secondary" className="text-xs">Delicate gold leaf accents</Badge>
-                            <Badge variant="secondary" className="text-xs">Soft, elegant composition</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Pure white magnolia blooms</span>
+                            <span className="text-xs font-semibold">Delicate gold leaf accents</span>
+                            <span className="text-xs font-semibold">Soft, elegant composition</span>
                           </div>
                         </div>
                       </div>
@@ -467,10 +467,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite & gentle cloud background</Badge>
-                            <Badge variant="secondary" className="text-xs">Contemporary minimalist design</Badge>
-                            <Badge variant="secondary" className="text-xs">Soft, peaceful atmosphere</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfect balance of simplicity and elegance</Badge>
+                            <span className="text-xs font-semibold">Granite & gentle cloud background</span>
+                            <span className="text-xs font-semibold">Contemporary minimalist design</span>
+                            <span className="text-xs font-semibold">Soft, peaceful atmosphere</span>
+                            <span className="text-xs font-semibold">Perfect balance of simplicity and elegance</span>
                           </div>
                         </div>
                       </div>
@@ -532,10 +532,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite & purple and pink roses</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegant taupe accent panel</Badge>
-                            <Badge variant="secondary" className="text-xs">Modern circular frame design</Badge>
-                            <Badge variant="secondary" className="text-xs">Contemporary romantic styling</Badge>
+                            <span className="text-xs font-semibold">Granite & purple and pink roses</span>
+                            <span className="text-xs font-semibold">Elegant taupe accent panel</span>
+                            <span className="text-xs font-semibold">Modern circular frame design</span>
+                            <span className="text-xs font-semibold">Contemporary romantic styling</span>
                           </div>
                         </div>
                       </div>
@@ -597,11 +597,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Fresh eucalyptus and white roses</Badge>
-                            <Badge variant="secondary" className="text-xs">Triple rose gold circular frames</Badge>
-                            <Badge variant="secondary" className="text-xs">Delicate starry background</Badge>
-                            <Badge variant="secondary" className="text-xs">Contemporary botanical styling</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Fresh eucalyptus and white roses</span>
+                            <span className="text-xs font-semibold">Triple rose gold circular frames</span>
+                            <span className="text-xs font-semibold">Delicate starry background</span>
+                            <span className="text-xs font-semibold">Contemporary botanical styling</span>
                           </div>
                         </div>
                       </div>
@@ -663,12 +663,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Vibrant blue anemone flowers</Badge>
-                            <Badge variant="secondary" className="text-xs">Pristine white magnolias</Badge>
-                            <Badge variant="secondary" className="text-xs">Modern geometric pentagon frame</Badge>
-                            <Badge variant="secondary" className="text-xs">Gold splatter artistic accent</Badge>
-                            <Badge variant="secondary" className="text-xs">Fresh green foliage details</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Vibrant blue anemone flowers</span>
+                            <span className="text-xs font-semibold">Pristine white magnolias</span>
+                            <span className="text-xs font-semibold">Modern geometric pentagon frame</span>
+                            <span className="text-xs font-semibold">Gold splatter artistic accent</span>
+                            <span className="text-xs font-semibold">Fresh green foliage details</span>
                           </div>
                         </div>
                       </div>
@@ -730,11 +730,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Classic gold architectural arches</Badge>
-                            <Badge variant="secondary" className="text-xs">Diamond accent details</Badge>
-                            <Badge variant="secondary" className="text-xs">Geometric line work</Badge>
-                            <Badge variant="secondary" className="text-xs">Timeless cathedral-inspired design</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Classic gold architectural arches</span>
+                            <span className="text-xs font-semibold">Diamond accent details</span>
+                            <span className="text-xs font-semibold">Geometric line work</span>
+                            <span className="text-xs font-semibold">Timeless cathedral-inspired design</span>
                           </div>
                         </div>
                       </div>
@@ -796,11 +796,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegant gold dove with olive branch</Badge>
-                            <Badge variant="secondary" className="text-xs">Ornate border elements</Badge>
-                            <Badge variant="secondary" className="text-xs">Classic yet contemporary styling</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Engraved directly on granite (gold/silver)</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Elegant gold dove with olive branch</span>
+                            <span className="text-xs font-semibold">Ornate border elements</span>
+                            <span className="text-xs font-semibold">Classic yet contemporary styling</span>
+                            <span className="text-xs font-semibold">⭐ Engraved directly on granite (gold/silver)</span>
                           </div>
                         </div>
                       </div>
@@ -862,11 +862,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Gold embossed hands embracing/holding a cross</Badge>
-                            <Badge variant="secondary" className="text-xs">Symbolic spiritual protection design</Badge>
-                            <Badge variant="secondary" className="text-xs">Geometric border detail at base</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Engraved directly on granite (gold/silver)</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Gold embossed hands embracing/holding a cross</span>
+                            <span className="text-xs font-semibold">Symbolic spiritual protection design</span>
+                            <span className="text-xs font-semibold">Geometric border detail at base</span>
+                            <span className="text-xs font-semibold">⭐ Engraved directly on granite (gold/silver)</span>
                           </div>
                         </div>
                       </div>
@@ -928,10 +928,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Granite background</Badge>
-                            <Badge variant="secondary" className="text-xs">Sophisticated gold scrollwork design</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfectly balanced side flourishes</Badge>
-                            <Badge variant="secondary" className="text-xs">Intricate decorative elements</Badge>
+                            <span className="text-xs font-semibold">• Granite background</span>
+                            <span className="text-xs font-semibold">Sophisticated gold scrollwork design</span>
+                            <span className="text-xs font-semibold">Perfectly balanced side flourishes</span>
+                            <span className="text-xs font-semibold">Intricate decorative elements</span>
                           </div>
                         </div>
                       </div>
@@ -993,9 +993,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">African sunset landscape design</Badge>
-                            <Badge variant="secondary" className="text-xs">Traditional geometric pattern frame</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfect blend of culture and elegance</Badge>
+                            <span className="text-xs font-semibold">African sunset landscape design</span>
+                            <span className="text-xs font-semibold">Traditional geometric pattern frame</span>
+                            <span className="text-xs font-semibold">Perfect blend of culture and elegance</span>
                           </div>
                         </div>
                       </div>
@@ -1057,9 +1057,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">White magnolia and leaf arrangement</Badge>
-                            <Badge variant="secondary" className="text-xs">Fresh green foliage accents</Badge>
-                            <Badge variant="secondary" className="text-xs">Classic yet contemporary styling</Badge>
+                            <span className="text-xs font-semibold">White magnolia and leaf arrangement</span>
+                            <span className="text-xs font-semibold">Fresh green foliage accents</span>
+                            <span className="text-xs font-semibold">Classic yet contemporary styling</span>
                           </div>
                         </div>
                       </div>
@@ -1126,10 +1126,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegante goud-versierde ovale raam</Badge>
-                            <Badge variant="secondary" className="text-xs">Delikate blomme agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfek vir klassieke voorkeure</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Elegante goud-versierde ovale raam</span>
+                            <span className="text-xs font-semibold">Delikate blomme agtergrond</span>
+                            <span className="text-xs font-semibold">Perfek vir klassieke voorkeure</span>
                           </div>
                         </div>
                       </div>
@@ -1191,10 +1191,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Ryk aardtoon sonsondergang agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Tradisionele Afrika stam patrone</Badge>
-                            <Badge variant="secondary" className="text-xs">Kulturele motiefe en simbole</Badge>
-                            <Badge variant="secondary" className="text-xs">Hedendaagse interpretasie</Badge>
+                            <span className="text-xs font-semibold">Ryk aardtoon sonsondergang agtergrond</span>
+                            <span className="text-xs font-semibold">Tradisionele Afrika stam patrone</span>
+                            <span className="text-xs font-semibold">Kulturele motiefe en simbole</span>
+                            <span className="text-xs font-semibold">Hedendaagse interpretasie</span>
                           </div>
                         </div>
                       </div>
@@ -1256,10 +1256,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Pragtige berg landskap agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegante boog-vormige raam</Badge>
-                            <Badge variant="secondary" className="text-xs">Mistige, atmosferiese omgewing</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Pragtige berg landskap agtergrond</span>
+                            <span className="text-xs font-semibold">Elegante boog-vormige raam</span>
+                            <span className="text-xs font-semibold">Mistige, atmosferiese omgewing</span>
                           </div>
                         </div>
                       </div>
@@ -1321,10 +1321,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Suiwer wit magnolia blomme</Badge>
-                            <Badge variant="secondary" className="text-xs">Delikate goudblaar aksente</Badge>
-                            <Badge variant="secondary" className="text-xs">Sagte, elegante samestelling</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Suiwer wit magnolia blomme</span>
+                            <span className="text-xs font-semibold">Delikate goudblaar aksente</span>
+                            <span className="text-xs font-semibold">Sagte, elegante samestelling</span>
                           </div>
                         </div>
                       </div>
@@ -1386,10 +1386,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet & sagte wolke agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Kontemporêre minimalistiese ontwerp</Badge>
-                            <Badge variant="secondary" className="text-xs">Sagte, vreedsame atmosfeer</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfekte balans van eenvoud en elegansie</Badge>
+                            <span className="text-xs font-semibold">Graniet & sagte wolke agtergrond</span>
+                            <span className="text-xs font-semibold">Kontemporêre minimalistiese ontwerp</span>
+                            <span className="text-xs font-semibold">Sagte, vreedsame atmosfeer</span>
+                            <span className="text-xs font-semibold">Perfekte balans van eenvoud en elegansie</span>
                           </div>
                         </div>
                       </div>
@@ -1451,10 +1451,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet & pers en pienk rose</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegante taupe aksent paneel</Badge>
-                            <Badge variant="secondary" className="text-xs">Moderne sirkel raam ontwerp</Badge>
-                            <Badge variant="secondary" className="text-xs">Kontemporêre romantiese styl</Badge>
+                            <span className="text-xs font-semibold">Graniet & pers en pienk rose</span>
+                            <span className="text-xs font-semibold">Elegante taupe aksent paneel</span>
+                            <span className="text-xs font-semibold">Moderne sirkel raam ontwerp</span>
+                            <span className="text-xs font-semibold">Kontemporêre romantiese styl</span>
                           </div>
                         </div>
                       </div>
@@ -1516,11 +1516,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Vars eukaliptus en wit rose</Badge>
-                            <Badge variant="secondary" className="text-xs">Driedubbele roosgoud sirkel rame</Badge>
-                            <Badge variant="secondary" className="text-xs">Delikate sterrige agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Kontemporêre botaniese styl</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Vars eukaliptus en wit rose</span>
+                            <span className="text-xs font-semibold">Driedubbele roosgoud sirkel rame</span>
+                            <span className="text-xs font-semibold">Delikate sterrige agtergrond</span>
+                            <span className="text-xs font-semibold">Kontemporêre botaniese styl</span>
                           </div>
                         </div>
                       </div>
@@ -1582,12 +1582,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Lewendige blou anemoon blomme</Badge>
-                            <Badge variant="secondary" className="text-xs">Ongerepte wit magnolias</Badge>
-                            <Badge variant="secondary" className="text-xs">Moderne geometriese vyfhoek raam</Badge>
-                            <Badge variant="secondary" className="text-xs">Goud spat artistieke aksent</Badge>
-                            <Badge variant="secondary" className="text-xs">Vars groen blare besonderhede</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Lewendige blou anemoon blomme</span>
+                            <span className="text-xs font-semibold">Ongerepte wit magnolias</span>
+                            <span className="text-xs font-semibold">Moderne geometriese vyfhoek raam</span>
+                            <span className="text-xs font-semibold">Goud spat artistieke aksent</span>
+                            <span className="text-xs font-semibold">Vars groen blare besonderhede</span>
                           </div>
                         </div>
                       </div>
@@ -1649,11 +1649,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Klassieke goud argitektoniese boë</Badge>
-                            <Badge variant="secondary" className="text-xs">Diamant aksent besonderhede</Badge>
-                            <Badge variant="secondary" className="text-xs">Geometriese lynwerk</Badge>
-                            <Badge variant="secondary" className="text-xs">Tydlose katedraal-geïnspireerde ontwerp</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Klassieke goud argitektoniese boë</span>
+                            <span className="text-xs font-semibold">Diamant aksent besonderhede</span>
+                            <span className="text-xs font-semibold">Geometriese lynwerk</span>
+                            <span className="text-xs font-semibold">Tydlose katedraal-geïnspireerde ontwerp</span>
                           </div>
                         </div>
                       </div>
@@ -1715,11 +1715,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Elegante goud duif met olyftak</Badge>
-                            <Badge variant="secondary" className="text-xs">Ornate grens elemente</Badge>
-                            <Badge variant="secondary" className="text-xs">Klassieke maar kontemporêre styl</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Elegante goud duif met olyftak</span>
+                            <span className="text-xs font-semibold">Ornate grens elemente</span>
+                            <span className="text-xs font-semibold">Klassieke maar kontemporêre styl</span>
+                            <span className="text-xs font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</span>
                           </div>
                         </div>
                       </div>
@@ -1781,11 +1781,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Goud verhewe hande wat 'n kruis omhels</Badge>
-                            <Badge variant="secondary" className="text-xs">Simboliese geestelike beskerming ontwerp</Badge>
-                            <Badge variant="secondary" className="text-xs">Geometriese grens detail aan basis</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Goud verhewe hande wat 'n kruis omhels</span>
+                            <span className="text-xs font-semibold">Simboliese geestelike beskerming ontwerp</span>
+                            <span className="text-xs font-semibold">Geometriese grens detail aan basis</span>
+                            <span className="text-xs font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</span>
                           </div>
                         </div>
                       </div>
@@ -1847,10 +1847,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Graniet agtergrond</Badge>
-                            <Badge variant="secondary" className="text-xs">Gesofistikeerde goud rolwerk ontwerp</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfek gebalanseerde sy florishes</Badge>
-                            <Badge variant="secondary" className="text-xs">Ingewikkelde dekoratiewe elemente</Badge>
+                            <span className="text-xs font-semibold">Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">Gesofistikeerde goud rolwerk ontwerp</span>
+                            <span className="text-xs font-semibold">Perfek gebalanseerde sy florishes</span>
+                            <span className="text-xs font-semibold">Ingewikkelde dekoratiewe elemente</span>
                           </div>
                         </div>
                       </div>
@@ -1912,9 +1912,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Afrika sonsondergang landskap ontwerp</Badge>
-                            <Badge variant="secondary" className="text-xs">Tradisionele geometriese patroon raam</Badge>
-                            <Badge variant="secondary" className="text-xs">Perfekte mengsel van kultuur en elegansie</Badge>
+                            <span className="text-xs font-semibold">Afrika sonsondergang landskap ontwerp</span>
+                            <span className="text-xs font-semibold">Tradisionele geometriese patroon raam</span>
+                            <span className="text-xs font-semibold">Perfekte mengsel van kultuur en elegansie</span>
                           </div>
                         </div>
                       </div>
@@ -1976,9 +1976,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Wit magnolia en blaar reëling</Badge>
-                            <Badge variant="secondary" className="text-xs">Vars groen blare aksente</Badge>
-                            <Badge variant="secondary" className="text-xs">Klassieke maar kontemporêre styl</Badge>
+                            <span className="text-xs font-semibold">Wit magnolia en blaar reëling</span>
+                            <span className="text-xs font-semibold">Vars groen blare aksente</span>
+                            <span className="text-xs font-semibold">Klassieke maar kontemporêre styl</span>
                           </div>
                         </div>
                       </div>
@@ -2045,10 +2045,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">I-oval frame enhle enezimpahla zegolide</Badge>
-                            <Badge variant="secondary" className="text-xs">Isizinda esinezimbali ezincane</Badge>
-                            <Badge variant="secondary" className="text-xs">Okuhle kakhulu ezinkambisweni zendabuko</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">I-oval frame enhle enezimpahla zegolide</span>
+                            <span className="text-xs font-semibold">Isizinda esinezimbali ezincane</span>
+                            <span className="text-xs font-semibold">Okuhle kakhulu ezinkambisweni zendabuko</span>
                           </div>
                         </div>
                       </div>
@@ -2110,10 +2110,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-sunset esicebile</Badge>
-                            <Badge variant="secondary" className="text-xs">Amaphethini esiko lase-Afrika</Badge>
-                            <Badge variant="secondary" className="text-xs">Izimpawu zamasiko nezimpawu</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukutolikwa kwanamuhla kwendabuko</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-sunset esicebile</span>
+                            <span className="text-xs font-semibold">Amaphethini esiko lase-Afrika</span>
+                            <span className="text-xs font-semibold">Izimpawu zamasiko nezimpawu</span>
+                            <span className="text-xs font-semibold">Ukutolikwa kwanamuhla kwendabuko</span>
                           </div>
                         </div>
                       </div>
@@ -2175,10 +2175,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Isizinda sentaba esihle kakhulu</Badge>
-                            <Badge variant="secondary" className="text-xs">I-frame enhle eyindilinga</Badge>
-                            <Badge variant="secondary" className="text-xs">Isimo esingenabo</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Isizinda sentaba esihle kakhulu</span>
+                            <span className="text-xs font-semibold">I-frame enhle eyindilinga</span>
+                            <span className="text-xs font-semibold">Isimo esingenabo</span>
                           </div>
                         </div>
                       </div>
@@ -2240,10 +2240,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Izimbali ze-magnolia ezimhlophe</Badge>
-                            <Badge variant="secondary" className="text-xs">Izimpawu zegolide ezincane</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukuhlanganiswa okuthambile nokuhle</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Izimbali ze-magnolia ezimhlophe</span>
+                            <span className="text-xs font-semibold">Izimpawu zegolide ezincane</span>
+                            <span className="text-xs font-semibold">Ukuhlanganiswa okuthambile nokuhle</span>
                           </div>
                         </div>
                       </div>
@@ -2305,10 +2305,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">I-granite & isizinda samafu athambile</Badge>
-                            <Badge variant="secondary" className="text-xs">Umklamo wamanje ophansi</Badge>
-                            <Badge variant="secondary" className="text-xs">Umoya othambile noxolo</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukulinganisela okuhle phakathi kobulula nobuhle</Badge>
+                            <span className="text-xs font-semibold">I-granite & isizinda samafu athambile</span>
+                            <span className="text-xs font-semibold">Umklamo wamanje ophansi</span>
+                            <span className="text-xs font-semibold">Umoya othambile noxolo</span>
+                            <span className="text-xs font-semibold">Ukulinganisela okuhle phakathi kobulula nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -2370,10 +2370,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">I-granite & ama-roses ansomi nabomvu</Badge>
-                            <Badge variant="secondary" className="text-xs">Iphaneli elikhangayo le-taupe</Badge>
-                            <Badge variant="secondary" className="text-xs">Umklamo wesakhiwo sesiyingi wamanje</Badge>
-                            <Badge variant="secondary" className="text-xs">Isitayela sothando lwamanje</Badge>
+                            <span className="text-xs font-semibold">I-granite & ama-roses ansomi nabomvu</span>
+                            <span className="text-xs font-semibold">Iphaneli elikhangayo le-taupe</span>
+                            <span className="text-xs font-semibold">Umklamo wesakhiwo sesiyingi wamanje</span>
+                            <span className="text-xs font-semibold">Isitayela sothando lwamanje</span>
                           </div>
                         </div>
                       </div>
@@ -2435,11 +2435,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">I-eucalyptus entsha nama-roses amhlophe</Badge>
-                            <Badge variant="secondary" className="text-xs">Ama-frame amathathu egolide le-rose</Badge>
-                            <Badge variant="secondary" className="text-xs">Isizinda esincane sezinkanyezi</Badge>
-                            <Badge variant="secondary" className="text-xs">Isitayela sezitshalo zamanje</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">I-eucalyptus entsha nama-roses amhlophe</span>
+                            <span className="text-xs font-semibold">Ama-frame amathathu egolide le-rose</span>
+                            <span className="text-xs font-semibold">Isizinda esincane sezinkanyezi</span>
+                            <span className="text-xs font-semibold">Isitayela sezitshalo zamanje</span>
                           </div>
                         </div>
                       </div>
@@ -2501,12 +2501,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Izimbali ze-anemone eziluhlaza okwesibhakabhaka</Badge>
-                            <Badge variant="secondary" className="text-xs">Ama-magnolias amhlophe ahlanzekile</Badge>
-                            <Badge variant="secondary" className="text-xs">I-frame ye-pentagon yejiyometri yamanje</Badge>
-                            <Badge variant="secondary" className="text-xs">I-accent yobuciko begolide</Badge>
-                            <Badge variant="secondary" className="text-xs">Imininingwane yamagqabi aluhlaza</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Izimbali ze-anemone eziluhlaza okwesibhakabhaka</span>
+                            <span className="text-xs font-semibold">Ama-magnolias amhlophe ahlanzekile</span>
+                            <span className="text-xs font-semibold">I-frame ye-pentagon yejiyometri yamanje</span>
+                            <span className="text-xs font-semibold">I-accent yobuciko begolide</span>
+                            <span className="text-xs font-semibold">Imininingwane yamagqabi aluhlaza</span>
                           </div>
                         </div>
                       </div>
@@ -2568,11 +2568,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Ama-arches egolide endulo</Badge>
-                            <Badge variant="secondary" className="text-xs">Imininingwane ye-accent yedayimane</Badge>
-                            <Badge variant="secondary" className="text-xs">Umsebenzi womugqa wejiyometri</Badge>
-                            <Badge variant="secondary" className="text-xs">Umklamo ongenakuphela ophefumulelwe yicawe</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Ama-arches egolide endulo</span>
+                            <span className="text-xs font-semibold">Imininingwane ye-accent yedayimane</span>
+                            <span className="text-xs font-semibold">Umsebenzi womugqa wejiyometri</span>
+                            <span className="text-xs font-semibold">Umklamo ongenakuphela ophefumulelwe yicawe</span>
                           </div>
                         </div>
                       </div>
@@ -2634,11 +2634,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Ijuba legolide elihle nge-olive branch</Badge>
-                            <Badge variant="secondary" className="text-xs">Izakhi zomngcele ezihlobisile</Badge>
-                            <Badge variant="secondary" className="text-xs">Isitayela sendulo kodwa samanje</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Ijuba legolide elihle nge-olive branch</span>
+                            <span className="text-xs font-semibold">Izakhi zomngcele ezihlobisile</span>
+                            <span className="text-xs font-semibold">Isitayela sendulo kodwa samanje</span>
+                            <span className="text-xs font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</span>
                           </div>
                         </div>
                       </div>
@@ -2700,11 +2700,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Izandla zegolide ezibambe isiphambano</Badge>
-                            <Badge variant="secondary" className="text-xs">Umklamo wokuvikelwa komoya</Badge>
-                            <Badge variant="secondary" className="text-xs">Imininingwane yomngcele wejiyometri phansi</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Izandla zegolide ezibambe isiphambano</span>
+                            <span className="text-xs font-semibold">Umklamo wokuvikelwa komoya</span>
+                            <span className="text-xs font-semibold">Imininingwane yomngcele wejiyometri phansi</span>
+                            <span className="text-xs font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</span>
                           </div>
                         </div>
                       </div>
@@ -2766,10 +2766,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Umklamo wegolide ozungezile ocwengiswayo</Badge>
-                            <Badge variant="secondary" className="text-xs">Ama-flourishes amaceleni alinganisiwe ngokuphelele</Badge>
-                            <Badge variant="secondary" className="text-xs">Izakhi zokuhlobisa eziyinkimbinkimbi</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Umklamo wegolide ozungezile ocwengiswayo</span>
+                            <span className="text-xs font-semibold">Ama-flourishes amaceleni alinganisiwe ngokuphelele</span>
+                            <span className="text-xs font-semibold">Izakhi zokuhlobisa eziyinkimbinkimbi</span>
                           </div>
                         </div>
                       </div>
@@ -2831,9 +2831,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Umklamo wokuhlwa kwelanga lase-Afrika</Badge>
-                            <Badge variant="secondary" className="text-xs">I-frame yephethini lejiyometri yendabuko</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukuxubana okuphelele kwamasiko nobuhle</Badge>
+                            <span className="text-xs font-semibold">Umklamo wokuhlwa kwelanga lase-Afrika</span>
+                            <span className="text-xs font-semibold">I-frame yephethini lejiyometri yendabuko</span>
+                            <span className="text-xs font-semibold">Ukuxubana okuphelele kwamasiko nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -2895,9 +2895,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Ukuhlela kwe-magnolia emhlophe namaqabunga</Badge>
-                            <Badge variant="secondary" className="text-xs">Ama-accents amagatsha aluhlaza entsha</Badge>
-                            <Badge variant="secondary" className="text-xs">Isitayela sendulo kodwa samanje</Badge>
+                            <span className="text-xs font-semibold">Ukuhlela kwe-magnolia emhlophe namaqabunga</span>
+                            <span className="text-xs font-semibold">Ama-accents amagatsha aluhlaza entsha</span>
+                            <span className="text-xs font-semibold">Isitayela sendulo kodwa samanje</span>
                           </div>
                         </div>
                       </div>
@@ -2964,10 +2964,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">I-frame ye-oval ekhangayo enesigolide</Badge>
-                            <Badge variant="secondary" className="text-xs">Isizinda esinezityalo ezincinci</Badge>
-                            <Badge variant="secondary" className="text-xs">Elifanelekileyo kwizikhokelo zemveli</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">I-frame ye-oval ekhangayo enesigolide</span>
+                            <span className="text-xs font-semibold">Isizinda esinezityalo ezincinci</span>
+                            <span className="text-xs font-semibold">Elifanelekileyo kwizikhokelo zemveli</span>
                           </div>
                         </div>
                       </div>
@@ -3029,10 +3029,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-sunset esityebileyo</Badge>
-                            <Badge variant="secondary" className="text-xs">Iipatheni zemveli ze-Afrika</Badge>
-                            <Badge variant="secondary" className="text-xs">Iimpawu zamasiko kunye neempawu</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukutolikwa kwanamuhla kwemveli</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-sunset esityebileyo</span>
+                            <span className="text-xs font-semibold">Iipatheni zemveli ze-Afrika</span>
+                            <span className="text-xs font-semibold">Iimpawu zamasiko kunye neempawu</span>
+                            <span className="text-xs font-semibold">Ukutolikwa kwanamuhla kwemveli</span>
                           </div>
                         </div>
                       </div>
@@ -3094,10 +3094,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Umboniso omangalisayo wentaba</Badge>
-                            <Badge variant="secondary" className="text-xs">I-frame entle eyindilinga</Badge>
-                            <Badge variant="secondary" className="text-xs">Imeko engenangingqi</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Umboniso omangalisayo wentaba</span>
+                            <span className="text-xs font-semibold">I-frame entle eyindilinga</span>
+                            <span className="text-xs font-semibold">Imeko engenangingqi</span>
                           </div>
                         </div>
                       </div>
@@ -3159,10 +3159,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Iintyatyambo ze-magnolia ezimhlophe</Badge>
-                            <Badge variant="secondary" className="text-xs">Izimpawu zegolide ezincinci</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukuxuba okuthambileyo nokuhle</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Iintyatyambo ze-magnolia ezimhlophe</span>
+                            <span className="text-xs font-semibold">Izimpawu zegolide ezincinci</span>
+                            <span className="text-xs font-semibold">Ukuxuba okuthambileyo nokuhle</span>
                           </div>
                         </div>
                       </div>
@@ -3224,10 +3224,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">I-granite & isizinda samafu athambileyo</Badge>
-                            <Badge variant="secondary" className="text-xs">Uyilo lwanamhlanje oluncinci</Badge>
-                            <Badge variant="secondary" className="text-xs">Umoya othambileyo nexesha loxolo</Badge>
-                            <Badge variant="secondary" className="text-xs">Ibhalansi egqibeleleyo yobulula nobuhle</Badge>
+                            <span className="text-xs font-semibold">I-granite & isizinda samafu athambileyo</span>
+                            <span className="text-xs font-semibold">Uyilo lwanamhlanje oluncinci</span>
+                            <span className="text-xs font-semibold">Umoya othambileyo nexesha loxolo</span>
+                            <span className="text-xs font-semibold">Ibhalansi egqibeleleyo yobulula nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -3289,10 +3289,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">I-granite & iiroza ezipink nezimfusa</Badge>
-                            <Badge variant="secondary" className="text-xs">Iphaneli ye-taupe entle</Badge>
-                            <Badge variant="secondary" className="text-xs">Uyilo lwangoku lwesangqa</Badge>
-                            <Badge variant="secondary" className="text-xs">Isimbo sothando lwanamhlanje</Badge>
+                            <span className="text-xs font-semibold">I-granite & iiroza ezipink nezimfusa</span>
+                            <span className="text-xs font-semibold">Iphaneli ye-taupe entle</span>
+                            <span className="text-xs font-semibold">Uyilo lwangoku lwesangqa</span>
+                            <span className="text-xs font-semibold">Isimbo sothando lwanamhlanje</span>
                           </div>
                         </div>
                       </div>
@@ -3354,11 +3354,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">I-eucalyptus entsha neeroza ezimhlophe</Badge>
-                            <Badge variant="secondary" className="text-xs">Izakhelo ezintathu zegolide le-rose</Badge>
-                            <Badge variant="secondary" className="text-xs">Isizinda esincinci seenkwenkwezi</Badge>
-                            <Badge variant="secondary" className="text-xs">Isimbo sezityalo sanamhlanje</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">I-eucalyptus entsha neeroza ezimhlophe</span>
+                            <span className="text-xs font-semibold">Izakhelo ezintathu zegolide le-rose</span>
+                            <span className="text-xs font-semibold">Isizinda esincinci seenkwenkwezi</span>
+                            <span className="text-xs font-semibold">Isimbo sezityalo sanamhlanje</span>
                           </div>
                         </div>
                       </div>
@@ -3420,12 +3420,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Iintyatyambo ze-anemone eziluhlaza</Badge>
-                            <Badge variant="secondary" className="text-xs">Iimagnolia ezimhlophe ezicocekileyo</Badge>
-                            <Badge variant="secondary" className="text-xs">Isakhelo se-pentagon sejiyometri</Badge>
-                            <Badge variant="secondary" className="text-xs">Isiphawuli segolide sobugcisa</Badge>
-                            <Badge variant="secondary" className="text-xs">Iinkcukacha zamagqabi aluhlaza</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Iintyatyambo ze-anemone eziluhlaza</span>
+                            <span className="text-xs font-semibold">Iimagnolia ezimhlophe ezicocekileyo</span>
+                            <span className="text-xs font-semibold">Isakhelo se-pentagon sejiyometri</span>
+                            <span className="text-xs font-semibold">Isiphawuli segolide sobugcisa</span>
+                            <span className="text-xs font-semibold">Iinkcukacha zamagqabi aluhlaza</span>
                           </div>
                         </div>
                       </div>
@@ -3487,11 +3487,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Iiarches zegolide zakudala</Badge>
-                            <Badge variant="secondary" className="text-xs">Iinkcukacha zedayimani</Badge>
-                            <Badge variant="secondary" className="text-xs">Umsebenzi womgca wejiyometri</Badge>
-                            <Badge variant="secondary" className="text-xs">Uyilo olungenakuphela oluphefumulelwe yicawa</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Iiarches zegolide zakudala</span>
+                            <span className="text-xs font-semibold">Iinkcukacha zedayimani</span>
+                            <span className="text-xs font-semibold">Umsebenzi womgca wejiyometri</span>
+                            <span className="text-xs font-semibold">Uyilo olungenakuphela oluphefumulelwe yicawa</span>
                           </div>
                         </div>
                       </div>
@@ -3553,11 +3553,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Ihobe legolide elihle ngesebe le-olive</Badge>
-                            <Badge variant="secondary" className="text-xs">Izinto zomngcele ezihombisiweyo</Badge>
-                            <Badge variant="secondary" className="text-xs">Isimbo sakudala kodwa sanamhlanje</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Ihobe legolide elihle ngesebe le-olive</span>
+                            <span className="text-xs font-semibold">Izinto zomngcele ezihombisiweyo</span>
+                            <span className="text-xs font-semibold">Isimbo sakudala kodwa sanamhlanje</span>
+                            <span className="text-xs font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</span>
                           </div>
                         </div>
                       </div>
@@ -3619,11 +3619,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Izandla zegolide ezibamba umnqamlezo</Badge>
-                            <Badge variant="secondary" className="text-xs">Uyilo lokukhusela ngokwasemoyeni</Badge>
-                            <Badge variant="secondary" className="text-xs">Iinkcukacha zomngcele wejiyometri ezantsi</Badge>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Izandla zegolide ezibamba umnqamlezo</span>
+                            <span className="text-xs font-semibold">Uyilo lokukhusela ngokwasemoyeni</span>
+                            <span className="text-xs font-semibold">Iinkcukacha zomngcele wejiyometri ezantsi</span>
+                            <span className="text-xs font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</span>
                           </div>
                         </div>
                       </div>
@@ -3685,10 +3685,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Isizinda se-granite</Badge>
-                            <Badge variant="secondary" className="text-xs">Uyilo lwegolide olunobuchule</Badge>
-                            <Badge variant="secondary" className="text-xs">Izihombo ezichanekileyo ngokugqibeleleyo</Badge>
-                            <Badge variant="secondary" className="text-xs">Izinto zokuhombisa ezintsonkothileyo</Badge>
+                            <span className="text-xs font-semibold">Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">Uyilo lwegolide olunobuchule</span>
+                            <span className="text-xs font-semibold">Izihombo ezichanekileyo ngokugqibeleleyo</span>
+                            <span className="text-xs font-semibold">Izinto zokuhombisa ezintsonkothileyo</span>
                           </div>
                         </div>
                       </div>
@@ -3750,9 +3750,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Uyilo lwemiboniso yase-Afrika elitshonayo</Badge>
-                            <Badge variant="secondary" className="text-xs">Isakhelo sepateni yejiyometri yemveli</Badge>
-                            <Badge variant="secondary" className="text-xs">Ukuxutywa okugqibeleleyo kwenkcubeko nobuhle</Badge>
+                            <span className="text-xs font-semibold">Uyilo lwemiboniso yase-Afrika elitshonayo</span>
+                            <span className="text-xs font-semibold">Isakhelo sepateni yejiyometri yemveli</span>
+                            <span className="text-xs font-semibold">Ukuxutywa okugqibeleleyo kwenkcubeko nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -3814,9 +3814,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <Badge variant="secondary" className="text-xs">Ukucwangciswa kwe-magnolia emhlophe namagqabi</Badge>
-                            <Badge variant="secondary" className="text-xs">Izimpawu zamagqabi aluhlaza entsha</Badge>
-                            <Badge variant="secondary" className="text-xs">Isimbo sakudala kodwa sanamhlanje</Badge>
+                            <span className="text-xs font-semibold">Ukucwangciswa kwe-magnolia emhlophe namagqabi</span>
+                            <span className="text-xs font-semibold">Izimpawu zamagqabi aluhlaza entsha</span>
+                            <span className="text-xs font-semibold">Isimbo sakudala kodwa sanamhlanje</span>
                           </div>
                         </div>
                       </div>
