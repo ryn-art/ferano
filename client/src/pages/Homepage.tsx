@@ -208,9 +208,9 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Elegant gold-trimmed oval frame</span>
-                            <span className="text-xs font-semibold">Delicate floral backdrop</span>
-                            <span className="text-xs font-semibold">Perfect for classic preferences</span>
+                            <span className="text-xs font-semibold">• Elegant gold-trimmed oval frame</span>
+                            <span className="text-xs font-semibold">• Delicate floral backdrop</span>
+                            <span className="text-xs font-semibold">• Perfect for classic preferences</span>
                           </div>
                         </div>
                       </div>
@@ -272,10 +272,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Rich earth-tone sunset backdrop</span>
-                            <span className="text-xs font-semibold">Traditional African tribal patterns</span>
-                            <span className="text-xs font-semibold">Cultural motifs and symbols</span>
-                            <span className="text-xs font-semibold">Contemporary interpretation</span>
+                            <span className="text-xs font-semibold">• Rich earth-tone sunset backdrop</span>
+                            <span className="text-xs font-semibold">• Traditional African tribal patterns</span>
+                            <span className="text-xs font-semibold">• Cultural motifs and symbols</span>
+                            <span className="text-xs font-semibold">• Contemporary interpretation</span>
                           </div>
                         </div>
                       </div>
@@ -338,9 +338,9 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Stunning mountain landscape backdrop</span>
-                            <span className="text-xs font-semibold">Elegant arch-shaped frame</span>
-                            <span className="text-xs font-semibold">Misty, atmospheric setting</span>
+                            <span className="text-xs font-semibold">• Stunning mountain landscape backdrop</span>
+                            <span className="text-xs font-semibold">• Elegant arch-shaped frame</span>
+                            <span className="text-xs font-semibold">• Misty, atmospheric setting</span>
                           </div>
                         </div>
                       </div>
@@ -403,9 +403,9 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Pure white magnolia blooms</span>
-                            <span className="text-xs font-semibold">Delicate gold leaf accents</span>
-                            <span className="text-xs font-semibold">Soft, elegant composition</span>
+                            <span className="text-xs font-semibold">• Pure white magnolia blooms</span>
+                            <span className="text-xs font-semibold">• Delicate gold leaf accents</span>
+                            <span className="text-xs font-semibold">• Soft, elegant composition</span>
                           </div>
                         </div>
                       </div>
@@ -467,10 +467,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Granite & gentle cloud background</span>
-                            <span className="text-xs font-semibold">Contemporary minimalist design</span>
-                            <span className="text-xs font-semibold">Soft, peaceful atmosphere</span>
-                            <span className="text-xs font-semibold">Perfect balance of simplicity and elegance</span>
+                            <span className="text-xs font-semibold">• Granite & gentle cloud background</span>
+                            <span className="text-xs font-semibold">• Contemporary minimalist design</span>
+                            <span className="text-xs font-semibold">• Soft, peaceful atmosphere</span>
+                            <span className="text-xs font-semibold">• Perfect balance of simplicity and elegance</span>
                           </div>
                         </div>
                       </div>
@@ -532,10 +532,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Granite & purple and pink roses</span>
-                            <span className="text-xs font-semibold">Elegant taupe accent panel</span>
-                            <span className="text-xs font-semibold">Modern circular frame design</span>
-                            <span className="text-xs font-semibold">Contemporary romantic styling</span>
+                            <span className="text-xs font-semibold">• Granite & purple and pink roses</span>
+                            <span className="text-xs font-semibold">• Elegant taupe accent panel</span>
+                            <span className="text-xs font-semibold">• Modern circular frame design</span>
+                            <span className="text-xs font-semibold">• Contemporary romantic styling</span>
                           </div>
                         </div>
                       </div>
@@ -598,10 +598,10 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Fresh eucalyptus and white roses</span>
-                            <span className="text-xs font-semibold">Triple rose gold circular frames</span>
-                            <span className="text-xs font-semibold">Delicate starry background</span>
-                            <span className="text-xs font-semibold">Contemporary botanical styling</span>
+                            <span className="text-xs font-semibold">• Fresh eucalyptus and white roses</span>
+                            <span className="text-xs font-semibold">• Triple rose gold circular frames</span>
+                            <span className="text-xs font-semibold">• Delicate starry background</span>
+                            <span className="text-xs font-semibold">• Contemporary botanical styling</span>
                           </div>
                         </div>
                       </div>
@@ -664,11 +664,11 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Vibrant blue anemone flowers</span>
-                            <span className="text-xs font-semibold">Pristine white magnolias</span>
-                            <span className="text-xs font-semibold">Modern geometric pentagon frame</span>
-                            <span className="text-xs font-semibold">Gold splatter artistic accent</span>
-                            <span className="text-xs font-semibold">Fresh green foliage details</span>
+                            <span className="text-xs font-semibold">• Vibrant blue anemone flowers</span>
+                            <span className="text-xs font-semibold">• Pristine white magnolias</span>
+                            <span className="text-xs font-semibold">• Modern geometric pentagon frame</span>
+                            <span className="text-xs font-semibold">• Gold splatter artistic accent</span>
+                            <span className="text-xs font-semibold">• Fresh green foliage details</span>
                           </div>
                         </div>
                       </div>
@@ -731,10 +731,10 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Classic gold architectural arches</span>
-                            <span className="text-xs font-semibold">Diamond accent details</span>
-                            <span className="text-xs font-semibold">Geometric line work</span>
-                            <span className="text-xs font-semibold">Timeless cathedral-inspired design</span>
+                            <span className="text-xs font-semibold">• Classic gold architectural arches</span>
+                            <span className="text-xs font-semibold">• Diamond accent details</span>
+                            <span className="text-xs font-semibold">• Geometric line work</span>
+                            <span className="text-xs font-semibold">• Timeless cathedral-inspired design</span>
                           </div>
                         </div>
                       </div>
@@ -797,9 +797,9 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Elegant gold dove with olive branch</span>
-                            <span className="text-xs font-semibold">Ornate border elements</span>
-                            <span className="text-xs font-semibold">Classic yet contemporary styling</span>
+                            <span className="text-xs font-semibold">• Elegant gold dove with olive branch</span>
+                            <span className="text-xs font-semibold">• Ornate border elements</span>
+                            <span className="text-xs font-semibold">• Classic yet contemporary styling</span>
                             <span className="text-xs font-semibold">⭐ Engraved directly on granite (gold/silver)</span>
                           </div>
                         </div>
@@ -863,9 +863,9 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Gold embossed hands embracing/holding a cross</span>
-                            <span className="text-xs font-semibold">Symbolic spiritual protection design</span>
-                            <span className="text-xs font-semibold">Geometric border detail at base</span>
+                            <span className="text-xs font-semibold">• Gold embossed hands embracing/holding a cross</span>
+                            <span className="text-xs font-semibold">• Symbolic spiritual protection design</span>
+                            <span className="text-xs font-semibold">• Geometric border detail at base</span>
                             <span className="text-xs font-semibold">⭐ Engraved directly on granite (gold/silver)</span>
                           </div>
                         </div>
@@ -929,9 +929,9 @@ export default function Homepage() {
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
                             <span className="text-xs font-semibold">• Granite background</span>
-                            <span className="text-xs font-semibold">Sophisticated gold scrollwork design</span>
-                            <span className="text-xs font-semibold">Perfectly balanced side flourishes</span>
-                            <span className="text-xs font-semibold">Intricate decorative elements</span>
+                            <span className="text-xs font-semibold">• Sophisticated gold scrollwork design</span>
+                            <span className="text-xs font-semibold">• Perfectly balanced side flourishes</span>
+                            <span className="text-xs font-semibold">• Intricate decorative elements</span>
                           </div>
                         </div>
                       </div>
@@ -993,9 +993,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">African sunset landscape design</span>
-                            <span className="text-xs font-semibold">Traditional geometric pattern frame</span>
-                            <span className="text-xs font-semibold">Perfect blend of culture and elegance</span>
+                            <span className="text-xs font-semibold">• African sunset landscape design</span>
+                            <span className="text-xs font-semibold">• Traditional geometric pattern frame</span>
+                            <span className="text-xs font-semibold">• Perfect blend of culture and elegance</span>
                           </div>
                         </div>
                       </div>
@@ -1057,9 +1057,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">White magnolia and leaf arrangement</span>
-                            <span className="text-xs font-semibold">Fresh green foliage accents</span>
-                            <span className="text-xs font-semibold">Classic yet contemporary styling</span>
+                            <span className="text-xs font-semibold">• White magnolia and leaf arrangement</span>
+                            <span className="text-xs font-semibold">• Fresh green foliage accents</span>
+                            <span className="text-xs font-semibold">• Classic yet contemporary styling</span>
                           </div>
                         </div>
                       </div>
@@ -1126,10 +1126,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Elegante goud-versierde ovale raam</span>
-                            <span className="text-xs font-semibold">Delikate blomme agtergrond</span>
-                            <span className="text-xs font-semibold">Perfek vir klassieke voorkeure</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Elegante goud-versierde ovale raam</span>
+                            <span className="text-xs font-semibold">• Delikate blomme agtergrond</span>
+                            <span className="text-xs font-semibold">• Perfek vir klassieke voorkeure</span>
                           </div>
                         </div>
                       </div>
@@ -1191,10 +1191,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Ryk aardtoon sonsondergang agtergrond</span>
-                            <span className="text-xs font-semibold">Tradisionele Afrika stam patrone</span>
-                            <span className="text-xs font-semibold">Kulturele motiefe en simbole</span>
-                            <span className="text-xs font-semibold">Hedendaagse interpretasie</span>
+                            <span className="text-xs font-semibold">• Ryk aardtoon sonsondergang agtergrond</span>
+                            <span className="text-xs font-semibold">• Tradisionele Afrika stam patrone</span>
+                            <span className="text-xs font-semibold">• Kulturele motiefe en simbole</span>
+                            <span className="text-xs font-semibold">• Hedendaagse interpretasie</span>
                           </div>
                         </div>
                       </div>
@@ -1256,10 +1256,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Pragtige berg landskap agtergrond</span>
-                            <span className="text-xs font-semibold">Elegante boog-vormige raam</span>
-                            <span className="text-xs font-semibold">Mistige, atmosferiese omgewing</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Pragtige berg landskap agtergrond</span>
+                            <span className="text-xs font-semibold">• Elegante boog-vormige raam</span>
+                            <span className="text-xs font-semibold">• Mistige, atmosferiese omgewing</span>
                           </div>
                         </div>
                       </div>
@@ -1321,10 +1321,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Suiwer wit magnolia blomme</span>
-                            <span className="text-xs font-semibold">Delikate goudblaar aksente</span>
-                            <span className="text-xs font-semibold">Sagte, elegante samestelling</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Suiwer wit magnolia blomme</span>
+                            <span className="text-xs font-semibold">• Delikate goudblaar aksente</span>
+                            <span className="text-xs font-semibold">• Sagte, elegante samestelling</span>
                           </div>
                         </div>
                       </div>
@@ -1386,10 +1386,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet & sagte wolke agtergrond</span>
-                            <span className="text-xs font-semibold">Kontemporêre minimalistiese ontwerp</span>
-                            <span className="text-xs font-semibold">Sagte, vreedsame atmosfeer</span>
-                            <span className="text-xs font-semibold">Perfekte balans van eenvoud en elegansie</span>
+                            <span className="text-xs font-semibold">• Graniet & sagte wolke agtergrond</span>
+                            <span className="text-xs font-semibold">• Kontemporêre minimalistiese ontwerp</span>
+                            <span className="text-xs font-semibold">• Sagte, vreedsame atmosfeer</span>
+                            <span className="text-xs font-semibold">• Perfekte balans van eenvoud en elegansie</span>
                           </div>
                         </div>
                       </div>
@@ -1451,10 +1451,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet & pers en pienk rose</span>
-                            <span className="text-xs font-semibold">Elegante taupe aksent paneel</span>
-                            <span className="text-xs font-semibold">Moderne sirkel raam ontwerp</span>
-                            <span className="text-xs font-semibold">Kontemporêre romantiese styl</span>
+                            <span className="text-xs font-semibold">• Graniet & pers en pienk rose</span>
+                            <span className="text-xs font-semibold">• Elegante taupe aksent paneel</span>
+                            <span className="text-xs font-semibold">• Moderne sirkel raam ontwerp</span>
+                            <span className="text-xs font-semibold">• Kontemporêre romantiese styl</span>
                           </div>
                         </div>
                       </div>
@@ -1516,11 +1516,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Vars eukaliptus en wit rose</span>
-                            <span className="text-xs font-semibold">Driedubbele roosgoud sirkel rame</span>
-                            <span className="text-xs font-semibold">Delikate sterrige agtergrond</span>
-                            <span className="text-xs font-semibold">Kontemporêre botaniese styl</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Vars eukaliptus en wit rose</span>
+                            <span className="text-xs font-semibold">• Driedubbele roosgoud sirkel rame</span>
+                            <span className="text-xs font-semibold">• Delikate sterrige agtergrond</span>
+                            <span className="text-xs font-semibold">• Kontemporêre botaniese styl</span>
                           </div>
                         </div>
                       </div>
@@ -1582,12 +1582,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Lewendige blou anemoon blomme</span>
-                            <span className="text-xs font-semibold">Ongerepte wit magnolias</span>
-                            <span className="text-xs font-semibold">Moderne geometriese vyfhoek raam</span>
-                            <span className="text-xs font-semibold">Goud spat artistieke aksent</span>
-                            <span className="text-xs font-semibold">Vars groen blare besonderhede</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Lewendige blou anemoon blomme</span>
+                            <span className="text-xs font-semibold">• Ongerepte wit magnolias</span>
+                            <span className="text-xs font-semibold">• Moderne geometriese vyfhoek raam</span>
+                            <span className="text-xs font-semibold">• Goud spat artistieke aksent</span>
+                            <span className="text-xs font-semibold">• Vars groen blare besonderhede</span>
                           </div>
                         </div>
                       </div>
@@ -1649,11 +1649,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Klassieke goud argitektoniese boë</span>
-                            <span className="text-xs font-semibold">Diamant aksent besonderhede</span>
-                            <span className="text-xs font-semibold">Geometriese lynwerk</span>
-                            <span className="text-xs font-semibold">Tydlose katedraal-geïnspireerde ontwerp</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Klassieke goud argitektoniese boë</span>
+                            <span className="text-xs font-semibold">• Diamant aksent besonderhede</span>
+                            <span className="text-xs font-semibold">• Geometriese lynwerk</span>
+                            <span className="text-xs font-semibold">• Tydlose katedraal-geïnspireerde ontwerp</span>
                           </div>
                         </div>
                       </div>
@@ -1715,10 +1715,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Elegante goud duif met olyftak</span>
-                            <span className="text-xs font-semibold">Ornate grens elemente</span>
-                            <span className="text-xs font-semibold">Klassieke maar kontemporêre styl</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Elegante goud duif met olyftak</span>
+                            <span className="text-xs font-semibold">• Ornate grens elemente</span>
+                            <span className="text-xs font-semibold">• Klassieke maar kontemporêre styl</span>
                             <span className="text-xs font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</span>
                           </div>
                         </div>
@@ -1781,10 +1781,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Goud verhewe hande wat 'n kruis omhels</span>
-                            <span className="text-xs font-semibold">Simboliese geestelike beskerming ontwerp</span>
-                            <span className="text-xs font-semibold">Geometriese grens detail aan basis</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Goud verhewe hande wat 'n kruis omhels</span>
+                            <span className="text-xs font-semibold">• Simboliese geestelike beskerming ontwerp</span>
+                            <span className="text-xs font-semibold">• Geometriese grens detail aan basis</span>
                             <span className="text-xs font-semibold">⭐ Gegraveer direk op graniet (goud/silwer)</span>
                           </div>
                         </div>
@@ -1847,10 +1847,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Graniet agtergrond</span>
-                            <span className="text-xs font-semibold">Gesofistikeerde goud rolwerk ontwerp</span>
-                            <span className="text-xs font-semibold">Perfek gebalanseerde sy florishes</span>
-                            <span className="text-xs font-semibold">Ingewikkelde dekoratiewe elemente</span>
+                            <span className="text-xs font-semibold">• Graniet agtergrond</span>
+                            <span className="text-xs font-semibold">• Gesofistikeerde goud rolwerk ontwerp</span>
+                            <span className="text-xs font-semibold">• Perfek gebalanseerde sy florishes</span>
+                            <span className="text-xs font-semibold">• Ingewikkelde dekoratiewe elemente</span>
                           </div>
                         </div>
                       </div>
@@ -1912,9 +1912,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Afrika sonsondergang landskap ontwerp</span>
-                            <span className="text-xs font-semibold">Tradisionele geometriese patroon raam</span>
-                            <span className="text-xs font-semibold">Perfekte mengsel van kultuur en elegansie</span>
+                            <span className="text-xs font-semibold">• Afrika sonsondergang landskap ontwerp</span>
+                            <span className="text-xs font-semibold">• Tradisionele geometriese patroon raam</span>
+                            <span className="text-xs font-semibold">• Perfekte mengsel van kultuur en elegansie</span>
                           </div>
                         </div>
                       </div>
@@ -1976,9 +1976,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Wit magnolia en blaar reëling</span>
-                            <span className="text-xs font-semibold">Vars groen blare aksente</span>
-                            <span className="text-xs font-semibold">Klassieke maar kontemporêre styl</span>
+                            <span className="text-xs font-semibold">• Wit magnolia en blaar reëling</span>
+                            <span className="text-xs font-semibold">• Vars groen blare aksente</span>
+                            <span className="text-xs font-semibold">• Klassieke maar kontemporêre styl</span>
                           </div>
                         </div>
                       </div>
@@ -2045,10 +2045,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">I-oval frame enhle enezimpahla zegolide</span>
-                            <span className="text-xs font-semibold">Isizinda esinezimbali ezincane</span>
-                            <span className="text-xs font-semibold">Okuhle kakhulu ezinkambisweni zendabuko</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• I-oval frame enhle enezimpahla zegolide</span>
+                            <span className="text-xs font-semibold">• Isizinda esinezimbali ezincane</span>
+                            <span className="text-xs font-semibold">• Okuhle kakhulu ezinkambisweni zendabuko</span>
                           </div>
                         </div>
                       </div>
@@ -2110,10 +2110,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-sunset esicebile</span>
-                            <span className="text-xs font-semibold">Amaphethini esiko lase-Afrika</span>
-                            <span className="text-xs font-semibold">Izimpawu zamasiko nezimpawu</span>
-                            <span className="text-xs font-semibold">Ukutolikwa kwanamuhla kwendabuko</span>
+                            <span className="text-xs font-semibold">• Isizinda se-sunset esicebile</span>
+                            <span className="text-xs font-semibold">• Amaphethini esiko lase-Afrika</span>
+                            <span className="text-xs font-semibold">• Izimpawu zamasiko nezimpawu</span>
+                            <span className="text-xs font-semibold">• Ukutolikwa kwanamuhla kwendabuko</span>
                           </div>
                         </div>
                       </div>
@@ -2175,10 +2175,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Isizinda sentaba esihle kakhulu</span>
-                            <span className="text-xs font-semibold">I-frame enhle eyindilinga</span>
-                            <span className="text-xs font-semibold">Isimo esingenabo</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Isizinda sentaba esihle kakhulu</span>
+                            <span className="text-xs font-semibold">• I-frame enhle eyindilinga</span>
+                            <span className="text-xs font-semibold">• Isimo esingenabo</span>
                           </div>
                         </div>
                       </div>
@@ -2240,10 +2240,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Izimbali ze-magnolia ezimhlophe</span>
-                            <span className="text-xs font-semibold">Izimpawu zegolide ezincane</span>
-                            <span className="text-xs font-semibold">Ukuhlanganiswa okuthambile nokuhle</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Izimbali ze-magnolia ezimhlophe</span>
+                            <span className="text-xs font-semibold">• Izimpawu zegolide ezincane</span>
+                            <span className="text-xs font-semibold">• Ukuhlanganiswa okuthambile nokuhle</span>
                           </div>
                         </div>
                       </div>
@@ -2305,10 +2305,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">I-granite & isizinda samafu athambile</span>
-                            <span className="text-xs font-semibold">Umklamo wamanje ophansi</span>
-                            <span className="text-xs font-semibold">Umoya othambile noxolo</span>
-                            <span className="text-xs font-semibold">Ukulinganisela okuhle phakathi kobulula nobuhle</span>
+                            <span className="text-xs font-semibold">• I-granite & isizinda samafu athambile</span>
+                            <span className="text-xs font-semibold">• Umklamo wamanje ophansi</span>
+                            <span className="text-xs font-semibold">• Umoya othambile noxolo</span>
+                            <span className="text-xs font-semibold">• Ukulinganisela okuhle phakathi kobulula nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -2370,10 +2370,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">I-granite & ama-roses ansomi nabomvu</span>
-                            <span className="text-xs font-semibold">Iphaneli elikhangayo le-taupe</span>
-                            <span className="text-xs font-semibold">Umklamo wesakhiwo sesiyingi wamanje</span>
-                            <span className="text-xs font-semibold">Isitayela sothando lwamanje</span>
+                            <span className="text-xs font-semibold">• I-granite & ama-roses ansomi nabomvu</span>
+                            <span className="text-xs font-semibold">• Iphaneli elikhangayo le-taupe</span>
+                            <span className="text-xs font-semibold">• Umklamo wesakhiwo sesiyingi wamanje</span>
+                            <span className="text-xs font-semibold">• Isitayela sothando lwamanje</span>
                           </div>
                         </div>
                       </div>
@@ -2435,11 +2435,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">I-eucalyptus entsha nama-roses amhlophe</span>
-                            <span className="text-xs font-semibold">Ama-frame amathathu egolide le-rose</span>
-                            <span className="text-xs font-semibold">Isizinda esincane sezinkanyezi</span>
-                            <span className="text-xs font-semibold">Isitayela sezitshalo zamanje</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• I-eucalyptus entsha nama-roses amhlophe</span>
+                            <span className="text-xs font-semibold">• Ama-frame amathathu egolide le-rose</span>
+                            <span className="text-xs font-semibold">• Isizinda esincane sezinkanyezi</span>
+                            <span className="text-xs font-semibold">• Isitayela sezitshalo zamanje</span>
                           </div>
                         </div>
                       </div>
@@ -2501,12 +2501,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Izimbali ze-anemone eziluhlaza okwesibhakabhaka</span>
-                            <span className="text-xs font-semibold">Ama-magnolias amhlophe ahlanzekile</span>
-                            <span className="text-xs font-semibold">I-frame ye-pentagon yejiyometri yamanje</span>
-                            <span className="text-xs font-semibold">I-accent yobuciko begolide</span>
-                            <span className="text-xs font-semibold">Imininingwane yamagqabi aluhlaza</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Izimbali ze-anemone eziluhlaza okwesibhakabhaka</span>
+                            <span className="text-xs font-semibold">• Ama-magnolias amhlophe ahlanzekile</span>
+                            <span className="text-xs font-semibold">• I-frame ye-pentagon yejiyometri yamanje</span>
+                            <span className="text-xs font-semibold">• I-accent yobuciko begolide</span>
+                            <span className="text-xs font-semibold">• Imininingwane yamagqabi aluhlaza</span>
                           </div>
                         </div>
                       </div>
@@ -2568,11 +2568,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Ama-arches egolide endulo</span>
-                            <span className="text-xs font-semibold">Imininingwane ye-accent yedayimane</span>
-                            <span className="text-xs font-semibold">Umsebenzi womugqa wejiyometri</span>
-                            <span className="text-xs font-semibold">Umklamo ongenakuphela ophefumulelwe yicawe</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Ama-arches egolide endulo</span>
+                            <span className="text-xs font-semibold">• Imininingwane ye-accent yedayimane</span>
+                            <span className="text-xs font-semibold">• Umsebenzi womugqa wejiyometri</span>
+                            <span className="text-xs font-semibold">• Umklamo ongenakuphela ophefumulelwe yicawe</span>
                           </div>
                         </div>
                       </div>
@@ -2634,10 +2634,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Ijuba legolide elihle nge-olive branch</span>
-                            <span className="text-xs font-semibold">Izakhi zomngcele ezihlobisile</span>
-                            <span className="text-xs font-semibold">Isitayela sendulo kodwa samanje</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Ijuba legolide elihle nge-olive branch</span>
+                            <span className="text-xs font-semibold">• Izakhi zomngcele ezihlobisile</span>
+                            <span className="text-xs font-semibold">• Isitayela sendulo kodwa samanje</span>
                             <span className="text-xs font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</span>
                           </div>
                         </div>
@@ -2700,10 +2700,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Izandla zegolide ezibambe isiphambano</span>
-                            <span className="text-xs font-semibold">Umklamo wokuvikelwa komoya</span>
-                            <span className="text-xs font-semibold">Imininingwane yomngcele wejiyometri phansi</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Izandla zegolide ezibambe isiphambano</span>
+                            <span className="text-xs font-semibold">• Umklamo wokuvikelwa komoya</span>
+                            <span className="text-xs font-semibold">• Imininingwane yomngcele wejiyometri phansi</span>
                             <span className="text-xs font-semibold">⭐ Kuqoshwe ngqo kwi-granite (igolide/isilivere)</span>
                           </div>
                         </div>
@@ -2766,10 +2766,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Umklamo wegolide ozungezile ocwengiswayo</span>
-                            <span className="text-xs font-semibold">Ama-flourishes amaceleni alinganisiwe ngokuphelele</span>
-                            <span className="text-xs font-semibold">Izakhi zokuhlobisa eziyinkimbinkimbi</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Umklamo wegolide ozungezile ocwengiswayo</span>
+                            <span className="text-xs font-semibold">• Ama-flourishes amaceleni alinganisiwe ngokuphelele</span>
+                            <span className="text-xs font-semibold">• Izakhi zokuhlobisa eziyinkimbinkimbi</span>
                           </div>
                         </div>
                       </div>
@@ -2831,9 +2831,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Umklamo wokuhlwa kwelanga lase-Afrika</span>
-                            <span className="text-xs font-semibold">I-frame yephethini lejiyometri yendabuko</span>
-                            <span className="text-xs font-semibold">Ukuxubana okuphelele kwamasiko nobuhle</span>
+                            <span className="text-xs font-semibold">• Umklamo wokuhlwa kwelanga lase-Afrika</span>
+                            <span className="text-xs font-semibold">• I-frame yephethini lejiyometri yendabuko</span>
+                            <span className="text-xs font-semibold">• Ukuxubana okuphelele kwamasiko nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -2895,9 +2895,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Ukuhlela kwe-magnolia emhlophe namaqabunga</span>
-                            <span className="text-xs font-semibold">Ama-accents amagatsha aluhlaza entsha</span>
-                            <span className="text-xs font-semibold">Isitayela sendulo kodwa samanje</span>
+                            <span className="text-xs font-semibold">• Ukuhlela kwe-magnolia emhlophe namaqabunga</span>
+                            <span className="text-xs font-semibold">• Ama-accents amagatsha aluhlaza entsha</span>
+                            <span className="text-xs font-semibold">• Isitayela sendulo kodwa samanje</span>
                           </div>
                         </div>
                       </div>
@@ -2964,10 +2964,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">I-frame ye-oval ekhangayo enesigolide</span>
-                            <span className="text-xs font-semibold">Isizinda esinezityalo ezincinci</span>
-                            <span className="text-xs font-semibold">Elifanelekileyo kwizikhokelo zemveli</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• I-frame ye-oval ekhangayo enesigolide</span>
+                            <span className="text-xs font-semibold">• Isizinda esinezityalo ezincinci</span>
+                            <span className="text-xs font-semibold">• Elifanelekileyo kwizikhokelo zemveli</span>
                           </div>
                         </div>
                       </div>
@@ -3029,10 +3029,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-sunset esityebileyo</span>
-                            <span className="text-xs font-semibold">Iipatheni zemveli ze-Afrika</span>
-                            <span className="text-xs font-semibold">Iimpawu zamasiko kunye neempawu</span>
-                            <span className="text-xs font-semibold">Ukutolikwa kwanamuhla kwemveli</span>
+                            <span className="text-xs font-semibold">• Isizinda se-sunset esityebileyo</span>
+                            <span className="text-xs font-semibold">• Iipatheni zemveli ze-Afrika</span>
+                            <span className="text-xs font-semibold">• Iimpawu zamasiko kunye neempawu</span>
+                            <span className="text-xs font-semibold">• Ukutolikwa kwanamuhla kwemveli</span>
                           </div>
                         </div>
                       </div>
@@ -3094,10 +3094,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Umboniso omangalisayo wentaba</span>
-                            <span className="text-xs font-semibold">I-frame entle eyindilinga</span>
-                            <span className="text-xs font-semibold">Imeko engenangingqi</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Umboniso omangalisayo wentaba</span>
+                            <span className="text-xs font-semibold">• I-frame entle eyindilinga</span>
+                            <span className="text-xs font-semibold">• Imeko engenangingqi</span>
                           </div>
                         </div>
                       </div>
@@ -3159,10 +3159,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Iintyatyambo ze-magnolia ezimhlophe</span>
-                            <span className="text-xs font-semibold">Izimpawu zegolide ezincinci</span>
-                            <span className="text-xs font-semibold">Ukuxuba okuthambileyo nokuhle</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Iintyatyambo ze-magnolia ezimhlophe</span>
+                            <span className="text-xs font-semibold">• Izimpawu zegolide ezincinci</span>
+                            <span className="text-xs font-semibold">• Ukuxuba okuthambileyo nokuhle</span>
                           </div>
                         </div>
                       </div>
@@ -3224,10 +3224,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">I-granite & isizinda samafu athambileyo</span>
-                            <span className="text-xs font-semibold">Uyilo lwanamhlanje oluncinci</span>
-                            <span className="text-xs font-semibold">Umoya othambileyo nexesha loxolo</span>
-                            <span className="text-xs font-semibold">Ibhalansi egqibeleleyo yobulula nobuhle</span>
+                            <span className="text-xs font-semibold">• I-granite & isizinda samafu athambileyo</span>
+                            <span className="text-xs font-semibold">• Uyilo lwanamhlanje oluncinci</span>
+                            <span className="text-xs font-semibold">• Umoya othambileyo nexesha loxolo</span>
+                            <span className="text-xs font-semibold">• Ibhalansi egqibeleleyo yobulula nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -3289,10 +3289,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">I-granite & iiroza ezipink nezimfusa</span>
-                            <span className="text-xs font-semibold">Iphaneli ye-taupe entle</span>
-                            <span className="text-xs font-semibold">Uyilo lwangoku lwesangqa</span>
-                            <span className="text-xs font-semibold">Isimbo sothando lwanamhlanje</span>
+                            <span className="text-xs font-semibold">• I-granite & iiroza ezipink nezimfusa</span>
+                            <span className="text-xs font-semibold">• Iphaneli ye-taupe entle</span>
+                            <span className="text-xs font-semibold">• Uyilo lwangoku lwesangqa</span>
+                            <span className="text-xs font-semibold">• Isimbo sothando lwanamhlanje</span>
                           </div>
                         </div>
                       </div>
@@ -3354,11 +3354,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">I-eucalyptus entsha neeroza ezimhlophe</span>
-                            <span className="text-xs font-semibold">Izakhelo ezintathu zegolide le-rose</span>
-                            <span className="text-xs font-semibold">Isizinda esincinci seenkwenkwezi</span>
-                            <span className="text-xs font-semibold">Isimbo sezityalo sanamhlanje</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• I-eucalyptus entsha neeroza ezimhlophe</span>
+                            <span className="text-xs font-semibold">• Izakhelo ezintathu zegolide le-rose</span>
+                            <span className="text-xs font-semibold">• Isizinda esincinci seenkwenkwezi</span>
+                            <span className="text-xs font-semibold">• Isimbo sezityalo sanamhlanje</span>
                           </div>
                         </div>
                       </div>
@@ -3420,12 +3420,12 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Iintyatyambo ze-anemone eziluhlaza</span>
-                            <span className="text-xs font-semibold">Iimagnolia ezimhlophe ezicocekileyo</span>
-                            <span className="text-xs font-semibold">Isakhelo se-pentagon sejiyometri</span>
-                            <span className="text-xs font-semibold">Isiphawuli segolide sobugcisa</span>
-                            <span className="text-xs font-semibold">Iinkcukacha zamagqabi aluhlaza</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Iintyatyambo ze-anemone eziluhlaza</span>
+                            <span className="text-xs font-semibold">• Iimagnolia ezimhlophe ezicocekileyo</span>
+                            <span className="text-xs font-semibold">• Isakhelo se-pentagon sejiyometri</span>
+                            <span className="text-xs font-semibold">• Isiphawuli segolide sobugcisa</span>
+                            <span className="text-xs font-semibold">• Iinkcukacha zamagqabi aluhlaza</span>
                           </div>
                         </div>
                       </div>
@@ -3487,11 +3487,11 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Iiarches zegolide zakudala</span>
-                            <span className="text-xs font-semibold">Iinkcukacha zedayimani</span>
-                            <span className="text-xs font-semibold">Umsebenzi womgca wejiyometri</span>
-                            <span className="text-xs font-semibold">Uyilo olungenakuphela oluphefumulelwe yicawa</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Iiarches zegolide zakudala</span>
+                            <span className="text-xs font-semibold">• Iinkcukacha zedayimani</span>
+                            <span className="text-xs font-semibold">• Umsebenzi womgca wejiyometri</span>
+                            <span className="text-xs font-semibold">• Uyilo olungenakuphela oluphefumulelwe yicawa</span>
                           </div>
                         </div>
                       </div>
@@ -3553,10 +3553,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Ihobe legolide elihle ngesebe le-olive</span>
-                            <span className="text-xs font-semibold">Izinto zomngcele ezihombisiweyo</span>
-                            <span className="text-xs font-semibold">Isimbo sakudala kodwa sanamhlanje</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Ihobe legolide elihle ngesebe le-olive</span>
+                            <span className="text-xs font-semibold">• Izinto zomngcele ezihombisiweyo</span>
+                            <span className="text-xs font-semibold">• Isimbo sakudala kodwa sanamhlanje</span>
                             <span className="text-xs font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</span>
                           </div>
                         </div>
@@ -3619,10 +3619,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Izandla zegolide ezibamba umnqamlezo</span>
-                            <span className="text-xs font-semibold">Uyilo lokukhusela ngokwasemoyeni</span>
-                            <span className="text-xs font-semibold">Iinkcukacha zomngcele wejiyometri ezantsi</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Izandla zegolide ezibamba umnqamlezo</span>
+                            <span className="text-xs font-semibold">• Uyilo lokukhusela ngokwasemoyeni</span>
+                            <span className="text-xs font-semibold">• Iinkcukacha zomngcele wejiyometri ezantsi</span>
                             <span className="text-xs font-semibold">⭐ Kubhalwe ngqo ku-granite (igolide/isilivere)</span>
                           </div>
                         </div>
@@ -3685,10 +3685,10 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Isizinda se-granite</span>
-                            <span className="text-xs font-semibold">Uyilo lwegolide olunobuchule</span>
-                            <span className="text-xs font-semibold">Izihombo ezichanekileyo ngokugqibeleleyo</span>
-                            <span className="text-xs font-semibold">Izinto zokuhombisa ezintsonkothileyo</span>
+                            <span className="text-xs font-semibold">• Isizinda se-granite</span>
+                            <span className="text-xs font-semibold">• Uyilo lwegolide olunobuchule</span>
+                            <span className="text-xs font-semibold">• Izihombo ezichanekileyo ngokugqibeleleyo</span>
+                            <span className="text-xs font-semibold">• Izinto zokuhombisa ezintsonkothileyo</span>
                           </div>
                         </div>
                       </div>
@@ -3750,9 +3750,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Uyilo lwemiboniso yase-Afrika elitshonayo</span>
-                            <span className="text-xs font-semibold">Isakhelo sepateni yejiyometri yemveli</span>
-                            <span className="text-xs font-semibold">Ukuxutywa okugqibeleleyo kwenkcubeko nobuhle</span>
+                            <span className="text-xs font-semibold">• Uyilo lwemiboniso yase-Afrika elitshonayo</span>
+                            <span className="text-xs font-semibold">• Isakhelo sepateni yejiyometri yemveli</span>
+                            <span className="text-xs font-semibold">• Ukuxutywa okugqibeleleyo kwenkcubeko nobuhle</span>
                           </div>
                         </div>
                       </div>
@@ -3814,9 +3814,9 @@ export default function Homepage() {
                         
                         <div className="mb-4">
                           <div className="flex flex-wrap gap-1 min-h-[2rem]">
-                            <span className="text-xs font-semibold">Ukucwangciswa kwe-magnolia emhlophe namagqabi</span>
-                            <span className="text-xs font-semibold">Izimpawu zamagqabi aluhlaza entsha</span>
-                            <span className="text-xs font-semibold">Isimbo sakudala kodwa sanamhlanje</span>
+                            <span className="text-xs font-semibold">• Ukucwangciswa kwe-magnolia emhlophe namagqabi</span>
+                            <span className="text-xs font-semibold">• Izimpawu zamagqabi aluhlaza entsha</span>
+                            <span className="text-xs font-semibold">• Isimbo sakudala kodwa sanamhlanje</span>
                           </div>
                         </div>
                       </div>
