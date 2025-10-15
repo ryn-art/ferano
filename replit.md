@@ -63,6 +63,32 @@ Preferred communication style: Simple, everyday language.
 - **Multi-Tenant Order Tracking**: Orders automatically tagged with supplier ID and name based on originating domain
 - **Supplier-Specific Notifications**: Email notifications (order placed, payment completed) routed to supplier-specific email lists with uploaded photos attached as email attachments
 - **Admin Supplier Management**: Settings page for CRUD operations on supplier branding configurations with file upload support for supplier logos
+- **CRM Integration**: GoHighLevel integration for order and customer data synchronization
+
+### GoHighLevel CRM Integration
+
+The system integrates with GoHighLevel CRM to automatically sync order and customer data through pipeline stages:
+
+**Integration Flow:**
+1. **Order Creation** → Creates contact and opportunity in GoHighLevel with "pending" pipeline stage
+2. **Payment Completion** → Updates existing opportunity to "paid" pipeline stage and marks status as "won"
+
+**Key Features:**
+- Non-blocking: CRM sync failures don't prevent order creation or payment processing
+- Duplicate Prevention: Stores GoHighLevel contact/opportunity IDs in orders table to prevent duplicate CRM entries
+- Recovery Path: If initial sync fails during order creation, payment completion will create the CRM records and store IDs
+- Pipeline Progression: Automatically moves opportunities from pending → paid stages based on payment status
+
+**Required Environment Variables:**
+- `GOHIGHLEVEL_API_KEY`: API key for GoHighLevel authentication
+- `GOHIGHLEVEL_LOCATION_ID`: Location ID for the GoHighLevel account
+- `GOHIGHLEVEL_PIPELINE_ID`: Pipeline ID for tracking opportunities (optional)
+- `GOHIGHLEVEL_PENDING_STAGE_ID`: Stage ID for new pending orders
+- `GOHIGHLEVEL_PAID_STAGE_ID`: Stage ID for completed/paid orders
+
+**Database Schema:**
+- `orders.gohighlevelContactId`: Stores the GoHighLevel contact ID (nullable)
+- `orders.gohighlevelOpportunityId`: Stores the GoHighLevel opportunity ID (nullable)
 
 ## External Dependencies
 
