@@ -9,7 +9,11 @@ import { ozowService, type OzowNotification } from "./ozow-service";
 import { payFastAPI, type PayFastNotificationData } from "./payfast";
 import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from "./notification-service";
 import { ObjectStorageService } from "./objectStorage";
+import { createGoHighLevelService } from "./gohighlevel-service";
 import { z } from "zod";
+
+// Initialize GoHighLevel service
+const goHighLevelService = createGoHighLevelService();
 
 // Extend Express Request to include supplier branding
 declare global {
@@ -258,6 +262,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } catch (notificationError) {
         console.error('Failed to send order placed notification:', notificationError);
         // Don't fail the order creation if notification fails
+      }
+      
+      // Sync order to GoHighLevel CRM
+      if (goHighLevelService) {
+        try {
+          const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(order, 'pending');
+          if (ghlResult && ghlResult.isNew) {
+            // Store the GoHighLevel IDs in the order
+            await storage.updateOrderGoHighLevelIds(order.id, ghlResult.contactId, ghlResult.opportunityId);
+            console.log(`Order ${order.id} synced to GoHighLevel CRM (Contact: ${ghlResult.contactId}, Opportunity: ${ghlResult.opportunityId})`);
+          }
+        } catch (ghlError) {
+          console.error('Failed to sync order to GoHighLevel:', ghlError);
+          // Don't fail the order creation if CRM sync fails
+        }
       }
       
       res.status(201).json(order);
@@ -650,6 +669,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
             await sendPaymentCompletedNotification(updatedOrder, notification.TransactionId, supplierBranding);
             console.log(`Payment completed notification sent for order ${orderId}`);
+            
+            // Update GoHighLevel opportunity to "paid" stage
+            if (goHighLevelService) {
+              try {
+                const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(updatedOrder, 'paid');
+                if (ghlResult && ghlResult.isNew) {
+                  // If this is the first sync (initial sync failed), store the IDs now
+                  await storage.updateOrderGoHighLevelIds(orderId, ghlResult.contactId, ghlResult.opportunityId);
+                  console.log(`Order ${orderId} synced to GoHighLevel CRM (Contact: ${ghlResult.contactId}, Opportunity: ${ghlResult.opportunityId})`);
+                } else {
+                  console.log(`Order ${orderId} payment status synced to GoHighLevel CRM`);
+                }
+              } catch (ghlError) {
+                console.error('Failed to sync payment status to GoHighLevel:', ghlError);
+                // Don't fail the webhook processing if CRM sync fails
+              }
+            }
           }
         } catch (notificationError) {
           console.error('Failed to send payment completed notification:', notificationError);
@@ -809,6 +845,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
             await sendPaymentCompletedNotification(updatedOrder, paymentId, supplierBranding);
             console.log(`Payment completed notification sent for order ${orderId}`);
+            
+            // Update GoHighLevel opportunity to "paid" stage
+            if (goHighLevelService) {
+              try {
+                const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(updatedOrder, 'paid');
+                if (ghlResult && ghlResult.isNew) {
+                  // If this is the first sync (initial sync failed), store the IDs now
+                  await storage.updateOrderGoHighLevelIds(orderId, ghlResult.contactId, ghlResult.opportunityId);
+                  console.log(`Order ${orderId} synced to GoHighLevel CRM (Contact: ${ghlResult.contactId}, Opportunity: ${ghlResult.opportunityId})`);
+                } else {
+                  console.log(`Order ${orderId} payment status synced to GoHighLevel CRM`);
+                }
+              } catch (ghlError) {
+                console.error('Failed to sync payment status to GoHighLevel:', ghlError);
+                // Don't fail the webhook processing if CRM sync fails
+              }
+            }
           }
         } catch (notificationError) {
           console.error('Failed to send payment completed notification:', notificationError);

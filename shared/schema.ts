@@ -105,6 +105,8 @@ export const orders = pgTable("orders", {
   supplierId: text("supplier_id"), // Unique identifier for website/supplier
   supplierName: text("supplier_name"), // Human-readable supplier name
   referralSource: text("referral_source"), // Referral source (e.g., google-ads, facebook)
+  gohighlevelContactId: text("gohighlevel_contact_id"), // GoHighLevel CRM contact ID
+  gohighlevelOpportunityId: text("gohighlevel_opportunity_id"), // GoHighLevel CRM opportunity ID
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });

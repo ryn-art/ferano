@@ -26,6 +26,7 @@ export interface IStorage {
     supplierName?: string;
     referralSource?: string;
   }): Promise<Order | undefined>;
+  updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string): Promise<Order | undefined>;
   
   // ITN tracking for idempotency
   isITNProcessed(itnId: string): Promise<boolean>;
@@ -131,6 +132,8 @@ export class MemStorage implements IStorage {
         supplierId: "elite-cpt",
         supplierName: "Elite Memorials Cape Town",
         referralSource: "google-ads",
+        gohighlevelContactId: null,
+        gohighlevelOpportunityId: null,
         createdAt: new Date("2024-10-05T09:00:00"),
         updatedAt: new Date("2024-10-05T10:30:00"),
       },
@@ -181,6 +184,8 @@ export class MemStorage implements IStorage {
         supplierId: "elite-jhb",
         supplierName: "Elite Memorials Johannesburg",
         referralSource: "facebook",
+        gohighlevelContactId: null,
+        gohighlevelOpportunityId: null,
         createdAt: new Date("2024-10-06T08:15:00"),
         updatedAt: new Date("2024-10-06T08:15:00"),
       },
@@ -236,6 +241,8 @@ export class MemStorage implements IStorage {
         supplierId: "elite-dbn",
         supplierName: "Elite Memorials Durban",
         referralSource: "website",
+        gohighlevelContactId: null,
+        gohighlevelOpportunityId: null,
         createdAt: new Date("2024-10-04T13:00:00"),
         updatedAt: new Date("2024-10-04T14:20:00"),
       },
@@ -282,6 +289,8 @@ export class MemStorage implements IStorage {
         supplierId: "elite-cpt",
         supplierName: "Elite Memorials Cape Town",
         referralSource: "referral",
+        gohighlevelContactId: null,
+        gohighlevelOpportunityId: null,
         createdAt: new Date("2024-10-01T10:00:00"),
         updatedAt: new Date("2024-10-01T11:45:00"),
       },
@@ -332,6 +341,8 @@ export class MemStorage implements IStorage {
         supplierId: null,
         supplierName: null,
         referralSource: null,
+        gohighlevelContactId: null,
+        gohighlevelOpportunityId: null,
         createdAt: new Date("2024-10-06T12:00:00"),
         updatedAt: new Date("2024-10-06T12:00:00"),
       },
@@ -461,6 +472,8 @@ export class MemStorage implements IStorage {
       supplierId: insertOrder.supplierId ?? null,
       supplierName: insertOrder.supplierName ?? null,
       referralSource: insertOrder.referralSource ?? null,
+      gohighlevelContactId: null,
+      gohighlevelOpportunityId: null,
       createdAt: now,
       updatedAt: now,
     };
@@ -510,6 +523,17 @@ export class MemStorage implements IStorage {
       if (paymentData.supplierId !== undefined) order.supplierId = paymentData.supplierId;
       if (paymentData.supplierName !== undefined) order.supplierName = paymentData.supplierName;
       if (paymentData.referralSource !== undefined) order.referralSource = paymentData.referralSource;
+      order.updatedAt = new Date();
+      this.orders.set(id, order);
+    }
+    return order;
+  }
+
+  async updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string): Promise<Order | undefined> {
+    const order = this.orders.get(id);
+    if (order) {
+      order.gohighlevelContactId = gohighlevelContactId;
+      order.gohighlevelOpportunityId = gohighlevelOpportunityId;
       order.updatedAt = new Date();
       this.orders.set(id, order);
     }
@@ -708,6 +732,19 @@ export class DbStorage implements IStorage {
     const [updated] = await db
       .update(orders)
       .set(updateData)
+      .where(eq(orders.id, id))
+      .returning();
+    return updated;
+  }
+
+  async updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string): Promise<Order | undefined> {
+    const [updated] = await db
+      .update(orders)
+      .set({ 
+        gohighlevelContactId, 
+        gohighlevelOpportunityId,
+        updatedAt: new Date() 
+      })
       .where(eq(orders.id, id))
       .returning();
     return updated;
