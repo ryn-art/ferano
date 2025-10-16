@@ -703,7 +703,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Update GoHighLevel contact payment status to "failed"
         if (goHighLevelService && order.gohighlevelContactId) {
           try {
-            await goHighLevelService.updateContactPaymentStatus(order.gohighlevelContactId, 'failed');
+            await goHighLevelService.updateContactPaymentStatus(order.gohighlevelContactId, 'failed', order);
             console.log(`Order ${orderId} payment failure synced to GoHighLevel CRM`);
           } catch (ghlError) {
             console.error('Failed to sync payment failure to GoHighLevel:', ghlError);
@@ -891,7 +891,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Update GoHighLevel contact payment status to "failed"
         if (goHighLevelService && order.gohighlevelContactId) {
           try {
-            await goHighLevelService.updateContactPaymentStatus(order.gohighlevelContactId, 'failed');
+            await goHighLevelService.updateContactPaymentStatus(order.gohighlevelContactId, 'failed', order);
             console.log(`Order ${orderId} payment failure synced to GoHighLevel CRM`);
           } catch (ghlError) {
             console.error('Failed to sync payment failure to GoHighLevel:', ghlError);

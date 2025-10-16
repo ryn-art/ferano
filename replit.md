@@ -76,31 +76,51 @@ The system integrates with GoHighLevel CRM using v1 API for contact management a
 4. **Payment Failure** → Updates contact `payment_status` field to "failed"
 
 **Contact Custom Fields:**
-The following custom fields are populated on contact creation and can be used in GoHighLevel automations:
+The following custom fields are populated on contact creation and updated when payment status changes:
+
+**Order Information:**
 - `order_id`: Unique order identifier
 - `supplier_name`: Name of the supplier processing the order
-- `deceased_name`: Name of the deceased for the memorial
 - `design_id`: Tombstone design code
+- `total_amount`: Total order amount in Rand
+
+**Memorial Details:**
+- `deceased_name`: Name of the deceased for the memorial
 - `birth_date`: Birth date of the deceased
 - `death_date`: Death date of the deceased
 - `epitaph`: Memorial inscription text
+
+**Customization Options:**
 - `engraved_name`: "Yes" or "No" indicating if name engraving was selected
 - `engraving_color`: Color of engraving (gold, silver, etc.)
 - `engraved_pillars`: "Yes" or "No" for pillar engraving
 - `polished_back`: "Yes" or "No" for polished back
+
+**Delivery/Courier Information (Updated on payment status change):**
 - `delivery_method`: Delivery method selected (factory-pickup, delivery, installation)
-- `total_amount`: Total order amount in Rand
-- **`payment_status`**: Payment status ("pending", "paid", "failed") - updated automatically
+- `delivery_address`: Street address for delivery/installation
+- `delivery_city`: City for delivery/installation
+- `delivery_province`: Province for delivery/installation
+- `delivery_postal_code`: Postal code for delivery/installation
+
+**Installation-Specific Fields (Only for installation orders):**
+- `grave_number`: Grave/plot number for installation
+- `installation_contact_name`: On-site contact person name
+- `installation_contact_phone`: On-site contact person phone
+
+**Payment Status (Updated automatically):**
+- **`payment_status`**: Payment status ("pending", "paid", "failed") - updated when payment gateway processes payment
 
 **Contact Tags:**
-- `tombstone-order`: Applied to all new orders
-- `tombstone-order-paid`: Added when payment is completed
-- Supplier-specific tag (supplier name as slug)
+- `payment pending`: Applied when order is created (payment not yet verified)
+- `payment successful`: Applied when payment is completed successfully
+- `payment failed`: Applied when payment fails or is cancelled
+- Supplier-specific tag (supplier name as slug, e.g., "d2d-memorial-generic")
 
 **Automation Setup in GoHighLevel:**
-1. **Pending Orders**: Trigger on `tombstone-order` tag → Create opportunity in "Pending" stage
-2. **Paid Orders**: Trigger on `payment_status` = "paid" → Move opportunity to "Paid" stage
-3. **Failed Orders**: Trigger on `payment_status` = "failed" → Mark for follow-up
+1. **Pending Orders**: Trigger on tag `payment pending` → Create opportunity in "Pending" stage
+2. **Paid Orders**: Trigger on tag `payment successful` → Move opportunity to "Paid" stage
+3. **Failed Orders**: Trigger on tag `payment failed` → Add task for follow-up or send notification
 
 **Key Features:**
 - Non-blocking: CRM sync failures don't prevent order creation or payment processing

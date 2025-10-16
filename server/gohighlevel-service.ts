@@ -81,7 +81,8 @@ export class GoHighLevelService {
 
   async updateContactPaymentStatus(
     contactId: string,
-    paymentStatus: 'pending' | 'paid' | 'failed'
+    paymentStatus: 'pending' | 'paid' | 'failed',
+    order?: Order
   ): Promise<void> {
     console.log(`Updating GoHighLevel contact ${contactId} payment status to: ${paymentStatus}`);
     
@@ -94,14 +95,48 @@ export class GoHighLevelService {
     
     const tag = tagMap[paymentStatus];
     
+    // Build custom fields update
+    const customFieldUpdate: Record<string, any> = {
+      payment_status: paymentStatus,
+    };
+    
+    // Add delivery information if order is provided
+    if (order) {
+      customFieldUpdate.delivery_method = order.deliveryDetails.deliveryMethod;
+      
+      if (order.deliveryDetails.address) {
+        customFieldUpdate.delivery_address = order.deliveryDetails.address;
+      }
+      if (order.deliveryDetails.city) {
+        customFieldUpdate.delivery_city = order.deliveryDetails.city;
+      }
+      if (order.deliveryDetails.province) {
+        customFieldUpdate.delivery_province = order.deliveryDetails.province;
+      }
+      if (order.deliveryDetails.postalCode) {
+        customFieldUpdate.delivery_postal_code = order.deliveryDetails.postalCode;
+      }
+      
+      // Add installation-specific fields if applicable
+      if (order.deliveryDetails.deliveryMethod === 'installation') {
+        if (order.deliveryDetails.graveNumber) {
+          customFieldUpdate.grave_number = order.deliveryDetails.graveNumber;
+        }
+        if (order.deliveryDetails.contactPersonName) {
+          customFieldUpdate.installation_contact_name = order.deliveryDetails.contactPersonName;
+        }
+        if (order.deliveryDetails.contactPersonPhone) {
+          customFieldUpdate.installation_contact_phone = order.deliveryDetails.contactPersonPhone;
+        }
+      }
+    }
+    
     await this.makeRequest(
       `/contacts/${contactId}`,
       'PUT',
       {
         tags: [tag],
-        customField: {
-          payment_status: paymentStatus,
-        },
+        customField: customFieldUpdate,
       }
     );
     
@@ -133,15 +168,46 @@ export class GoHighLevelService {
           updateTags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
         }
         
-        // Update contact with both tags and payment_status
+        // Build custom fields update with payment status and delivery information
+        const customFieldUpdate: Record<string, any> = {
+          payment_status: paymentStatus,
+          delivery_method: order.deliveryDetails.deliveryMethod,
+        };
+        
+        // Add delivery address fields if available
+        if (order.deliveryDetails.address) {
+          customFieldUpdate.delivery_address = order.deliveryDetails.address;
+        }
+        if (order.deliveryDetails.city) {
+          customFieldUpdate.delivery_city = order.deliveryDetails.city;
+        }
+        if (order.deliveryDetails.province) {
+          customFieldUpdate.delivery_province = order.deliveryDetails.province;
+        }
+        if (order.deliveryDetails.postalCode) {
+          customFieldUpdate.delivery_postal_code = order.deliveryDetails.postalCode;
+        }
+        
+        // Add installation-specific fields if applicable
+        if (order.deliveryDetails.deliveryMethod === 'installation') {
+          if (order.deliveryDetails.graveNumber) {
+            customFieldUpdate.grave_number = order.deliveryDetails.graveNumber;
+          }
+          if (order.deliveryDetails.contactPersonName) {
+            customFieldUpdate.installation_contact_name = order.deliveryDetails.contactPersonName;
+          }
+          if (order.deliveryDetails.contactPersonPhone) {
+            customFieldUpdate.installation_contact_phone = order.deliveryDetails.contactPersonPhone;
+          }
+        }
+        
+        // Update contact with tags, payment_status, and delivery info
         await this.makeRequest(
           `/contacts/${order.gohighlevelContactId}`,
           'PUT',
           {
             tags: updateTags,
-            customField: {
-              payment_status: paymentStatus,
-            },
+            customField: customFieldUpdate,
           }
         );
         
@@ -160,6 +226,51 @@ export class GoHighLevelService {
         tags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
       }
 
+      // Build custom fields object
+      const customFields: Record<string, any> = {
+        order_id: order.id.toString(),
+        supplier_name: order.supplierName || 'Unknown',
+        deceased_name: order.memorialDetails.deceasedName,
+        design_id: order.designId,
+        birth_date: order.memorialDetails.birthDate,
+        death_date: order.memorialDetails.deathDate,
+        epitaph: order.memorialDetails.inscription || '',
+        engraved_name: order.customizations.engravedName ? 'Yes' : 'No',
+        engraving_color: order.customizations.engravingColor || 'N/A',
+        engraved_pillars: order.customizations.engravedPillars ? 'Yes' : 'No',
+        polished_back: order.customizations.polishedBack ? 'Yes' : 'No',
+        delivery_method: order.deliveryDetails.deliveryMethod,
+        total_amount: (order.pricing.totalPrice / 100).toString(),
+        payment_status: paymentStatus,
+      };
+
+      // Add delivery address custom fields
+      if (order.deliveryDetails.address) {
+        customFields.delivery_address = order.deliveryDetails.address;
+      }
+      if (order.deliveryDetails.city) {
+        customFields.delivery_city = order.deliveryDetails.city;
+      }
+      if (order.deliveryDetails.province) {
+        customFields.delivery_province = order.deliveryDetails.province;
+      }
+      if (order.deliveryDetails.postalCode) {
+        customFields.delivery_postal_code = order.deliveryDetails.postalCode;
+      }
+
+      // Add installation-specific custom fields
+      if (order.deliveryDetails.deliveryMethod === 'installation') {
+        if (order.deliveryDetails.graveNumber) {
+          customFields.grave_number = order.deliveryDetails.graveNumber;
+        }
+        if (order.deliveryDetails.contactPersonName) {
+          customFields.installation_contact_name = order.deliveryDetails.contactPersonName;
+        }
+        if (order.deliveryDetails.contactPersonPhone) {
+          customFields.installation_contact_phone = order.deliveryDetails.contactPersonPhone;
+        }
+      }
+
       const contactData: GoHighLevelContact = {
         firstName: order.customerDetails.firstName,
         lastName: order.customerDetails.lastName,
@@ -168,24 +279,10 @@ export class GoHighLevelService {
         locationId: this.config.locationId,
         tags,
         source: 'tombstone-website',
-        customField: {
-          order_id: order.id.toString(),
-          supplier_name: order.supplierName || 'Unknown',
-          deceased_name: order.memorialDetails.deceasedName,
-          design_id: order.designId,
-          birth_date: order.memorialDetails.birthDate,
-          death_date: order.memorialDetails.deathDate,
-          epitaph: order.memorialDetails.inscription || '',
-          engraved_name: order.customizations.engravedName ? 'Yes' : 'No',
-          engraving_color: order.customizations.engravingColor || 'N/A',
-          engraved_pillars: order.customizations.engravedPillars ? 'Yes' : 'No',
-          polished_back: order.customizations.polishedBack ? 'Yes' : 'No',
-          delivery_method: order.deliveryDetails.deliveryMethod,
-          total_amount: (order.pricing.totalPrice / 100).toString(),
-          payment_status: paymentStatus,
-        },
+        customField: customFields,
       };
 
+      // Also set standard address fields for better integration
       if (order.deliveryDetails.address) {
         contactData.address1 = order.deliveryDetails.address;
         contactData.city = order.deliveryDetails.city;
