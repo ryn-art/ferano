@@ -43,13 +43,15 @@ interface ContactResponse {
 }
 
 interface OpportunityResponse {
-  id: string;
-  [key: string]: any;
+  opportunity: {
+    id: string;
+    [key: string]: any;
+  };
 }
 
 export class GoHighLevelService {
   private config: GoHighLevelConfig;
-  private baseUrl = 'https://rest.gohighlevel.com/v1';
+  private baseUrl = 'https://services.leadconnectorhq.com';
 
   constructor(config: GoHighLevelConfig) {
     this.config = config;
@@ -68,6 +70,7 @@ export class GoHighLevelService {
         headers: {
           'Authorization': `Bearer ${this.config.apiKey}`,
           'Content-Type': 'application/json',
+          'Version': '2021-07-28',
         },
         body: data ? JSON.stringify(data) : undefined,
       });
@@ -88,7 +91,7 @@ export class GoHighLevelService {
 
   async createContact(contactData: GoHighLevelContact): Promise<string> {
     const response = await this.makeRequest<ContactResponse>(
-      '/contacts/',
+      '/contacts',
       'POST',
       contactData
     );
@@ -99,11 +102,11 @@ export class GoHighLevelService {
     opportunityData: GoHighLevelOpportunity
   ): Promise<string> {
     const response = await this.makeRequest<OpportunityResponse>(
-      '/opportunities/',
+      '/opportunities',
       'POST',
       opportunityData
     );
-    return response.id;
+    return response.opportunity.id;
   }
 
   async updateOpportunityStage(
