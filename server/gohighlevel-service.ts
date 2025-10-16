@@ -24,17 +24,6 @@ interface GoHighLevelContact {
   customField?: Record<string, any>;
 }
 
-interface GoHighLevelOpportunity {
-  pipelineId: string;
-  locationId: string;
-  contactId: string;
-  name: string;
-  pipelineStageId?: string;
-  status: string;
-  monetaryValue?: number;
-  customFields?: Record<string, any>;
-}
-
 interface ContactResponse {
   contact: {
     id: string;
@@ -42,16 +31,9 @@ interface ContactResponse {
   };
 }
 
-interface OpportunityResponse {
-  opportunity: {
-    id: string;
-    [key: string]: any;
-  };
-}
-
 export class GoHighLevelService {
   private config: GoHighLevelConfig;
-  private baseUrl = 'https://services.leadconnectorhq.com';
+  private baseUrl = 'https://rest.gohighlevel.com/v1';
 
   constructor(config: GoHighLevelConfig) {
     this.config = config;
@@ -70,7 +52,6 @@ export class GoHighLevelService {
         headers: {
           'Authorization': `Bearer ${this.config.apiKey}`,
           'Content-Type': 'application/json',
-          'Version': '2021-07-28',
         },
         body: data ? JSON.stringify(data) : undefined,
       });
@@ -91,58 +72,42 @@ export class GoHighLevelService {
 
   async createContact(contactData: GoHighLevelContact): Promise<string> {
     const response = await this.makeRequest<ContactResponse>(
-      '/contacts',
+      '/contacts/',
       'POST',
       contactData
     );
     return response.contact.id;
   }
 
-  async createOpportunity(
-    opportunityData: GoHighLevelOpportunity
-  ): Promise<string> {
-    const response = await this.makeRequest<OpportunityResponse>(
-      '/opportunities',
-      'POST',
-      opportunityData
-    );
-    return response.opportunity.id;
-  }
-
-  async updateOpportunityStage(
-    opportunityId: string,
-    pipelineStageId: string
-  ): Promise<void> {
-    await this.makeRequest(
-      `/opportunities/${opportunityId}`,
-      'PUT',
-      { pipelineStageId }
-    );
-  }
-
   async syncOrderToGoHighLevel(
     order: Order,
     stage: 'pending' | 'paid' | 'completed' = 'pending'
-  ): Promise<{ contactId: string; opportunityId: string; isNew: boolean } | null> {
+  ): Promise<{ contactId: string; opportunityId: string | null; isNew: boolean } | null> {
     try {
-      // If order already has GoHighLevel IDs and we're updating the stage, update instead of creating
-      if (order.gohighlevelOpportunityId && order.gohighlevelContactId && stage !== 'pending') {
-        console.log(`Updating GoHighLevel opportunity stage for order ${order.id} to ${stage}...`);
-        // Update opportunity to paid stage and mark as "won" if payment is completed
-        if (this.config.paidStageId && stage === 'paid') {
-          await this.updateOpportunityStage(order.gohighlevelOpportunityId, this.config.paidStageId);
-          // Also update status to "won" via the opportunity update
-          await this.makeRequest(
-            `/opportunities/${order.gohighlevelOpportunityId}`,
-            'PUT',
-            { status: 'won' }
-          );
-        }
+      // If order already has contact, update tags based on stage
+      if (order.gohighlevelContactId && stage !== 'pending') {
+        console.log(`Updating GoHighLevel contact tags for order ${order.id} to ${stage}...`);
+        // Update contact tags to trigger automation for stage change
+        const updateTags = stage === 'paid' ? ['tombstone-order-paid'] : ['tombstone-order'];
+        await this.makeRequest(
+          `/contacts/${order.gohighlevelContactId}`,
+          'PUT',
+          { tags: updateTags }
+        );
         return {
           contactId: order.gohighlevelContactId,
           opportunityId: order.gohighlevelOpportunityId,
           isNew: false
         };
+      }
+
+      // Determine tags based on stage
+      const tags = ['tombstone-order'];
+      if (stage === 'paid' || stage === 'completed') {
+        tags.push('tombstone-order-paid');
+      }
+      if (order.supplierName) {
+        tags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
       }
 
       const contactData: GoHighLevelContact = {
@@ -151,12 +116,22 @@ export class GoHighLevelService {
         email: order.customerDetails.email,
         phone: order.customerDetails.phone,
         locationId: this.config.locationId,
-        tags: ['tombstone-order', order.supplierName || 'unknown-supplier'],
+        tags,
         source: 'tombstone-website',
         customField: {
           order_id: order.id.toString(),
           supplier_name: order.supplierName || 'Unknown',
           deceased_name: order.memorialDetails.deceasedName,
+          design_id: order.designId,
+          birth_date: order.memorialDetails.birthDate,
+          death_date: order.memorialDetails.deathDate,
+          epitaph: order.memorialDetails.inscription || '',
+          engraved_name: order.customizations.engravedName ? 'Yes' : 'No',
+          engraving_color: order.customizations.engravingColor || 'N/A',
+          engraved_pillars: order.customizations.engravedPillars ? 'Yes' : 'No',
+          polished_back: order.customizations.polishedBack ? 'Yes' : 'No',
+          delivery_method: order.deliveryDetails.deliveryMethod,
+          total_amount: (order.pricing.totalPrice / 100).toString(),
         },
       };
 
@@ -169,49 +144,12 @@ export class GoHighLevelService {
       }
 
       console.log(`Creating GoHighLevel contact for order ${order.id}...`);
+      console.log(`Contact tags: ${tags.join(', ')}`);
       const contactId = await this.createContact(contactData);
       console.log(`GoHighLevel contact created: ${contactId}`);
+      console.log('Note: Opportunity should be auto-created by GoHighLevel automation based on tags');
 
-      const opportunityData: GoHighLevelOpportunity = {
-        pipelineId: this.config.pipelineId || '',
-        locationId: this.config.locationId,
-        contactId,
-        name: `Tombstone Order #${order.id} - ${order.memorialDetails.deceasedName}`,
-        status: stage === 'paid' || stage === 'completed' ? 'won' : 'open',
-        monetaryValue: order.pricing.totalPrice / 100,
-        customFields: {
-          order_id: order.id.toString(),
-          design_id: order.designId,
-          deceased_name: order.memorialDetails.deceasedName,
-          birth_date: order.memorialDetails.birthDate,
-          death_date: order.memorialDetails.deathDate,
-          epitaph: order.memorialDetails.inscription || '',
-          engraved_name: order.customizations.engravedName ? 'Yes' : 'No',
-          engraving_color: order.customizations.engravingColor || 'N/A',
-          engraved_pillars: order.customizations.engravedPillars ? 'Yes' : 'No',
-          polished_back: order.customizations.polishedBack ? 'Yes' : 'No',
-          delivery_method: order.deliveryDetails.deliveryMethod,
-          supplier: order.supplierName || 'Unknown',
-        },
-      };
-
-      // Use the appropriate stage ID based on the current stage
-      if (stage === 'paid' || stage === 'completed') {
-        if (this.config.paidStageId) {
-          opportunityData.pipelineStageId = this.config.paidStageId;
-        }
-      } else {
-        if (this.config.pendingStageId) {
-          opportunityData.pipelineStageId = this.config.pendingStageId;
-        }
-      }
-
-      console.log(`Creating GoHighLevel opportunity for order ${order.id}...`);
-      console.log('Opportunity data:', JSON.stringify(opportunityData, null, 2));
-      const opportunityId = await this.createOpportunity(opportunityData);
-      console.log(`GoHighLevel opportunity created: ${opportunityId}`);
-
-      return { contactId, opportunityId, isNew: true };
+      return { contactId, opportunityId: null, isNew: true };
     } catch (error) {
       console.error('Failed to sync order to GoHighLevel:', error);
       return null;
@@ -240,9 +178,7 @@ export function createGoHighLevelService(): GoHighLevelService | null {
 
   console.log('GoHighLevel CRM integration configured successfully');
   console.log(`- Location ID: ${locationId}`);
-  console.log(`- Pipeline ID: ${config.pipelineId || 'not set'}`);
-  console.log(`- Pending Stage ID: ${config.pendingStageId || 'not set'}`);
-  console.log(`- Paid Stage ID: ${config.paidStageId || 'not set'}`);
+  console.log('- Using contact tags for automation-based opportunity creation');
 
   return new GoHighLevelService(config);
 }
