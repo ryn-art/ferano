@@ -529,16 +529,16 @@ export default function CustomerDetails() {
 
                   {/* Factory Address Display */}
                   {form.watch("deliveryDetails.deliveryMethod") === "factory-pickup" && (
-                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                      <h5 className="text-lg font-medium text-green-800 mb-3" data-testid="text-factory-address">
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="text-lg font-medium text-blue-800 mb-3" data-testid="text-factory-address">
                         {t('deliveryDetails.collectionAddress')}
                       </h5>
-                      <div className="text-sm text-green-700">
+                      <div className="text-sm text-blue-700">
                         <p><strong>{t('deliveryDetails.factoryName')}</strong></p>
                         <p>7 Bantjes Road, City Deep</p>
                         <p>Johannesburg, Gauteng 2197</p>
                         <p>South Africa</p>
-                        <div className="mt-3 p-2 bg-green-100 rounded">
+                        <div className="mt-3 p-2 bg-blue-100 rounded">
                           <strong>{t('deliveryDetails.collectionHours')}:</strong> {t('deliveryDetails.collectionHoursTime')}<br />
                           <strong>{t('deliveryDetails.contact')}:</strong> 078 095 5187
                         </div>
