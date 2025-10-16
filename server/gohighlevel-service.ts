@@ -234,5 +234,11 @@ export function createGoHighLevelService(): GoHighLevelService | null {
     paidStageId: process.env.GOHIGHLEVEL_PAID_STAGE_ID,
   };
 
+  console.log('GoHighLevel CRM integration configured successfully');
+  console.log(`- Location ID: ${locationId}`);
+  console.log(`- Pipeline ID: ${config.pipelineId || 'not set'}`);
+  console.log(`- Pending Stage ID: ${config.pendingStageId || 'not set'}`);
+  console.log(`- Paid Stage ID: ${config.paidStageId || 'not set'}`);
+
   return new GoHighLevelService(config);
 }
