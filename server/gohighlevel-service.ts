@@ -204,6 +204,7 @@ export class GoHighLevelService {
       }
 
       console.log(`Creating GoHighLevel opportunity for order ${order.id}...`);
+      console.log('Opportunity data:', JSON.stringify(opportunityData, null, 2));
       const opportunityId = await this.createOpportunity(opportunityData);
       console.log(`GoHighLevel opportunity created: ${opportunityId}`);
 
