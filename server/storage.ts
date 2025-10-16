@@ -26,7 +26,7 @@ export interface IStorage {
     supplierName?: string;
     referralSource?: string;
   }): Promise<Order | undefined>;
-  updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string): Promise<Order | undefined>;
+  updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string | null): Promise<Order | undefined>;
   
   // ITN tracking for idempotency
   isITNProcessed(itnId: string): Promise<boolean>;
@@ -529,11 +529,11 @@ export class MemStorage implements IStorage {
     return order;
   }
 
-  async updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string): Promise<Order | undefined> {
+  async updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string | null): Promise<Order | undefined> {
     const order = this.orders.get(id);
     if (order) {
       order.gohighlevelContactId = gohighlevelContactId;
-      order.gohighlevelOpportunityId = gohighlevelOpportunityId;
+      order.gohighlevelOpportunityId = gohighlevelOpportunityId || null;
       order.updatedAt = new Date();
       this.orders.set(id, order);
     }
@@ -737,12 +737,12 @@ export class DbStorage implements IStorage {
     return updated;
   }
 
-  async updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string): Promise<Order | undefined> {
+  async updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string | null): Promise<Order | undefined> {
     const [updated] = await db
       .update(orders)
       .set({ 
         gohighlevelContactId, 
-        gohighlevelOpportunityId,
+        gohighlevelOpportunityId: gohighlevelOpportunityId || null,
         updatedAt: new Date() 
       })
       .where(eq(orders.id, id))

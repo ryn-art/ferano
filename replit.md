@@ -67,28 +67,54 @@ Preferred communication style: Simple, everyday language.
 
 ### GoHighLevel CRM Integration
 
-The system integrates with GoHighLevel CRM to automatically sync order and customer data through pipeline stages:
+The system integrates with GoHighLevel CRM using v1 API for contact management and automation-based opportunity creation:
 
 **Integration Flow:**
-1. **Order Creation** → Creates contact and opportunity in GoHighLevel with "pending" pipeline stage
-2. **Payment Completion** → Updates existing opportunity to "paid" pipeline stage and marks status as "won"
+1. **Order Creation** → Creates contact in GoHighLevel with tags and custom fields
+2. **GoHighLevel Automation** → Automatically creates opportunity based on contact tags
+3. **Payment Completion** → Updates contact `payment_status` field to trigger automation
+4. **Payment Failure** → Updates contact `payment_status` field to "failed"
+
+**Contact Custom Fields:**
+The following custom fields are populated on contact creation and can be used in GoHighLevel automations:
+- `order_id`: Unique order identifier
+- `supplier_name`: Name of the supplier processing the order
+- `deceased_name`: Name of the deceased for the memorial
+- `design_id`: Tombstone design code
+- `birth_date`: Birth date of the deceased
+- `death_date`: Death date of the deceased
+- `epitaph`: Memorial inscription text
+- `engraved_name`: "Yes" or "No" indicating if name engraving was selected
+- `engraving_color`: Color of engraving (gold, silver, etc.)
+- `engraved_pillars`: "Yes" or "No" for pillar engraving
+- `polished_back`: "Yes" or "No" for polished back
+- `delivery_method`: Delivery method selected (factory-pickup, delivery, installation)
+- `total_amount`: Total order amount in Rand
+- **`payment_status`**: Payment status ("pending", "paid", "failed") - updated automatically
+
+**Contact Tags:**
+- `tombstone-order`: Applied to all new orders
+- `tombstone-order-paid`: Added when payment is completed
+- Supplier-specific tag (supplier name as slug)
+
+**Automation Setup in GoHighLevel:**
+1. **Pending Orders**: Trigger on `tombstone-order` tag → Create opportunity in "Pending" stage
+2. **Paid Orders**: Trigger on `payment_status` = "paid" → Move opportunity to "Paid" stage
+3. **Failed Orders**: Trigger on `payment_status` = "failed" → Mark for follow-up
 
 **Key Features:**
 - Non-blocking: CRM sync failures don't prevent order creation or payment processing
-- Duplicate Prevention: Stores GoHighLevel contact/opportunity IDs in orders table to prevent duplicate CRM entries
-- Recovery Path: If initial sync fails during order creation, payment completion will create the CRM records and store IDs
-- Pipeline Progression: Automatically moves opportunities from pending → paid stages based on payment status
+- Automation-based: Opportunities created by GoHighLevel automations, not direct API calls
+- Payment Status Tracking: Dedicated `payment_status` field for clear visibility and automation triggers
+- Duplicate Prevention: Stores GoHighLevel contact ID in orders table to prevent duplicate contacts
 
 **Required Environment Variables:**
-- `GOHIGHLEVEL_API_KEY`: API key for GoHighLevel authentication
+- `GOHIGHLEVEL_API_KEY`: v1 API key for GoHighLevel authentication
 - `GOHIGHLEVEL_LOCATION_ID`: Location ID for the GoHighLevel account
-- `GOHIGHLEVEL_PIPELINE_ID`: Pipeline ID for tracking opportunities (optional)
-- `GOHIGHLEVEL_PENDING_STAGE_ID`: Stage ID for new pending orders
-- `GOHIGHLEVEL_PAID_STAGE_ID`: Stage ID for completed/paid orders
 
 **Database Schema:**
 - `orders.gohighlevelContactId`: Stores the GoHighLevel contact ID (nullable)
-- `orders.gohighlevelOpportunityId`: Stores the GoHighLevel opportunity ID (nullable)
+- `orders.gohighlevelOpportunityId`: Stores the GoHighLevel opportunity ID (nullable, populated by automation)
 
 ## External Dependencies
 
