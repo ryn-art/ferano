@@ -84,15 +84,28 @@ export class GoHighLevelService {
     paymentStatus: 'pending' | 'paid' | 'failed'
   ): Promise<void> {
     console.log(`Updating GoHighLevel contact ${contactId} payment status to: ${paymentStatus}`);
+    
+    // Map payment status to appropriate tag
+    const tagMap = {
+      'pending': 'payment pending',
+      'paid': 'payment successful',
+      'failed': 'payment failed',
+    };
+    
+    const tag = tagMap[paymentStatus];
+    
     await this.makeRequest(
       `/contacts/${contactId}`,
       'PUT',
       {
+        tags: [tag],
         customField: {
           payment_status: paymentStatus,
         },
       }
     );
+    
+    console.log(`Updated contact with tag: ${tag}`);
   }
 
   async syncOrderToGoHighLevel(
@@ -100,12 +113,25 @@ export class GoHighLevelService {
     stage: 'pending' | 'paid' | 'completed' = 'pending'
   ): Promise<{ contactId: string; opportunityId: string | null; isNew: boolean } | null> {
     try {
+      // Determine payment status based on stage
+      const paymentStatus = stage === 'paid' || stage === 'completed' ? 'paid' : 'pending';
+      
+      // Map payment status to appropriate tag
+      const tagMap = {
+        'pending': 'payment pending',
+        'paid': 'payment successful',
+      };
+      const paymentTag = tagMap[paymentStatus];
+      
       // If order already has contact, update tags and payment status based on stage
       if (order.gohighlevelContactId && stage !== 'pending') {
         console.log(`Updating GoHighLevel contact for order ${order.id} to ${stage}...`);
-        // Determine payment status and tags
-        const paymentStatus = stage === 'paid' || stage === 'completed' ? 'paid' : 'pending';
-        const updateTags = stage === 'paid' ? ['tombstone-order-paid'] : ['tombstone-order'];
+        
+        // Build tags list: payment status tag + supplier tag
+        const updateTags = [paymentTag];
+        if (order.supplierName) {
+          updateTags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
+        }
         
         // Update contact with both tags and payment_status
         await this.makeRequest(
@@ -119,7 +145,7 @@ export class GoHighLevelService {
           }
         );
         
-        console.log(`Updated contact payment status to: ${paymentStatus}`);
+        console.log(`Updated contact payment status to: ${paymentStatus}, tags: ${updateTags.join(', ')}`);
         
         return {
           contactId: order.gohighlevelContactId,
@@ -128,17 +154,11 @@ export class GoHighLevelService {
         };
       }
 
-      // Determine tags based on stage
-      const tags = ['tombstone-order'];
-      if (stage === 'paid' || stage === 'completed') {
-        tags.push('tombstone-order-paid');
-      }
+      // Build initial tags: payment status tag + supplier tag
+      const tags = [paymentTag];
       if (order.supplierName) {
         tags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
       }
-
-      // Determine payment status based on stage
-      const paymentStatus = stage === 'paid' || stage === 'completed' ? 'paid' : 'pending';
 
       const contactData: GoHighLevelContact = {
         firstName: order.customerDetails.firstName,
