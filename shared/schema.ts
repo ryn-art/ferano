@@ -130,16 +130,38 @@ export const memorialDetailsSchema = z.object({
 
 // Create a factory function for memorial details schema with customizations context
 export const createMemorialDetailsSchema = (engravedNameSelected: boolean = false) => {
-  return memorialDetailsSchema.refine((data) => {
-    // If engraved name is selected, baseblock text is required
-    if (engravedNameSelected && (!data.baseblockText || data.baseblockText.trim().length === 0)) {
-      return false;
-    }
-    return true;
-  }, {
-    message: "Baseblock engraving text is required when Engraved Name on Base is selected",
-    path: ["baseblockText"]
-  });
+  return memorialDetailsSchema
+    .refine((data) => {
+      // If engraved name is selected, baseblock text is required
+      if (engravedNameSelected && (!data.baseblockText || data.baseblockText.trim().length === 0)) {
+        return false;
+      }
+      return true;
+    }, {
+      message: "Baseblock engraving text is required when Engraved Name on Base is selected",
+      path: ["baseblockText"]
+    })
+    .refine((data) => {
+      // Check that death date is not before birth date
+      if (!data.birthDate || !data.deathDate) {
+        return true; // Skip validation if dates are missing (required validation will catch this)
+      }
+      
+      // Parse DD/MM/YYYY format dates
+      const parseBirthDate = (dateStr: string) => {
+        const [day, month, year] = dateStr.split('/').map(Number);
+        return new Date(year, month - 1, day);
+      };
+      
+      const birthDate = parseBirthDate(data.birthDate);
+      const deathDate = parseBirthDate(data.deathDate);
+      
+      // Death date must be equal to or after birth date
+      return deathDate >= birthDate;
+    }, {
+      message: "Death date cannot be before birth date",
+      path: ["deathDate"]
+    });
 };
 
 export const deliveryDetailsSchema = z.object({
