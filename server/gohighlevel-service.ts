@@ -232,14 +232,21 @@ export class GoHighLevelService {
         tags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
       }
 
+      // Helper function to convert DD/MM/YYYY to YYYY-MM-DD
+      const convertDateFormat = (dateStr: string): string => {
+        if (!dateStr) return '';
+        const [day, month, year] = dateStr.split('/');
+        return `${year}-${month}-${day}`;
+      };
+
       // Build custom fields object
       const customFields: Record<string, any> = {
         order_id: order.id.toString(),
         supplier_name: order.supplierName || 'Unknown',
         deceased_name: order.memorialDetails.deceasedName,
         design_id: order.designId,
-        birth_date: order.memorialDetails.birthDate,
-        death_date: order.memorialDetails.deathDate,
+        birth_date: convertDateFormat(order.memorialDetails.birthDate),
+        death_date: convertDateFormat(order.memorialDetails.deathDate),
         epitaph: order.memorialDetails.inscription || '',
         engraved_name: order.customizations.engravedName ? 'Yes' : 'No',
         engraving_color: order.customizations.engravingColor || 'N/A',
