@@ -51,7 +51,7 @@ export const customizationPricing = pgTable("customization_pricing", {
 
 // Orders Table
 export const orders = pgTable("orders", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  id: varchar("id").primaryKey(),
   designId: varchar("design_id").notNull().references(() => tombstoneDesigns.id),
   customerDetails: json("customer_details").$type<{
     firstName: string;

@@ -3,6 +3,7 @@ import { randomUUID } from "crypto";
 import { db } from './db';
 import { eq, and } from 'drizzle-orm';
 import * as bcrypt from 'bcryptjs';
+import { generateOrderId } from './utils';
 
 export interface IStorage {
   // Designs
@@ -457,7 +458,7 @@ export class MemStorage implements IStorage {
   }
 
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
-    const id = randomUUID();
+    const id = await generateOrderId();
     const now = new Date();
     const order: Order = {
       ...insertOrder,
@@ -681,7 +682,12 @@ export class DbStorage implements IStorage {
 
   // Orders
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
-    const [order] = await db.insert(orders).values(insertOrder).returning();
+    const orderId = await generateOrderId();
+    const { id, ...orderDataWithoutId } = insertOrder as any;
+    const [order] = await db.insert(orders).values({
+      id: orderId,
+      ...orderDataWithoutId,
+    }).returning();
     return order;
   }
 
