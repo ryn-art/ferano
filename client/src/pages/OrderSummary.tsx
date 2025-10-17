@@ -28,6 +28,7 @@ export default function OrderSummary() {
   const [customerDetails, setCustomerDetails] = useState<CustomerDetails | null>(null);
 
   useEffect(() => {
+    console.log('=== ORDER SUMMARY PAGE LOADED ===');
     // Load all data from sessionStorage
     const design = sessionStorage.getItem('selectedDesign');
     const custom = sessionStorage.getItem('customizations');
@@ -36,25 +37,63 @@ export default function OrderSummary() {
     const delivery = sessionStorage.getItem('deliveryDetails');
     const customer = sessionStorage.getItem('customerDetails');
 
-    if (design) setSelectedDesign(JSON.parse(design));
-    if (custom) setCustomizations(JSON.parse(custom));
-    if (price) setPricing(JSON.parse(price));
-    if (memorial) setMemorialDetails(JSON.parse(memorial));
-    if (delivery) setDeliveryDetails(JSON.parse(delivery));
-    if (customer) setCustomerDetails(JSON.parse(customer));
+    console.log('SessionStorage data:', {
+      hasDesign: !!design,
+      hasCustomizations: !!custom,
+      hasPricing: !!price,
+      hasMemorial: !!memorial,
+      hasDelivery: !!delivery,
+      hasCustomer: !!customer
+    });
+
+    if (design) {
+      console.log('Loading design:', design);
+      setSelectedDesign(JSON.parse(design));
+    }
+    if (custom) {
+      console.log('Loading customizations:', custom);
+      setCustomizations(JSON.parse(custom));
+    }
+    if (price) {
+      console.log('Loading pricing:', price);
+      setPricing(JSON.parse(price));
+    }
+    if (memorial) {
+      console.log('Loading memorial details:', memorial);
+      setMemorialDetails(JSON.parse(memorial));
+    }
+    if (delivery) {
+      console.log('Loading delivery details:', delivery);
+      setDeliveryDetails(JSON.parse(delivery));
+    }
+    if (customer) {
+      console.log('Loading customer details:', customer);
+      setCustomerDetails(JSON.parse(customer));
+    }
+    
+    console.log('=== SESSION DATA LOADED ===');
   }, []);
 
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
-      return await apiRequest("POST", "/api/orders", orderData);
+      console.log('=== MUTATION FN EXECUTING ===');
+      console.log('Sending order data to API:', orderData);
+      const response = await apiRequest("POST", "/api/orders", orderData);
+      console.log('=== API RESPONSE RECEIVED ===');
+      console.log('Response status:', response.status);
+      return response;
     },
     onSuccess: async (response) => {
+      console.log('=== MUTATION SUCCESS ===');
       const order = await response.json();
+      console.log('Order created:', order);
       
       if (paymentMethod === 'payfast-card' || paymentMethod === 'payfast-eft') {
+        console.log('Initiating PayFast payment for order:', order.id);
         // For PayFast payments, initiate payment flow
         initiatePayFastPayment(order.id);
       } else {
+        console.log('Non-PayFast payment - showing success toast');
         // For other payment methods, show success and redirect
         toast({
           title: t('orderSummaryPage.orderConfirmedTitle'),
@@ -74,12 +113,15 @@ export default function OrderSummary() {
       }
     },
     onError: (error) => {
+      console.error('=== MUTATION ERROR ===');
+      console.error('Error details:', error);
+      console.error('Error type:', typeof error);
+      console.error('Error properties:', Object.keys(error));
       toast({
         title: t('orderSummaryPage.orderFailedTitle'),
         description: t('orderSummaryPage.orderFailedMsg'),
         variant: "destructive",
       });
-      console.error("Order creation failed:", error);
     },
   });
 
@@ -156,7 +198,24 @@ export default function OrderSummary() {
   };
 
   const confirmOrder = () => {
+    console.log('=== CONFIRM ORDER CLICKED ===');
+    console.log('Selected Design:', selectedDesign);
+    console.log('Customizations:', customizations);
+    console.log('Pricing:', pricing);
+    console.log('Memorial Details:', memorialDetails);
+    console.log('Delivery Details:', deliveryDetails);
+    console.log('Customer Details:', customerDetails);
+    console.log('Payment Method:', paymentMethod);
+    
     if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails || !customerDetails) {
+      console.error('VALIDATION FAILED - Missing data:', {
+        hasDesign: !!selectedDesign,
+        hasCustomizations: !!customizations,
+        hasPricing: !!pricing,
+        hasMemorial: !!memorialDetails,
+        hasDelivery: !!deliveryDetails,
+        hasCustomer: !!customerDetails
+      });
       toast({
         title: t('orderSummaryPage.missingInfo'),
         description: t('orderSummaryPage.missingInfoMsg'),
@@ -176,7 +235,10 @@ export default function OrderSummary() {
       status: "pending",
     };
 
+    console.log('=== SUBMITTING ORDER ===');
+    console.log('Order Data:', JSON.stringify(orderData, null, 2));
     createOrderMutation.mutate(orderData);
+    console.log('=== MUTATION TRIGGERED ===');
   };
 
   if (!selectedDesign || !customizations || !pricing || !memorialDetails || !deliveryDetails || !customerDetails) {
