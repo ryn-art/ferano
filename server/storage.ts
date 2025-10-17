@@ -1,9 +1,8 @@
 import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, type CustomizationPricing, type InsertCustomizationPricing, premiumDesigns, tombstoneDesigns, orders, supplierBranding, customizationPricing } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from './db';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, sql } from 'drizzle-orm';
 import * as bcrypt from 'bcryptjs';
-import { generateOrderId } from './utils';
 
 export interface IStorage {
   // Designs
@@ -458,8 +457,23 @@ export class MemStorage implements IStorage {
   }
 
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
-    const id = await generateOrderId();
+    // Generate order ID in EL-YYMMDD-NNNNN format
     const now = new Date();
+    const year = now.getFullYear().toString().slice(-2);
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const day = now.getDate().toString().padStart(2, '0');
+    const dateStr = `${year}${month}${day}`;
+    const prefix = `EL-${dateStr}-`;
+    
+    // Find latest order for today
+    const todayOrders = Array.from(this.orders.values())
+      .filter(o => o.id.startsWith(prefix))
+      .map(o => parseInt(o.id.split('-')[2], 10))
+      .sort((a, b) => b - a);
+    
+    const sequence = todayOrders.length > 0 ? todayOrders[0] + 1 : 1;
+    const id = `${prefix}${sequence.toString().padStart(5, '0')}`;
+    
     const order: Order = {
       ...insertOrder,
       id,
@@ -682,12 +696,48 @@ export class DbStorage implements IStorage {
 
   // Orders
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
-    const orderId = await generateOrderId();
-    const { id, ...orderDataWithoutId } = insertOrder as any;
-    const [order] = await db.insert(orders).values({
-      id: orderId,
-      ...orderDataWithoutId,
-    }).returning();
+    // Use transaction with advisory lock to prevent race conditions in ID generation
+    const order = await db.transaction(async (tx) => {
+      // Generate order ID within transaction
+      const now = new Date();
+      const year = now.getFullYear().toString().slice(-2);
+      const month = (now.getMonth() + 1).toString().padStart(2, '0');
+      const day = now.getDate().toString().padStart(2, '0');
+      const dateStr = `${year}${month}${day}`;
+      const prefix = `EL-${dateStr}-`;
+      
+      // Use advisory lock to serialize order ID generation for this date
+      // Convert date string to a numeric lock ID (YYMMDD as integer)
+      const lockId = parseInt(dateStr, 10);
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(${lockId})`);
+      
+      // Get the latest order for this date
+      const latestOrder = await tx.execute(sql`
+        SELECT id FROM ${orders}
+        WHERE id LIKE ${prefix + '%'}
+        ORDER BY id DESC
+        LIMIT 1
+      `);
+      
+      let sequence = 1;
+      if (latestOrder.rows.length > 0) {
+        const lastId = latestOrder.rows[0].id as string;
+        const lastSequence = parseInt(lastId.split('-')[2], 10);
+        sequence = lastSequence + 1;
+      }
+      
+      const orderId = `${prefix}${sequence.toString().padStart(5, '0')}`;
+      
+      // Insert order with generated ID
+      const { id, ...orderDataWithoutId } = insertOrder as any;
+      const [newOrder] = await tx.insert(orders).values({
+        id: orderId,
+        ...orderDataWithoutId,
+      }).returning();
+      
+      return newOrder;
+    });
+    
     return order;
   }
 

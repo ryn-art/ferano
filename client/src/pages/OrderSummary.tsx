@@ -369,7 +369,7 @@ export default function OrderSummary() {
                         <p className="text-foreground font-medium" data-testid="text-factory-pickup">
                           {t('orderSummaryPage.factoryPickup')}
                         </p>
-                        <div className="bg-accent p-4 rounded-lg">
+                        <div className="bg-muted/30 p-4 rounded-lg border">
                           <p className="text-foreground font-medium">Elite Memorials Factory</p>
                           <p className="text-muted-foreground">7 Bantjes Road, City Deep</p>
                           <p className="text-muted-foreground">Johannesburg, Gauteng 2197</p>
@@ -405,7 +405,7 @@ export default function OrderSummary() {
                           <span className="font-medium">{deliveryDetails.deliveryMethod === 'installation' ? t('orderSummaryPage.estimatedInstallation') : t('orderSummaryPage.estimatedDelivery')}</span> {deliveryDetails.deliveryMethod === 'installation' ? t('orderSummaryPage.10to14Days') : t('orderSummaryPage.7to10Days')}
                         </p>
                         {deliveryDetails.deliveryMethod === 'installation' && deliveryDetails.graveNumber && (
-                          <div className="bg-accent p-4 rounded-lg mt-3">
+                          <div className="bg-muted/30 p-4 rounded-lg border mt-3">
                             <p className="text-foreground font-medium mb-2">{t('orderSummaryPage.installationDetails')}</p>
                             <p className="text-muted-foreground text-sm">
                               <span className="font-medium">{t('orderSummaryPage.graveNumber')}</span> {deliveryDetails.graveNumber}
