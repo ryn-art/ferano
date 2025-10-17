@@ -734,9 +734,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Prepare PayFast payment data
       const customerName = `${order.customerDetails.firstName} ${order.customerDetails.lastName}`;
-      const baseUrl = process.env.NODE_ENV === 'production' 
-        ? 'https://shop.elitememorials.co.za' 
-        : `http://localhost:${process.env.PORT || 5000}`;
+      
+      // Auto-detect domain from request to support multi-tenant setup
+      const host = req.get('host') || req.hostname;
+      const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
+      const baseUrl = `${protocol}://${host}`;
+      
+      console.log(`PayFast payment URLs will use: ${baseUrl}`);
         
       const paymentData = payFastAPI.createPaymentData({
         orderId: order.id,
