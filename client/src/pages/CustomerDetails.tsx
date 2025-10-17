@@ -288,7 +288,7 @@ export default function CustomerDetails() {
                     
                     {/* Conditional Baseblock Text Input - Only show if Engraved Name is selected */}
                     {selectedCustomizations?.engravedName && (
-                      <div className="p-4 bg-accent rounded-lg border border-primary/20 space-y-4">
+                      <div className="p-4 bg-card rounded-lg border border-border space-y-4">
                         <div>
                           <Label htmlFor="baseblockText" className="text-sm font-medium text-foreground mb-2">
                             {t('memorialDetails.baseblockText')} *
