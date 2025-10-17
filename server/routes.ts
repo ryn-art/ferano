@@ -341,6 +341,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Manually sync order to GoHighLevel (admin only)
+  app.post("/api/orders/:id/sync-gohighlevel", requireAdminAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const order = await storage.getOrderById(id);
+      
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+
+      if (!goHighLevelService) {
+        return res.status(503).json({ 
+          message: "GoHighLevel integration not configured",
+          details: "GOHIGHLEVEL_API_KEY and GOHIGHLEVEL_LOCATION_ID environment variables required"
+        });
+      }
+
+      // Determine stage based on order status - prioritize fulfillment completion over payment
+      let stage: 'pending' | 'paid' | 'completed' = 'pending';
+      if (order.status === 'completed') {
+        stage = 'completed';
+      } else if (order.paymentStatus === 'completed') {
+        stage = 'paid';
+      }
+
+      console.log(`Manually syncing order ${id} to GoHighLevel (stage: ${stage})...`);
+      const result = await goHighLevelService.syncOrderToGoHighLevel(order, stage);
+
+      if (!result) {
+        return res.status(500).json({ 
+          message: "Failed to sync order to GoHighLevel",
+          details: "Check server logs for more information"
+        });
+      }
+
+      // Update order with GoHighLevel IDs if this was a new sync
+      if (result.isNew && result.contactId) {
+        await storage.updateOrderGoHighLevelIds(id, result.contactId, result.opportunityId);
+      }
+
+      res.json({
+        success: true,
+        message: "Order synced to GoHighLevel successfully",
+        contactId: result.contactId,
+        opportunityId: result.opportunityId,
+        isNew: result.isNew,
+        stage
+      });
+    } catch (error) {
+      console.error('Failed to manually sync order to GoHighLevel:', error);
+      res.status(500).json({ 
+        message: "Failed to sync order to GoHighLevel",
+        details: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
   // Supplier Branding Routes
   
   // Create new supplier branding (admin only)
