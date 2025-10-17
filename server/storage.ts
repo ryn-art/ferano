@@ -729,10 +729,9 @@ export class DbStorage implements IStorage {
       const orderId = `${prefix}${sequence.toString().padStart(5, '0')}`;
       
       // Insert order with generated ID
-      const { id, ...orderDataWithoutId } = insertOrder as any;
       const [newOrder] = await tx.insert(orders).values({
+        ...insertOrder,
         id: orderId,
-        ...orderDataWithoutId,
       }).returning();
       
       return newOrder;
