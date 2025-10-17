@@ -95,6 +95,12 @@ export class GoHighLevelService {
     
     const tag = tagMap[paymentStatus];
     
+    // Build tags list: payment status tag + standard tags + supplier tag (if available)
+    const updateTags = [tag, 'diy memorial', 'retail'];
+    if (order?.supplierName) {
+      updateTags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
+    }
+    
     // Build custom fields update
     const customFieldUpdate: Record<string, any> = {
       payment_status: paymentStatus,
@@ -135,12 +141,12 @@ export class GoHighLevelService {
       `/contacts/${contactId}`,
       'PUT',
       {
-        tags: [tag],
+        tags: updateTags,
         customField: customFieldUpdate,
       }
     );
     
-    console.log(`Updated contact with tag: ${tag}`);
+    console.log(`Updated contact with tags: ${updateTags.join(', ')}`);
   }
 
   async syncOrderToGoHighLevel(
@@ -162,8 +168,8 @@ export class GoHighLevelService {
       if (order.gohighlevelContactId && stage !== 'pending') {
         console.log(`Updating GoHighLevel contact for order ${order.id} to ${stage}...`);
         
-        // Build tags list: payment status tag + supplier tag
-        const updateTags = [paymentTag];
+        // Build tags list: payment status tag + standard tags + supplier tag
+        const updateTags = [paymentTag, 'diy memorial', 'retail'];
         if (order.supplierName) {
           updateTags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
         }
