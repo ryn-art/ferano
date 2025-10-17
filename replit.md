@@ -15,6 +15,13 @@ The system automatically detects which supplier each order came from based on th
 - **Notification Emails**: Orders and payment confirmations sent to supplier-specific email lists
 - **Logo**: Optional custom logo (URL-based)
 
+## Recent Changes
+
+### October 17, 2025
+- **Custom Order ID Format**: Implemented EL-YYMMDD-NNNNN order ID format (e.g., EL-251017-00001) with PostgreSQL advisory locks to prevent race conditions
+- **PayFast Multi-Domain Fix**: Updated PayFast payment integration to auto-detect domain from request headers, ensuring payment callbacks work correctly across all supplier domains (d2dmemorial.co.za, shop.elitememorials.co.za, store.elitememorials.co.za)
+- **Database Schema**: Removed UUID default from orders.id column to support custom ID format
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
