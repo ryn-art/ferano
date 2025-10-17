@@ -244,7 +244,7 @@ export default function CustomerDetails() {
                         <DateInput
                           id="birthDate"
                           value={form.watch("memorialDetails.birthDate") || ''}
-                          onChange={(value) => form.setValue("memorialDetails.birthDate", value)}
+                          onChange={(value) => form.setValue("memorialDetails.birthDate", value, { shouldValidate: true })}
                           data-testid="input-birth-date"
                         />
                         {form.formState.errors.memorialDetails?.birthDate && (
@@ -260,7 +260,7 @@ export default function CustomerDetails() {
                         <DateInput
                           id="deathDate"
                           value={form.watch("memorialDetails.deathDate") || ''}
-                          onChange={(value) => form.setValue("memorialDetails.deathDate", value)}
+                          onChange={(value) => form.setValue("memorialDetails.deathDate", value, { shouldValidate: true })}
                           data-testid="input-death-date"
                         />
                         {form.formState.errors.memorialDetails?.deathDate && (
