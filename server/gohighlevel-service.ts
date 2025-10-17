@@ -220,8 +220,8 @@ export class GoHighLevelService {
         };
       }
 
-      // Build initial tags: payment status tag + supplier tag
-      const tags = [paymentTag];
+      // Build initial tags: payment status tag + supplier tag + standard tags
+      const tags = [paymentTag, 'diy memorial', 'retail'];
       if (order.supplierName) {
         tags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
       }

@@ -115,6 +115,8 @@ The following custom fields are populated on contact creation and updated when p
 - `payment pending`: Applied when order is created (payment not yet verified)
 - `payment successful`: Applied when payment is completed successfully
 - `payment failed`: Applied when payment fails or is cancelled
+- `diy memorial`: Applied to all orders (standard tag)
+- `retail`: Applied to all orders (standard tag)
 - Supplier-specific tag (supplier name as slug, e.g., "d2d-memorial-generic")
 
 **Automation Setup in GoHighLevel:**
