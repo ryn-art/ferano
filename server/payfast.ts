@@ -189,8 +189,16 @@ export class PayFastAPI {
    */
   isValidPayFastIP(ipAddress: string): boolean {
     // For local development, skip IP validation
-    if (this.config.isSandbox && (ipAddress === '127.0.0.1' || ipAddress === '::1' || ipAddress.includes('localhost'))) {
-      console.log('Skipping IP validation for local development');
+    const isDevelopment = process.env.NODE_ENV === 'development';
+    const isLocalhost = ipAddress === '127.0.0.1' || ipAddress === '::1' || ipAddress.includes('localhost');
+    
+    if (isDevelopment && isLocalhost) {
+      console.log('Skipping IP validation for development environment');
+      return true;
+    }
+    
+    if (this.config.isSandbox && isLocalhost) {
+      console.log('Skipping IP validation for sandbox mode');
       return true;
     }
 
