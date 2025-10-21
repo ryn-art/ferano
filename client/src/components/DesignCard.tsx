@@ -60,9 +60,9 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
           </p>
           
           <div className="mb-4">
-            <div className="flex flex-wrap gap-1 min-h-[2rem]">
+            <div className="space-y-1">
               {design.features && Array.isArray(design.features) && design.features.map((feature, index) => (
-                <span key={index} className="text-xs font-semibold">• {feature}</span>
+                <div key={index} className="text-xs text-muted-foreground leading-relaxed">• {feature}</div>
               ))}
             </div>
           </div>
