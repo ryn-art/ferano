@@ -485,6 +485,34 @@
     "EL014": {
       "name": "Isivande Senkumbulo",
       "description": "Izimbali ezinhle ezingenamuntu."
+    },
+    "EL015": {
+      "name": "Rosewood Halo",
+      "description": "Inhlanganisela yesimanje yezimbali nobuhle bezinkanyezi."
+    },
+    "EL016": {
+      "name": "Violet Tribute",
+      "description": "Ukuhlela kwezimbali okunesibindi nokuhle kokukhumbuza."
+    },
+    "EL017": {
+      "name": "Ascending Light",
+      "description": "Uhambo olubukwayo olubheke ekuthuleni nasekuphumuleni okuphakade."
+    },
+    "EL018": {
+      "name": "Sunset Heritage",
+      "description": "Umumo wefa, okhokho, nobuhle obuhlala njalo bezimpande zase-Afrika."
+    },
+    "EL019": {
+      "name": "Ivory Grace",
+      "description": "Ubuhle bezimbali bendabuko ngegolide nomhlophe."
+    },
+    "EL020": {
+      "name": "Sacred Filigree",
+      "description": "Ubuhle bokuhlobisa obukhuluma ngokuhlonipha namasiko."
+    },
+    "EL021": {
+      "name": "Eternal Horizon",
+      "description": "Ukuvalelisa kwegolide ngaphansi kwelanga lase-Afrika, lapho inkumbulo ihlangana nefa."
     }
   },
   "images": {

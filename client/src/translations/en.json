@@ -485,6 +485,34 @@
     "EL014": {
       "name": "Garden of Memory",
       "description": "Elegant florals with timeless beauty."
+    },
+    "EL015": {
+      "name": "Rosewood Halo",
+      "description": "A modern blend of florals and starlit elegance."
+    },
+    "EL016": {
+      "name": "Violet Tribute",
+      "description": "A bold and elegant floral arrangement of remembrance."
+    },
+    "EL017": {
+      "name": "Ascending Light",
+      "description": "A visual journey toward peace and eternal rest."
+    },
+    "EL018": {
+      "name": "Sunset Heritage",
+      "description": "A tribute to legacy, ancestry, and the enduring beauty of African roots."
+    },
+    "EL019": {
+      "name": "Ivory Grace",
+      "description": "Classic floral elegance in gold and white."
+    },
+    "EL020": {
+      "name": "Sacred Filigree",
+      "description": "Ornamental beauty that speaks of reverence and tradition."
+    },
+    "EL021": {
+      "name": "Eternal Horizon",
+      "description": "A golden farewell beneath the African sun, where memory meets legacy."
     }
   },
   "images": {

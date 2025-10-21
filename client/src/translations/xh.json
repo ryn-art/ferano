@@ -485,6 +485,34 @@
     "EL014": {
       "name": "Igadi Yenkumbulo",
       "description": "Iintyatyambo ezihle ezingenashishini."
+    },
+    "EL015": {
+      "name": "Rosewood Halo",
+      "description": "Umxube wanamhlanje weentyatyambo kunye nobuhle beenkwenkwezi."
+    },
+    "EL016": {
+      "name": "Violet Tribute",
+      "description": "Ukulungiswa kweentyatyambo okukhaliphileyo nokuhle kokukhumbula."
+    },
+    "EL017": {
+      "name": "Ascending Light",
+      "description": "Uhambo olubonwayo olubhekisele kuxolo nasekuphumzeni okungapheliyo."
+    },
+    "EL018": {
+      "name": "Sunset Heritage",
+      "description": "Umbulelo welifa, okhokho, kunye nobuhle obuhlala njalo beengcambu zase-Afrika."
+    },
+    "EL019": {
+      "name": "Ivory Grace",
+      "description": "Ubuhle beentyatyambo bemveli ngegolide kunye nomhlophe."
+    },
+    "EL020": {
+      "name": "Sacred Filigree",
+      "description": "Ubuhle bokuhlobisa oluthetha ngembeko kunye nezithethe."
+    },
+    "EL021": {
+      "name": "Eternal Horizon",
+      "description": "Ukuvalelisa kwegolide phantsi kwelanga lase-Afrika, apho inkumbulo idibana nelifa."
     }
   },
   "images": {
