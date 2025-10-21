@@ -513,6 +513,46 @@
     "EL021": {
       "name": "Eternal Horizon",
       "description": "Ukuvalelisa kwegolide phantsi kwelanga lase-Afrika, apho inkumbulo idibana nelifa."
+    },
+    "CH001": {
+      "name": "Umhloli Wasehlathini",
+      "description": "Isikhumbuzo sentliziyo yasendle kubantwana abancinci"
+    },
+    "CH002": {
+      "name": "Iminqweno Ekhenkcezisiweyo",
+      "description": "Uyilo lwentsikizi enemilingo"
+    },
+    "CH003": {
+      "name": "Inkosazana Yeentyatyambo",
+      "description": "Intyatyambo yasebukhosini enobuhle bemibala yamanzi"
+    },
+    "CH004": {
+      "name": "Uhambo Lwamathoyizi",
+      "description": "Umxholo odlalayo we-cowboy kunye ne-space ranger"
+    },
+    "CH005": {
+      "name": "Ukuwola Kwebhere Yobusi",
+      "description": "Intuthuzelo emnandi kwihlabathi elizele ngobusi"
+    },
+    "CH006": {
+      "name": "Ukusebeza Kwehlathi",
+      "description": "Ihlathi elizolileyo kunye nabahlobo abathambileyo"
+    },
+    "CH007": {
+      "name": "Umyezo KaMinnie",
+      "description": "Uvuyo lweentyatyambo kunye nobumnandi be-Disney"
+    },
+    "CH008": {
+      "name": "Amaphupha Amafu",
+      "description": "Ukuphumla okuzolileyo phakathi kweenkwenkwezi"
+    },
+    "CH009": {
+      "name": "Umyezo Ka-Ayanda",
+      "description": "Iintyatyambo, amabhawo, namancumo akhanyayo"
+    },
+    "CH010": {
+      "name": "Ibhaluni Yebhere Eneenkwenkwezi",
+      "description": "Intuthuzelo ethambileyo kwihlabathi lamaphupha"
     }
   },
   "images": {
