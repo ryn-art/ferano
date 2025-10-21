@@ -513,6 +513,46 @@
     "EL021": {
       "name": "Ewige Horison",
       "description": "'n Goue afskeid onder die Afrika son, waar herinnering erfenis ontmoet."
+    },
+    "CH001": {
+      "name": "Oerwoud Verkenner",
+      "description": "Wild-hartige huldeblyk vir klein avonturiers"
+    },
+    "CH002": {
+      "name": "Bevrore Wense",
+      "description": "Magiese sneeuvlok-ontwerp met grasieusewintertone"
+    },
+    "CH003": {
+      "name": "Prinses Bloeisel",
+      "description": "Koninklike blom met waterverf-bekoring"
+    },
+    "CH004": {
+      "name": "Speelgoed Avontuur",
+      "description": "Speelse cowboy & ruimte ranger tema"
+    },
+    "CH005": {
+      "name": "Heuning Beer Omhelsing",
+      "description": "Soet troos in 'n heuningwêreld"
+    },
+    "CH006": {
+      "name": "Boswoud Fluisteringe",
+      "description": "Vredige woud met sagte vriende"
+    },
+    "CH007": {
+      "name": "Minnie se Tuin",
+      "description": "Blomvreugde met klassieke Disney-soetheid"
+    },
+    "CH008": {
+      "name": "Wolkerige Drome",
+      "description": "Vredige rus tussen die sterre"
+    },
+    "CH009": {
+      "name": "Ayanda se Tuin",
+      "description": "Blomme, strikke en stralende glimlae"
+    },
+    "CH010": {
+      "name": "Ster Beer Ballon",
+      "description": "Knuffeltroos in 'n wêreld van drome"
     }
   },
   "images": {
