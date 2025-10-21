@@ -513,6 +513,46 @@
     "EL021": {
       "name": "Eternal Horizon",
       "description": "A golden farewell beneath the African sun, where memory meets legacy."
+    },
+    "CH001": {
+      "name": "Jungle Explorer",
+      "description": "Wild-hearted tribute for little adventurers"
+    },
+    "CH002": {
+      "name": "Frozen Wishes",
+      "description": "Magical snowflake design with graceful winter tones"
+    },
+    "CH003": {
+      "name": "Princess Blossom",
+      "description": "Royal bloom with watercolour charm"
+    },
+    "CH004": {
+      "name": "Toy Adventure",
+      "description": "Playful cowboy & space ranger theme"
+    },
+    "CH005": {
+      "name": "Honey Bear Hug",
+      "description": "Sweet comfort in a honey-filled world"
+    },
+    "CH006": {
+      "name": "Woodland Whispers",
+      "description": "Peaceful forest with soft friends"
+    },
+    "CH007": {
+      "name": "Minnie's Garden",
+      "description": "Floral joy with classic Disney sweetness"
+    },
+    "CH008": {
+      "name": "Cloudy Dreams",
+      "description": "Peaceful rest among the stars"
+    },
+    "CH009": {
+      "name": "Ayanda's Garden",
+      "description": "Blossoms, bows, and radiant smiles"
+    },
+    "CH010": {
+      "name": "Starry Bear Balloon",
+      "description": "Cuddly comfort in a world of dreams"
     }
   },
   "images": {
