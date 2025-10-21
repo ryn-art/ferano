@@ -23,8 +23,8 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   return (
     <Card 
       id={`design-${design.id}`}
-      className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow"
-      style={{ scrollSnapAlign: "start" }}
+      className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+      style={{ scrollSnapAlign: "start", minHeight: "520px" }}
       data-testid={`card-design-${design.id}`}
     >
       <div className="relative">
@@ -50,23 +50,25 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
           <Heart className="text-muted-foreground hover:text-primary" />
         </Button>
       </div>
-      <CardContent className="p-6">
-        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
-          {designName}
-        </h3>
-        <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
-          {designDescription}
-        </p>
-        
-        <div className="mb-4">
-          <div className="space-y-1">
-            {design.features && Array.isArray(design.features) && design.features.map((feature, index) => (
-              <div key={index} className="text-xs text-muted-foreground leading-relaxed">• {feature}</div>
-            ))}
+      <CardContent className="p-6 flex flex-col h-full">
+        <div className="flex-grow">
+          <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
+            {designName}
+          </h3>
+          <p className="text-muted-foreground mb-4" data-testid={`text-design-description-${design.id}`}>
+            {designDescription}
+          </p>
+          
+          <div className="mb-4">
+            <div className="space-y-1">
+              {design.features && Array.isArray(design.features) && design.features.map((feature, index) => (
+                <div key={index} className="text-xs text-muted-foreground leading-relaxed">• {feature}</div>
+              ))}
+            </div>
           </div>
         </div>
         
-        <div className="flex items-center justify-between mt-4">
+        <div className="flex items-center justify-between mt-auto">
           <div>
             <span className="text-sm text-muted-foreground">Starting from</span>
             <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
