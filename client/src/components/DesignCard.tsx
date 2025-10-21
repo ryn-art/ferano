@@ -22,6 +22,7 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   
   return (
     <Card 
+      id={`design-${design.id}`}
       className="flex-shrink-0 w-72 sm:w-80 md:w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
       style={{ scrollSnapAlign: "start", minHeight: "520px" }}
       data-testid={`card-design-${design.id}`}

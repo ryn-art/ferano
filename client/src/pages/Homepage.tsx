@@ -12,7 +12,7 @@ import { ChevronRight, ChevronLeft, Heart, Shield, Clock, Users, Award, CheckCir
 import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { ImageModal, useImageModal } from "@/components/ImageModal";
 import VideoModal from "@/components/VideoModal";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { type TombstoneDesign } from "@shared/schema";
@@ -29,11 +29,15 @@ export default function Homepage() {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<"adult" | "child" | "all">("all");
   const { t, language } = useLanguage();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
   });
+
+  const adultDesigns = designs.filter(d => d.category === "adult");
+  const childDesigns = designs.filter(d => d.category === "child");
 
   const scrollDesigns = (direction: "left" | "right") => {
     const container = document.querySelector('.design-scroll');
@@ -45,6 +49,20 @@ export default function Homepage() {
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth"
       });
+    }
+  };
+
+  const scrollToCategory = (category: "adult" | "child") => {
+    setActiveCategory(category);
+    const firstDesignId = category === "adult" 
+      ? adultDesigns[0]?.id 
+      : childDesigns[0]?.id;
+    
+    if (firstDesignId) {
+      const element = document.getElementById(`design-${firstDesignId}`);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      }
     }
   };
 
@@ -152,6 +170,35 @@ export default function Homepage() {
               {t('homepage.hero.orderButton')}
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">{t('homepage.designSection.subtitle')}</p>
+            
+            {/* Category Quick Select Buttons */}
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <Button
+                variant={activeCategory === "all" ? "default" : "outline"}
+                onClick={() => setActiveCategory("all")}
+                className="px-6 py-2 font-semibold"
+                data-testid="button-category-all"
+              >
+                All Designs ({designs.length})
+              </Button>
+              <Button
+                variant={activeCategory === "adult" ? "default" : "outline"}
+                onClick={() => scrollToCategory("adult")}
+                className="px-6 py-2 font-semibold"
+                data-testid="button-category-adult"
+              >
+                Adult Range ({adultDesigns.length})
+              </Button>
+              <Button
+                variant={activeCategory === "child" ? "default" : "outline"}
+                onClick={() => scrollToCategory("child")}
+                className="px-6 py-2 font-semibold"
+                data-testid="button-category-child"
+              >
+                Child Range ({childDesigns.length})
+              </Button>
+            </div>
+
             <div className="flex items-center justify-center gap-4 text-muted-foreground">
               <ChevronLeft size={24} className="text-primary" />
               <span className="text-lg font-medium">{t('homepage.designSection.browseInstructions')}</span>
