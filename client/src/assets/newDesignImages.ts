@@ -20,6 +20,16 @@ import EL018_Front from './EL018 - Front.png';
 import EL019_Front from './EL019 - Front.png';
 import EL020_Front from './EL020 - Front.png';
 import EL021_Front from './EL021 - Front.png';
+import CH001_Front from './CH001 - Front.png';
+import CH002_Front from './CH002 - Front.png';
+import CH003_Front from './CH003 - Front.png';
+import CH004_Front from './CH004 - Front.png';
+import CH005_Front from './CH005 - Front.png';
+import CH006_Front from './CH006 - Front.png';
+import CH007_Front from './CH007 - Front.png';
+import CH008_Front from './CH008 - Front.png';
+import CH009_Front from './CH009 - Front.png';
+import CH010_Front from './CH010 - Front.png';
 
 // Import all 3D view design images
 import EL001_3D from './EL001 - 3D.png';
@@ -43,6 +53,16 @@ import EL018_3D from './EL018 - 3D.png';
 import EL019_3D from './EL019 - 3D.png';
 import EL020_3D from './EL020 - 3D.png';
 import EL021_3D from './EL021 - 3D.png';
+import CH001_3D from './CH001 - 3D.png';
+import CH002_3D from './CH002 - 3D.png';
+import CH003_3D from './CH003 - 3D.png';
+import CH004_3D from './CH004 - 3D.png';
+import CH005_3D from './CH005 - 3D.png';
+import CH006_3D from './CH006 - 3D.png';
+import CH007_3D from './CH007 - 3D.png';
+import CH008_3D from './CH008 - 3D.png';
+import CH009_3D from './CH009 - 3D.png';
+import CH010_3D from './CH010 - 3D.png';
 
 // Export front view images mapping
 export const frontImages = {
@@ -67,6 +87,16 @@ export const frontImages = {
   EL019: EL019_Front,
   EL020: EL020_Front,
   EL021: EL021_Front,
+  CH001: CH001_Front,
+  CH002: CH002_Front,
+  CH003: CH003_Front,
+  CH004: CH004_Front,
+  CH005: CH005_Front,
+  CH006: CH006_Front,
+  CH007: CH007_Front,
+  CH008: CH008_Front,
+  CH009: CH009_Front,
+  CH010: CH010_Front,
 } as const;
 
 // Export 3D view images mapping
@@ -92,6 +122,16 @@ export const threeDImages = {
   EL019: EL019_3D,
   EL020: EL020_3D,
   EL021: EL021_3D,
+  CH001: CH001_3D,
+  CH002: CH002_3D,
+  CH003: CH003_3D,
+  CH004: CH004_3D,
+  CH005: CH005_3D,
+  CH006: CH006_3D,
+  CH007: CH007_3D,
+  CH008: CH008_3D,
+  CH009: CH009_3D,
+  CH010: CH010_3D,
 } as const;
 
 export type DesignId = keyof typeof frontImages;
