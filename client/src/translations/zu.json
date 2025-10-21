@@ -513,6 +513,46 @@
     "EL021": {
       "name": "Eternal Horizon",
       "description": "Ukuvalelisa kwegolide ngaphansi kwelanga lase-Afrika, lapho inkumbulo ihlangana nefa."
+    },
+    "CH001": {
+      "name": "Umhloli Wasenhlathini",
+      "description": "Ukukhumbula kwenhliziyo yasendle ezingane ezincane"
+    },
+    "CH002": {
+      "name": "Izifiso Eziqandisiwe",
+      "description": "Ukuloba kweqhwa elinemilingo"
+    },
+    "CH003": {
+      "name": "Inkosazana Yamaluba",
+      "description": "Ukhahlela lwasebukhosini olunobuhle bemibala yamanzi"
+    },
+    "CH004": {
+      "name": "Uhambo Lwamathoyizi",
+      "description": "Indikimba edlalayo ye-cowboy ne-space ranger"
+    },
+    "CH005": {
+      "name": "Ukugona Kwebhere Loju",
+      "description": "Induduzo emnandi emhlabeni ogcwele uju"
+    },
+    "CH006": {
+      "name": "Ukuhleba Kwehlathi",
+      "description": "Ihlathi elinokuthula nabangane abathambile"
+    },
+    "CH007": {
+      "name": "Ingadi KaMinnie",
+      "description": "Injabulo yamaluba nobumnandi be-Disney"
+    },
+    "CH008": {
+      "name": "Amaphupho Amafu",
+      "description": "Ukuphumula okunokuthula phakathi kwezinkanyezi"
+    },
+    "CH009": {
+      "name": "Ingadi Ka-Ayanda",
+      "description": "Amaluba, amabhawo, namamsamu akhanyayo"
+    },
+    "CH010": {
+      "name": "Ibhamuza Lebhere Elinesinkanyezi",
+      "description": "Induduzo ethambile emhlabeni wamaphupho"
     }
   },
   "images": {
