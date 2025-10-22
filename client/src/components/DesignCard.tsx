@@ -20,6 +20,11 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   const designName = t(`designs.${design.id}.name`) || design.name;
   const designDescription = t(`designs.${design.id}.description`) || design.description;
   
+  const isNewDesign = design.id.startsWith('EL015') || design.id.startsWith('EL016') || 
+                      design.id.startsWith('EL017') || design.id.startsWith('EL018') || 
+                      design.id.startsWith('EL019') || design.id.startsWith('EL020') || 
+                      design.id.startsWith('EL021') || design.id.startsWith('CH');
+  
   return (
     <Card 
       id={`design-${design.id}`}
@@ -27,11 +32,11 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
       style={{ scrollSnapAlign: "start", minHeight: "520px" }}
       data-testid={`card-design-${design.id}`}
     >
-      <div className="relative h-80 bg-muted rounded-t-xl overflow-hidden flex items-center justify-center">
+      <div className={`relative ${isNewDesign ? 'h-80 overflow-hidden flex items-center justify-center' : ''}`}>
         <img 
           src={designImage}
           alt={`${designName} tombstone design`}
-          className="w-full h-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
+          className={`w-full ${isNewDesign ? 'h-full object-contain' : 'h-auto object-contain'} bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity`}
           onClick={() => onOpenModal(designImage, `${designName} tombstone design`)}
           data-testid={`img-design-${design.id}`}
         />
