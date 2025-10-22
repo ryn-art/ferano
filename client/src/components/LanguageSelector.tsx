@@ -1,5 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useLanguage, type SupportedLanguage, getLanguageName } from "@/contexts/LanguageContext";
+import { useLanguage, type SupportedLanguage } from "@/contexts/LanguageContext";
+import { getLanguageName } from "@/lib/languageUtils";
 import { Globe } from "lucide-react";
 
 export function LanguageSelector() {

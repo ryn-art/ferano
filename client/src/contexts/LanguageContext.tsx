@@ -105,13 +105,3 @@ export const useLanguage = (): LanguageContextType => {
   }
   return context;
 };
-
-export const getLanguageName = (code: SupportedLanguage): string => {
-  const names = {
-    en: 'English',
-    af: 'Afrikaans',
-    zu: 'isiZulu',
-    xh: 'isiXhosa'
-  };
-  return names[code];
-};
