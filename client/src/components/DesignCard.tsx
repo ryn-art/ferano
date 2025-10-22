@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Heart } from "lucide-react";
 import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { type TombstoneDesign } from "@shared/schema";
@@ -20,11 +21,6 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   const designName = t(`designs.${design.id}.name`) || design.name;
   const designDescription = t(`designs.${design.id}.description`) || design.description;
   
-  const isNewDesign = design.id.startsWith('EL015') || design.id.startsWith('EL016') || 
-                      design.id.startsWith('EL017') || design.id.startsWith('EL018') || 
-                      design.id.startsWith('EL019') || design.id.startsWith('EL020') || 
-                      design.id.startsWith('EL021') || design.id.startsWith('CH');
-  
   return (
     <Card 
       id={`design-${design.id}`}
@@ -32,14 +28,15 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
       style={{ scrollSnapAlign: "start", minHeight: "520px" }}
       data-testid={`card-design-${design.id}`}
     >
-      <div className={`relative ${isNewDesign ? 'h-80 overflow-hidden flex items-center justify-center' : ''}`}>
-        <img 
-          src={designImage}
-          alt={`${designName} tombstone design`}
-          className={`w-full ${isNewDesign ? 'h-full object-contain' : 'h-auto object-contain'} bg-muted rounded-t-xl cursor-pointer hover:opacity-90 transition-opacity`}
-          onClick={() => onOpenModal(designImage, `${designName} tombstone design`)}
-          data-testid={`img-design-${design.id}`}
-        />
+      <AspectRatio ratio={3 / 4} className="bg-muted rounded-t-xl overflow-hidden">
+        <div className="relative w-full h-full">
+          <img 
+            src={designImage}
+            alt={`${designName} tombstone design`}
+            className="w-full h-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
+            onClick={() => onOpenModal(designImage, `${designName} tombstone design`)}
+            data-testid={`img-design-${design.id}`}
+          />
         <Badge 
           className="absolute top-4 left-4 bg-primary text-primary-foreground"
           data-testid={`badge-design-code-${design.id}`}
@@ -54,7 +51,8 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
         >
           <Heart className="text-muted-foreground hover:text-primary" />
         </Button>
-      </div>
+        </div>
+      </AspectRatio>
       <CardContent className="p-6 flex flex-col h-full">
         <div className="flex-grow">
           <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-design-name-${design.id}`}>
