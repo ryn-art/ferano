@@ -219,6 +219,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         engravedPillarsPrice,
         polishedBackPrice,
         deliveryPrice,
+        couponDiscount: 0,
         totalPrice,
       };
 
