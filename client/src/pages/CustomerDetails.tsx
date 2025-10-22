@@ -402,7 +402,7 @@ export default function CustomerDetails() {
                     <div className="relative bg-white rounded-lg p-4 shadow-inner">
                       <div className="relative w-full h-80 flex items-center justify-center">
                         <img 
-                          src={frontImages[selectedDesign.frontImageUrl as DesignId]}
+                          src={frontImages[selectedDesign.id as DesignId]}
                           alt={`${selectedDesign.name} preview`}
                           className="w-full h-full object-contain"
                           data-testid="img-memorial-preview"

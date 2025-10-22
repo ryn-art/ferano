@@ -220,7 +220,7 @@ export default function OrderSummary() {
                   </h4>
                   <div className="flex gap-4">
                     <img 
-                      src={frontImages[selectedDesign.frontImageUrl as DesignId]}
+                      src={frontImages[selectedDesign.id as DesignId]}
                       alt={`${selectedDesign.name} for order summary`}
                       className="w-24 h-24 object-contain rounded-lg bg-white"
                       data-testid="img-order-design"
