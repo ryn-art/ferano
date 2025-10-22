@@ -172,30 +172,33 @@ export default function Homepage() {
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">{t('homepage.designSection.subtitle')}</p>
             
             {/* Category Quick Select Buttons */}
-            <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 mb-6 flex-wrap">
               <Button
                 variant={activeCategory === "all" ? "default" : "outline"}
                 onClick={() => setActiveCategory("all")}
-                className="px-6 py-2 font-semibold"
+                className="px-3 sm:px-6 py-2 font-semibold text-sm sm:text-base"
                 data-testid="button-category-all"
               >
-                All Designs ({designs.length})
+                <span className="hidden sm:inline">All Designs ({designs.length})</span>
+                <span className="sm:hidden">All ({designs.length})</span>
               </Button>
               <Button
                 variant={activeCategory === "adult" ? "default" : "outline"}
                 onClick={() => scrollToCategory("adult")}
-                className="px-6 py-2 font-semibold"
+                className="px-3 sm:px-6 py-2 font-semibold text-sm sm:text-base"
                 data-testid="button-category-adult"
               >
-                Adult Range ({adultDesigns.length})
+                <span className="hidden sm:inline">Adult Range ({adultDesigns.length})</span>
+                <span className="sm:hidden">Adult ({adultDesigns.length})</span>
               </Button>
               <Button
                 variant={activeCategory === "child" ? "default" : "outline"}
                 onClick={() => scrollToCategory("child")}
-                className="px-6 py-2 font-semibold"
+                className="px-3 sm:px-6 py-2 font-semibold text-sm sm:text-base"
                 data-testid="button-category-child"
               >
-                Child Range ({childDesigns.length})
+                <span className="hidden sm:inline">Child Range ({childDesigns.length})</span>
+                <span className="sm:hidden">Child ({childDesigns.length})</span>
               </Button>
             </div>
 
