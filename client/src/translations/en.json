@@ -310,7 +310,7 @@
     "deathDate": "Death Date",
     "epitaph": "Memorial Inscription",
     "epitaphPlaceholder": "Enter memorial text, quotes, or special messages...",
-    "epitaphHelper": "Maximum 200 characters recommended for optimal display",
+    "epitaphHelper": "Maximum 60 characters",
     "baseblockText": "Baseblock Engraving Text",
     "baseblockPlaceholder": "Enter text to be engraved on the baseblock",
     "baseblockHelper": "This text will be professionally engraved on the memorial baseblock. Please ensure spelling is correct.",

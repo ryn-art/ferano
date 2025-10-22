@@ -310,7 +310,7 @@
     "deathDate": "Sterfte Datum",
     "epitaph": "Gedenk Inskripsie",
     "epitaphPlaceholder": "Voer gedenk teks, aanhalings, of spesiale boodskappe in...",
-    "epitaphHelper": "Maksimum 200 karakters aanbeveel vir optimale vertoning",
+    "epitaphHelper": "Maksimum 60 karakters",
     "baseblockText": "Vondasieblok Graveer Teks",
     "baseblockPlaceholder": "Voer teks in om op die vondasieblok gegraveer te word",
     "baseblockHelper": "Hierdie teks sal professioneel op die gedenk vondasieblok gegraveer word. Maak asseblief seker spelling is korrek.",

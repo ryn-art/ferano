@@ -277,6 +277,7 @@ export default function CustomerDetails() {
                       <Textarea
                         id="inscription"
                         rows={4}
+                        maxLength={60}
                         {...form.register("memorialDetails.inscription")}
                         placeholder={t('memorialDetails.epitaphPlaceholder')}
                         data-testid="textarea-inscription"
