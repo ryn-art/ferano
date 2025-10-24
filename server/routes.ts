@@ -836,8 +836,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     express.urlencoded({ extended: false, type: 'application/x-www-form-urlencoded' }),
     async (req, res) => {
     try {
+      // Log EVERYTHING for debugging
+      const sourceIP = req.ip || req.connection.remoteAddress || req.headers['x-forwarded-for'] || '';
+      console.log('===== PayFast ITN Request Received =====');
+      console.log('Timestamp:', new Date().toISOString());
+      console.log('Source IP:', sourceIP);
+      console.log('Headers:', JSON.stringify(req.headers, null, 2));
+      console.log('Body:', JSON.stringify(req.body, null, 2));
+      console.log('========================================');
+      
       const notificationData: PayFastNotificationData = req.body;
-      const sourceIP = req.ip || req.connection.remoteAddress || '';
       
       console.log('PayFast notification received:', {
         orderId: notificationData.m_payment_id,
@@ -996,6 +1004,125 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to get payment status" });
+    }
+  });
+
+  // PayFast ITN Test Endpoint - Simple endpoint to verify notify URL is reachable
+  app.post("/api/payment/payfast/notify-test", 
+    express.urlencoded({ extended: false }),
+    async (req, res) => {
+    console.log('===== PayFast Test Endpoint Hit =====');
+    console.log('Timestamp:', new Date().toISOString());
+    console.log('IP:', req.ip || req.connection.remoteAddress || req.headers['x-forwarded-for']);
+    console.log('Headers:', JSON.stringify(req.headers, null, 2));
+    console.log('Body:', JSON.stringify(req.body, null, 2));
+    console.log('=====================================');
+    res.status(200).send('TEST OK - Endpoint is reachable');
+  });
+
+  // PayFast Configuration Diagnostic (Admin only)
+  app.get("/api/payment/payfast/diagnostic", requireAdminAuth, async (req, res) => {
+    try {
+      const host = req.get('host') || req.hostname;
+      const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
+      const baseUrl = `${protocol}://${host}`;
+      
+      res.json({
+        environment: process.env.NODE_ENV || 'development',
+        payfastMode: process.env.PAYFAST_MODE || 'live',
+        merchantId: process.env.PAYFAST_MERCHANT_ID ? `${process.env.PAYFAST_MERCHANT_ID.substring(0, 4)}****` : 'NOT SET',
+        merchantKeyConfigured: !!process.env.PAYFAST_MERCHANT_KEY,
+        passphraseConfigured: !!process.env.PAYFAST_PASSPHRASE,
+        notifyUrl: `${baseUrl}/api/payment/payfast/notify`,
+        returnUrl: `${baseUrl}/payment/success?orderId=<ORDER_ID>`,
+        cancelUrl: `${baseUrl}/payment/cancelled?orderId=<ORDER_ID>`,
+        baseUrl,
+        recommendations: [
+          'Ensure notify_url is whitelisted in PayFast merchant dashboard',
+          'Verify passphrase matches PayFast dashboard exactly (case-sensitive)',
+          'Check that PayFast IPs can reach your server (no firewall blocking)',
+          'Confirm SSL certificate is valid for HTTPS notify_url',
+          'Test manually by placing a R1.00 test order'
+        ]
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get diagnostic info" });
+    }
+  });
+
+  // Manual Payment Completion (Admin only) - For stuck payments confirmed in PayFast dashboard
+  app.post("/api/payment/payfast/manual-complete/:orderId", requireAdminAuth, async (req, res) => {
+    try {
+      const { orderId } = req.params;
+      const { payfastTransactionId } = req.body;
+      
+      if (!payfastTransactionId) {
+        return res.status(400).json({ message: "PayFast transaction ID is required" });
+      }
+      
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      if (order.paymentStatus === 'completed') {
+        return res.status(400).json({ message: "Payment already completed" });
+      }
+      
+      console.log(`Manual payment completion initiated for order ${orderId} by admin`);
+      
+      // Update order payment status
+      await storage.updateOrderPayment(orderId, {
+        paymentStatus: 'completed',
+        payfastTransactionId: payfastTransactionId,
+        paymentCompletedAt: new Date().toISOString(),
+      });
+      await storage.updateOrderStatus(orderId, 'confirmed');
+      
+      // Get updated order for notifications
+      const updatedOrder = await storage.getOrderById(orderId);
+      if (!updatedOrder) {
+        return res.status(404).json({ message: "Order not found after update" });
+      }
+      
+      // Send payment completed notification
+      try {
+        let supplierBranding = undefined;
+        if (updatedOrder.supplierId) {
+          supplierBranding = await storage.getSupplierBrandingBySupplierId(updatedOrder.supplierId);
+        }
+        await sendPaymentCompletedNotification(updatedOrder, payfastTransactionId, supplierBranding);
+        console.log(`Payment completed notification sent for order ${orderId}`);
+      } catch (emailError) {
+        console.error('Failed to send payment notification email:', emailError);
+      }
+      
+      // Update GoHighLevel opportunity to "paid" stage
+      if (goHighLevelService) {
+        try {
+          const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(updatedOrder, 'paid');
+          if (ghlResult && ghlResult.isNew) {
+            await storage.updateOrderGoHighLevelIds(orderId, ghlResult.contactId, ghlResult.opportunityId);
+          }
+          console.log(`Order ${orderId} manually marked as paid in GoHighLevel CRM`);
+        } catch (ghlError) {
+          console.error('Failed to sync payment to GoHighLevel:', ghlError);
+        }
+      }
+      
+      res.json({
+        success: true,
+        message: "Payment manually completed successfully",
+        order: {
+          id: updatedOrder.id,
+          paymentStatus: updatedOrder.paymentStatus,
+          status: updatedOrder.status,
+          payfastTransactionId: updatedOrder.payfastTransactionId,
+        }
+      });
+    } catch (error) {
+      console.error('Manual payment completion failed:', error);
+      res.status(500).json({ message: "Failed to manually complete payment" });
     }
   });
 
