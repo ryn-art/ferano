@@ -455,7 +455,7 @@ export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [
     id: "EL014",
     name: "Garden of Memory",
     description: "Elegant florals with timeless beauty.",
-    basePrice: 10000, // R100 for live payment testing
+    basePrice: 1000, // R10 for live payment testing
     category: "modern",
     frontImageUrl: "EL014",
     threeDImageUrl: "EL014",
