@@ -111,6 +111,12 @@ export const orders = pgTable("orders", {
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
 
+// Processed ITNs Table - Tracks processed PayFast ITN notifications to prevent duplicates
+export const processedItns = pgTable("processed_itns", {
+  id: varchar("id").primaryKey(), // Format: {orderId}_{paymentId}_{status}
+  processedAt: timestamp("processed_at").default(sql`now()`).notNull(),
+});
+
 // Zod Schemas
 export const customerDetailsSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
