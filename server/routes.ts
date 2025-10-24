@@ -452,6 +452,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.json(req.supplierBranding);
       }
       
+      // For localhost/development, return default branding (*.replit.dev supplier)
+      const defaultBranding = await storage.getSupplierBrandingByDomain('*.replit.dev');
+      if (defaultBranding) {
+        return res.json(defaultBranding);
+      }
+      
       return res.status(404).json({ message: "No supplier branding detected for this domain" });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch current supplier branding" });
