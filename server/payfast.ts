@@ -211,6 +211,17 @@ export class PayFastAPI {
     // Official PayFast IP addresses (Updated October 2025)
     // Source: PayFast support - payment.payfast.io, api.payfast.io, api.payfast.co.za
     const validIPs = [
+      // Production IPs (41.74.179.x subnet)
+      '41.74.179.194',
+      '41.74.179.12',
+      '41.74.179.13',
+      
+      // Additional production IPs
+      '197.97.145.144',
+      '102.133.120.144',
+      '102.133.120.145',
+      
+      // AWS/CDN IPs (3.163.x.x range)
       '3.163.236.237',
       '3.163.238.237',
       '3.163.251.237',
