@@ -26,8 +26,14 @@ declare global {
 
 // Admin authentication middleware
 function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
-  // Use environment variable or default for development
-  const adminToken = process.env.ADMIN_TOKEN || 'Admindiy@123';
+  const adminToken = process.env.ADMIN_TOKEN;
+  
+  // Fail-closed: require ADMIN_TOKEN to be set in environment
+  if (!adminToken) {
+    console.error('ADMIN_TOKEN not configured - admin endpoints are disabled');
+    return res.status(503).json({ message: "Admin authentication not configured" });
+  }
+  
   const providedToken = req.headers['x-admin-token'];
   
   if (!providedToken || providedToken !== adminToken) {

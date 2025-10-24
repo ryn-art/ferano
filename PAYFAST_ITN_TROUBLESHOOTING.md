@@ -50,17 +50,28 @@ Verify your SSL certificate is valid: https://www.ssllabs.com/ssltest/analyze.ht
 
 ## Immediate Relief: Manual Payment Completion
 
-For the current stuck order (EL-251024-00001), you can manually complete the payment:
+For stuck orders, you can manually complete the payment using either the Admin UI or API.
 
-### Using curl (Recommended):
+### Using Admin UI (Easiest):
+1. Log into Admin Dashboard: https://shop.elitememorials.co.za/admin
+2. Find the order with "Processing" payment status
+3. Click "View Details" 
+4. You'll see a yellow "Manual Payment Completion" card
+5. Enter the PayFast transaction ID from PayFast dashboard
+6. Click "Complete Payment"
+
+### Using API (Alternative):
 ```bash
-curl -X POST https://shop.elitememorials.co.za/api/payment/payfast/manual-complete/EL-251024-00001 \
-  -H "X-Admin-Token: Admindiy@123" \
+curl -X POST https://shop.elitememorials.co.za/api/payment/payfast/manual-complete/ORDER_ID \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"payfastTransactionId": "XXXXX"}'
+  -d '{"payfastTransactionId": "PAYFAST_TRANSACTION_ID"}'
 ```
 
-Replace `XXXXX` with the actual PayFast transaction ID from PayFast dashboard.
+Replace:
+- `ORDER_ID` with the order ID (e.g., EL-251024-00001)
+- `YOUR_ADMIN_TOKEN` with your secure admin token from environment variables
+- `PAYFAST_TRANSACTION_ID` with the actual transaction ID from PayFast dashboard
 
 ### What This Does:
 1. Updates order payment status to "completed"
@@ -73,9 +84,11 @@ Replace `XXXXX` with the actual PayFast transaction ID from PayFast dashboard.
 
 ### 1. Check PayFast Configuration
 ```bash
-curl -H "X-Admin-Token: Admindiy@123" \
+curl -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
   https://shop.elitememorials.co.za/api/payment/payfast/diagnostic
 ```
+
+Replace `YOUR_ADMIN_TOKEN` with your secure admin token.
 
 This shows:
 - Current environment settings
