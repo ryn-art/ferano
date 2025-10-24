@@ -199,34 +199,47 @@ export class PayFastAPI {
     const isLocalhost = ipAddress === '127.0.0.1' || ipAddress === '::1' || ipAddress.includes('localhost');
     
     if (isDevelopment && isLocalhost) {
-      console.log('Skipping IP validation for development environment');
+      console.log('✅ Skipping IP validation for development environment');
       return true;
     }
     
     if (this.config.isSandbox && isLocalhost) {
-      console.log('Skipping IP validation for sandbox mode');
+      console.log('✅ Skipping IP validation for sandbox mode');
       return true;
     }
 
-    // Official PayFast IP addresses as of 2024
+    // Official PayFast IP addresses (Updated October 2025)
+    // Source: PayFast support - payment.payfast.io, api.payfast.io, api.payfast.co.za
     const validIPs = [
-      '197.97.145.144',
-      '41.74.179.194',
-      '102.133.120.144',
-      '102.133.120.145',
-      // Temporarily allow common proxy/CDN IPs for debugging
-      '35.201.116.0',
-      '34.107.0.0',
+      '3.163.236.237',
+      '3.163.238.237',
+      '3.163.251.237',
+      '3.163.232.237',
+      '3.163.241.237',
+      '3.163.245.237',
+      '3.163.248.237',
+      '3.163.234.237',
+      '3.163.237.237',
+      '3.163.243.237',
+      '3.163.247.237',
+      '3.163.242.237',
+      '3.163.244.237',
+      '3.163.249.237',
+      '3.163.252.237',
+      '3.163.235.237',
+      '3.163.239.237',
+      '3.163.250.237',
+      '3.163.233.237',
+      '3.163.246.237',
+      '3.163.240.237',
     ];
 
     const isValid = validIPs.includes(ipAddress);
-    console.log(`IP ${ipAddress} validation result: ${isValid ? 'VALID' : 'INVALID'}`);
     
-    // TEMPORARY: Allow all IPs for debugging PayFast ITN
-    if (!isValid) {
-      console.warn(`⚠️ ALLOWING UNWHITELISTED IP FOR DEBUGGING: ${ipAddress}`);
-      console.warn('⚠️ This should be added to the permanent whitelist once identified');
-      return true; // Temporarily allow all IPs
+    if (isValid) {
+      console.log(`✅ Valid PayFast IP: ${ipAddress}`);
+    } else {
+      console.warn(`❌ Invalid PayFast IP: ${ipAddress} - ITN will be rejected`);
     }
     
     return isValid;
