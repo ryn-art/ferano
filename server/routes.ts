@@ -837,7 +837,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     async (req, res) => {
     try {
       // Log EVERYTHING for debugging
-      const sourceIP = req.ip || req.connection.remoteAddress || req.headers['x-forwarded-for'] || '';
+      const forwardedFor = req.headers['x-forwarded-for'];
+      const sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
       console.log('===== PayFast ITN Request Received =====');
       console.log('Timestamp:', new Date().toISOString());
       console.log('Source IP:', sourceIP);
@@ -855,7 +856,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       
       // Process the notification
-      const result = await payFastAPI.processNotification(notificationData, sourceIP);
+      const result = await payFastAPI.processNotification(notificationData, String(sourceIP));
       
       if (!result.isValid) {
         console.error('Invalid PayFast notification:', result.error);
@@ -1011,9 +1012,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/payment/payfast/notify-test", 
     express.urlencoded({ extended: false }),
     async (req, res) => {
+    const forwardedFor = req.headers['x-forwarded-for'];
+    const testIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
     console.log('===== PayFast Test Endpoint Hit =====');
     console.log('Timestamp:', new Date().toISOString());
-    console.log('IP:', req.ip || req.connection.remoteAddress || req.headers['x-forwarded-for']);
+    console.log('IP:', testIP);
     console.log('Headers:', JSON.stringify(req.headers, null, 2));
     console.log('Body:', JSON.stringify(req.body, null, 2));
     console.log('=====================================');

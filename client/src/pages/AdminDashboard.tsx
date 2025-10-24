@@ -108,6 +108,97 @@ const PaymentStatusBadge = ({ status }: { status: string }) => {
   );
 };
 
+// Manual Payment Completion Component
+const ManualPaymentCompletion = ({ order }: { order: Order }) => {
+  const [payfastTransactionId, setPayfastTransactionId] = useState("");
+  const [isCompleting, setIsCompleting] = useState(false);
+  const { toast } = useToast();
+  
+  const handleManualComplete = async () => {
+    if (!payfastTransactionId.trim()) {
+      toast({
+        title: "Error",
+        description: "Please enter the PayFast transaction ID",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    setIsCompleting(true);
+    try {
+      const response = await adminApiRequest(`/api/payment/payfast/manual-complete/${order.id}`, {
+        method: 'POST',
+        body: JSON.stringify({ payfastTransactionId }),
+      });
+      
+      const result = await response.json();
+      
+      toast({
+        title: "Payment Completed!",
+        description: `Order ${order.id} has been marked as paid. Customer notified and GoHighLevel updated.`,
+      });
+      
+      // Reload the page to show updated order
+      setTimeout(() => window.location.reload(), 1500);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to complete payment",
+        variant: "destructive",
+      });
+    } finally {
+      setIsCompleting(false);
+    }
+  };
+  
+  return (
+    <Card className="border-2 border-yellow-200 bg-yellow-50">
+      <CardHeader>
+        <CardTitle className="text-lg flex items-center gap-2">
+          <DollarSign className="h-5 w-5" />
+          Manual Payment Completion
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="text-sm text-gray-700">
+          <p className="mb-2">
+            <strong>Notice:</strong> This order shows "Processing" but payment may have succeeded in PayFast.
+          </p>
+          <p className="mb-2">
+            If you've confirmed payment in the PayFast dashboard, enter the transaction ID below to complete this order manually.
+          </p>
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium">PayFast Transaction ID</label>
+          <Input
+            placeholder="Enter transaction ID from PayFast dashboard"
+            value={payfastTransactionId}
+            onChange={(e) => setPayfastTransactionId(e.target.value)}
+            disabled={isCompleting}
+            data-testid="input-payfast-transaction-id"
+          />
+        </div>
+        <Button
+          onClick={handleManualComplete}
+          disabled={isCompleting || !payfastTransactionId.trim()}
+          className="w-full"
+          data-testid="button-manual-complete-payment"
+        >
+          {isCompleting ? "Completing..." : "Complete Payment"}
+        </Button>
+        <div className="text-xs text-gray-600">
+          <p>This will:</p>
+          <ul className="list-disc list-inside space-y-1 mt-1">
+            <li>Mark order as "Confirmed" and payment as "Completed"</li>
+            <li>Send confirmation email to customer</li>
+            <li>Update GoHighLevel CRM with "Paid" status</li>
+          </ul>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
 // Order detail dialog component
 const OrderDetailDialog = ({ order }: { order: Order }) => {
   return (
@@ -145,6 +236,11 @@ const OrderDetailDialog = ({ order }: { order: Order }) => {
             </CardContent>
           </Card>
         </div>
+
+        {/* Manual Payment Completion - Only show if payment is processing */}
+        {order.paymentStatus === 'processing' && (
+          <ManualPaymentCompletion order={order} />
+        )}
 
         {/* Memorial Details */}
         <Card>
