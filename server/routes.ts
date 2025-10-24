@@ -813,12 +813,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Prepare PayFast payment data
       const customerName = `${order.customerDetails.firstName} ${order.customerDetails.lastName}`;
       
-      // Auto-detect domain from request to support multi-tenant setup
+      // Auto-detect domain from request for return/cancel URLs (customer experience)
       const host = req.get('host') || req.hostname;
       const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
       const baseUrl = `${protocol}://${host}`;
       
-      console.log(`PayFast payment URLs will use: ${baseUrl}`);
+      // CRITICAL: Notify URL must be HARDCODED to match PayFast dashboard whitelist
+      // This ensures ITN notifications always go to the same URL regardless of which
+      // supplier domain the customer is browsing from
+      const notifyUrl = process.env.PAYFAST_NOTIFY_URL || `https://shop.elitememorials.co.za/api/payment/payfast/notify`;
+      
+      console.log(`PayFast return/cancel URLs will use: ${baseUrl}`);
+      console.log(`PayFast notify URL (hardcoded): ${notifyUrl}`);
         
       const paymentData = payFastAPI.createPaymentData({
         orderId: order.id,
@@ -829,7 +835,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         itemDescription: `Custom memorial for ${order.memorialDetails.deceasedName}`,
         returnUrl: `${baseUrl}/payment/success?orderId=${order.id}`,
         cancelUrl: `${baseUrl}/payment/cancelled?orderId=${order.id}`,
-        notifyUrl: `${baseUrl}/api/payment/payfast/notify`,
+        notifyUrl: notifyUrl,
         supplierId: order.supplierId || undefined,
         supplierName: order.supplierName || undefined,
         referralSource: order.referralSource || undefined,
@@ -1091,16 +1097,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         pf_payment_id: `SIM-${Date.now()}`,
         payment_status: 'COMPLETE',
         item_name: `Order ${orderId}`,
-        item_description: `Memorial order for ${order.deceasedName}`,
+        item_description: `Memorial order for ${order.memorialDetails.deceasedName}`,
         amount_gross: (order.pricing.totalPrice / 100).toFixed(2),
         amount_fee: '0.00',
         amount_net: (order.pricing.totalPrice / 100).toFixed(2),
         custom_str1: order.supplierId || '',
         custom_str2: order.supplierName || '',
         custom_str3: order.referralSource || '',
-        name_first: order.firstName,
-        name_last: order.lastName,
-        email_address: order.email,
+        name_first: order.customerDetails.firstName,
+        name_last: order.customerDetails.lastName,
+        email_address: order.customerDetails.email,
         merchant_id: process.env.PAYFAST_MERCHANT_ID || '',
         signature: 'SIMULATED',
       };
