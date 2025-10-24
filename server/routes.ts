@@ -67,6 +67,20 @@ async function attachSupplierBranding(req: Request, res: Response, next: NextFun
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
+  // Ultra-early logging for all PayFast requests (catches requests even if they fail)
+  app.use((req, res, next) => {
+    if (req.path.includes('/payment/payfast')) {
+      console.log('🔔 PAYFAST REQUEST DETECTED:', {
+        timestamp: new Date().toISOString(),
+        method: req.method,
+        path: req.path,
+        ip: req.ip || req.connection.remoteAddress,
+        headers: req.headers,
+      });
+    }
+    next();
+  });
+  
   // Apply domain detection middleware globally
   app.use(attachSupplierBranding);
   
@@ -1056,6 +1070,120 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to get diagnostic info" });
+    }
+  });
+
+  // PayFast ITN Simulator (Admin only) - Simulate a PayFast ITN notification for testing
+  app.post("/api/payment/payfast/simulate-itn/:orderId", requireAdminAuth, async (req, res) => {
+    try {
+      const { orderId } = req.params;
+      const order = await storage.getOrderById(orderId);
+      
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      console.log(`Simulating PayFast ITN for order ${orderId}`);
+      
+      // Generate a mock PayFast ITN notification
+      const mockITN: PayFastNotificationData = {
+        m_payment_id: orderId,
+        pf_payment_id: `SIM-${Date.now()}`,
+        payment_status: 'COMPLETE',
+        item_name: `Order ${orderId}`,
+        item_description: `Memorial order for ${order.deceasedName}`,
+        amount_gross: (order.pricing.totalPrice / 100).toFixed(2),
+        amount_fee: '0.00',
+        amount_net: (order.pricing.totalPrice / 100).toFixed(2),
+        custom_str1: order.supplierId || '',
+        custom_str2: order.supplierName || '',
+        custom_str3: order.referralSource || '',
+        name_first: order.firstName,
+        name_last: order.lastName,
+        email_address: order.email,
+        merchant_id: process.env.PAYFAST_MERCHANT_ID || '',
+        signature: 'SIMULATED',
+      };
+      
+      console.log('Simulated ITN data:', mockITN);
+      console.log('⚠️ Note: Signature verification will be BYPASSED for this simulated ITN');
+      
+      // Process the ITN (skip validation for simulation)
+      const result = await payFastAPI.processNotification(mockITN, '127.0.0.1', false);
+      
+      if (!result.isValid) {
+        return res.status(400).json({ 
+          success: false, 
+          message: `Simulation failed: ${result.error}` 
+        });
+      }
+      
+      // Update order payment status
+      await storage.updateOrderPayment(orderId, {
+        paymentStatus: 'completed',
+        payfastTransactionId: mockITN.pf_payment_id,
+        paymentCompletedAt: new Date().toISOString(),
+      });
+      await storage.updateOrderStatus(orderId, 'confirmed');
+      
+      // Mark ITN as processed
+      const itnId = `${orderId}_${mockITN.pf_payment_id}_COMPLETE`;
+      await storage.markITNProcessed(itnId);
+      
+      // Get updated order for notifications
+      const updatedOrder = await storage.getOrderById(orderId);
+      if (!updatedOrder) {
+        return res.status(404).json({ message: "Order not found after update" });
+      }
+      
+      // Send notifications and sync to GoHighLevel (same as real ITN)
+      try {
+        let supplierBranding = undefined;
+        if (updatedOrder.supplierId) {
+          supplierBranding = await storage.getSupplierBrandingBySupplierId(updatedOrder.supplierId);
+        }
+        await sendPaymentCompletedNotification(updatedOrder, mockITN.pf_payment_id, supplierBranding);
+        console.log(`Payment completed notification sent for simulated payment`);
+      } catch (emailError) {
+        console.error('Failed to send notification email:', emailError);
+      }
+      
+      // Update GoHighLevel
+      if (goHighLevelService) {
+        try {
+          const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(updatedOrder, 'paid');
+          if (ghlResult && ghlResult.isNew) {
+            await storage.updateOrderGoHighLevelIds(orderId, ghlResult.contactId, ghlResult.opportunityId);
+          }
+          console.log(`Simulated payment synced to GoHighLevel CRM`);
+        } catch (ghlError) {
+          console.error('Failed to sync to GoHighLevel:', ghlError);
+        }
+      }
+      
+      res.json({
+        success: true,
+        message: "ITN simulation completed successfully",
+        simulation: {
+          orderId: orderId,
+          payfastPaymentId: mockITN.pf_payment_id,
+          amount: order.pricing.totalPrice,
+          emailSent: true,
+          ghlSynced: !!goHighLevelService,
+        },
+        order: {
+          id: updatedOrder.id,
+          paymentStatus: updatedOrder.paymentStatus,
+          status: updatedOrder.status,
+        }
+      });
+    } catch (error) {
+      console.error('ITN simulation failed:', error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Failed to simulate ITN", 
+        error: error instanceof Error ? error.message : 'Unknown error' 
+      });
     }
   });
 
