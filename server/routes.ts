@@ -879,18 +879,120 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/payment/payfast/notify", 
     express.urlencoded({ extended: false, type: 'application/x-www-form-urlencoded' }),
     async (req, res) => {
+    // Initialize validation tracking with detailed step-by-step results
+    const validationResults: any = {};
+    let success = false;
+    let errorMessage: string | undefined;
+    let responseStatus = 200;
+    
+    // Capture request details IMMEDIATELY
+    const forwardedFor = req.headers['x-forwarded-for'];
+    const sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
+    const requestHeaders = { ...req.headers } as Record<string, string>;
+    const requestBody = { ...req.body } as Record<string, any>;
+    
+    console.log('===== PayFast ITN Request Received =====');
+    console.log('Timestamp:', new Date().toISOString());
+    console.log('Source IP:', sourceIP);
+    console.log('Headers:', JSON.stringify(req.headers, null, 2));
+    console.log('Body:', JSON.stringify(req.body, null, 2));
+    console.log('========================================');
+    
+    const notificationData: PayFastNotificationData = req.body;
+    const orderId = notificationData.m_payment_id;
+    
     try {
-      // Log EVERYTHING for debugging
-      const forwardedFor = req.headers['x-forwarded-for'];
-      const sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
-      console.log('===== PayFast ITN Request Received =====');
-      console.log('Timestamp:', new Date().toISOString());
-      console.log('Source IP:', sourceIP);
-      console.log('Headers:', JSON.stringify(req.headers, null, 2));
-      console.log('Body:', JSON.stringify(req.body, null, 2));
-      console.log('========================================');
+      // STEP 1: IP Validation
+      const isValidIP = payFastAPI.isValidPayFastIP(String(sourceIP));
+      validationResults.ipValidation = {
+        passed: isValidIP,
+        clientIp: sourceIP,
+        error: isValidIP ? undefined : 'Source IP not in PayFast whitelist'
+      };
       
-      const notificationData: PayFastNotificationData = req.body;
+      if (!isValidIP) {
+        errorMessage = 'Invalid source IP address';
+        success = false;
+        
+        // Log and exit
+        await storage.logPayFastITN({
+          requestIp: sourceIP,
+          requestHeaders,
+          requestBody,
+          orderId,
+          validationResults,
+          success,
+          errorMessage,
+          responseStatus: 200,
+        });
+        
+        console.error('❌ IP Validation Failed:', sourceIP);
+        return res.status(200).send('ERROR: Invalid source IP address');
+      }
+      
+      console.log('✅ IP Validation Passed');
+      
+      // STEP 2: Signature Validation
+      const isValidSignature = payFastAPI.verifyNotification(notificationData);
+      validationResults.signatureValidation = {
+        passed: isValidSignature,
+        error: isValidSignature ? undefined : 'Signature mismatch'
+      };
+      
+      if (!isValidSignature) {
+        errorMessage = 'Invalid signature';
+        success = false;
+        
+        await storage.logPayFastITN({
+          requestIp: sourceIP,
+          requestHeaders,
+          requestBody,
+          orderId,
+          validationResults,
+          success,
+          errorMessage,
+          responseStatus: 200,
+        });
+        
+        console.error('❌ Signature Validation Failed');
+        return res.status(200).send('ERROR: Invalid signature');
+      }
+      
+      console.log('✅ Signature Validation Passed');
+      
+      // STEP 3: PayFast Server Validation
+      const isValidITN = await payFastAPI.validateITN(notificationData as unknown as Record<string, string>);
+      validationResults.dataValidation = {
+        passed: isValidITN,
+        error: isValidITN ? undefined : 'ITN validation with PayFast server failed'
+      };
+      
+      if (!isValidITN) {
+        errorMessage = 'ITN validation with PayFast failed';
+        success = false;
+        
+        await storage.logPayFastITN({
+          requestIp: sourceIP,
+          requestHeaders,
+          requestBody,
+          orderId,
+          validationResults,
+          success,
+          errorMessage,
+          responseStatus: 200,
+        });
+        
+        console.error('❌ PayFast Server Validation Failed');
+        return res.status(200).send('ERROR: ITN validation with PayFast failed');
+      }
+      
+      console.log('✅ PayFast Server Validation Passed');
+      
+      // STEP 4: Data Validation
+      validationResults.paymentStatusValidation = {
+        passed: true,
+        paymentStatus: notificationData.payment_status
+      };
       
       console.log('PayFast notification received:', {
         orderId: notificationData.m_payment_id,
@@ -899,16 +1001,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sourceIP,
       });
       
-      // Process the notification
-      const result = await payFastAPI.processNotification(notificationData, String(sourceIP));
-      
-      if (!result.isValid) {
-        console.error('Invalid PayFast notification:', result.error);
-        // MUST return 200 OK even for invalid requests (PayFast requirement)
-        return res.status(200).send('ERROR: ' + result.error);
-      }
-      
-      const { orderId, paymentId, status, amount } = result;
+      const paymentId = notificationData.pf_payment_id;
+      const status = notificationData.payment_status === 'COMPLETE' ? 'completed' as const : 
+                     notificationData.payment_status === 'FAILED' ? 'failed' as const : 'cancelled' as const;
+      const amount = Math.round(parseFloat(notificationData.amount_gross) * 100);
+      // orderId already declared above from notificationData.m_payment_id
       
       // Check for duplicate ITN processing (idempotency)
       const itnId = `${orderId}_${paymentId}_${notificationData.payment_status}`;
@@ -1024,10 +1121,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Mark ITN as processed to prevent duplicate processing
       await storage.markITNProcessed(itnId);
       
+      // Log successful processing
+      success = true;
+      await storage.logPayFastITN({
+        requestIp: sourceIP,
+        requestHeaders,
+        requestBody,
+        orderId,
+        validationResults,
+        success: true,
+        errorMessage: undefined,
+        responseStatus: 200,
+      });
+      
       // Respond to PayFast
       res.status(200).send('OK');
     } catch (error) {
       console.error('PayFast notification processing failed:', error);
+      errorMessage = error instanceof Error ? error.message : 'Internal server error';
+      
+      // Log the error
+      try {
+        const forwardedFor = req.headers['x-forwarded-for'];
+        const sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
+        await storage.logPayFastITN({
+          requestIp: sourceIP,
+          requestHeaders: { ...req.headers } as Record<string, string>,
+          requestBody: { ...req.body } as Record<string, any>,
+          orderId: req.body?.m_payment_id,
+          validationResults: {},
+          success: false,
+          errorMessage,
+          responseStatus: 200,
+        });
+      } catch (logError) {
+        console.error('Failed to log ITN error:', logError);
+      }
+      
       // MUST return 200 OK even for errors (PayFast requirement)
       res.status(200).send('ERROR: Internal server error');
     }
@@ -1099,6 +1229,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to get diagnostic info" });
+    }
+  });
+
+  // Get all PayFast ITN logs (Admin only)
+  app.get("/api/payment/payfast/itn-logs", requireAdminAuth, async (req, res) => {
+    try {
+      const logs = await storage.getAllPayFastITNLogs();
+      res.json(logs);
+    } catch (error) {
+      console.error('Failed to fetch PayFast ITN logs:', error);
+      res.status(500).json({ message: "Failed to fetch ITN logs" });
     }
   });
 

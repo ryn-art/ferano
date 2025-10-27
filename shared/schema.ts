@@ -117,6 +117,25 @@ export const processedItns = pgTable("processed_itns", {
   processedAt: timestamp("processed_at").default(sql`now()`).notNull(),
 });
 
+// PayFast ITN Debug Logs - Comprehensive logging of all ITN attempts for debugging
+export const payfastItnLogs = pgTable("payfast_itn_logs", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  timestamp: timestamp("timestamp").default(sql`now()`).notNull(),
+  requestIp: text("request_ip"),
+  requestHeaders: json("request_headers").$type<Record<string, string>>(),
+  requestBody: json("request_body").$type<Record<string, any>>(),
+  orderId: varchar("order_id"),
+  validationResults: json("validation_results").$type<{
+    ipValidation?: { passed: boolean; clientIp?: string; normalizedIp?: string; error?: string };
+    signatureValidation?: { passed: boolean; error?: string };
+    dataValidation?: { passed: boolean; error?: string };
+    paymentStatusValidation?: { passed: boolean; error?: string };
+  }>(),
+  success: boolean("success").notNull(),
+  errorMessage: text("error_message"),
+  responseStatus: integer("response_status"),
+});
+
 // Zod Schemas
 export const customerDetailsSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -311,6 +330,7 @@ export type SupplierBranding = typeof supplierBranding.$inferSelect;
 export type InsertSupplierBranding = z.infer<typeof insertSupplierBrandingSchema>;
 export type CustomizationPricing = typeof customizationPricing.$inferSelect;
 export type InsertCustomizationPricing = z.infer<typeof insertCustomizationPricingSchema>;
+export type PayfastItnLog = typeof payfastItnLogs.$inferSelect;
 
 // Premium Tombstone Designs Data (EL001-EL014) - Using Design IDs for image lookup
 export const premiumDesigns: Omit<TombstoneDesign, 'createdAt'>[] = [

@@ -1,4 +1,4 @@
-import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, type CustomizationPricing, type InsertCustomizationPricing, premiumDesigns, tombstoneDesigns, orders, supplierBranding, customizationPricing } from "@shared/schema";
+import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, type CustomizationPricing, type InsertCustomizationPricing, premiumDesigns, tombstoneDesigns, orders, supplierBranding, customizationPricing, payfastItnLogs } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from './db';
 import { eq, and, sql } from 'drizzle-orm';
@@ -31,6 +31,24 @@ export interface IStorage {
   // ITN tracking for idempotency
   isITNProcessed(itnId: string): Promise<boolean>;
   markITNProcessed(itnId: string): Promise<void>;
+  
+  // PayFast ITN Debug Logging
+  logPayFastITN(logData: {
+    requestIp?: string;
+    requestHeaders?: Record<string, string>;
+    requestBody?: Record<string, any>;
+    orderId?: string;
+    validationResults?: {
+      ipValidation?: { passed: boolean; clientIp?: string; normalizedIp?: string; error?: string };
+      signatureValidation?: { passed: boolean; error?: string };
+      dataValidation?: { passed: boolean; error?: string };
+      paymentStatusValidation?: { passed: boolean; error?: string };
+    };
+    success: boolean;
+    errorMessage?: string;
+    responseStatus?: number;
+  }): Promise<void>;
+  getAllPayFastITNLogs(): Promise<any[]>;
   
   // Supplier Branding
   createSupplierBranding(branding: InsertSupplierBranding): Promise<SupplierBranding>;
@@ -563,6 +581,16 @@ export class MemStorage implements IStorage {
     this.processedITNs.add(itnId);
   }
 
+  async logPayFastITN(logData: any): Promise<void> {
+    // MemStorage doesn't persist ITN logs
+    console.log('PayFast ITN logged (MemStorage):', logData);
+  }
+
+  async getAllPayFastITNLogs(): Promise<any[]> {
+    // MemStorage doesn't persist ITN logs
+    return [];
+  }
+
   async createSupplierBranding(insertBranding: InsertSupplierBranding): Promise<SupplierBranding> {
     const id = randomUUID();
     const now = new Date();
@@ -802,6 +830,46 @@ export class DbStorage implements IStorage {
 
   async markITNProcessed(itnId: string): Promise<void> {
     this.processedITNs.add(itnId);
+  }
+
+  // PayFast ITN Debug Logging
+  async logPayFastITN(logData: {
+    requestIp?: string;
+    requestHeaders?: Record<string, string>;
+    requestBody?: Record<string, any>;
+    orderId?: string;
+    validationResults?: {
+      ipValidation?: { passed: boolean; clientIp?: string; normalizedIp?: string; error?: string };
+      signatureValidation?: { passed: boolean; error?: string };
+      dataValidation?: { passed: boolean; error?: string };
+      paymentStatusValidation?: { passed: boolean; error?: string };
+    };
+    success: boolean;
+    errorMessage?: string;
+    responseStatus?: number;
+  }): Promise<void> {
+    try {
+      await db.insert(payfastItnLogs).values({
+        requestIp: logData.requestIp,
+        requestHeaders: logData.requestHeaders,
+        requestBody: logData.requestBody,
+        orderId: logData.orderId,
+        validationResults: logData.validationResults,
+        success: logData.success,
+        errorMessage: logData.errorMessage,
+        responseStatus: logData.responseStatus,
+      });
+    } catch (error) {
+      console.error('Failed to log PayFast ITN:', error);
+      // Don't throw - logging failures should not break the payment flow
+    }
+  }
+
+  async getAllPayFastITNLogs(): Promise<any[]> {
+    return await db.query.payfastItnLogs.findMany({
+      orderBy: (logs, { desc }) => [desc(logs.timestamp)],
+      limit: 100, // Last 100 logs
+    });
   }
 
   // Supplier Branding

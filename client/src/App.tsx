@@ -18,6 +18,7 @@ import PaymentCancelled from "@/pages/PaymentCancelled";
 import PaymentError from "@/pages/PaymentError";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
+import AdminITNLogs from "@/pages/AdminITNLogs";
 import Settings from "@/pages/Settings";
 import SupplierLogin from "@/pages/SupplierLogin";
 import SupplierDashboard from "@/pages/SupplierDashboard";
@@ -44,6 +45,11 @@ function App() {
             <Route path="/admin/settings">
               <div className="min-h-screen">
                 <Settings />
+              </div>
+            </Route>
+            <Route path="/admin/itn-logs">
+              <div className="min-h-screen">
+                <AdminITNLogs />
               </div>
             </Route>
             
