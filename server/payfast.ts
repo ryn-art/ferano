@@ -222,8 +222,11 @@ export class PayFastAPI {
     const validSubnets = [
       '197.97.145.',   // 197.97.145.144/28 range (197.97.145.144 - 197.97.145.159)
       '41.74.179.',    // 41.74.179.192/27 range (41.74.179.192 - 41.74.179.223)
-      '102.216.36.',   // 102.216.36.0/24 range (102.216.36.0 - 102.216.36.255) - OBSERVED IN PRODUCTION
+      '102.216.36.',   // 102.216.36.0/24 range (COMPLETE SUBNET) - OBSERVED IN PRODUCTION
       '3.163.',        // AWS/CDN IP range
+      '34.111.',       // Google Cloud Platform (from x-forwarded-for)
+      '35.191.',       // Google Cloud Platform (from x-forwarded-for)
+      '104.198.',      // Google Cloud Platform (from x-forwarded-for)
     ];
     
     // Individual IPs (for exact matches and backward compatibility)
