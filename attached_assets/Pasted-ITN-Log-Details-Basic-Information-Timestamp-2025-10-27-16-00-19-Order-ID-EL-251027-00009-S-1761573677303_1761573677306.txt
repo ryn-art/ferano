@@ -1,0 +1,68 @@
+ITN Log Details
+Basic Information
+Timestamp: 2025-10-27 16:00:19
+
+Order ID: EL-251027-00009
+
+Source IP: 102.216.36.15
+
+Status: ❌ Failed
+
+Error: Invalid source IP address
+
+Request Headers
+{
+  "host": "shop.elitememorials.co.za",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64; rv:115.0) Gecko/20100101 Firefox/115.0",
+  "content-length": "516",
+  "accept": "*/*",
+  "accept-encoding": "gzip",
+  "content-type": "application/x-www-form-urlencoded",
+  "referer": "https://www.payfast.co.za",
+  "server-timing": "depproxy;dur=1761573619347, pid1req;dur=1761573619418",
+  "traceparent": "00-310c9419a2fd5e5331f9059dbef74109-79ee9f65bb03e521-01",
+  "via": "1.1 google",
+  "x-cloud-trace-context": "310c9419a2fd5e5331f9059dbef74109/8786135182324524321;o=1",
+  "x-forwarded-for": "102.216.36.15, 34.111.179.208, 35.191.76.36,104.198.49.163",
+  "x-forwarded-host": "shop.elitememorials.co.za",
+  "x-forwarded-proto": "https",
+  "x-replit-user-bio": "",
+  "x-replit-user-id": "",
+  "x-replit-user-name": "",
+  "x-replit-user-profile-image": "",
+  "x-replit-user-roles": "",
+  "x-replit-user-teams": "",
+  "x-replit-user-url": ""
+}
+Request Body
+{
+  "m_payment_id": "EL-251027-00009",
+  "pf_payment_id": "257703653",
+  "payment_status": "COMPLETE",
+  "item_name": "Memorial Tombstone - EL014",
+  "item_description": "Custom memorial for NOMSA KHUMALO2",
+  "amount_gross": "10.00",
+  "amount_fee": "-2.67",
+  "amount_net": "7.33",
+  "custom_str1": "elite jhb",
+  "custom_str2": "Elite Memorials JHB",
+  "custom_str3": "",
+  "custom_str4": "",
+  "custom_str5": "",
+  "custom_int1": "",
+  "custom_int2": "",
+  "custom_int3": "",
+  "custom_int4": "",
+  "custom_int5": "",
+  "name_first": "Shaun",
+  "name_last": "van Wyks",
+  "email_address": "shaun@imperiumworx.co.za",
+  "merchant_id": "31876123",
+  "signature": "ac05324c9d83b2533d733623be88c603"
+}
+Validation Steps
+1. IP Validation
+✗ Failed
+Client IP: 102.216.36.15
+
+Error: Source IP not in PayFast whitelist

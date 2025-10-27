@@ -227,7 +227,6 @@ export class PayFastAPI {
       '197.97.145.144',
       '102.133.120.144',
       '102.133.120.145',
-      '102.216.36.3',  // Added Oct 2025 - observed in production ITN
       
       // AWS/CDN IPs (3.163.x.x range)
       '3.163.236.237',
@@ -252,8 +251,19 @@ export class PayFastAPI {
       '3.163.246.237',
       '3.163.240.237',
     ];
+    
+    // Valid IP subnets (for ranges where PayFast uses multiple IPs)
+    const validSubnets = [
+      '102.216.36.',  // PayFast production subnet (observed Oct 2025)
+    ];
 
-    const isValid = validIPs.includes(normalizedIP);
+    // Check exact IP match
+    let isValid = validIPs.includes(normalizedIP);
+    
+    // If not exact match, check subnet ranges
+    if (!isValid) {
+      isValid = validSubnets.some(subnet => normalizedIP.startsWith(subnet));
+    }
     
     if (isValid) {
       console.log(`✅ Valid PayFast IP: ${normalizedIP}`);
