@@ -332,8 +332,8 @@ export class PayFastAPI {
       };
     }
 
-    // Verify signature
-    if (!this.verifyNotification(notificationData)) {
+    // Verify signature (skip for simulations when validateWithPayFast is false)
+    if (validateWithPayFast && !this.verifyNotification(notificationData)) {
       return {
         isValid: false,
         orderId: notificationData.m_payment_id,
