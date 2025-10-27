@@ -131,7 +131,7 @@ export const memorialDetailsSchema = z.object({
   deathDate: z.string().min(1, "Death date is required"),
   inscription: z.string().optional(),
   baseblockText: z.string().optional(),
-  uploadedImage: z.string().nullable().optional(),
+  uploadedImage: z.string().optional(),
 });
 
 // Create a factory function for memorial details schema with customizations context
