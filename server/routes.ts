@@ -900,7 +900,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!result.isValid) {
         console.error('Invalid PayFast notification:', result.error);
-        return res.status(400).json({ message: result.error });
+        // MUST return 200 OK even for invalid requests (PayFast requirement)
+        return res.status(200).send('ERROR: ' + result.error);
       }
       
       const { orderId, paymentId, status, amount } = result;
@@ -916,20 +917,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const order = await storage.getOrderById(orderId);
       if (!order) {
         console.error(`PayFast notification for non-existent order: ${orderId}`);
-        return res.status(400).json({ message: 'Order not found' });
+        // MUST return 200 OK even for errors (PayFast requirement)
+        return res.status(200).send('ERROR: Order not found');
       }
       
       // Verify merchant ID matches our configuration
       if (notificationData.merchant_id !== process.env.PAYFAST_MERCHANT_ID) {
         console.error(`PayFast notification with invalid merchant ID: ${notificationData.merchant_id}`);
-        return res.status(400).json({ message: 'Invalid merchant ID' });
+        // MUST return 200 OK even for errors (PayFast requirement)
+        return res.status(200).send('ERROR: Invalid merchant ID');
       }
       
       // Verify amount matches (within 1 cent tolerance for rounding)
       const amountDifference = Math.abs(amount - order.pricing.totalPrice);
       if (amountDifference > 1) {
         console.error(`PayFast amount mismatch. Expected: ${order.pricing.totalPrice}, Received: ${amount}`);
-        return res.status(400).json({ message: 'Amount mismatch' });
+        // MUST return 200 OK even for errors (PayFast requirement)
+        return res.status(200).send('ERROR: Amount mismatch');
       }
       
       // Update order payment status
@@ -1020,7 +1024,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(200).send('OK');
     } catch (error) {
       console.error('PayFast notification processing failed:', error);
-      res.status(500).json({ message: "Failed to process notification" });
+      // MUST return 200 OK even for errors (PayFast requirement)
+      res.status(200).send('ERROR: Internal server error');
     }
   });
 
