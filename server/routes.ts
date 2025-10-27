@@ -334,7 +334,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/orders", requireAdminAuth, async (req, res) => {
     try {
       const orders = await storage.getAllOrders();
-      res.json(orders);
+      // Remove large uploadedImage data to prevent response size issues
+      const ordersWithoutImages = orders.map(order => ({
+        ...order,
+        memorialDetails: {
+          ...order.memorialDetails,
+          uploadedImage: order.memorialDetails.uploadedImage ? '(image data removed)' : undefined
+        }
+      }));
+      res.json(ordersWithoutImages);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch orders" });
     }
