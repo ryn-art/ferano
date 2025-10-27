@@ -171,16 +171,69 @@ export class PayFastAPI {
 
   /**
    * Verify PayFast notification signature
+   * ITN uses different fields than payment creation, so we need a separate verification method
    */
   verifyNotification(notificationData: PayFastNotificationData): boolean {
     const { signature, ...dataToVerify } = notificationData;
     
-    // Generate expected signature
-    const expectedSignature = this.generateSignature(
-      dataToVerify as Record<string, string>, 
-      this.config.passphrase
-    );
-
+    console.log('🔐 Verifying PayFast ITN signature...');
+    console.log('Received signature:', signature);
+    console.log('Notification data (excluding signature):', dataToVerify);
+    
+    // PayFast ITN field order (different from payment creation)
+    const itnFieldOrder = [
+      'm_payment_id',
+      'pf_payment_id',
+      'payment_status',
+      'item_name',
+      'item_description',
+      'amount_gross',
+      'amount_fee',
+      'amount_net',
+      'custom_str1',
+      'custom_str2',
+      'custom_str3',
+      'custom_str4',
+      'custom_str5',
+      'custom_int1',
+      'custom_int2',
+      'custom_int3',
+      'custom_int4',
+      'custom_int5',
+      'name_first',
+      'name_last',
+      'email_address',
+      'merchant_id',
+    ];
+    
+    // Build parameter string in correct order, excluding empty values
+    const paramPairs: string[] = [];
+    
+    for (const key of itnFieldOrder) {
+      const value = (dataToVerify as any)[key];
+      if (value !== undefined && value !== null && value.toString().trim() !== '') {
+        const trimmedValue = value.toString().trim();
+        // PayFast requires spaces as + and uppercase URL encoding
+        const encodedValue = encodeURIComponent(trimmedValue).replace(/%20/g, '+');
+        paramPairs.push(`${key}=${encodedValue}`);
+      }
+    }
+    
+    const pfParamString = paramPairs.join('&');
+    
+    // Add passphrase last if provided and not empty
+    let stringToSign = pfParamString;
+    if (this.config.passphrase && this.config.passphrase.trim() !== '') {
+      stringToSign = `${pfParamString}&passphrase=${encodeURIComponent(this.config.passphrase.trim())}`;
+    }
+    
+    console.log('String to sign:', stringToSign);
+    
+    // Generate MD5 hash (lowercase)
+    const expectedSignature = crypto.createHash('md5').update(stringToSign).digest('hex');
+    console.log('Expected signature:', expectedSignature);
+    console.log('Signatures match:', signature === expectedSignature);
+    
     return signature === expectedSignature;
   }
 

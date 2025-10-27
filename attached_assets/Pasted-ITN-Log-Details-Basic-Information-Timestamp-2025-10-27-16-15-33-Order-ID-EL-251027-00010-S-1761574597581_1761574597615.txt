@@ -1,0 +1,70 @@
+ITN Log Details
+Basic Information
+Timestamp: 2025-10-27 16:15:33
+
+Order ID: EL-251027-00010
+
+Source IP: 102.216.36.11
+
+Status: ❌ Failed
+
+Error: Invalid signature
+
+Request Headers
+{
+  "host": "shop.elitememorials.co.za",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64; rv:115.0) Gecko/20100101 Firefox/115.0",
+  "content-length": "514",
+  "accept": "*/*",
+  "accept-encoding": "gzip",
+  "content-type": "application/x-www-form-urlencoded",
+  "referer": "https://www.payfast.co.za",
+  "server-timing": "depproxy;dur=1761574532412, pid1req;dur=1761574532474",
+  "traceparent": "00-ae7733fe5206b3ba9ee27acf2fd68bbf-beb346baec3ecaa7-01",
+  "via": "1.1 google",
+  "x-cloud-trace-context": "ae7733fe5206b3ba9ee27acf2fd68bbf/13741404656678914727;o=1",
+  "x-forwarded-for": "102.216.36.11, 34.111.179.208, 35.191.73.202,34.134.247.208",
+  "x-forwarded-host": "shop.elitememorials.co.za",
+  "x-forwarded-proto": "https",
+  "x-replit-user-bio": "",
+  "x-replit-user-id": "",
+  "x-replit-user-name": "",
+  "x-replit-user-profile-image": "",
+  "x-replit-user-roles": "",
+  "x-replit-user-teams": "",
+  "x-replit-user-url": ""
+}
+Request Body
+{
+  "m_payment_id": "EL-251027-00010",
+  "pf_payment_id": "257707259",
+  "payment_status": "COMPLETE",
+  "item_name": "Memorial Tombstone - EL014",
+  "item_description": "Custom memorial for Khumalo Nomsa",
+  "amount_gross": "10.00",
+  "amount_fee": "-2.67",
+  "amount_net": "7.33",
+  "custom_str1": "elite jhb",
+  "custom_str2": "Elite Memorials JHB",
+  "custom_str3": "",
+  "custom_str4": "",
+  "custom_str5": "",
+  "custom_int1": "",
+  "custom_int2": "",
+  "custom_int3": "",
+  "custom_int4": "",
+  "custom_int5": "",
+  "name_first": "Shaun",
+  "name_last": "van Wyk",
+  "email_address": "shaun@imperiumworx.co.za",
+  "merchant_id": "31876123",
+  "signature": "24bbf4f6d3a21a664e5a87db6299e767"
+}
+Validation Steps
+1. IP Validation
+✓ Passed
+Client IP: 102.216.36.11
+
+2. Signature Validation
+✗ Failed
+Error: Signature mismatch
