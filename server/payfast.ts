@@ -227,6 +227,7 @@ export class PayFastAPI {
       '197.97.145.144',
       '102.133.120.144',
       '102.133.120.145',
+      '102.216.36.3',  // Added Oct 2025 - observed in production ITN
       
       // AWS/CDN IPs (3.163.x.x range)
       '3.163.236.237',
