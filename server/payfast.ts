@@ -216,45 +216,20 @@ export class PayFastAPI {
     }
 
     // Official PayFast IP addresses (Updated October 2025)
-    // Source: PayFast support - payment.payfast.io, api.payfast.io, api.payfast.co.za
-    const validIPs = [
-      // Production IPs (41.74.179.x subnet)
-      '41.74.179.194',
-      '41.74.179.12',
-      '41.74.179.13',
-      
-      // Additional production IPs
-      '197.97.145.144',
-      '102.133.120.144',
-      '102.133.120.145',
-      
-      // AWS/CDN IPs (3.163.x.x range)
-      '3.163.236.237',
-      '3.163.238.237',
-      '3.163.251.237',
-      '3.163.232.237',
-      '3.163.241.237',
-      '3.163.245.237',
-      '3.163.248.237',
-      '3.163.234.237',
-      '3.163.237.237',
-      '3.163.243.237',
-      '3.163.247.237',
-      '3.163.242.237',
-      '3.163.244.237',
-      '3.163.249.237',
-      '3.163.252.237',
-      '3.163.235.237',
-      '3.163.239.237',
-      '3.163.250.237',
-      '3.163.233.237',
-      '3.163.246.237',
-      '3.163.240.237',
+    // Source: https://support.payfast.help/portal/en/kb/articles/whitelisting-ip-addresses-2-7-2025
+    
+    // Valid IP subnets (PayFast uses multiple IPs in these ranges)
+    const validSubnets = [
+      '197.97.145.',   // 197.97.145.144/28 range (197.97.145.144 - 197.97.145.159)
+      '41.74.179.',    // 41.74.179.192/27 range (41.74.179.192 - 41.74.179.223)
+      '102.216.36.',   // 102.216.36.0/24 range (102.216.36.0 - 102.216.36.255)
     ];
     
-    // Valid IP subnets (for ranges where PayFast uses multiple IPs)
-    const validSubnets = [
-      '102.216.36.',  // PayFast production subnet (observed Oct 2025)
+    // Additional legacy IPs (keep for backward compatibility)
+    const validIPs = [
+      '102.133.120.144',
+      '102.133.120.145',
+      '144.126.193.139',  // Sandbox IP
     ];
 
     // Check exact IP match
