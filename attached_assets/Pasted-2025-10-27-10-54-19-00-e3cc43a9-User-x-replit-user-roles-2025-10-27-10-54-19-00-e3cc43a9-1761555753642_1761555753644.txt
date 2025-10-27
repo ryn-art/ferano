@@ -1,0 +1,160 @@
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"x-replit-user-roles": "",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"x-replit-user-teams": "",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"x-replit-user-url": ""
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+}
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+Body: {
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"m_payment_id": "12345",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"payment_status": "COMPLETE",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"item_name": "Test",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"amount_gross": "100.00",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"merchant_id": "10037238",
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+"signature": "invalid_signature_for_testing"
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+}
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+========================================
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+❌ Invalid PayFast IP: 127.0.0.1 - ITN will be rejected
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+Invalid PayFast notification: Invalid source IP address
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+PayFast notification received: {
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+orderId: '12345',
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+paymentId: undefined,
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+status: 'COMPLETE',
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+sourceIP: '127.0.0.1'
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+}
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+🔍 PayFast IP Validation Check: {
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+receivedIP: '127.0.0.1',
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+environment: 'production',
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+isSandbox: false
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+}
+2025-10-27 10:54:19.00
+e3cc43a9
+User
+8:54:19 AM [express] POST /api/payment/payfast/notify 200 in 109ms
+2025-10-27 10:54:59.05
+e3cc43a9
+User
+Supplier branding detected: Elite Memorials JHB (shop.elitememorials.co.za)
+2025-10-27 10:55:00.65
+e3cc43a9
+User
+8:55:00 AM [express] GET /api/orders 200 in 1494ms :: [{"id":"EL-251017-00001","designId":"EL001","c…
+2025-10-27 10:57:31.67
+e3cc43a9
+User
+Supplier branding detected: Elite Memorials JHB (shop.elitememorials.co.za)
+2025-10-27 10:57:35.76
+e3cc43a9
+User
+8:57:35 AM [express] GET /api/orders 200 in 1521ms :: [{"id":"EL-251017-00001","designId":"EL001","c…
+2025-10-27 11:00:17.57
+278181bc
+System
+starting up user application
+2025-10-27 11:00:17.58
+278181bc
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-10-27 11:00:19.20
+278181bc
+User
+> rest-express@1.0.0 start
+2025-10-27 11:00:19.20
+278181bc
+User
+> NODE_ENV=production node dist/index.js
+2025-10-27 11:00:20.74
+278181bc
+User
+SMTP configuration not found. Email notifications will be disabled. Please add SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS environment variables to enable email notifications.
+2025-10-27 11:00:20.74
+278181bc
+User
+- Location ID: RBZE9843Si5xxaqAEP87
+2025-10-27 11:00:20.74
+278181bc
+User
+- Using contact tags for automation-based opportunity creation
+2025-10-27 11:00:20.74
+278181bc
+User
+designed for a production environment, as it will leak
+2025-10-27 11:00:20.74
+278181bc
+User
+memory, and will not scale past a single process.
