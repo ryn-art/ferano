@@ -52,9 +52,7 @@ async function attachSupplierBranding(req: Request, res: Response, next: NextFun
       const branding = await storage.getSupplierBrandingByDomain(hostname);
       if (branding) {
         req.supplierBranding = branding;
-        console.log(`Supplier branding detected: ${branding.supplierName} (${branding.domain})`);
-      } else {
-        console.log(`No supplier branding found for domain: ${hostname}`);
+        // Removed excessive logging that was spamming console
       }
     }
     
@@ -326,6 +324,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(order);
     } catch (error) {
+      console.error("Failed to fetch order:", error);
       res.status(500).json({ message: "Failed to fetch order" });
     }
   });
@@ -336,6 +335,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const orders = await storage.getAllOrders();
       res.json(orders);
     } catch (error) {
+      console.error("Failed to fetch orders:", error);
       res.status(500).json({ message: "Failed to fetch orders" });
     }
   });
