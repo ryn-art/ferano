@@ -188,15 +188,22 @@ export class PayFastAPI {
    * Validate notification source (PayFast IP addresses)
    */
   isValidPayFastIP(ipAddress: string): boolean {
+    // Normalize IPv6-mapped IPv4 addresses (::ffff:10.x.x.x -> 10.x.x.x)
+    let normalizedIP = ipAddress;
+    if (ipAddress.startsWith('::ffff:')) {
+      normalizedIP = ipAddress.substring(7);
+    }
+    
     console.log('🔍 PayFast IP Validation Check:', {
       receivedIP: ipAddress,
+      normalizedIP: normalizedIP,
       environment: process.env.NODE_ENV,
       isSandbox: this.config.isSandbox
     });
     
     // For local development, skip IP validation
     const isDevelopment = process.env.NODE_ENV === 'development';
-    const isLocalhost = ipAddress === '127.0.0.1' || ipAddress === '::1' || ipAddress.includes('localhost');
+    const isLocalhost = normalizedIP === '127.0.0.1' || normalizedIP === '::1' || normalizedIP.includes('localhost');
     
     if (isDevelopment && isLocalhost) {
       console.log('✅ Skipping IP validation for development environment');
@@ -245,12 +252,12 @@ export class PayFastAPI {
       '3.163.240.237',
     ];
 
-    const isValid = validIPs.includes(ipAddress);
+    const isValid = validIPs.includes(normalizedIP);
     
     if (isValid) {
-      console.log(`✅ Valid PayFast IP: ${ipAddress}`);
+      console.log(`✅ Valid PayFast IP: ${normalizedIP}`);
     } else {
-      console.warn(`❌ Invalid PayFast IP: ${ipAddress} - ITN will be rejected`);
+      console.warn(`❌ Invalid PayFast IP: ${normalizedIP} - ITN will be rejected`);
     }
     
     return isValid;

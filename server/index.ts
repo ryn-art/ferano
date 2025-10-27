@@ -5,6 +5,11 @@ import { setupVite, serveStatic, log } from "./vite";
 import { setupAuth } from "./auth";
 
 const app = express();
+
+// Trust proxy to get real client IP from X-Forwarded-For header
+// Required for Replit Autoscale deployments to properly identify PayFast webhook IPs
+app.set('trust proxy', true);
+
 app.use(express.json({ limit: '50mb' })); // Increased limit for image uploads
 app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 
