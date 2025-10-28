@@ -39,15 +39,16 @@ export async function setupVite(app: Express, server: Server) {
     server: serverOptions,
     appType: "custom",
   });
-  // CRITICAL: Let API POST/PUT/DELETE requests pass through to Express routes
-  // This must come BEFORE vite.middlewares
+  // CRITICAL: Skip Vite middleware entirely for API POST/PUT/DELETE requests
   app.use((req, res, next) => {
     if (req.url.startsWith('/api') && req.method !== 'GET' && req.method !== 'HEAD') {
+      // Skip Vite, go directly to API routes
       return next();
     }
-    next();
+    // For all other requests, use Vite middleware
+    vite.middlewares(req, res, next);
   });
-  app.use(vite.middlewares);
+
 
   app.use("*", async (req, res, next) => {
     const url = req.originalUrl;
