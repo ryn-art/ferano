@@ -881,20 +881,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     console.log('SIMPLE TEST HIT');
     res.status(200).send('SIMPLE OK');
   });
+  console.log('✅ Registered POST /api/payment/payfast/test-simple');
 
   // PayFast payment notification webhook - SIMPLIFIED
-  app.post("/api/payment/payfast/notify", async (req, res, next) => {
+  app.post("/api/payment/payfast/notify",
+    express.urlencoded({ extended: false }),
+    async (req, res, next) => {
+    let sourceIP = '';
+    let requestHeaders: Record<string, string> = {};
+    let requestBody: Record<string, any> = {};
+    let orderId: string | undefined;
+    let validationResults: any = {};
+    let success = false;
+    let errorMessage: string | undefined;
+    
     try {
       console.log('===== PayFast ITN Webhook Called =====');
       console.log('Route handler started');
-      
-      let sourceIP = '';
-      let requestHeaders: Record<string, string> = {};
-      let requestBody: Record<string, any> = {};
-      let orderId: string | undefined;
-      let validationResults: any = {};
-      let success = false;
-      let errorMessage: string | undefined;
       
       // Capture request details
       const forwardedFor = req.headers['x-forwarded-for'];
@@ -1169,6 +1172,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(200).send('ERROR: Internal server error');
     }
   });
+  console.log('✅ Registered POST /api/payment/payfast/notify');
 
   // Get payment status for an order
   app.get("/api/payment/status/:orderId", async (req, res) => {
@@ -1208,6 +1212,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     console.log('=====================================');
     res.status(200).send('TEST OK - Endpoint is reachable');
   });
+
+  // Another simple diagnostic endpoint
+  app.post("/api/payment/payfast/test-after", async (req, res) => {
+    console.log('TEST-AFTER HIT');
+    res.status(200).send('TEST-AFTER OK');
+  });
+  console.log('✅ Registered POST /api/payment/payfast/test-after');
 
   // PayFast Configuration Diagnostic (Admin only)
   app.get("/api/payment/payfast/diagnostic", requireAdminAuth, async (req, res) => {
