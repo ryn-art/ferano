@@ -106,7 +106,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!ipValid) {
         console.error(`❌ Invalid PayFast IP: ${clientIp}`);
-        await storage.logPayfastITN({
+        await storage.logPayFastITN({
           requestIp: clientIp,
           requestHeaders: JSON.stringify(req.headers),
           requestBody: JSON.stringify(parsedData),
@@ -129,7 +129,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!signatureValid) {
         console.error('❌ Signature validation failed');
-        await storage.logPayfastITN({
+        await storage.logPayFastITN({
           requestIp: clientIp,
           requestHeaders: JSON.stringify(req.headers),
           requestBody: JSON.stringify(parsedData),
@@ -147,7 +147,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Step 3: Process the payment
       if (!orderId) {
         console.error('❌ Missing order ID in ITN');
-        await storage.logPayfastITN({
+        await storage.logPayFastITN({
           requestIp: clientIp,
           requestHeaders: JSON.stringify(req.headers),
           requestBody: JSON.stringify(parsedData),
@@ -164,7 +164,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const order = await storage.getOrderById(orderId);
       if (!order) {
         console.error(`❌ Order not found: ${orderId}`);
-        await storage.logPayfastITN({
+        await storage.logPayFastITN({
           requestIp: clientIp,
           requestHeaders: JSON.stringify(req.headers),
           requestBody: JSON.stringify(parsedData),
@@ -265,7 +265,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log error to database
       try {
-        await storage.logPayfastITN({
+        await storage.logPayFastITN({
           requestIp: req.ip || 'unknown',
           requestHeaders: JSON.stringify(req.headers),
           requestBody: req.body ? req.body.toString('utf-8') : '',
