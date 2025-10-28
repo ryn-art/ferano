@@ -108,10 +108,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error(`❌ Invalid PayFast IP: ${clientIp}`);
         await storage.logPayFastITN({
           requestIp: clientIp,
-          requestHeaders: JSON.stringify(req.headers),
-          requestBody: JSON.stringify(parsedData),
+          requestHeaders: req.headers as Record<string, string>,
+          requestBody: parsedData,
           orderId: orderId || 'unknown',
-          validationResults: JSON.stringify(validationResults),
+          validationResults: validationResults,
           success: false,
           errorMessage: 'Invalid source IP',
           responseStatus: 403
@@ -131,10 +131,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error('❌ Signature validation failed');
         await storage.logPayFastITN({
           requestIp: clientIp,
-          requestHeaders: JSON.stringify(req.headers),
-          requestBody: JSON.stringify(parsedData),
+          requestHeaders: req.headers as Record<string, string>,
+          requestBody: parsedData,
           orderId: orderId || 'unknown',
-          validationResults: JSON.stringify(validationResults),
+          validationResults: validationResults,
           success: false,
           errorMessage: 'Invalid signature',
           responseStatus: 200 // PayFast requires 200 OK even on validation failures
@@ -149,10 +149,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error('❌ Missing order ID in ITN');
         await storage.logPayFastITN({
           requestIp: clientIp,
-          requestHeaders: JSON.stringify(req.headers),
-          requestBody: JSON.stringify(parsedData),
+          requestHeaders: req.headers as Record<string, string>,
+          requestBody: parsedData,
           orderId: 'unknown',
-          validationResults: JSON.stringify(validationResults),
+          validationResults: validationResults,
           success: false,
           errorMessage: 'Missing order ID',
           responseStatus: 200
@@ -166,10 +166,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error(`❌ Order not found: ${orderId}`);
         await storage.logPayFastITN({
           requestIp: clientIp,
-          requestHeaders: JSON.stringify(req.headers),
-          requestBody: JSON.stringify(parsedData),
+          requestHeaders: req.headers as Record<string, string>,
+          requestBody: parsedData,
           orderId: orderId,
-          validationResults: JSON.stringify(validationResults),
+          validationResults: validationResults,
           success: false,
           errorMessage: 'Order not found',
           responseStatus: 200
@@ -192,7 +192,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`✅ Order ${orderId} marked as PAID`);
         
         // Sync payment completion to GoHighLevel
-        if (order.gohighlevelContactId) {
+        if (order.gohighlevelContactId && goHighLevelService) {
           try {
             await goHighLevelService.updateContactPaymentStatus(
               order.gohighlevelContactId,
@@ -222,7 +222,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`⚠️ Order ${orderId} payment ${paymentStatus}`);
         
         // Sync payment failure to GoHighLevel
-        if (order.gohighlevelContactId) {
+        if (order.gohighlevelContactId && goHighLevelService) {
           try {
             await goHighLevelService.updateContactPaymentStatus(
               order.gohighlevelContactId,
@@ -243,14 +243,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         transactionId: parsedData.pf_payment_id
       };
       
-      await storage.logPayfastITN({
+      await storage.logPayFastITN({
         requestIp: clientIp,
-        requestHeaders: JSON.stringify(req.headers),
-        requestBody: JSON.stringify(parsedData),
+        requestHeaders: req.headers as Record<string, string>,
+        requestBody: parsedData,
         orderId: orderId,
-        validationResults: JSON.stringify(validationResults),
+        validationResults: validationResults,
         success: true,
-        errorMessage: null,
+        errorMessage: undefined,
         responseStatus: 200
       });
       
@@ -267,10 +267,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       try {
         await storage.logPayFastITN({
           requestIp: req.ip || 'unknown',
-          requestHeaders: JSON.stringify(req.headers),
-          requestBody: req.body ? req.body.toString('utf-8') : '',
+          requestHeaders: req.headers as Record<string, string>,
+          requestBody: { error: 'Failed to parse body' },
           orderId: 'error',
-          validationResults: JSON.stringify({ error: true }),
+          validationResults: undefined,
           success: false,
           errorMessage: error instanceof Error ? error.message : String(error),
           responseStatus: 500
