@@ -51,8 +51,12 @@ export async function setupVite(app: Express, server: Server) {
 
 
   app.use("*", async (req, res, next) => {
-    const url = req.originalUrl;
+    // Skip for API requests - they should be handled by Express routes
+    if (req.url.startsWith('/api')) {
+      return next();
+    }
 
+    const url = req.originalUrl;
     try {
       const clientTemplate = path.resolve(
         import.meta.dirname,
@@ -60,7 +64,6 @@ export async function setupVite(app: Express, server: Server) {
         "client",
         "index.html",
       );
-
       // always reload the index.html file from disk incase it changes
       let template = await fs.promises.readFile(clientTemplate, "utf-8");
       template = template.replace(
@@ -73,6 +76,7 @@ export async function setupVite(app: Express, server: Server) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
     }
+  });
   });
 }
 
