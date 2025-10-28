@@ -64,6 +64,7 @@ async function attachSupplierBranding(req: Request, res: Response, next: NextFun
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  console.log('====== REGISTER ROUTES CALLED ======');
   
   // Ultra-early logging for all PayFast requests (catches requests even if they fail)
   app.use((req, res, next) => {
@@ -875,52 +876,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
-  // PayFast payment notification webhook with RAW body capture
-  app.post("/api/payment/payfast/notify", async (req, res) => {
-    
-    // Initialize variables outside try block for error handling
-    let validationResults: any = {};
-    let success = false;
-    let errorMessage: string | undefined;
-    let responseStatus = 200;
-    let sourceIP = '';
-    let requestHeaders: Record<string, string> = {};
-    let requestBody: Record<string, any> = {};
-    let orderId: string | undefined;
-    
+  // Simple diagnostic endpoint
+  app.post("/api/payment/payfast/test-simple", async (req, res) => {
+    console.log('SIMPLE TEST HIT');
+    res.status(200).send('SIMPLE OK');
+  });
+
+  // PayFast payment notification webhook - SIMPLIFIED
+  app.post("/api/payment/payfast/notify", async (req, res, next) => {
     try {
+      console.log('===== PayFast ITN Webhook Called =====');
+      console.log('Route handler started');
       
-      // Get RAW body captured by middleware (exact from PayFast, before URL decoding)
-      const rawBodyBuffer = (req as any).rawBody;
-      const rawBody = Buffer.isBuffer(rawBodyBuffer) ? rawBodyBuffer.toString('utf-8') : String(rawBodyBuffer || '');
+      let sourceIP = '';
+      let requestHeaders: Record<string, string> = {};
+      let requestBody: Record<string, any> = {};
+      let orderId: string | undefined;
+      let validationResults: any = {};
+      let success = false;
+      let errorMessage: string | undefined;
       
-      // Capture request details IMMEDIATELY
+      // Capture request details
       const forwardedFor = req.headers['x-forwarded-for'];
       sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
       requestHeaders = { ...req.headers } as Record<string, string>;
+      requestBody = { ...req.body} as Record<string, any>;
       
-      console.log('===== PayFast ITN Request Received =====');
       console.log('Timestamp:', new Date().toISOString());
       console.log('Source IP:', sourceIP);
-      console.log('RAW BODY (exact from PayFast):', rawBody);
-      console.log('========================================');
+      console.log('Request Body:', JSON.stringify(requestBody, null, 2));
       
-      // Parse the body manually to preserve order
-      const parsedBody: Record<string, string> = {};
-      const pairs = rawBody.split('&');
-      for (const pair of pairs) {
-        const equalIndex = pair.indexOf('=');
-        if (equalIndex > 0) {
-          const key = pair.substring(0, equalIndex);
-          const value = pair.substring(equalIndex + 1);
-          parsedBody[decodeURIComponent(key)] = decodeURIComponent(value.replace(/\+/g, ' '));
-        }
-      }
-      
-      console.log('Parsed body:', JSON.stringify(parsedBody, null, 2));
-      
-      requestBody = parsedBody;
-      const notificationData: PayFastNotificationData = parsedBody as any;
+      const notificationData: PayFastNotificationData = req.body;
       orderId = notificationData.m_payment_id;
       // STEP 1: IP Validation
       const isValidIP = payFastAPI.isValidPayFastIP(String(sourceIP));
@@ -952,13 +938,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log('✅ IP Validation Passed');
       
-      // STEP 2: Signature Validation using raw body
-      const receivedSignature = notificationData.signature || '';
-      const isValidSignature = payFastAPI.verifyNotificationWithRawBody(rawBody, receivedSignature);
+      // STEP 2: Signature Validation
+      const isValidSignature = payFastAPI.verifyNotification(notificationData);
       validationResults.signatureValidation = {
         passed: isValidSignature,
-        receivedSignature,
-        rawBody: rawBody.substring(0, 500), // Log first 500 chars for debugging
+        receivedSignature: notificationData.signature,
         error: isValidSignature ? undefined : 'Signature mismatch'
       };
       
