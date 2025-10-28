@@ -41,7 +41,11 @@ export async function setupVite(app: Express, server: Server) {
   });
 
   app.use(vite.middlewares);
-  app.use("*", async (req, res, next) => {
+    app.use("*", async (req, res, next) => {
+      // Skip backend API paths for non-GET methods - let Express routes handle them
+      if (req.url.startsWith('/api') && req.method !== 'GET' && req.method !== 'HEAD') {
+        return next();
+      }
     const url = req.originalUrl;
 
     try {
