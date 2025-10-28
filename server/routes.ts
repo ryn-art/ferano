@@ -79,7 +79,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log('Client IP:', clientIp);
       
       // Parse the raw body as URL-encoded form data
-      const rawBody = req.body.toString('utf-8');
+      // Handle both Buffer (expected) and already-parsed object (error case)
+      let rawBody: string;
+      if (Buffer.isBuffer(req.body)) {
+        rawBody = req.body.toString('utf-8');
+      } else if (typeof req.body === 'string') {
+        rawBody = req.body;
+      } else {
+        // Body was already parsed as an object - try to reconstruct or fail gracefully
+        console.error('WARNING: req.body is not a Buffer or string, type:', typeof req.body);
+        throw new Error('Invalid request body format - expected raw Buffer');
+      }
       console.log('Raw body received:', rawBody);
       
       const parsedData: Record<string, string> = {};
