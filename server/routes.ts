@@ -67,8 +67,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   console.log('====== REGISTER ROUTES CALLED ======');
   
   // CRITICAL: Register PayFast webhook FIRST before ANY middleware to prevent Vite catch-all interception
-  // Use express.raw() to capture raw POST body for signature verification
-  app.post("/api/payment/payfast/notify", express.raw({ type: 'application/x-www-form-urlencoded' }), async (req, res) => {
+  // Raw body parser is already configured in server/index.ts for this path
+  app.post("/api/payment/payfast/notify", async (req, res) => {
     const logId = `ITN-${Date.now()}`;
     
     try {

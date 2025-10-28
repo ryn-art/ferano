@@ -10,15 +10,17 @@ const app = express();
 // Required for Replit Autoscale deployments to properly identify PayFast webhook IPs
 app.set('trust proxy', true);
 
+// CRITICAL: PayFast webhook MUST get raw body BEFORE any body parsing
+// Register raw body parser for PayFast webhook path specifically
+app.use('/api/payment/payfast/notify', express.raw({ type: 'application/x-www-form-urlencoded' }));
+
+// NOW apply body parsing middleware for all OTHER routes
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: false, limit: '50mb' }));
+
 (async () => {
   try {
-    // CRITICAL: Register routes (including PayFast webhook) BEFORE body parsing middleware
-    // The PayFast webhook needs raw body for signature verification
     const server = await registerRoutes(app);
-
-    // NOW apply body parsing middleware (after webhook is registered)
-    app.use(express.json({ limit: '50mb' }));
-    app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 
     // Setup authentication (session + passport)
     setupAuth(app);
