@@ -171,8 +171,7 @@ export class PayFastAPI {
 
   /**
    * Verify PayFast notification signature
-   * According to PayFast docs: "The pairs must be listed in the order in which they appear"
-   * For ITN, we use the order PayFast sends the fields (as received in the POST)
+   * Fields must be sorted by PayFast's field order (not alphabetically!)
    * Reference: https://developers.payfast.co.za/docs#step_2_signature
    */
   verifyNotification(notificationData: PayFastNotificationData): boolean {
@@ -182,25 +181,96 @@ export class PayFastAPI {
     console.log('Received signature:', signature);
     console.log('Notification data (excluding signature):', JSON.stringify(dataToVerify, null, 2));
     
-    // Build parameter string from received data
-    // Important: Use the data AS IT WAS RECEIVED (preserve order from PayFast)
-    const paramPairs: string[] = [];
+    // PayFast field order (as specified in docs + ITN fields)
+    // Reference: https://developers.payfast.co.za/docs
+    const payfastFieldOrder = [
+      // Merchant details
+      'merchant_id',
+      'merchant_key',
+      'return_url',
+      'cancel_url',
+      'notify_url',
+      // Buyer details
+      'name_first',
+      'name_last',
+      'email_address',
+      'cell_number',
+      // Transaction details
+      'm_payment_id',
+      'amount',
+      'item_name',
+      'item_description',
+      'custom_int1',
+      'custom_int2',
+      'custom_int3',
+      'custom_int4',
+      'custom_int5',
+      'custom_str1',
+      'custom_str2',
+      'custom_str3',
+      'custom_str4',
+      'custom_str5',
+      // Transaction options
+      'email_confirmation',
+      'confirmation_address',
+      // Payment method
+      'payment_method',
+      // Recurring billing
+      'subscription_type',
+      'billing_date',
+      'recurring_amount',
+      'frequency',
+      'cycles',
+      // ITN-specific fields (fields PayFast sends in notifications)
+      'pf_payment_id',
+      'payment_id',  // Alternative field name
+      'payment_status',
+      'payment_date',  // ITN timestamp
+      'amount_gross',
+      'amount_fee',
+      'amount_net',
+      'token',  // For tokenized payments
+      'billing_address',  // Billing details
+      'billing_city',
+      'billing_state',
+      'billing_zip_code',
+      'billing_country',
+    ];
     
+    // Filter out empty values
+    const filteredData: Record<string, string> = {};
     for (const [key, value] of Object.entries(dataToVerify)) {
       if (value !== undefined && value !== null && value.toString().trim() !== '') {
-        const trimmedValue = value.toString().trim();
-        // PayFast requires spaces as + and uppercase URL encoding
-        const encodedValue = encodeURIComponent(trimmedValue).replace(/%20/g, '+');
-        paramPairs.push(`${key}=${encodedValue}`);
+        filteredData[key] = value.toString().trim();
       }
     }
     
-    const pfParamString = paramPairs.join('&');
+    // Sort keys by PayFast field order
+    const sortedKeys = Object.keys(filteredData).sort((a, b) => {
+      const indexA = payfastFieldOrder.indexOf(a);
+      const indexB = payfastFieldOrder.indexOf(b);
+      
+      // If field not in order list, put it at the end
+      const priorityA = indexA === -1 ? 999 : indexA;
+      const priorityB = indexB === -1 ? 999 : indexB;
+      
+      return priorityA - priorityB;
+    });
+    
+    console.log('Sorted keys:', sortedKeys);
+    
+    // Build parameter string
+    const paramPairs: string[] = [];
+    for (const key of sortedKeys) {
+      const encodedValue = encodeURIComponent(filteredData[key]).replace(/%20/g, '+');
+      paramPairs.push(`${key}=${encodedValue}`);
+    }
+    
+    let stringToSign = paramPairs.join('&');
     
     // Add passphrase last if provided and not empty
-    let stringToSign = pfParamString;
     if (this.config.passphrase && this.config.passphrase.trim() !== '') {
-      stringToSign = `${pfParamString}&passphrase=${encodeURIComponent(this.config.passphrase.trim())}`;
+      stringToSign += `&passphrase=${encodeURIComponent(this.config.passphrase.trim()).replace(/%20/g, '+')}`;
     }
     
     console.log('String to sign:', stringToSign);
