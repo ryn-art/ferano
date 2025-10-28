@@ -876,46 +876,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
   
   // PayFast payment notification webhook with RAW body capture
-  app.post("/api/payment/payfast/notify",
-    express.raw({ type: 'application/x-www-form-urlencoded' }),
-    async (req, res) => {
-    // Initialize validation tracking with detailed step-by-step results
-    const validationResults: any = {};
+  app.post("/api/payment/payfast/notify", async (req, res) => {
+    
+    // Initialize variables outside try block for error handling
+    let validationResults: any = {};
     let success = false;
     let errorMessage: string | undefined;
     let responseStatus = 200;
-    
-    // Capture RAW body to see exact field order from PayFast
-    const rawBody = req.body.toString('utf-8');
-    
-    // Capture request details IMMEDIATELY
-    const forwardedFor = req.headers['x-forwarded-for'];
-    const sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
-    const requestHeaders = { ...req.headers } as Record<string, string>;
-    
-    console.log('===== PayFast ITN Request Received =====');
-    console.log('Timestamp:', new Date().toISOString());
-    console.log('Source IP:', sourceIP);
-    console.log('RAW BODY (exact from PayFast):', rawBody);
-    console.log('========================================');
-    
-    // Parse the body manually to preserve order
-    const parsedBody: Record<string, string> = {};
-    const pairs = rawBody.split('&');
-    for (const pair of pairs) {
-      const [key, value] = pair.split('=');
-      if (key && value) {
-        parsedBody[decodeURIComponent(key)] = decodeURIComponent(value.replace(/\+/g, ' '));
-      }
-    }
-    
-    console.log('Parsed body:', JSON.stringify(parsedBody, null, 2));
-    
-    const requestBody = parsedBody;
-    const notificationData: PayFastNotificationData = parsedBody as any;
-    const orderId = notificationData.m_payment_id;
+    let sourceIP = '';
+    let requestHeaders: Record<string, string> = {};
+    let requestBody: Record<string, any> = {};
+    let orderId: string | undefined;
     
     try {
+      
+      // Get RAW body captured by middleware (exact from PayFast, before URL decoding)
+      const rawBodyBuffer = (req as any).rawBody;
+      const rawBody = Buffer.isBuffer(rawBodyBuffer) ? rawBodyBuffer.toString('utf-8') : String(rawBodyBuffer || '');
+      
+      // Capture request details IMMEDIATELY
+      const forwardedFor = req.headers['x-forwarded-for'];
+      sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
+      requestHeaders = { ...req.headers } as Record<string, string>;
+      
+      console.log('===== PayFast ITN Request Received =====');
+      console.log('Timestamp:', new Date().toISOString());
+      console.log('Source IP:', sourceIP);
+      console.log('RAW BODY (exact from PayFast):', rawBody);
+      console.log('========================================');
+      
+      // Parse the body manually to preserve order
+      const parsedBody: Record<string, string> = {};
+      const pairs = rawBody.split('&');
+      for (const pair of pairs) {
+        const equalIndex = pair.indexOf('=');
+        if (equalIndex > 0) {
+          const key = pair.substring(0, equalIndex);
+          const value = pair.substring(equalIndex + 1);
+          parsedBody[decodeURIComponent(key)] = decodeURIComponent(value.replace(/\+/g, ' '));
+        }
+      }
+      
+      console.log('Parsed body:', JSON.stringify(parsedBody, null, 2));
+      
+      requestBody = parsedBody;
+      const notificationData: PayFastNotificationData = parsedBody as any;
+      orderId = notificationData.m_payment_id;
       // STEP 1: IP Validation
       const isValidIP = payFastAPI.isValidPayFastIP(String(sourceIP));
       validationResults.ipValidation = {

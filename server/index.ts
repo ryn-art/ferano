@@ -10,6 +10,13 @@ const app = express();
 // Required for Replit Autoscale deployments to properly identify PayFast webhook IPs
 app.set('trust proxy', true);
 
+// Capture raw body for PayFast ITN webhook (BEFORE other body parsers)
+app.use('/api/payment/payfast/notify', express.raw({ type: '*/*' }), (req, res, next) => {
+  // Store raw body as a property for the route handler
+  (req as any).rawBody = req.body;
+  next();
+});
+
 app.use(express.json({ limit: '50mb' })); // Increased limit for image uploads
 app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 
