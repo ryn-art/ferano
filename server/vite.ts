@@ -39,6 +39,7 @@ export async function setupVite(app: Express, server: Server) {
     server: serverOptions,
     appType: "custom",
   });
+
   // CRITICAL: Skip Vite middleware entirely for API POST/PUT/DELETE requests
   app.use((req, res, next) => {
     // Use originalUrl for more robust matching (handles proxied requests)
@@ -54,6 +55,9 @@ export async function setupVite(app: Express, server: Server) {
       return vite.middlewares(req, res, next);
     }
 
+    // Fallback: pass to next middleware
+    next();
+  });
 
   app.use("*", async (req, res, next) => {
     // Skip for API requests - they should be handled by Express routes
