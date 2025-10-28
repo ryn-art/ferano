@@ -41,34 +41,7 @@ export default function PaymentSuccess() {
       try {
         const response = await apiRequest("GET", `/api/payment/status/${orderId}`);
         const statusData = await response.json();
-        
-        // AUTO-SYNC: If user landed on success page but payment is still "processing",
-        // automatically complete the payment (webhook might have failed)
-        if (statusData.paymentStatus === 'processing') {
-          console.log('⚠️ Payment stuck in processing - auto-completing now...');
-          try {
-            const completeResponse = await apiRequest("POST", `/api/admin/orders/${orderId}/complete-payment`, {});
-            if (completeResponse.ok) {
-              const completedData = await completeResponse.json();
-              console.log('✅ Payment auto-completed successfully');
-              setPaymentStatus(completedData);
-              
-              toast({
-                title: "Payment Confirmed",
-                description: "Your payment has been processed successfully!",
-              });
-            } else {
-              // Still show original status even if auto-complete failed
-              setPaymentStatus(statusData);
-            }
-          } catch (autoCompleteError) {
-            console.error('Auto-complete failed:', autoCompleteError);
-            // Still show original status
-            setPaymentStatus(statusData);
-          }
-        } else {
-          setPaymentStatus(statusData);
-        }
+        setPaymentStatus(statusData);
 
         // Clear stored order data since payment is complete
         sessionStorage.removeItem('selectedDesign');
