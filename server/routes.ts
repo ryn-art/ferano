@@ -67,17 +67,220 @@ export async function registerRoutes(app: Express): Promise<Server> {
   console.log('====== REGISTER ROUTES CALLED ======');
   
   // CRITICAL: Register PayFast webhook FIRST before ANY middleware to prevent Vite catch-all interception
-  app.post("/api/payment/payfast/notify", (req, res) => {
+  // Use express.raw() to capture raw POST body for signature verification
+  app.post("/api/payment/payfast/notify", express.raw({ type: 'application/x-www-form-urlencoded' }), async (req, res) => {
+    const logId = `ITN-${Date.now()}`;
+    
     try {
-      console.log('===== PayFast ITN Webhook Called =====');
-      console.log('Request body:', req.body);
-      console.log('Request IP:', req.ip);
+      console.log(`\n========== PayFast ITN Webhook [${logId}] ==========`);
       
-      // Temporary simple response for testing
-      res.status(200).send('WEBHOOK RECEIVED - TESTING');
+      // Get client IP (handle X-Forwarded-For header)
+      const clientIp = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.ip || 'unknown';
+      console.log('Client IP:', clientIp);
+      
+      // Parse the raw body as URL-encoded form data
+      const rawBody = req.body.toString('utf-8');
+      console.log('Raw body received:', rawBody);
+      
+      const parsedData: Record<string, string> = {};
+      const params = new URLSearchParams(rawBody);
+      params.forEach((value, key) => {
+        parsedData[key] = value;
+      });
+      
+      console.log('Parsed ITN data:', JSON.stringify(parsedData, null, 2));
+      
+      const orderId = parsedData.m_payment_id;
+      const receivedSignature = parsedData.signature;
+      const paymentStatus = parsedData.payment_status;
+      
+      // Validation results for logging
+      const validationResults: Record<string, any> = {};
+      
+      // Step 1: IP Validation
+      const ipValid = payFastAPI.isValidPayFastIP(clientIp);
+      validationResults.ipValidation = {
+        passed: ipValid,
+        clientIp: clientIp
+      };
+      
+      if (!ipValid) {
+        console.error(`❌ Invalid PayFast IP: ${clientIp}`);
+        await storage.logPayfastITN({
+          requestIp: clientIp,
+          requestHeaders: JSON.stringify(req.headers),
+          requestBody: JSON.stringify(parsedData),
+          orderId: orderId || 'unknown',
+          validationResults: JSON.stringify(validationResults),
+          success: false,
+          errorMessage: 'Invalid source IP',
+          responseStatus: 403
+        });
+        return res.status(403).send('Invalid source IP');
+      }
+      
+      console.log('✅ IP validation passed');
+      
+      // Step 2: Signature Validation (using raw body)
+      const signatureValid = payFastAPI.verifyNotificationWithRawBody(rawBody, receivedSignature);
+      validationResults.signatureValidation = {
+        passed: signatureValid
+      };
+      
+      if (!signatureValid) {
+        console.error('❌ Signature validation failed');
+        await storage.logPayfastITN({
+          requestIp: clientIp,
+          requestHeaders: JSON.stringify(req.headers),
+          requestBody: JSON.stringify(parsedData),
+          orderId: orderId || 'unknown',
+          validationResults: JSON.stringify(validationResults),
+          success: false,
+          errorMessage: 'Invalid signature',
+          responseStatus: 200 // PayFast requires 200 OK even on validation failures
+        });
+        return res.status(200).send('Invalid signature');
+      }
+      
+      console.log('✅ Signature validation passed');
+      
+      // Step 3: Process the payment
+      if (!orderId) {
+        console.error('❌ Missing order ID in ITN');
+        await storage.logPayfastITN({
+          requestIp: clientIp,
+          requestHeaders: JSON.stringify(req.headers),
+          requestBody: JSON.stringify(parsedData),
+          orderId: 'unknown',
+          validationResults: JSON.stringify(validationResults),
+          success: false,
+          errorMessage: 'Missing order ID',
+          responseStatus: 200
+        });
+        return res.status(200).send('Missing order ID');
+      }
+      
+      // Retrieve order
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        console.error(`❌ Order not found: ${orderId}`);
+        await storage.logPayfastITN({
+          requestIp: clientIp,
+          requestHeaders: JSON.stringify(req.headers),
+          requestBody: JSON.stringify(parsedData),
+          orderId: orderId,
+          validationResults: JSON.stringify(validationResults),
+          success: false,
+          errorMessage: 'Order not found',
+          responseStatus: 200
+        });
+        return res.status(200).send('Order not found');
+      }
+      
+      console.log(`✅ Order found: ${orderId}`);
+      console.log(`Payment status from PayFast: ${paymentStatus}`);
+      
+      // Update order payment status based on PayFast response
+      if (paymentStatus === 'COMPLETE') {
+        await storage.updateOrderPayment(orderId, {
+          paymentStatus: 'completed',
+          payfastTransactionId: parsedData.pf_payment_id,
+          paymentCompletedAt: new Date().toISOString(),
+        });
+        await storage.updateOrderStatus(orderId, 'confirmed');
+        
+        console.log(`✅ Order ${orderId} marked as PAID`);
+        
+        // Sync payment completion to GoHighLevel
+        if (order.gohighlevelContactId) {
+          try {
+            await goHighLevelService.updateContactPaymentStatus(
+              order.gohighlevelContactId,
+              'paid',
+              order
+            );
+            console.log(`✅ GoHighLevel contact updated: payment_status = paid`);
+          } catch (ghlError) {
+            console.error('⚠️ GoHighLevel sync failed (non-blocking):', ghlError);
+          }
+        }
+        
+        // Send payment completed notification email
+        try {
+          await sendPaymentCompletedNotification(order);
+          console.log('✅ Payment completed notification sent');
+        } catch (emailError) {
+          console.error('⚠️ Email notification failed (non-blocking):', emailError);
+        }
+        
+      } else if (paymentStatus === 'FAILED' || paymentStatus === 'CANCELLED') {
+        await storage.updateOrderPayment(orderId, {
+          paymentStatus: 'failed',
+          payfastTransactionId: parsedData.pf_payment_id,
+        });
+        
+        console.log(`⚠️ Order ${orderId} payment ${paymentStatus}`);
+        
+        // Sync payment failure to GoHighLevel
+        if (order.gohighlevelContactId) {
+          try {
+            await goHighLevelService.updateContactPaymentStatus(
+              order.gohighlevelContactId,
+              'failed',
+              order
+            );
+            console.log(`✅ GoHighLevel contact updated: payment_status = failed`);
+          } catch (ghlError) {
+            console.error('⚠️ GoHighLevel sync failed (non-blocking):', ghlError);
+          }
+        }
+      }
+      
+      // Log successful ITN processing
+      validationResults.paymentProcessing = {
+        orderId: orderId,
+        paymentStatus: paymentStatus,
+        transactionId: parsedData.pf_payment_id
+      };
+      
+      await storage.logPayfastITN({
+        requestIp: clientIp,
+        requestHeaders: JSON.stringify(req.headers),
+        requestBody: JSON.stringify(parsedData),
+        orderId: orderId,
+        validationResults: JSON.stringify(validationResults),
+        success: true,
+        errorMessage: null,
+        responseStatus: 200
+      });
+      
+      console.log(`✅ ITN processed successfully for order ${orderId}`);
+      console.log(`========== End ITN [${logId}] ==========\n`);
+      
+      // PayFast requires 200 OK response
+      res.status(200).send('OK');
+      
     } catch (error) {
-      console.error('ERROR in PayFast webhook:', error);
-      res.status(500).send('ERROR: ' + (error instanceof Error ? error.message : String(error)));
+      console.error(`ERROR in PayFast webhook [${logId}]:`, error);
+      
+      // Log error to database
+      try {
+        await storage.logPayfastITN({
+          requestIp: req.ip || 'unknown',
+          requestHeaders: JSON.stringify(req.headers),
+          requestBody: req.body ? req.body.toString('utf-8') : '',
+          orderId: 'error',
+          validationResults: JSON.stringify({ error: true }),
+          success: false,
+          errorMessage: error instanceof Error ? error.message : String(error),
+          responseStatus: 500
+        });
+      } catch (logError) {
+        console.error('Failed to log ITN error:', logError);
+      }
+      
+      // Return 200 OK even on errors (PayFast requirement)
+      res.status(200).send('ERROR');
     }
   });
   console.log('✅ EARLY Registered POST /api/payment/payfast/notify');
