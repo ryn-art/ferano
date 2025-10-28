@@ -1398,7 +1398,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   */
-  console.log('✅ Registered POST /api/payment/payfast/notify');
 
   // Get payment status for an order
   app.get("/api/payment/status/:orderId", async (req, res) => {
