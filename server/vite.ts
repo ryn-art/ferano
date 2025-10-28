@@ -39,13 +39,17 @@ export async function setupVite(app: Express, server: Server) {
     server: serverOptions,
     appType: "custom",
   });
-
+  // CRITICAL: Let API POST/PUT/DELETE requests pass through to Express routes
+  // This must come BEFORE vite.middlewares
+  app.use((req, res, next) => {
+    if (req.url.startsWith('/api') && req.method !== 'GET' && req.method !== 'HEAD') {
+      return next();
+    }
+    next();
+  });
   app.use(vite.middlewares);
-    app.use("*", async (req, res, next) => {
-      // Skip backend API paths for non-GET methods - let Express routes handle them
-      if (req.url.startsWith('/api') && req.method !== 'GET' && req.method !== 'HEAD') {
-        return next();
-      }
+
+  app.use("*", async (req, res, next) => {
     const url = req.originalUrl;
 
     try {
