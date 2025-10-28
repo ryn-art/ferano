@@ -283,19 +283,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(200).send('ERROR');
     }
   });
-  console.log('✅ EARLY Registered POST /api/payment/payfast/notify');
-  
-  // Ultra-early logging for ALL requests to debug routing
-  app.use((req, res, next) => {
-    console.log('🔍 REQUEST:', {
-      timestamp: new Date().toISOString(),
-      method: req.method,
-      path: req.path,
-      url: req.url,
-      originalUrl: req.originalUrl,
-    });
-    next();
-  });
+  console.log('✅ Registered PayFast ITN webhook endpoint');
   
   // Apply domain detection middleware globally (skip for PayFast webhook to avoid DB delays)
   app.use((req, res, next) => {
@@ -1097,14 +1085,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to initiate payment" });
     }
   });
-  
-  // Simple diagnostic endpoint
-  app.post("/api/payment/payfast/test-simple", async (req, res) => {
-    console.log('SIMPLE TEST HIT');
-    res.status(200).send('SIMPLE OK');
-  });
-  console.log('✅ Registered POST /api/payment/payfast/test-simple');
-
   // NOTE: PayFast webhook registered at top of registerRoutes function (before middleware)
   
   // OLD CODE - WILL RESTORE AFTER TESTING
@@ -1437,13 +1417,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     console.log('=====================================');
     res.status(200).send('TEST OK - Endpoint is reachable');
   });
-
-  // Another simple diagnostic endpoint
-  app.post("/api/payment/payfast/test-after", async (req, res) => {
-    console.log('TEST-AFTER HIT');
-    res.status(200).send('TEST-AFTER OK');
-  });
-  console.log('✅ Registered POST /api/payment/payfast/test-after');
 
   // PayFast Configuration Diagnostic (Admin only)
   app.get("/api/payment/payfast/diagnostic", requireAdminAuth, async (req, res) => {
