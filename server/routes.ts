@@ -217,7 +217,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         // Send payment completed notification email
         try {
-          await sendPaymentCompletedNotification(order);
+          // Fetch supplier branding to get notification emails
+          let supplierBranding = undefined;
+          if (order.supplierId) {
+            supplierBranding = await storage.getSupplierBrandingBySupplierId(order.supplierId);
+          }
+          
+          await sendPaymentCompletedNotification(order, parsedData.pf_payment_id, supplierBranding);
           console.log('✅ Payment completed notification sent');
         } catch (emailError) {
           console.error('⚠️ Email notification failed (non-blocking):', emailError);
