@@ -170,14 +170,47 @@ export class PayFastAPI {
   }
 
   /**
-   * Verify PayFast notification signature
-   * CRITICAL: For ITN, use the EXACT order PayFast sends the fields (do NOT sort!)
+   * Verify PayFast notification signature using RAW body
+   * CRITICAL: Must use the exact raw POST body from PayFast, not reconstructed data
    * Reference: https://developers.payfast.co.za/docs#step_2_signature
+   */
+  verifyNotificationWithRawBody(rawBody: string, receivedSignature: string): boolean {
+    console.log('🔐 Verifying PayFast ITN signature with raw body...');
+    console.log('Received signature:', receivedSignature);
+    console.log('Raw body from PayFast:', rawBody);
+    
+    // Remove the signature parameter from the raw body
+    // signature=xxxx or &signature=xxxx
+    let bodyWithoutSignature = rawBody.replace(/&?signature=[^&]*/, '');
+    
+    // Remove trailing & if present
+    bodyWithoutSignature = bodyWithoutSignature.replace(/&$/, '');
+    
+    // Add passphrase if provided
+    let stringToSign = bodyWithoutSignature;
+    if (this.config.passphrase && this.config.passphrase.trim() !== '') {
+      const encodedPassphrase = encodeURIComponent(this.config.passphrase.trim()).replace(/%20/g, '+');
+      stringToSign = `${bodyWithoutSignature}&passphrase=${encodedPassphrase}`;
+    }
+    
+    console.log('String to sign:', stringToSign);
+    
+    // Generate MD5 hash (lowercase)
+    const expectedSignature = crypto.createHash('md5').update(stringToSign).digest('hex');
+    console.log('Expected signature:', expectedSignature);
+    console.log('Signatures match:', receivedSignature === expectedSignature);
+    
+    return receivedSignature === expectedSignature;
+  }
+
+  /**
+   * Legacy verification method (kept for backward compatibility)
+   * @deprecated Use verifyNotificationWithRawBody instead
    */
   verifyNotification(notificationData: PayFastNotificationData): boolean {
     const { signature, ...dataToVerify } = notificationData;
     
-    console.log('🔐 Verifying PayFast ITN signature...');
+    console.log('🔐 Verifying PayFast ITN signature (legacy method)...');
     console.log('Received signature:', signature);
     console.log('Notification data (excluding signature):', JSON.stringify(dataToVerify, null, 2));
     

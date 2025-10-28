@@ -946,10 +946,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log('✅ IP Validation Passed');
       
-      // STEP 2: Signature Validation
-      const isValidSignature = payFastAPI.verifyNotification(notificationData);
+      // STEP 2: Signature Validation using raw body
+      const receivedSignature = notificationData.signature || '';
+      const isValidSignature = payFastAPI.verifyNotificationWithRawBody(rawBody, receivedSignature);
       validationResults.signatureValidation = {
         passed: isValidSignature,
+        receivedSignature,
+        rawBody: rawBody.substring(0, 500), // Log first 500 chars for debugging
         error: isValidSignature ? undefined : 'Signature mismatch'
       };
       
