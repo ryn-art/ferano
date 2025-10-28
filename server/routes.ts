@@ -875,9 +875,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
-  // PayFast payment notification webhook with raw body parsing
-  app.post("/api/payment/payfast/notify", 
-    express.urlencoded({ extended: false, type: 'application/x-www-form-urlencoded' }),
+  // PayFast payment notification webhook with RAW body capture
+  app.post("/api/payment/payfast/notify",
+    express.raw({ type: 'application/x-www-form-urlencoded' }),
     async (req, res) => {
     // Initialize validation tracking with detailed step-by-step results
     const validationResults: any = {};
@@ -885,20 +885,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     let errorMessage: string | undefined;
     let responseStatus = 200;
     
+    // Capture RAW body to see exact field order from PayFast
+    const rawBody = req.body.toString('utf-8');
+    
     // Capture request details IMMEDIATELY
     const forwardedFor = req.headers['x-forwarded-for'];
     const sourceIP = req.ip || req.connection.remoteAddress || (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor) || '';
     const requestHeaders = { ...req.headers } as Record<string, string>;
-    const requestBody = { ...req.body } as Record<string, any>;
     
     console.log('===== PayFast ITN Request Received =====');
     console.log('Timestamp:', new Date().toISOString());
     console.log('Source IP:', sourceIP);
-    console.log('Headers:', JSON.stringify(req.headers, null, 2));
-    console.log('Body:', JSON.stringify(req.body, null, 2));
+    console.log('RAW BODY (exact from PayFast):', rawBody);
     console.log('========================================');
     
-    const notificationData: PayFastNotificationData = req.body;
+    // Parse the body manually to preserve order
+    const parsedBody: Record<string, string> = {};
+    const pairs = rawBody.split('&');
+    for (const pair of pairs) {
+      const [key, value] = pair.split('=');
+      if (key && value) {
+        parsedBody[decodeURIComponent(key)] = decodeURIComponent(value.replace(/\+/g, ' '));
+      }
+    }
+    
+    console.log('Parsed body:', JSON.stringify(parsedBody, null, 2));
+    
+    const requestBody = parsedBody;
+    const notificationData: PayFastNotificationData = parsedBody as any;
     const orderId = notificationData.m_payment_id;
     
     try {
