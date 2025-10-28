@@ -171,7 +171,8 @@ export class PayFastAPI {
 
   /**
    * Verify PayFast notification signature
-   * ITN uses different fields than payment creation, so we need a separate verification method
+   * Uses the SAME field order as payment creation (not alphabetical!)
+   * Reference: https://developers.payfast.co.za/docs#step_2_signature
    */
   verifyNotification(notificationData: PayFastNotificationData): boolean {
     const { signature, ...dataToVerify } = notificationData;
@@ -180,36 +181,59 @@ export class PayFastAPI {
     console.log('Received signature:', signature);
     console.log('Notification data (excluding signature):', dataToVerify);
     
-    // PayFast ITN field order (different from payment creation)
-    const itnFieldOrder = [
+    // PayFast signature field order (same for both payment creation and ITN)
+    // Reference: https://developers.payfast.co.za/docs#step_2_signature
+    // "The pairs must be listed in the order in which they appear in the attributes description"
+    const standardFieldOrder = [
+      // Merchant details
+      'merchant_id',
+      'merchant_key',
+      'return_url',
+      'cancel_url',
+      'notify_url',
+      // Buyer details
+      'name_first',
+      'name_last',
+      'email_address',
+      'cell_number',
+      // Transaction details
       'm_payment_id',
-      'pf_payment_id',
-      'payment_status',
+      'amount',
       'item_name',
       'item_description',
-      'amount_gross',
-      'amount_fee',
-      'amount_net',
-      'custom_str1',
-      'custom_str2',
-      'custom_str3',
-      'custom_str4',
-      'custom_str5',
       'custom_int1',
       'custom_int2',
       'custom_int3',
       'custom_int4',
       'custom_int5',
-      'name_first',
-      'name_last',
-      'email_address',
-      'merchant_id',
+      'custom_str1',
+      'custom_str2',
+      'custom_str3',
+      'custom_str4',
+      'custom_str5',
+      // Transaction options
+      'email_confirmation',
+      'confirmation_address',
+      // Payment method
+      'payment_method',
+      // Recurring billing
+      'subscription_type',
+      'billing_date',
+      'recurring_amount',
+      'frequency',
+      'cycles',
+      // ITN-specific fields (not in payment creation)
+      'pf_payment_id',
+      'payment_status',
+      'amount_gross',
+      'amount_fee',
+      'amount_net',
     ];
     
     // Build parameter string in correct order, excluding empty values
     const paramPairs: string[] = [];
     
-    for (const key of itnFieldOrder) {
+    for (const key of standardFieldOrder) {
       const value = (dataToVerify as any)[key];
       if (value !== undefined && value !== null && value.toString().trim() !== '') {
         const trimmedValue = value.toString().trim();
