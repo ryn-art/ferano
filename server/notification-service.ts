@@ -376,9 +376,104 @@ function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: str
                 <span class="value">${order.designId}</span>
             </div>
             <div class="detail-row">
-                <span class="label">Memorial for:</span>
+                <span class="label">Base Price:</span>
+                <span class="value">${formatPrice(order.pricing.basePrice)}</span>
+            </div>
+        </div>
+
+        ${Object.values(order.customizations).some(Boolean) ? `
+        <div class="section">
+            <h3>✨ Customizations Selected</h3>
+            <div class="customizations">
+                <ul>
+                    ${order.customizations.engravedName ? `<li><strong>Engraved Name on Base</strong>${order.customizations.engravingColor ? ` (${order.customizations.engravingColor})` : ''} - ${formatPrice(order.pricing.engravedNamePrice)}</li>` : ''}
+                    ${order.customizations.engravedPillars ? `<li><strong>Engraved Pillars</strong> - ${formatPrice(order.pricing.engravedPillarsPrice)}</li>` : ''}
+                    ${order.customizations.polishedBack ? `<li><strong>Polish back and sides</strong> - ${formatPrice(order.pricing.polishedBackPrice)}</li>` : ''}
+                </ul>
+            </div>
+        </div>
+        ` : ''}
+
+        <div class="section">
+            <h3>🕊️ Memorial Details</h3>
+            <div class="detail-row">
+                <span class="label">Deceased Name:</span>
                 <span class="value">${order.memorialDetails.deceasedName}</span>
             </div>
+            <div class="detail-row">
+                <span class="label">Birth Date:</span>
+                <span class="value">${order.memorialDetails.birthDate}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Death Date:</span>
+                <span class="value">${order.memorialDetails.deathDate}</span>
+            </div>
+            ${order.memorialDetails.inscription ? `
+            <div class="detail-row">
+                <span class="label">Inscription:</span>
+                <span class="value">${order.memorialDetails.inscription}</span>
+            </div>
+            ` : ''}
+            ${order.memorialDetails.baseblockText ? `
+            <div class="detail-row">
+                <span class="label">Baseblock Text:</span>
+                <span class="value">${order.memorialDetails.baseblockText}</span>
+            </div>
+            ` : ''}
+        </div>
+
+        <div class="section">
+            <h3>🚚 Delivery Information</h3>
+            <div class="detail-row">
+                <span class="label">Delivery Method:</span>
+                <span class="value">${
+                    order.deliveryDetails.deliveryMethod === 'factory-pickup' ? 'Factory Pickup' :
+                    order.deliveryDetails.deliveryMethod === 'delivery' ? 'Delivery' :
+                    'Installation'
+                }</span>
+            </div>
+            ${order.deliveryDetails.address ? `
+            <div class="detail-row">
+                <span class="label">Address:</span>
+                <span class="value">${order.deliveryDetails.address}</span>
+            </div>
+            ` : ''}
+            ${order.deliveryDetails.city ? `
+            <div class="detail-row">
+                <span class="label">City:</span>
+                <span class="value">${order.deliveryDetails.city}</span>
+            </div>
+            ` : ''}
+            ${order.deliveryDetails.province ? `
+            <div class="detail-row">
+                <span class="label">Province:</span>
+                <span class="value">${order.deliveryDetails.province}</span>
+            </div>
+            ` : ''}
+            ${order.deliveryDetails.postalCode ? `
+            <div class="detail-row">
+                <span class="label">Postal Code:</span>
+                <span class="value">${order.deliveryDetails.postalCode}</span>
+            </div>
+            ` : ''}
+            ${order.deliveryDetails.graveNumber ? `
+            <div class="detail-row">
+                <span class="label">Grave Number:</span>
+                <span class="value">${order.deliveryDetails.graveNumber}</span>
+            </div>
+            ` : ''}
+            ${order.deliveryDetails.contactPersonName ? `
+            <div class="detail-row">
+                <span class="label">Installation Contact:</span>
+                <span class="value">${order.deliveryDetails.contactPersonName} (${order.deliveryDetails.contactPersonPhone})</span>
+            </div>
+            ` : ''}
+            ${order.deliveryDetails.deliveryNotes ? `
+            <div class="detail-row">
+                <span class="label">Delivery Notes:</span>
+                <span class="value">${order.deliveryDetails.deliveryNotes}</span>
+            </div>
+            ` : ''}
         </div>
 
         <div class="alert">
