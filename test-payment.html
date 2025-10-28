@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test PayFast Payment - Order EL-251028-00004</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .info strong {
+            color: #1976d2;
+        }
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #1565c0;
+        }
+        .note {
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🧪 Test Payment</h1>
+        
+        <div class="info">
+            <p><strong>Order ID:</strong> EL-251028-00004</p>
+            <p><strong>Amount:</strong> R10.00</p>
+            <p><strong>Design:</strong> EL001 - Classic Elegance</p>
+            <p><strong>Customer:</strong> Test Webhook</p>
+        </div>
+
+        <div class="note">
+            <strong>📝 Testing Instructions:</strong>
+            <ol>
+                <li>Click "Proceed to PayFast" below</li>
+                <li>Complete the test payment on PayFast's site</li>
+                <li>PayFast will send a webhook to the server</li>
+                <li>Check the ITN logs to verify signature validation passed</li>
+                <li>Verify order status changed to "confirmed"</li>
+            </ol>
+        </div>
+
+        <form id="paymentForm" action="https://www.payfast.co.za/eng/process" method="POST">
+            <input type="hidden" name="merchant_id" value="31876123">
+            <input type="hidden" name="merchant_key" value="zqzyxddq5p3ro">
+            <input type="hidden" name="return_url" value="https://shop.elitememorials.co.za/payment/success?orderId=EL-251028-00004">
+            <input type="hidden" name="cancel_url" value="https://shop.elitememorials.co.za/payment/cancelled?orderId=EL-251028-00004">
+            <input type="hidden" name="notify_url" value="https://shop.elitememorials.co.za/api/payment/payfast/notify">
+            <input type="hidden" name="name_first" value="Test">
+            <input type="hidden" name="name_last" value="Webhook">
+            <input type="hidden" name="email_address" value="shaun@imperiumworx.co.za">
+            <input type="hidden" name="m_payment_id" value="EL-251028-00004">
+            <input type="hidden" name="amount" value="10.00">
+            <input type="hidden" name="item_name" value="Memorial Tombstone - EL001">
+            <input type="hidden" name="item_description" value="Custom memorial for Webhook Test User">
+            <input type="hidden" name="custom_str1" value="elite jhb">
+            <input type="hidden" name="custom_str2" value="Elite Memorials JHB">
+            <input type="hidden" name="signature" value="3157e0d6406fed66e63f8376f77c9d91">
+            
+            <button type="submit">🚀 Proceed to PayFast Payment</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
+            PayFast will send ITN webhook to:<br>
+            <code>https://shop.elitememorials.co.za/api/payment/payfast/notify</code>
+        </p>
+    </div>
+</body>
+</html>
