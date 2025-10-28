@@ -461,10 +461,37 @@ export async function sendPaymentCompletedNotification(order: Order, transaction
     console.log(`Sending payment notification to generic email: ${recipients}`);
   }
   
+  // Prepare attachments array
+  const attachments: Array<{content: string; filename: string; contentType: string; encoding: string}> = [];
+  
+  // Add uploaded image as attachment if it exists
+  const uploadedImage = (order.memorialDetails as any).uploadedImage;
+  if (uploadedImage && uploadedImage.startsWith('data:image/')) {
+    try {
+      // Extract base64 content and image type
+      const matches = uploadedImage.match(/^data:image\/(\w+);base64,(.+)$/);
+      if (matches && matches.length === 3) {
+        const imageType = matches[1]; // jpeg, png, etc.
+        const base64Content = matches[2];
+        
+        attachments.push({
+          content: base64Content,
+          filename: `memorial-photo-${order.id}.${imageType}`,
+          contentType: `image/${imageType}`,
+          encoding: 'base64'
+        });
+        console.log(`Added uploaded image attachment to payment notification: memorial-photo-${order.id}.${imageType}`);
+      }
+    } catch (error) {
+      console.error('Failed to process uploaded image for payment email attachment:', error);
+    }
+  }
+  
   return await sendEmail({
     to: recipients,
     from: FROM_EMAIL,
     subject: `✅ Payment Confirmed - Order #${order.id} - ${formatPrice(order.pricing.totalPrice)}`,
     html: emailTemplate,
+    attachments: attachments.length > 0 ? attachments : undefined,
   });
 }
