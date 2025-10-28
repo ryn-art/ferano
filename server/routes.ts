@@ -66,22 +66,41 @@ async function attachSupplierBranding(req: Request, res: Response, next: NextFun
 export async function registerRoutes(app: Express): Promise<Server> {
   console.log('====== REGISTER ROUTES CALLED ======');
   
-  // Ultra-early logging for all PayFast requests (catches requests even if they fail)
-  app.use((req, res, next) => {
-    if (req.path.includes('/payment/payfast')) {
-      console.log('🔔 PAYFAST REQUEST DETECTED:', {
-        timestamp: new Date().toISOString(),
-        method: req.method,
-        path: req.path,
-        ip: req.ip || req.connection.remoteAddress,
-        headers: req.headers,
-      });
+  // CRITICAL: Register PayFast webhook FIRST before ANY middleware to prevent Vite catch-all interception
+  app.post("/api/payment/payfast/notify", (req, res) => {
+    try {
+      console.log('===== PayFast ITN Webhook Called =====');
+      console.log('Request body:', req.body);
+      console.log('Request IP:', req.ip);
+      
+      // Temporary simple response for testing
+      res.status(200).send('WEBHOOK RECEIVED - TESTING');
+    } catch (error) {
+      console.error('ERROR in PayFast webhook:', error);
+      res.status(500).send('ERROR: ' + (error instanceof Error ? error.message : String(error)));
     }
+  });
+  console.log('✅ EARLY Registered POST /api/payment/payfast/notify');
+  
+  // Ultra-early logging for ALL requests to debug routing
+  app.use((req, res, next) => {
+    console.log('🔍 REQUEST:', {
+      timestamp: new Date().toISOString(),
+      method: req.method,
+      path: req.path,
+      url: req.url,
+      originalUrl: req.originalUrl,
+    });
     next();
   });
   
-  // Apply domain detection middleware globally
-  app.use(attachSupplierBranding);
+  // Apply domain detection middleware globally (skip for PayFast webhook to avoid DB delays)
+  app.use((req, res, next) => {
+    if (req.path.includes('/payment/payfast/notify')) {
+      return next(); // Skip branding lookup for PayFast webhooks
+    }
+    attachSupplierBranding(req, res, next);
+  });
   
   // Serve public assets from object storage
   app.get("/public-objects/:filePath(*)", async (req, res) => {
@@ -883,8 +902,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
   console.log('✅ Registered POST /api/payment/payfast/test-simple');
 
-  // PayFast payment notification webhook - SIMPLIFIED
-  app.post("/api/payment/payfast/notify",
+  // NOTE: PayFast webhook registered at top of registerRoutes function (before middleware)
+  
+  // OLD CODE - WILL RESTORE AFTER TESTING
+  /*
+  app.post("/api/payment/payfast/notify-OLD",
     express.urlencoded({ extended: false }),
     async (req, res, next) => {
     let sourceIP = '';
@@ -1172,6 +1194,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(200).send('ERROR: Internal server error');
     }
   });
+  */
   console.log('✅ Registered POST /api/payment/payfast/notify');
 
   // Get payment status for an order
