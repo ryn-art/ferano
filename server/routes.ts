@@ -1770,6 +1770,68 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin endpoint to manually mark payment as complete
+  app.post("/api/admin/orders/:orderId/complete-payment", async (req, res) => {
+    try {
+      const { orderId } = req.params;
+      const { transactionId } = req.body;
+      
+      const order = await storage.getOrderById(orderId);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+
+      // Update order payment status and order status
+      await storage.updateOrderPayment(orderId, {
+        paymentStatus: "completed",
+        payfastTransactionId: transactionId || `MANUAL-${Date.now()}`,
+        paymentCompletedAt: new Date().toISOString()
+      });
+      
+      await storage.updateOrderStatus(orderId, "confirmed");
+
+      // Get updated order
+      const updatedOrder = await storage.getOrderById(orderId);
+      
+      // Sync to GoHighLevel if contact exists
+      if (updatedOrder && updatedOrder.gohighlevelContactId && goHighLevelService) {
+        try {
+          await goHighLevelService.updateContactPaymentStatus(
+            updatedOrder.gohighlevelContactId,
+            'paid',
+            updatedOrder
+          );
+          console.log(`✅ GoHighLevel contact updated manually: payment_status = paid`);
+        } catch (ghlError) {
+          console.error('⚠️ GoHighLevel sync failed (non-blocking):', ghlError);
+        }
+      }
+
+      // Send payment completed notification
+      let supplierBranding = undefined;
+      if (updatedOrder && updatedOrder.supplierId) {
+        supplierBranding = await storage.getSupplierBrandingBySupplierId(updatedOrder.supplierId);
+      }
+      
+      if (updatedOrder) {
+        await sendPaymentCompletedNotification(
+          updatedOrder,
+          transactionId || `MANUAL-${Date.now()}`,
+          supplierBranding
+        );
+      }
+
+      res.json({ 
+        success: true, 
+        message: "Payment marked as complete",
+        order: updatedOrder
+      });
+    } catch (error: any) {
+      console.error('Manual payment completion error:', error);
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   // Supplier-specific orders endpoint (authenticated suppliers only)
   app.get("/api/supplier/orders", async (req, res) => {
     if (!req.isAuthenticated()) {
