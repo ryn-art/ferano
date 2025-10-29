@@ -2,8 +2,10 @@ import passport from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
 import * as bcrypt from 'bcryptjs';
 import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
 import type { Express, Request } from 'express';
 import { storage } from './storage';
+import { db } from './db';
 import type { SupplierBranding } from '@shared/schema';
 
 // Extend Express User type
@@ -14,9 +16,20 @@ declare global {
 }
 
 export function setupAuth(app: Express) {
+  // PostgreSQL session store for production persistence
+  const PgSession = connectPgSimple(session);
+  
   // Session configuration
   app.use(
     session({
+      store: new PgSession({
+        conObject: {
+          connectionString: process.env.DATABASE_URL,
+          ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined,
+        },
+        tableName: 'session',
+        createTableIfMissing: true,
+      }),
       secret: process.env.SESSION_SECRET || 'dev-secret-change-in-production',
       resave: false,
       saveUninitialized: false,
@@ -24,6 +37,7 @@ export function setupAuth(app: Express) {
         secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
         maxAge: 24 * 60 * 60 * 1000, // 24 hours
+        sameSite: 'lax',
       },
     })
   );
