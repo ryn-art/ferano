@@ -1868,17 +1868,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Authentication routes
   app.post("/api/auth/supplier/login", (req, res, next) => {
+    console.log('Login attempt:', { email: req.body.email, hasPassword: !!req.body.password });
+    
     passport.authenticate('supplier-local', (err: any, user: any, info: any) => {
       if (err) {
+        console.error('Login error:', err);
         return res.status(500).json({ message: 'Internal server error' });
       }
       if (!user) {
+        console.log('Login failed:', info?.message);
         return res.status(401).json({ message: info?.message || 'Invalid credentials' });
       }
       req.logIn(user, (err) => {
         if (err) {
+          console.error('Session creation error:', err);
           return res.status(500).json({ message: 'Login failed' });
         }
+        console.log('Login successful for supplier:', user.supplierId);
         // Return supplier without password hash
         const { passwordHash, ...supplierData } = user;
         return res.json(supplierData);
