@@ -1091,19 +1091,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Prepare PayFast payment data
       const customerName = `${order.customerDetails.firstName} ${order.customerDetails.lastName}`;
       
-      // CRITICAL: ALL PayFast URLs (return, cancel, notify) must use the SAME whitelisted domain
-      // This is required for multi-tenant setup where suppliers have different domains
-      // PayFast only accepts URLs from domains whitelisted in the merchant dashboard
-      // Using a single shared domain ensures all suppliers' payments work without whitelisting each domain
+      // CRITICAL FIX: Use current domain for return/cancel URLs to keep users on their domain
+      // Only the notify_url needs to be on whitelisted domain (server-to-server webhook)
+      // This ensures customers return to the same branded domain they started on
+      const protocol = req.secure || req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
+      const currentDomain = `${protocol}://${req.get('host')}`;
+      
+      // Notify URL must use shared whitelisted domain for webhook (PayFast requirement)
       const sharedPaymentDomain = process.env.PAYFAST_SHARED_DOMAIN || 'https://shop.elitememorials.co.za';
       const notifyUrl = `${sharedPaymentDomain}/api/payment/payfast/notify`;
-      const returnUrl = `${sharedPaymentDomain}/payment/success?orderId=${order.id}`;
-      const cancelUrl = `${sharedPaymentDomain}/payment/cancelled?orderId=${order.id}`;
       
-      console.log(`PayFast URLs (multi-tenant shared domain):`);
+      // Return/cancel URLs use current domain so users stay on their branded site
+      const returnUrl = `${currentDomain}/payment/success?orderId=${order.id}`;
+      const cancelUrl = `${currentDomain}/payment/cancelled?orderId=${order.id}`;
+      
+      console.log(`PayFast URLs (current domain: ${currentDomain}):`);
       console.log(`  - Return URL: ${returnUrl}`);
       console.log(`  - Cancel URL: ${cancelUrl}`);
-      console.log(`  - Notify URL: ${notifyUrl}`);
+      console.log(`  - Notify URL: ${notifyUrl} (whitelisted webhook domain)`);
         
       const paymentData = payFastAPI.createPaymentData({
         orderId: order.id,
