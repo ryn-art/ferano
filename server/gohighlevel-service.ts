@@ -100,6 +100,77 @@ export class GoHighLevelService {
     }
   }
 
+  /**
+   * Upload memorial photo to GoHighLevel contact using file upload API
+   * Converts base64 data URL to buffer and uploads via multipart/form-data
+   */
+  async uploadMemorialPhoto(
+    contactId: string,
+    base64DataUrl: string,
+    customFieldId: string
+  ): Promise<boolean> {
+    try {
+      console.log(`Uploading memorial photo for contact ${contactId}...`);
+      
+      // Extract base64 data and mime type from data URL
+      // Format: data:image/jpeg;base64,/9j/4AAQSkZJRg...
+      const matches = base64DataUrl.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+      if (!matches || matches.length !== 3) {
+        console.error('Invalid base64 data URL format');
+        return false;
+      }
+      
+      const mimeType = matches[1];
+      const base64Data = matches[2];
+      
+      // Convert base64 to Buffer
+      const imageBuffer = Buffer.from(base64Data, 'base64');
+      
+      // Determine file extension from mime type
+      const ext = mimeType.split('/')[1] || 'jpg';
+      const filename = `memorial-photo.${ext}`;
+      
+      // Generate unique file ID (UUID)
+      const { randomUUID } = await import('crypto');
+      const fileId = randomUUID();
+      
+      // Create form data using node FormData
+      const FormData = (await import('form-data')).default;
+      const formData = new FormData();
+      
+      // Add file with format: customFieldId_uuid
+      formData.append(`${customFieldId}_${fileId}`, imageBuffer, {
+        filename,
+        contentType: mimeType,
+      });
+      
+      // Build upload URL
+      const uploadUrl = `${this.baseUrl}/forms/upload-custom-files?contactId=${contactId}&locationId=${this.config.locationId}`;
+      
+      // Make multipart/form-data request
+      const response = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.config.apiKey}`,
+          ...formData.getHeaders(),
+        },
+        body: formData as any,
+      });
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`GoHighLevel file upload failed (${response.status}): ${errorText}`);
+        return false;
+      }
+      
+      console.log(`Successfully uploaded memorial photo for contact ${contactId}`);
+      return true;
+    } catch (error) {
+      console.error('Failed to upload memorial photo to GoHighLevel:', error);
+      return false;
+    }
+  }
+
   async createContact(contactData: GoHighLevelContact): Promise<string> {
     const response = await this.makeRequest<ContactResponse>(
       '/contacts/',
