@@ -572,20 +572,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all orders (admin only)
   app.get("/api/orders", requireAdminAuth, async (req, res) => {
     try {
-      const orders = await storage.getAllOrders();
+      // CRITICAL: Query database directly and exclude uploadedImage at DB level
+      // Using JSONB operator to remove uploadedImage key from memorial_details
+      // This prevents 64MB response limit errors when there are many orders
+      const { db } = await import('./db');
+      const { sql } = await import('drizzle-orm');
       
-      // Strip large uploaded images from list response to prevent timeout/memory issues
-      // Admin dashboard doesn't display images, so they're not needed in the list
-      // Images can still be fetched via individual order endpoint (GET /api/orders/:id) if needed
-      const ordersWithoutImages = orders.map(order => {
-        const { uploadedImage, ...memorialDetailsWithoutImage } = order.memorialDetails;
-        return {
-          ...order,
-          memorialDetails: memorialDetailsWithoutImage
-        };
-      });
+      const result = await db.execute(sql`
+        SELECT 
+          id,
+          design_id,
+          status,
+          payment_method,
+          payment_status,
+          payfast_transaction_id,
+          payfast_payment_id,
+          payment_url,
+          payment_completed_at,
+          supplier_id,
+          supplier_name,
+          referral_source,
+          gohighlevel_contact_id,
+          gohighlevel_opportunity_id,
+          created_at,
+          updated_at,
+          customer_details,
+          memorial_details::jsonb - 'uploadedImage'::text as memorial_details,
+          customizations,
+          delivery_details,
+          pricing
+        FROM orders
+        ORDER BY created_at DESC
+      `);
       
-      res.json(ordersWithoutImages);
+      res.json(result.rows);
     } catch (error) {
       console.error("Failed to fetch orders:", error);
       res.status(500).json({ message: "Failed to fetch orders" });
