@@ -28,18 +28,31 @@ declare global {
 function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
   const adminToken = process.env.ADMIN_TOKEN;
   
+  console.log('🔐 Admin authentication check:', {
+    hasAdminToken: !!adminToken,
+    providedToken: req.headers['x-admin-token'] ? '***' : 'none',
+    path: req.path,
+  });
+  
   // Fail-closed: require ADMIN_TOKEN to be set in environment
   if (!adminToken) {
-    console.error('ADMIN_TOKEN not configured - admin endpoints are disabled');
+    console.error('❌ ADMIN_TOKEN not configured - admin endpoints are disabled');
     return res.status(503).json({ message: "Admin authentication not configured" });
   }
   
   const providedToken = req.headers['x-admin-token'];
   
-  if (!providedToken || providedToken !== adminToken) {
+  if (!providedToken) {
+    console.log('❌ No admin token provided in request');
     return res.status(401).json({ message: "Admin authentication required" });
   }
   
+  if (providedToken !== adminToken) {
+    console.log('❌ Admin token mismatch');
+    return res.status(401).json({ message: "Invalid admin token" });
+  }
+  
+  console.log('✅ Admin authentication successful');
   next();
 }
 
@@ -1058,18 +1071,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Prepare PayFast payment data
       const customerName = `${order.customerDetails.firstName} ${order.customerDetails.lastName}`;
       
-      // Auto-detect domain from request for return/cancel URLs (customer experience)
-      const host = req.get('host') || req.hostname;
-      const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-      const baseUrl = `${protocol}://${host}`;
+      // CRITICAL: ALL PayFast URLs (return, cancel, notify) must use the SAME whitelisted domain
+      // This is required for multi-tenant setup where suppliers have different domains
+      // PayFast only accepts URLs from domains whitelisted in the merchant dashboard
+      // Using a single shared domain ensures all suppliers' payments work without whitelisting each domain
+      const sharedPaymentDomain = process.env.PAYFAST_SHARED_DOMAIN || 'https://shop.elitememorials.co.za';
+      const notifyUrl = `${sharedPaymentDomain}/api/payment/payfast/notify`;
+      const returnUrl = `${sharedPaymentDomain}/payment/success?orderId=${order.id}`;
+      const cancelUrl = `${sharedPaymentDomain}/payment/cancelled?orderId=${order.id}`;
       
-      // CRITICAL: Notify URL must be HARDCODED to match PayFast dashboard whitelist
-      // This ensures ITN notifications always go to the same URL regardless of which
-      // supplier domain the customer is browsing from
-      const notifyUrl = process.env.PAYFAST_NOTIFY_URL || `https://shop.elitememorials.co.za/api/payment/payfast/notify`;
-      
-      console.log(`PayFast return/cancel URLs will use: ${baseUrl}`);
-      console.log(`PayFast notify URL (hardcoded): ${notifyUrl}`);
+      console.log(`PayFast URLs (multi-tenant shared domain):`);
+      console.log(`  - Return URL: ${returnUrl}`);
+      console.log(`  - Cancel URL: ${cancelUrl}`);
+      console.log(`  - Notify URL: ${notifyUrl}`);
         
       const paymentData = payFastAPI.createPaymentData({
         orderId: order.id,
@@ -1078,9 +1092,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         amount: order.pricing.totalPrice, // Already in cents
         itemName: `Memorial Tombstone - ${order.designId}`,
         itemDescription: `Custom memorial for ${order.memorialDetails.deceasedName}`,
-        returnUrl: `${baseUrl}/payment/success?orderId=${order.id}`,
-        cancelUrl: `${baseUrl}/payment/cancelled?orderId=${order.id}`,
-        notifyUrl: notifyUrl,
+        returnUrl,
+        cancelUrl,
+        notifyUrl,
         supplierId: order.supplierId || undefined,
         supplierName: order.supplierName || undefined,
         referralSource: order.referralSource || undefined,
