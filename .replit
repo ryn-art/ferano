@@ -46,6 +46,10 @@ externalPort = 80
 localPort = 42965
 externalPort = 3000
 
+[[ports]]
+localPort = 45519
+externalPort = 3001
+
 
 
 [objectStorage]

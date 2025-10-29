@@ -70,6 +70,36 @@ export class GoHighLevelService {
     }
   }
 
+  /**
+   * Fetch custom field ID by field name from GoHighLevel API
+   */
+  async getCustomFieldId(fieldName: string): Promise<string | null> {
+    try {
+      console.log(`Fetching custom field ID for: ${fieldName}`);
+      
+      const response = await this.makeRequest<{ customFields: Array<{ id: string; name: string; fieldKey: string }> }>(
+        `/locations/${this.config.locationId}/customFields`,
+        'GET'
+      );
+      
+      // Search by fieldKey (e.g., "memorial_photo")
+      const customField = response.customFields.find(
+        (field) => field.fieldKey === fieldName || field.name === fieldName
+      );
+      
+      if (customField) {
+        console.log(`Found custom field ID: ${customField.id} for ${fieldName}`);
+        return customField.id;
+      }
+      
+      console.warn(`Custom field not found: ${fieldName}`);
+      return null;
+    } catch (error) {
+      console.error(`Failed to fetch custom field ID for ${fieldName}:`, error);
+      return null;
+    }
+  }
+
   async createContact(contactData: GoHighLevelContact): Promise<string> {
     const response = await this.makeRequest<ContactResponse>(
       '/contacts/',
