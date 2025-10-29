@@ -14,6 +14,7 @@ export interface IStorage {
   createOrder(order: InsertOrder): Promise<Order>;
   getOrderById(id: string): Promise<Order | undefined>;
   getAllOrders(): Promise<Order[]>;
+  getOrdersBySupplierId(supplierId: string): Promise<Order[]>;
   updateOrderStatus(id: string, status: string): Promise<Order | undefined>;
   updateOrderPayment(id: string, paymentData: {
     paymentMethod?: string;
@@ -522,6 +523,10 @@ export class MemStorage implements IStorage {
     return Array.from(this.orders.values());
   }
 
+  async getOrdersBySupplierId(supplierId: string): Promise<Order[]> {
+    return Array.from(this.orders.values()).filter(order => order.supplierId === supplierId);
+  }
+
   async updateOrderStatus(id: string, status: string): Promise<Order | undefined> {
     const order = this.orders.get(id);
     if (order) {
@@ -766,6 +771,12 @@ export class DbStorage implements IStorage {
 
   async getAllOrders(): Promise<Order[]> {
     return await db.query.orders.findMany();
+  }
+
+  async getOrdersBySupplierId(supplierId: string): Promise<Order[]> {
+    return await db.query.orders.findMany({
+      where: eq(orders.supplierId, supplierId),
+    });
   }
 
   async updateOrderStatus(id: string, status: string): Promise<Order | undefined> {
