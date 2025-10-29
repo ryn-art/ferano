@@ -20,10 +20,10 @@ app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 
 (async () => {
   try {
-    const server = await registerRoutes(app);
-
-    // Setup authentication (session + passport)
+    // Setup authentication (session + passport) BEFORE registering routes
     setupAuth(app);
+
+    const server = await registerRoutes(app);
 
     app.use((req, res, next) => {
       const start = Date.now();
