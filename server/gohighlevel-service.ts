@@ -320,6 +320,31 @@ export class GoHighLevelService {
         
         console.log(`Updated contact payment status to: ${paymentStatus}, tags: ${updateTags.join(', ')}`);
         
+        // Upload memorial photo if available (for existing contacts too)
+        if (order.memorialDetails.uploadedImage) {
+          console.log('Memorial photo detected for existing contact, attempting upload to GoHighLevel...');
+          try {
+            const customFieldId = await this.getCustomFieldId('memorial_photo');
+            if (customFieldId) {
+              const uploadSuccess = await this.uploadMemorialPhoto(
+                order.gohighlevelContactId,
+                order.memorialDetails.uploadedImage,
+                customFieldId
+              );
+              if (uploadSuccess) {
+                console.log('✅ Memorial photo uploaded successfully to GoHighLevel');
+              } else {
+                console.warn('⚠️ Memorial photo upload failed, but order processing continues');
+              }
+            } else {
+              console.warn('⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
+            }
+          } catch (photoError) {
+            // Log error but don't fail the order sync
+            console.error('Memorial photo upload error (non-blocking):', photoError);
+          }
+        }
+        
         return {
           contactId: order.gohighlevelContactId,
           opportunityId: order.gohighlevelOpportunityId,
