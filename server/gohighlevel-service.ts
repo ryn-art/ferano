@@ -265,9 +265,9 @@ export class GoHighLevelService {
       };
       const paymentTag = tagMap[paymentStatus];
       
-      // If order already has contact, update tags and payment status based on stage
-      if (order.gohighlevelContactId && stage !== 'pending') {
-        console.log(`Updating GoHighLevel contact for order ${order.id} to ${stage}...`);
+      // If order already has contact, update tags and payment status (including for pending orders)
+      if (order.gohighlevelContactId) {
+        console.log(`Updating GoHighLevel contact for order ${order.id} (stage: ${stage})...`);
         
         // Build tags list: payment status tag + standard tags + supplier tag
         const updateTags = [paymentTag, 'diy memorial', 'retail'];
