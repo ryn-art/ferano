@@ -17,6 +17,14 @@ The system automatically detects which supplier each order came from based on th
 
 ## Recent Changes
 
+### October 31, 2025
+- **Memorial Photo Upload to GoHighLevel**: Implemented automatic memorial photo upload to GoHighLevel CRM
+  - Photos stored in Replit object storage (public/memorial-photos directory)
+  - Signed URLs (7-day expiry) generated via Replit sidecar
+  - URLs saved to GoHighLevel Memorial Photo custom field (ID: sxJZD38o6tRfRLCZ42GZ)
+  - Non-blocking: Upload failures don't prevent order creation
+  - Workaround for GoHighLevel v1 API document upload limitations (no document API permissions)
+
 ### October 17, 2025
 - **Custom Order ID Format**: Implemented EL-YYMMDD-NNNNN order ID format (e.g., EL-251017-00001) with PostgreSQL advisory locks to prevent race conditions
 - **PayFast Multi-Domain Fix**: Updated PayFast payment integration to auto-detect domain from request headers, ensuring payment callbacks work correctly across all supplier domains (d2dmemorial.co.za, shop.elitememorials.co.za, store.elitememorials.co.za)
@@ -118,6 +126,13 @@ The following custom fields are populated on contact creation and updated when p
 **Payment Status (Updated automatically):**
 - **`payment_status`**: Payment status ("pending", "paid", "failed") - updated when payment gateway processes payment
 
+**Memorial Photo (Uploaded automatically):**
+- **`memorial_photo`**: Public URL to memorial photo stored in Replit object storage
+  - Photos stored in: `public/memorial-photos` directory
+  - URL format: Signed Google Cloud Storage URL (7-day expiry)
+  - Accessible by GoHighLevel staff via the URL in the custom field
+  - Fallback: Photos also sent as email attachments to suppliers
+
 **Contact Tags:**
 - `payment pending`: Applied when order is created (payment not yet verified)
 - `payment successful`: Applied when payment is completed successfully
@@ -140,6 +155,7 @@ The following custom fields are populated on contact creation and updated when p
 **Required Environment Variables:**
 - `GOHIGHLEVEL_API_KEY`: v1 API key for GoHighLevel authentication
 - `GOHIGHLEVEL_LOCATION_ID`: Location ID for the GoHighLevel account
+- `GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID`: Custom field ID for Memorial Photo field (sxJZD38o6tRfRLCZ42GZ)
 
 **Database Schema:**
 - `orders.gohighlevelContactId`: Stores the GoHighLevel contact ID (nullable)
