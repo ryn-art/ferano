@@ -76,11 +76,16 @@ export class GoHighLevelService {
   async getCustomFieldId(fieldName: string): Promise<string | null> {
     try {
       console.log(`Fetching custom field ID for: ${fieldName}`);
+      console.log(`Using location ID: ${this.config.locationId}`);
       
+      // Try the correct GoHighLevel v1 API endpoint for custom fields
+      // The v1 API uses /locations/{locationId}/customFields
       const response = await this.makeRequest<{ customFields: Array<{ id: string; name: string; fieldKey: string }> }>(
         `/locations/${this.config.locationId}/customFields`,
         'GET'
       );
+      
+      console.log(`Received ${response.customFields?.length || 0} custom fields from GoHighLevel`);
       
       // Search by fieldKey (e.g., "memorial_photo")
       const customField = response.customFields.find(
@@ -93,6 +98,7 @@ export class GoHighLevelService {
       }
       
       console.warn(`Custom field not found: ${fieldName}`);
+      console.warn(`Available custom fields: ${response.customFields.map(f => f.fieldKey || f.name).join(', ')}`);
       return null;
     } catch (error) {
       console.error(`Failed to fetch custom field ID for ${fieldName}:`, error);
