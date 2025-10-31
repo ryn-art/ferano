@@ -71,44 +71,119 @@ export class GoHighLevelService {
   }
 
   /**
-   * Fetch custom field ID by field name from GoHighLevel API
+   * Get memorial photo custom field ID from environment variable
+   * The field ID is stored in GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID
+   * This avoids API calls since GoHighLevel v1 API doesn't support custom fields listing
    */
-  async getCustomFieldId(fieldName: string): Promise<string | null> {
+  getMemorialPhotoFieldId(): string | null {
+    const fieldId = process.env.GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID;
+    
+    if (!fieldId) {
+      console.warn('📸 [PHOTO UPLOAD] GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID not set in environment variables');
+      console.warn('📸 [PHOTO UPLOAD] Please set this variable to enable memorial photo uploads');
+      return null;
+    }
+    
+    console.log(`📸 [PHOTO UPLOAD] Using memorial photo field ID from env: ${fieldId}`);
+    return fieldId;
+  }
+
+  /**
+   * Upload a document to GoHighLevel's document storage
+   * Returns document metadata including documentId and URL
+   * Note: Uses v1 base URL but may try v2 if v1 fails
+   */
+  async uploadDocument(
+    imageBuffer: Buffer,
+    filename: string,
+    mimeType: string
+  ): Promise<{ documentId: string; url: string; meta: any } | null> {
     try {
-      console.log(`Fetching custom field ID for: ${fieldName}`);
-      console.log(`Using location ID: ${this.config.locationId}`);
+      console.log(`📸 [DOCUMENT UPLOAD] Uploading to GoHighLevel documents API...`);
+      console.log(`📸 [DOCUMENT UPLOAD] Filename: ${filename}, Size: ${imageBuffer.length} bytes`);
       
-      // Try the correct GoHighLevel v1 API endpoint for custom fields
-      // The v1 API uses /locations/{locationId}/customFields
-      const response = await this.makeRequest<{ customFields: Array<{ id: string; name: string; fieldKey: string }> }>(
-        `/locations/${this.config.locationId}/customFields`,
-        'GET'
-      );
+      const FormData = (await import('form-data')).default;
+      const formData = new FormData();
       
-      console.log(`Received ${response.customFields?.length || 0} custom fields from GoHighLevel`);
+      formData.append('file', imageBuffer, {
+        filename,
+        contentType: mimeType,
+      });
       
-      // Search by fieldKey (e.g., "memorial_photo")
-      const customField = response.customFields.find(
-        (field) => field.fieldKey === fieldName || field.name === fieldName
-      );
+      // Try v1 endpoint first
+      let uploadUrl = `${this.baseUrl}/documents/upload?locationId=${this.config.locationId}`;
+      console.log(`📸 [DOCUMENT UPLOAD] Trying v1 API: POST ${uploadUrl}`);
       
-      if (customField) {
-        console.log(`Found custom field ID: ${customField.id} for ${fieldName}`);
-        return customField.id;
+      let response = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.config.apiKey}`,
+          ...formData.getHeaders(),
+        },
+        body: formData as any,
+      });
+      
+      console.log(`📸 [DOCUMENT UPLOAD] v1 Response status: ${response.status}`);
+      
+      // If v1 fails with 404, try v2 endpoint
+      if (response.status === 404) {
+        console.log(`📸 [DOCUMENT UPLOAD] v1 endpoint not found, trying v2 API...`);
+        
+        // Recreate form data (can't reuse consumed stream)
+        const formData2 = new FormData();
+        formData2.append('file', imageBuffer, {
+          filename,
+          contentType: mimeType,
+        });
+        formData2.append('locationId', this.config.locationId);
+        
+        uploadUrl = `https://services.leadconnectorhq.com/documents/upload`;
+        console.log(`📸 [DOCUMENT UPLOAD] Trying v2 API: POST ${uploadUrl}`);
+        
+        response = await fetch(uploadUrl, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${this.config.apiKey}`,
+            'Version': '2021-07-28',
+            ...formData2.getHeaders(),
+          },
+          body: formData2 as any,
+        });
+        
+        console.log(`📸 [DOCUMENT UPLOAD] v2 Response status: ${response.status}`);
       }
       
-      console.warn(`Custom field not found: ${fieldName}`);
-      console.warn(`Available custom fields: ${response.customFields.map(f => f.fieldKey || f.name).join(', ')}`);
-      return null;
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`📸 [DOCUMENT UPLOAD] ❌ Upload failed (${response.status}): ${errorText}`);
+        return null;
+      }
+      
+      const result = await response.json();
+      console.log(`📸 [DOCUMENT UPLOAD] ✅ Document uploaded successfully`);
+      console.log(`📸 [DOCUMENT UPLOAD] Document ID: ${result.documentId || result.id}`);
+      console.log(`📸 [DOCUMENT UPLOAD] URL: ${result.url || result.fileUrl}`);
+      
+      return {
+        documentId: result.documentId || result.id,
+        url: result.url || result.fileUrl,
+        meta: {
+          fieldname: filename,
+          originalname: filename,
+          encoding: '7bit',
+          mimetype: mimeType,
+          size: imageBuffer.length
+        }
+      };
     } catch (error) {
-      console.error(`Failed to fetch custom field ID for ${fieldName}:`, error);
+      console.error('📸 [DOCUMENT UPLOAD] ❌ Exception during upload:', error);
       return null;
     }
   }
 
   /**
-   * Upload memorial photo to GoHighLevel contact using file upload API
-   * Converts base64 data URL to buffer and uploads via multipart/form-data
+   * Upload memorial photo to GoHighLevel contact
+   * Two-step process: 1) Upload to documents API, 2) Update custom field with document reference
    */
   async uploadMemorialPhoto(
     contactId: string,
@@ -118,79 +193,61 @@ export class GoHighLevelService {
     try {
       console.log(`📸 [PHOTO UPLOAD] Starting upload for contact ${contactId}`);
       console.log(`📸 [PHOTO UPLOAD] Custom field ID: ${customFieldId}`);
-      console.log(`📸 [PHOTO UPLOAD] Base64 data length: ${base64DataUrl.length} chars`);
       
       // Extract base64 data and mime type from data URL
-      // Format: data:image/jpeg;base64,/9j/4AAQSkZJRg...
       const matches = base64DataUrl.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
       if (!matches || matches.length !== 3) {
         console.error('📸 [PHOTO UPLOAD] ❌ Invalid base64 data URL format');
-        console.error(`📸 [PHOTO UPLOAD] Data URL starts with: ${base64DataUrl.substring(0, 50)}...`);
         return false;
       }
       
       const mimeType = matches[1];
       const base64Data = matches[2];
-      console.log(`📸 [PHOTO UPLOAD] MIME type: ${mimeType}`);
-      
-      // Convert base64 to Buffer
       const imageBuffer = Buffer.from(base64Data, 'base64');
-      console.log(`📸 [PHOTO UPLOAD] Buffer size: ${imageBuffer.length} bytes (${(imageBuffer.length / 1024).toFixed(2)} KB)`);
-      
-      // Determine file extension from mime type
       const ext = mimeType.split('/')[1] || 'jpg';
       const filename = `memorial-photo.${ext}`;
-      console.log(`📸 [PHOTO UPLOAD] Filename: ${filename}`);
       
-      // Generate unique file ID (UUID)
-      const { randomUUID } = await import('crypto');
-      const fileId = randomUUID();
-      console.log(`📸 [PHOTO UPLOAD] File ID: ${fileId}`);
+      console.log(`📸 [PHOTO UPLOAD] File size: ${(imageBuffer.length / 1024).toFixed(2)} KB`);
       
-      // Create form data using node FormData
-      const FormData = (await import('form-data')).default;
-      const formData = new FormData();
-      
-      // Add file with format: customFieldId_uuid
-      const fieldName = `${customFieldId}_${fileId}`;
-      console.log(`📸 [PHOTO UPLOAD] Form field name: ${fieldName}`);
-      
-      formData.append(fieldName, imageBuffer, {
-        filename,
-        contentType: mimeType,
-      });
-      
-      // Build upload URL
-      const uploadUrl = `${this.baseUrl}/forms/upload-custom-files?contactId=${contactId}&locationId=${this.config.locationId}`;
-      console.log(`📸 [PHOTO UPLOAD] Upload URL: ${uploadUrl}`);
-      
-      // Make multipart/form-data request
-      console.log(`📸 [PHOTO UPLOAD] Sending POST request...`);
-      const response = await fetch(uploadUrl, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${this.config.apiKey}`,
-          ...formData.getHeaders(),
-        },
-        body: formData as any,
-      });
-      
-      console.log(`📸 [PHOTO UPLOAD] Response status: ${response.status}`);
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error(`📸 [PHOTO UPLOAD] ❌ Upload failed (${response.status}): ${errorText}`);
+      // Step 1: Upload document to GoHighLevel
+      const document = await this.uploadDocument(imageBuffer, filename, mimeType);
+      if (!document) {
+        console.error('📸 [PHOTO UPLOAD] ❌ Document upload failed');
         return false;
       }
       
-      const responseData = await response.text();
-      console.log(`📸 [PHOTO UPLOAD] ✅ SUCCESS! Response: ${responseData}`);
+      // Step 2: Update contact's custom field with document reference
+      const { randomUUID } = await import('crypto');
+      const uuid = randomUUID();
+      
+      // Build the custom field value structure matching GoHighLevel's format
+      const memorialPhotoValue = {
+        [uuid]: {
+          meta: document.meta,
+          url: document.url,
+          documentId: document.documentId,
+          uuid: uuid
+        }
+      };
+      
+      console.log(`📸 [PHOTO UPLOAD] Updating contact custom field...`);
+      
+      await this.makeRequest(
+        `/contacts/${contactId}`,
+        'PUT',
+        {
+          customField: {
+            [customFieldId]: memorialPhotoValue
+          }
+        }
+      );
+      
+      console.log('📸 [PHOTO UPLOAD] ✅ Memorial photo uploaded successfully!');
       return true;
     } catch (error) {
       console.error('📸 [PHOTO UPLOAD] ❌ Exception during upload:', error);
       if (error instanceof Error) {
-        console.error(`📸 [PHOTO UPLOAD] Error message: ${error.message}`);
-        console.error(`📸 [PHOTO UPLOAD] Error stack: ${error.stack}`);
+        console.error(`📸 [PHOTO UPLOAD] Error: ${error.message}`);
       }
       return false;
     }
@@ -350,9 +407,8 @@ export class GoHighLevelService {
           console.log('📸 [PHOTO UPLOAD] Memorial photo detected for EXISTING contact, attempting upload to GoHighLevel...');
           console.log(`📸 [PHOTO UPLOAD] Order ID: ${order.id}, Contact ID: ${order.gohighlevelContactId}`);
           try {
-            const customFieldId = await this.getCustomFieldId('memorial_photo');
+            const customFieldId = this.getMemorialPhotoFieldId();
             if (customFieldId) {
-              console.log(`📸 [PHOTO UPLOAD] Custom field ID retrieved: ${customFieldId}`);
               const uploadSuccess = await this.uploadMemorialPhoto(
                 order.gohighlevelContactId,
                 order.memorialDetails.uploadedImage,
@@ -364,7 +420,7 @@ export class GoHighLevelService {
                 console.warn('📸 [PHOTO UPLOAD] ⚠️ Memorial photo upload failed, but order processing continues');
               }
             } else {
-              console.warn('📸 [PHOTO UPLOAD] ⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
+              console.warn('📸 [PHOTO UPLOAD] ⚠️ GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID not set - skipping photo upload');
             }
           } catch (photoError) {
             // Log error but don't fail the order sync
@@ -470,9 +526,8 @@ export class GoHighLevelService {
         console.log('📸 [PHOTO UPLOAD] Memorial photo detected in order, attempting upload to GoHighLevel...');
         console.log(`📸 [PHOTO UPLOAD] Order ID: ${order.id}, Contact ID: ${contactId}`);
         try {
-          const customFieldId = await this.getCustomFieldId('memorial_photo');
+          const customFieldId = this.getMemorialPhotoFieldId();
           if (customFieldId) {
-            console.log(`📸 [PHOTO UPLOAD] Custom field ID retrieved: ${customFieldId}`);
             const uploadSuccess = await this.uploadMemorialPhoto(
               contactId,
               order.memorialDetails.uploadedImage,
@@ -484,7 +539,7 @@ export class GoHighLevelService {
               console.warn('📸 [PHOTO UPLOAD] ⚠️ Memorial photo upload failed, but order processing continues');
             }
           } else {
-            console.warn('📸 [PHOTO UPLOAD] ⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
+            console.warn('📸 [PHOTO UPLOAD] ⚠️ GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID not set - skipping photo upload');
           }
         } catch (photoError) {
           // Log error but don't fail the order sync
