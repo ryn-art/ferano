@@ -110,44 +110,56 @@ export class GoHighLevelService {
     customFieldId: string
   ): Promise<boolean> {
     try {
-      console.log(`Uploading memorial photo for contact ${contactId}...`);
+      console.log(`📸 [PHOTO UPLOAD] Starting upload for contact ${contactId}`);
+      console.log(`📸 [PHOTO UPLOAD] Custom field ID: ${customFieldId}`);
+      console.log(`📸 [PHOTO UPLOAD] Base64 data length: ${base64DataUrl.length} chars`);
       
       // Extract base64 data and mime type from data URL
       // Format: data:image/jpeg;base64,/9j/4AAQSkZJRg...
       const matches = base64DataUrl.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
       if (!matches || matches.length !== 3) {
-        console.error('Invalid base64 data URL format');
+        console.error('📸 [PHOTO UPLOAD] ❌ Invalid base64 data URL format');
+        console.error(`📸 [PHOTO UPLOAD] Data URL starts with: ${base64DataUrl.substring(0, 50)}...`);
         return false;
       }
       
       const mimeType = matches[1];
       const base64Data = matches[2];
+      console.log(`📸 [PHOTO UPLOAD] MIME type: ${mimeType}`);
       
       // Convert base64 to Buffer
       const imageBuffer = Buffer.from(base64Data, 'base64');
+      console.log(`📸 [PHOTO UPLOAD] Buffer size: ${imageBuffer.length} bytes (${(imageBuffer.length / 1024).toFixed(2)} KB)`);
       
       // Determine file extension from mime type
       const ext = mimeType.split('/')[1] || 'jpg';
       const filename = `memorial-photo.${ext}`;
+      console.log(`📸 [PHOTO UPLOAD] Filename: ${filename}`);
       
       // Generate unique file ID (UUID)
       const { randomUUID } = await import('crypto');
       const fileId = randomUUID();
+      console.log(`📸 [PHOTO UPLOAD] File ID: ${fileId}`);
       
       // Create form data using node FormData
       const FormData = (await import('form-data')).default;
       const formData = new FormData();
       
       // Add file with format: customFieldId_uuid
-      formData.append(`${customFieldId}_${fileId}`, imageBuffer, {
+      const fieldName = `${customFieldId}_${fileId}`;
+      console.log(`📸 [PHOTO UPLOAD] Form field name: ${fieldName}`);
+      
+      formData.append(fieldName, imageBuffer, {
         filename,
         contentType: mimeType,
       });
       
       // Build upload URL
       const uploadUrl = `${this.baseUrl}/forms/upload-custom-files?contactId=${contactId}&locationId=${this.config.locationId}`;
+      console.log(`📸 [PHOTO UPLOAD] Upload URL: ${uploadUrl}`);
       
       // Make multipart/form-data request
+      console.log(`📸 [PHOTO UPLOAD] Sending POST request...`);
       const response = await fetch(uploadUrl, {
         method: 'POST',
         headers: {
@@ -157,16 +169,23 @@ export class GoHighLevelService {
         body: formData as any,
       });
       
+      console.log(`📸 [PHOTO UPLOAD] Response status: ${response.status}`);
+      
       if (!response.ok) {
         const errorText = await response.text();
-        console.error(`GoHighLevel file upload failed (${response.status}): ${errorText}`);
+        console.error(`📸 [PHOTO UPLOAD] ❌ Upload failed (${response.status}): ${errorText}`);
         return false;
       }
       
-      console.log(`Successfully uploaded memorial photo for contact ${contactId}`);
+      const responseData = await response.text();
+      console.log(`📸 [PHOTO UPLOAD] ✅ SUCCESS! Response: ${responseData}`);
       return true;
     } catch (error) {
-      console.error('Failed to upload memorial photo to GoHighLevel:', error);
+      console.error('📸 [PHOTO UPLOAD] ❌ Exception during upload:', error);
+      if (error instanceof Error) {
+        console.error(`📸 [PHOTO UPLOAD] Error message: ${error.message}`);
+        console.error(`📸 [PHOTO UPLOAD] Error stack: ${error.stack}`);
+      }
       return false;
     }
   }
@@ -322,27 +341,31 @@ export class GoHighLevelService {
         
         // Upload memorial photo if available (for existing contacts too)
         if (order.memorialDetails.uploadedImage) {
-          console.log('Memorial photo detected for existing contact, attempting upload to GoHighLevel...');
+          console.log('📸 [PHOTO UPLOAD] Memorial photo detected for EXISTING contact, attempting upload to GoHighLevel...');
+          console.log(`📸 [PHOTO UPLOAD] Order ID: ${order.id}, Contact ID: ${order.gohighlevelContactId}`);
           try {
             const customFieldId = await this.getCustomFieldId('memorial_photo');
             if (customFieldId) {
+              console.log(`📸 [PHOTO UPLOAD] Custom field ID retrieved: ${customFieldId}`);
               const uploadSuccess = await this.uploadMemorialPhoto(
                 order.gohighlevelContactId,
                 order.memorialDetails.uploadedImage,
                 customFieldId
               );
               if (uploadSuccess) {
-                console.log('✅ Memorial photo uploaded successfully to GoHighLevel');
+                console.log('📸 [PHOTO UPLOAD] ✅ Memorial photo uploaded successfully to GoHighLevel');
               } else {
-                console.warn('⚠️ Memorial photo upload failed, but order processing continues');
+                console.warn('📸 [PHOTO UPLOAD] ⚠️ Memorial photo upload failed, but order processing continues');
               }
             } else {
-              console.warn('⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
+              console.warn('📸 [PHOTO UPLOAD] ⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
             }
           } catch (photoError) {
             // Log error but don't fail the order sync
-            console.error('Memorial photo upload error (non-blocking):', photoError);
+            console.error('📸 [PHOTO UPLOAD] ❌ Memorial photo upload error (non-blocking):', photoError);
           }
+        } else {
+          console.log('📸 [PHOTO UPLOAD] No memorial photo in order - skipping upload');
         }
         
         return {
@@ -438,27 +461,31 @@ export class GoHighLevelService {
 
       // Upload memorial photo if available (non-blocking)
       if (order.memorialDetails.uploadedImage) {
-        console.log('Memorial photo detected, attempting upload to GoHighLevel...');
+        console.log('📸 [PHOTO UPLOAD] Memorial photo detected in order, attempting upload to GoHighLevel...');
+        console.log(`📸 [PHOTO UPLOAD] Order ID: ${order.id}, Contact ID: ${contactId}`);
         try {
           const customFieldId = await this.getCustomFieldId('memorial_photo');
           if (customFieldId) {
+            console.log(`📸 [PHOTO UPLOAD] Custom field ID retrieved: ${customFieldId}`);
             const uploadSuccess = await this.uploadMemorialPhoto(
               contactId,
               order.memorialDetails.uploadedImage,
               customFieldId
             );
             if (uploadSuccess) {
-              console.log('✅ Memorial photo uploaded successfully to GoHighLevel');
+              console.log('📸 [PHOTO UPLOAD] ✅ Memorial photo uploaded successfully to GoHighLevel');
             } else {
-              console.warn('⚠️ Memorial photo upload failed, but order processing continues');
+              console.warn('📸 [PHOTO UPLOAD] ⚠️ Memorial photo upload failed, but order processing continues');
             }
           } else {
-            console.warn('⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
+            console.warn('📸 [PHOTO UPLOAD] ⚠️ Custom field "memorial_photo" not found in GoHighLevel. Please create a File Upload custom field with key "memorial_photo"');
           }
         } catch (photoError) {
           // Log error but don't fail the order sync
-          console.error('Memorial photo upload error (non-blocking):', photoError);
+          console.error('📸 [PHOTO UPLOAD] ❌ Memorial photo upload error (non-blocking):', photoError);
         }
+      } else {
+        console.log('📸 [PHOTO UPLOAD] No memorial photo in order - skipping upload');
       }
 
       return { contactId, opportunityId: null, isNew: true };
