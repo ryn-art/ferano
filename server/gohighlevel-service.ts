@@ -89,101 +89,117 @@ export class GoHighLevelService {
   }
 
   /**
-   * Upload a document to GoHighLevel's document storage
-   * Returns document metadata including documentId and URL
-   * Note: Uses v1 base URL but may try v2 if v1 fails
+   * Upload memorial photo to object storage and return public URL
+   * Stores photos in public/memorial-photos directory for easy access
    */
-  async uploadDocument(
+  async uploadPhotoToObjectStorage(
     imageBuffer: Buffer,
     filename: string,
     mimeType: string
-  ): Promise<{ documentId: string; url: string; meta: any } | null> {
+  ): Promise<string | null> {
     try {
-      console.log(`📸 [DOCUMENT UPLOAD] Uploading to GoHighLevel documents API...`);
-      console.log(`📸 [DOCUMENT UPLOAD] Filename: ${filename}, Size: ${imageBuffer.length} bytes`);
+      const { Storage } = await import('@google-cloud/storage');
+      const { randomUUID } = await import('crypto');
       
-      const FormData = (await import('form-data')).default;
-      const formData = new FormData();
+      console.log(`📸 [OBJECT STORAGE] Uploading photo to object storage...`);
+      console.log(`📸 [OBJECT STORAGE] Filename: ${filename}, Size: ${imageBuffer.length} bytes`);
       
-      formData.append('file', imageBuffer, {
-        filename,
-        contentType: mimeType,
-      });
-      
-      // Try v1 endpoint first
-      let uploadUrl = `${this.baseUrl}/documents/upload?locationId=${this.config.locationId}`;
-      console.log(`📸 [DOCUMENT UPLOAD] Trying v1 API: POST ${uploadUrl}`);
-      
-      let response = await fetch(uploadUrl, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${this.config.apiKey}`,
-          ...formData.getHeaders(),
-        },
-        body: formData as any,
-      });
-      
-      console.log(`📸 [DOCUMENT UPLOAD] v1 Response status: ${response.status}`);
-      
-      // If v1 fails with 404, try v2 endpoint
-      if (response.status === 404) {
-        console.log(`📸 [DOCUMENT UPLOAD] v1 endpoint not found, trying v2 API...`);
-        
-        // Recreate form data (can't reuse consumed stream)
-        const formData2 = new FormData();
-        formData2.append('file', imageBuffer, {
-          filename,
-          contentType: mimeType,
-        });
-        formData2.append('locationId', this.config.locationId);
-        
-        uploadUrl = `https://services.leadconnectorhq.com/documents/upload`;
-        console.log(`📸 [DOCUMENT UPLOAD] Trying v2 API: POST ${uploadUrl}`);
-        
-        response = await fetch(uploadUrl, {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${this.config.apiKey}`,
-            'Version': '2021-07-28',
-            ...formData2.getHeaders(),
-          },
-          body: formData2 as any,
-        });
-        
-        console.log(`📸 [DOCUMENT UPLOAD] v2 Response status: ${response.status}`);
-      }
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error(`📸 [DOCUMENT UPLOAD] ❌ Upload failed (${response.status}): ${errorText}`);
+      // Get public object search paths
+      const publicPaths = process.env.PUBLIC_OBJECT_SEARCH_PATHS;
+      if (!publicPaths) {
+        console.error('📸 [OBJECT STORAGE] PUBLIC_OBJECT_SEARCH_PATHS not set');
         return null;
       }
       
-      const result = await response.json();
-      console.log(`📸 [DOCUMENT UPLOAD] ✅ Document uploaded successfully`);
-      console.log(`📸 [DOCUMENT UPLOAD] Document ID: ${result.documentId || result.id}`);
-      console.log(`📸 [DOCUMENT UPLOAD] URL: ${result.url || result.fileUrl}`);
+      // Use the first public path
+      const publicPath = publicPaths.split(',')[0].trim();
+      console.log(`📸 [OBJECT STORAGE] Public path: ${publicPath}`);
       
-      return {
-        documentId: result.documentId || result.id,
-        url: result.url || result.fileUrl,
-        meta: {
-          fieldname: filename,
-          originalname: filename,
-          encoding: '7bit',
-          mimetype: mimeType,
-          size: imageBuffer.length
-        }
+      // Parse bucket name from path
+      const pathParts = publicPath.split('/').filter(p => p);
+      if (pathParts.length < 2) {
+        console.error('📸 [OBJECT STORAGE] Invalid public path format');
+        return null;
+      }
+      
+      const bucketName = pathParts[0];
+      const uniqueId = randomUUID();
+      const objectName = `public/memorial-photos/${uniqueId}-${filename}`;
+      
+      console.log(`📸 [OBJECT STORAGE] Bucket: ${bucketName}`);
+      console.log(`📸 [OBJECT STORAGE] Object: ${objectName}`);
+      
+      // Initialize object storage client
+      const REPLIT_SIDECAR_ENDPOINT = "http://127.0.0.1:1106";
+      const storage = new Storage({
+        credentials: {
+          audience: "replit",
+          subject_token_type: "access_token",
+          token_url: `${REPLIT_SIDECAR_ENDPOINT}/token`,
+          type: "external_account",
+          credential_source: {
+            url: `${REPLIT_SIDECAR_ENDPOINT}/credential`,
+            format: {
+              type: "json",
+              subject_token_field_name: "access_token",
+            },
+          },
+          universe_domain: "googleapis.com",
+        },
+        projectId: "",
+      });
+      
+      const bucket = storage.bucket(bucketName);
+      const file = bucket.file(objectName);
+      
+      // Upload the buffer (without public flag due to bucket policy)
+      await file.save(imageBuffer, {
+        metadata: {
+          contentType: mimeType,
+        },
+      });
+      
+      console.log(`📸 [OBJECT STORAGE] ✅ Photo uploaded successfully`);
+      
+      // Generate signed URL using Replit sidecar (valid for 7 days)
+      const ttlSec = 7 * 24 * 60 * 60; // 7 days
+      const request = {
+        bucket_name: bucketName,
+        object_name: objectName,
+        method: 'GET',
+        expires_at: new Date(Date.now() + ttlSec * 1000).toISOString(),
       };
+      
+      const signResponse = await fetch(
+        `${REPLIT_SIDECAR_ENDPOINT}/object-storage/signed-object-url`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(request),
+        }
+      );
+      
+      if (!signResponse.ok) {
+        console.error(`📸 [OBJECT STORAGE] Failed to generate signed URL: ${signResponse.status}`);
+        return null;
+      }
+      
+      const { signed_url: signedUrl } = await signResponse.json();
+      console.log(`📸 [OBJECT STORAGE] Signed URL generated (valid for 7 days)`);
+      console.log(`📸 [OBJECT STORAGE] URL: ${signedUrl.substring(0, 100)}...`);
+      
+      return signedUrl;
     } catch (error) {
-      console.error('📸 [DOCUMENT UPLOAD] ❌ Exception during upload:', error);
+      console.error('📸 [OBJECT STORAGE] ❌ Upload failed:', error);
       return null;
     }
   }
 
   /**
-   * Upload memorial photo to GoHighLevel contact
-   * Two-step process: 1) Upload to documents API, 2) Update custom field with document reference
+   * Upload memorial photo to object storage and save URL to GoHighLevel
+   * Two-step process: 1) Upload to object storage, 2) Save URL in custom field
    */
   async uploadMemorialPhoto(
     contactId: string,
@@ -209,40 +225,28 @@ export class GoHighLevelService {
       
       console.log(`📸 [PHOTO UPLOAD] File size: ${(imageBuffer.length / 1024).toFixed(2)} KB`);
       
-      // Step 1: Upload document to GoHighLevel
-      const document = await this.uploadDocument(imageBuffer, filename, mimeType);
-      if (!document) {
-        console.error('📸 [PHOTO UPLOAD] ❌ Document upload failed');
+      // Step 1: Upload to object storage
+      const photoUrl = await this.uploadPhotoToObjectStorage(imageBuffer, filename, mimeType);
+      if (!photoUrl) {
+        console.error('📸 [PHOTO UPLOAD] ❌ Object storage upload failed');
         return false;
       }
       
-      // Step 2: Update contact's custom field with document reference
-      const { randomUUID } = await import('crypto');
-      const uuid = randomUUID();
-      
-      // Build the custom field value structure matching GoHighLevel's format
-      const memorialPhotoValue = {
-        [uuid]: {
-          meta: document.meta,
-          url: document.url,
-          documentId: document.documentId,
-          uuid: uuid
-        }
-      };
-      
-      console.log(`📸 [PHOTO UPLOAD] Updating contact custom field...`);
+      // Step 2: Update contact's custom field with the photo URL
+      console.log(`📸 [PHOTO UPLOAD] Updating GoHighLevel contact custom field with URL...`);
       
       await this.makeRequest(
         `/contacts/${contactId}`,
         'PUT',
         {
           customField: {
-            [customFieldId]: memorialPhotoValue
+            [customFieldId]: photoUrl
           }
         }
       );
       
-      console.log('📸 [PHOTO UPLOAD] ✅ Memorial photo uploaded successfully!');
+      console.log('📸 [PHOTO UPLOAD] ✅ Memorial photo URL saved to GoHighLevel!');
+      console.log(`📸 [PHOTO UPLOAD] URL: ${photoUrl}`);
       return true;
     } catch (error) {
       console.error('📸 [PHOTO UPLOAD] ❌ Exception during upload:', error);
