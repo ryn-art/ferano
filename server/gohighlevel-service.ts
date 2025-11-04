@@ -70,6 +70,11 @@ export class GoHighLevelService {
       url += `?${params.toString()}`;
     }
     
+    console.log(`[GHL API] ${method} ${url}`);
+    if (data) {
+      console.log(`[GHL API] Request body:`, JSON.stringify(data, null, 2));
+    }
+    
     try {
       const response = await fetch(url, {
         method,
@@ -82,6 +87,7 @@ export class GoHighLevelService {
 
       if (!response.ok) {
         const errorText = await response.text();
+        console.error(`[GHL API] Response error (${response.status}):`, errorText);
         throw new Error(
           `GoHighLevel API error (${response.status}): ${errorText}`
         );

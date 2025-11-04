@@ -669,7 +669,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (paymentMethod === "payfast-card" || paymentMethod === "payfast-eft") {
         const baseUrl = req.headers.origin || `http://localhost:${process.env.PORT || 5000}`;
         
-        const paymentData = payfastService.createPaymentData({
+        const paymentData = payFastAPI.createPaymentData({
           orderId: orderGroup.id,
           customerName: `${customerDetails.firstName} ${customerDetails.lastName}`,
           customerEmail: customerDetails.email,
