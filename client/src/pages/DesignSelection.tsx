@@ -50,45 +50,9 @@ export default function DesignSelection() {
   };
 
   const addToCart = (design: TombstoneDesign) => {
-    const cartItem: CartItem = {
-      id: crypto.randomUUID(),
-      designId: design.id,
-      designName: t(`designs.${design.id}.name`),
-      customizations: {
-        engravedName: false,
-        engravedPillars: false,
-        polishedBack: false,
-        deliveryMethod: "factory-pickup",
-      },
-      memorialDetails: {
-        deceasedName: "",
-        birthDate: "",
-        deathDate: "",
-        inscription: "",
-        baseblockText: "",
-      },
-      deliveryDetails: {
-        deliveryMethod: "factory-pickup",
-      },
-      pricing: {
-        basePrice: design.basePrice,
-        engravedNamePrice: 0,
-        engravedPillarsPrice: 0,
-        polishedBackPrice: 0,
-        deliveryPrice: 0,
-        couponDiscount: 0,
-        totalPrice: design.basePrice,
-      },
-      frontImageUrl: frontImages[design.id as DesignId],
-      addedAt: Date.now(),
-    };
-
-    addItem(cartItem);
-    
-    toast({
-      title: "Added to cart",
-      description: `${t(`designs.${design.id}.name`)} has been added to your cart.`,
-    });
+    // Navigate to customization form in "add-to-cart" mode
+    setLocation(`/customize/${design.id}?mode=cart`);
+    window.scrollTo(0, 0);
   };
 
   if (isLoading) {

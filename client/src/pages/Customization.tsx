@@ -27,6 +27,10 @@ export default function Customization({ designId }: CustomizationPageProps) {
   const [, setLocation] = useLocation();
   const { isOpen, imageSrc, imageAlt, openModal, closeModal } = useImageModal();
   const { t } = useLanguage();
+  
+  // Detect if we're in "cart mode" from URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  const isCartMode = urlParams.get('mode') === 'cart';
   const [customizations, setCustomizations] = useState<Customizations>({
     engravedName: false,
     engravedPillars: false,
@@ -97,7 +101,14 @@ export default function Customization({ designId }: CustomizationPageProps) {
     sessionStorage.setItem('selectedDesign', JSON.stringify(design));
     sessionStorage.setItem('customizations', JSON.stringify(customizations));
     sessionStorage.setItem('pricing', JSON.stringify(pricing));
-    setLocation('/customer-details');
+    
+    // If in cart mode, pass it to customer details
+    if (isCartMode) {
+      setLocation('/customer-details?mode=cart');
+    } else {
+      setLocation('/customer-details');
+    }
+    
     // Scroll to top of the destination page
     window.scrollTo(0, 0);
   };
@@ -438,17 +449,17 @@ export default function Customization({ designId }: CustomizationPageProps) {
                     <Button 
                       variant="outline"
                       className="flex-1"
-                      onClick={() => setLocation('/')}
+                      onClick={() => setLocation(isCartMode ? '/designs' : '/')}
                       data-testid="button-back-to-designs"
                     >
-                      {t('customization.buttons.backToDesigns')}
+                      {isCartMode ? 'Back to Designs' : t('customization.buttons.backToDesigns')}
                     </Button>
                     <Button 
                       className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
                       onClick={proceedToCustomerDetails}
                       data-testid="button-proceed-to-details"
                     >
-                      {t('customization.buttons.proceedToDetails')}
+                      {isCartMode ? 'Continue' : t('customization.buttons.proceedToDetails')}
                     </Button>
                   </div>
                 </div>

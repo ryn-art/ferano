@@ -27,6 +27,9 @@ import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { type TombstoneDesign } from "@shared/schema";
 import LocationInput from "@/components/LocationInput";
 import DateInput from "@/components/DateInput";
+import { useCart } from "@/contexts/CartContext";
+import { useToast } from "@/hooks/use-toast";
+import type { CartItem } from "@/lib/cart-types";
 
 // Create form schema dynamically based on customizations
 const createFullFormSchema = (engravedNameSelected: boolean = false) => {
@@ -60,6 +63,13 @@ const provinces = [
 export default function CustomerDetails() {
   const { t } = useLanguage();
   const [, setLocation] = useLocation();
+  const { addItem } = useCart();
+  const { toast } = useToast();
+  
+  // Detect if we're in "cart mode" from URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  const isCartMode = urlParams.get('mode') === 'cart';
+  
   const [selectedDesign, setSelectedDesign] = useState<TombstoneDesign | null>(null);
   const [selectedCustomizations, setSelectedCustomizations] = useState<any>(null);
   const [isDeliveryValid, setIsDeliveryValid] = useState(true);
@@ -177,24 +187,93 @@ export default function CustomerDetails() {
   }, [form]);
 
   const onSubmit = (data: FormData) => {
-    // Store form details for order summary, including uploaded image
-    const memorialDetailsWithImage = {
-      ...data.memorialDetails,
-      uploadedImage: uploadedImage
-    };
-    sessionStorage.setItem('customerDetails', JSON.stringify(data.customerDetails));
-    sessionStorage.setItem('memorialDetails', JSON.stringify(memorialDetailsWithImage));
-    sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
-    // Save updated customizations including engravingColor
-    if (selectedCustomizations) {
-      sessionStorage.setItem('customizations', JSON.stringify(selectedCustomizations));
-    }
-    setLocation('/order-summary');
-    
-    // Scroll to top of the order summary page
-    setTimeout(() => {
+    // If in cart mode, create a cart item and add to cart
+    if (isCartMode && selectedDesign && selectedCustomizations) {
+      const pricing = JSON.parse(sessionStorage.getItem('pricing') || '{}');
+      
+      const cartItem: CartItem = {
+        id: crypto.randomUUID(),
+        designId: selectedDesign.id,
+        designName: selectedDesign.name,
+        customizations: {
+          engravedName: selectedCustomizations.engravedName || false,
+          engravedPillars: selectedCustomizations.engravedPillars || false,
+          polishedBack: selectedCustomizations.polishedBack || false,
+          deliveryMethod: data.deliveryDetails.deliveryMethod,
+          engravingColor: selectedCustomizations.engravingColor,
+          couponCode: selectedCustomizations.couponCode,
+        },
+        memorialDetails: {
+          deceasedName: data.memorialDetails.deceasedName,
+          birthDate: data.memorialDetails.birthDate,
+          deathDate: data.memorialDetails.deathDate,
+          inscription: data.memorialDetails.inscription || '',
+          baseblockText: data.memorialDetails.baseblockText || '',
+          uploadedImage: uploadedImage || undefined,
+        },
+        deliveryDetails: {
+          deliveryMethod: data.deliveryDetails.deliveryMethod,
+          address: data.deliveryDetails.address,
+          city: data.deliveryDetails.city,
+          province: data.deliveryDetails.province,
+          postalCode: data.deliveryDetails.postalCode,
+          deliveryNotes: data.deliveryDetails.deliveryNotes,
+          graveNumber: data.deliveryDetails.graveNumber,
+          contactPersonName: data.deliveryDetails.contactPersonName,
+          contactPersonPhone: data.deliveryDetails.contactPersonPhone,
+        },
+        pricing: {
+          basePrice: pricing.basePrice || selectedDesign.basePrice,
+          engravedNamePrice: pricing.engravedNamePrice || 0,
+          engravedPillarsPrice: pricing.engravedPillarsPrice || 0,
+          polishedBackPrice: pricing.polishedBackPrice || 0,
+          deliveryPrice: pricing.deliveryPrice || 0,
+          couponDiscount: pricing.couponDiscount || 0,
+          totalPrice: pricing.totalPrice || selectedDesign.basePrice,
+        },
+        frontImageUrl: frontImages[selectedDesign.id as DesignId],
+        addedAt: Date.now(),
+      };
+      
+      addItem(cartItem);
+      
+      // Clear sessionStorage
+      sessionStorage.removeItem('selectedDesign');
+      sessionStorage.removeItem('customizations');
+      sessionStorage.removeItem('pricing');
+      sessionStorage.removeItem('customerDetails');
+      sessionStorage.removeItem('memorialDetails');
+      sessionStorage.removeItem('deliveryDetails');
+      
+      toast({
+        title: "Added to cart",
+        description: `${selectedDesign.name} has been added to your cart with all details.`,
+      });
+      
+      // Redirect back to designs page
+      setLocation('/designs');
       window.scrollTo(0, 0);
-    }, 100);
+      
+    } else {
+      // Normal flow: Store form details for order summary
+      const memorialDetailsWithImage = {
+        ...data.memorialDetails,
+        uploadedImage: uploadedImage
+      };
+      sessionStorage.setItem('customerDetails', JSON.stringify(data.customerDetails));
+      sessionStorage.setItem('memorialDetails', JSON.stringify(memorialDetailsWithImage));
+      sessionStorage.setItem('deliveryDetails', JSON.stringify(data.deliveryDetails));
+      // Save updated customizations including engravingColor
+      if (selectedCustomizations) {
+        sessionStorage.setItem('customizations', JSON.stringify(selectedCustomizations));
+      }
+      setLocation('/order-summary');
+      
+      // Scroll to top of the order summary page
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 100);
+    }
   };
 
   return (
@@ -750,7 +829,7 @@ export default function CustomerDetails() {
                 type="button"
                 variant="outline"
                 className="flex-1"
-                onClick={() => setLocation(`/customize/${selectedDesign?.id}`)}
+                onClick={() => setLocation(isCartMode ? `/customize/${selectedDesign?.id}?mode=cart` : `/customize/${selectedDesign?.id}`)}
                 data-testid="button-back-to-customization"
               >
                 {t('customerDetails.backToCustomization')}
@@ -760,7 +839,7 @@ export default function CustomerDetails() {
                 className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
                 data-testid="button-review-order"
               >
-                {t('customerDetails.reviewOrder')}
+                {isCartMode ? 'Add to Cart' : t('customerDetails.reviewOrder')}
               </Button>
             </div>
           </form>

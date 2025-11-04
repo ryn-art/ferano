@@ -27,45 +27,8 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   const designDescription = t(`designs.${design.id}.description`) || design.description;
   
   const addToCart = () => {
-    const cartItem: CartItem = {
-      id: crypto.randomUUID(),
-      designId: design.id,
-      designName,
-      customizations: {
-        engravedName: false,
-        engravedPillars: false,
-        polishedBack: false,
-        deliveryMethod: "factory-pickup",
-      },
-      memorialDetails: {
-        deceasedName: "",
-        birthDate: "",
-        deathDate: "",
-        inscription: "",
-        baseblockText: "",
-      },
-      deliveryDetails: {
-        deliveryMethod: "factory-pickup",
-      },
-      pricing: {
-        basePrice: design.basePrice,
-        engravedNamePrice: 0,
-        engravedPillarsPrice: 0,
-        polishedBackPrice: 0,
-        deliveryPrice: 0,
-        couponDiscount: 0,
-        totalPrice: design.basePrice,
-      },
-      frontImageUrl: designImage,
-      addedAt: Date.now(),
-    };
-
-    addItem(cartItem);
-    
-    toast({
-      title: "Added to cart",
-      description: `${designName} has been added to your cart.`,
-    });
+    // Navigate to customization form in "add-to-cart" mode
+    window.location.href = `/customize/${design.id}?mode=cart`;
   };
   
   return (
