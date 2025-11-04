@@ -629,27 +629,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         console.log(`Created order ${order.id} for design ${item.designId} (${i+1}/${cartItems.length})`);
         
-        // For the first order, sync to GoHighLevel to create contact
-        // For subsequent orders, update the order with the shared contact ID
-        if (i === 0) {
-          // First order: sync to GoHighLevel to create contact
-          if (goHighLevelService) {
-            try {
-              const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(order, 'pending');
-              if (ghlResult) {
-                sharedGhlContactId = ghlResult.contactId;
-                await storage.updateOrderGoHighLevelIds(order.id, ghlResult.contactId, ghlResult.opportunityId);
-                console.log(`✅ Order ${order.id} (1/${cartItems.length}) synced to GoHighLevel - CONTACT CREATED: ${ghlResult.contactId}`);
-              }
-            } catch (ghlError) {
-              console.error(`⚠️ Failed to sync order ${order.id} to GoHighLevel (non-blocking):`, ghlError);
+        // Sync ALL orders to GoHighLevel to create opportunities
+        // First order creates the contact, subsequent orders reuse it
+        if (goHighLevelService) {
+          try {
+            // If we already have a contact ID from the first order, set it before syncing
+            if (i > 0 && sharedGhlContactId) {
+              // Temporarily set the contact ID so syncOrderToGoHighLevel knows to reuse it
+              order.gohighlevelContactId = sharedGhlContactId;
             }
-          }
-        } else {
-          // Subsequent orders: reuse the same contact ID
-          if (sharedGhlContactId) {
-            await storage.updateOrderGoHighLevelIds(order.id, sharedGhlContactId, null);
-            console.log(`✅ Order ${order.id} (${i+1}/${cartItems.length}) linked to shared GHL contact: ${sharedGhlContactId}`);
+            
+            const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(order, 'pending');
+            
+            if (ghlResult) {
+              // Save contact ID from first order
+              if (i === 0) {
+                sharedGhlContactId = ghlResult.contactId;
+                console.log(`✅ Order ${order.id} (1/${cartItems.length}) - CONTACT CREATED: ${ghlResult.contactId}`);
+              } else {
+                console.log(`✅ Order ${order.id} (${i+1}/${cartItems.length}) - Reused contact: ${ghlResult.contactId}`);
+              }
+              
+              // Store GHL IDs in database
+              await storage.updateOrderGoHighLevelIds(order.id, ghlResult.contactId, ghlResult.opportunityId);
+              
+              if (ghlResult.opportunityId) {
+                console.log(`   └─ Opportunity created: ${ghlResult.opportunityId} - "${item.memorialDetails.deceasedName} Memorial - ${item.designId}"`);
+              }
+            }
+          } catch (ghlError) {
+            console.error(`⚠️ Failed to sync order ${order.id} to GoHighLevel (non-blocking):`, ghlError);
           }
         }
         
