@@ -107,6 +107,37 @@ export const orders = pgTable("orders", {
   referralSource: text("referral_source"), // Referral source (e.g., google-ads, facebook)
   gohighlevelContactId: text("gohighlevel_contact_id"), // GoHighLevel CRM contact ID
   gohighlevelOpportunityId: text("gohighlevel_opportunity_id"), // GoHighLevel CRM opportunity ID
+  orderGroupId: varchar("order_group_id"), // Links to order group for multi-item cart purchases
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
+// Order Groups Table - Groups multiple orders from a single cart/transaction
+export const orderGroups = pgTable("order_groups", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  customerDetails: json("customer_details").$type<{
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+  }>().notNull(),
+  pricing: json("pricing").$type<{
+    subtotal: number;
+    totalDeliveryFees: number;
+    totalDiscount: number;
+    grandTotal: number;
+  }>().notNull(),
+  paymentMethod: text("payment_method"), // bank-transfer, payfast-card, payfast-eft
+  paymentStatus: text("payment_status").default("pending"), // pending, processing, completed, failed, cancelled
+  payfastTransactionId: text("payfast_transaction_id"),
+  payfastPaymentId: text("payfast_payment_id"),
+  paymentUrl: text("payment_url"),
+  paymentCompletedAt: timestamp("payment_completed_at"),
+  supplierId: text("supplier_id"),
+  supplierName: text("supplier_name"),
+  referralSource: text("referral_source"),
+  gohighlevelContactId: text("gohighlevel_contact_id"), // Single contact for all orders in group
+  itemCount: integer("item_count").notNull().default(1), // Number of orders in this group
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
@@ -318,9 +349,19 @@ export const insertCustomizationPricingSchema = createInsertSchema(customization
   updatedAt: true,
 });
 
+export const insertOrderGroupSchema = createInsertSchema(orderGroups).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+}).extend({
+  customerDetails: customerDetailsSchema,
+});
+
 export type TombstoneDesign = typeof tombstoneDesigns.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
+export type OrderGroup = typeof orderGroups.$inferSelect;
+export type InsertOrderGroup = z.infer<typeof insertOrderGroupSchema>;
 export type CustomerDetails = z.infer<typeof customerDetailsSchema>;
 export type MemorialDetails = z.infer<typeof memorialDetailsSchema>;
 export type DeliveryDetails = z.infer<typeof deliveryDetailsSchema>;

@@ -5,11 +5,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { BrandingProvider } from "@/contexts/BrandingContext";
+import { CartProvider } from "@/contexts/CartContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Homepage from "@/pages/Homepage";
 import DesignSelection from "@/pages/DesignSelection";
 import Contact from "@/pages/Contact";
+import Cart from "@/pages/Cart";
+import CartCheckout from "@/pages/CartCheckout";
 import Customization from "@/pages/Customization";
 import CustomerDetails from "@/pages/CustomerDetails";
 import OrderSummary from "@/pages/OrderSummary";
@@ -28,8 +31,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrandingProvider>
-        <LanguageProvider>
-          <TooltipProvider>
+        <CartProvider>
+          <LanguageProvider>
+            <TooltipProvider>
           <Switch>
             {/* Admin routes - no header/footer */}
             <Route path="/admin/login">
@@ -80,6 +84,24 @@ function App() {
                 <Header />
                 <main className="flex-1">
                   <Contact />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/cart">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <Cart />
+                </main>
+                <Footer />
+              </div>
+            </Route>
+            <Route path="/cart/checkout">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <CartCheckout />
                 </main>
                 <Footer />
               </div>
@@ -151,8 +173,9 @@ function App() {
             </Route>
           </Switch>
           <Toaster />
-          </TooltipProvider>
-        </LanguageProvider>
+            </TooltipProvider>
+          </LanguageProvider>
+        </CartProvider>
       </BrandingProvider>
     </QueryClientProvider>
   );

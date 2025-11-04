@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,11 +9,16 @@ import { type TombstoneDesign } from "@shared/schema";
 import { formatPrice } from "@/lib/pricing";
 import { frontImages, type DesignId } from "@/assets/newDesignImages";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useCart } from "@/contexts/CartContext";
+import { useToast } from "@/hooks/use-toast";
+import type { CartItem } from "@/lib/cart-types";
 
 export default function DesignSelection() {
   const [, setLocation] = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const { t, language } = useLanguage();
+  const { addItem } = useCart();
+  const { toast } = useToast();
 
   const { data: designs = [], isLoading } = useQuery<TombstoneDesign[]>({
     queryKey: ["/api/designs"],
@@ -42,6 +47,48 @@ export default function DesignSelection() {
 
   const selectDesign = (designId: string) => {
     setLocation(`/customize/${designId}`);
+  };
+
+  const addToCart = (design: TombstoneDesign) => {
+    const cartItem: CartItem = {
+      id: crypto.randomUUID(),
+      designId: design.id,
+      designName: t(`designs.${design.id}.name`),
+      customizations: {
+        engravedName: false,
+        engravedPillars: false,
+        polishedBack: false,
+        deliveryMethod: "factory-pickup",
+      },
+      memorialDetails: {
+        deceasedName: "",
+        birthDate: "",
+        deathDate: "",
+        inscription: "",
+        baseblockText: "",
+      },
+      deliveryDetails: {
+        deliveryMethod: "factory-pickup",
+      },
+      pricing: {
+        basePrice: design.basePrice,
+        engravedNamePrice: 0,
+        engravedPillarsPrice: 0,
+        polishedBackPrice: 0,
+        deliveryPrice: 0,
+        couponDiscount: 0,
+        totalPrice: design.basePrice,
+      },
+      frontImageUrl: frontImages[design.id as DesignId],
+      addedAt: Date.now(),
+    };
+
+    addItem(cartItem);
+    
+    toast({
+      title: "Added to cart",
+      description: `${t(`designs.${design.id}.name`)} has been added to your cart.`,
+    });
   };
 
   if (isLoading) {
@@ -175,20 +222,33 @@ export default function DesignSelection() {
                       </div>
                     </div>
                     
-                    <div className="flex items-center justify-between mt-auto">
-                      <div>
-                        <span className="text-sm text-muted-foreground">{t('designSelection.startingFrom')}</span>
-                        <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
-                          {formatPrice(design.basePrice)}
+                    <div className="space-y-3 mt-auto">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="text-sm text-muted-foreground">{t('designSelection.startingFrom')}</span>
+                          <div className="text-2xl font-bold text-primary" data-testid={`text-design-price-${design.id}`}>
+                            {formatPrice(design.basePrice)}
+                          </div>
                         </div>
                       </div>
-                      <Button 
-                        onClick={() => selectDesign(design.id)}
-                        className="bg-primary hover:bg-green-700 text-primary-foreground px-6 py-2"
-                        data-testid={`button-select-${design.id}`}
-                      >
-                        {t('designSelection.selectDesign')}
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button 
+                          onClick={() => selectDesign(design.id)}
+                          className="flex-1 bg-primary hover:bg-green-700 text-primary-foreground"
+                          data-testid={`button-customize-${design.id}`}
+                        >
+                          {t('designSelection.selectDesign')}
+                        </Button>
+                        <Button 
+                          onClick={() => addToCart(design)}
+                          variant="outline"
+                          className="flex-1 border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                          data-testid={`button-add-to-cart-${design.id}`}
+                        >
+                          <ShoppingCart className="mr-2 h-4 w-4" />
+                          Add to Cart
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>

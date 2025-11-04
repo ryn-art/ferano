@@ -1,10 +1,15 @@
 import { Link } from "wouter";
+import { ShoppingCart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { useBranding } from "@/contexts/BrandingContext";
+import { useCart } from "@/contexts/CartContext";
 
 export default function Header() {
   const navItems: Array<{ href: string; label: string }> = [];
   const { branding } = useBranding();
+  const { itemCount } = useCart();
 
   // Use supplier branding if available, otherwise show generic text
   const supplierName = branding?.supplierName || "Memorial Services";
@@ -42,11 +47,37 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
+            <Link href="/cart">
+              <Button variant="ghost" size="icon" className="relative" data-testid="button-cart">
+                <ShoppingCart className="h-5 w-5" />
+                {itemCount > 0 && (
+                  <Badge 
+                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-primary text-primary-foreground"
+                    data-testid="badge-cart-count"
+                  >
+                    {itemCount}
+                  </Badge>
+                )}
+              </Button>
+            </Link>
             <LanguageSelector />
           </div>
 
           {/* Mobile Navigation */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center space-x-2 md:hidden">
+            <Link href="/cart">
+              <Button variant="ghost" size="icon" className="relative" data-testid="button-cart-mobile">
+                <ShoppingCart className="h-5 w-5" />
+                {itemCount > 0 && (
+                  <Badge 
+                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-primary text-primary-foreground"
+                    data-testid="badge-cart-count-mobile"
+                  >
+                    {itemCount}
+                  </Badge>
+                )}
+              </Button>
+            </Link>
             <LanguageSelector />
           </div>
         </div>
