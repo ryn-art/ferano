@@ -1,4 +1,4 @@
-import { type TombstoneDesign, type Order, type InsertOrder, type SupplierBranding, type InsertSupplierBranding, type CustomizationPricing, type InsertCustomizationPricing, premiumDesigns, tombstoneDesigns, orders, supplierBranding, customizationPricing, payfastItnLogs } from "@shared/schema";
+import { type TombstoneDesign, type Order, type InsertOrder, type OrderGroup, type InsertOrderGroup, type SupplierBranding, type InsertSupplierBranding, type CustomizationPricing, type InsertCustomizationPricing, premiumDesigns, tombstoneDesigns, orders, orderGroups, supplierBranding, customizationPricing, payfastItnLogs } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from './db';
 import { eq, and, sql } from 'drizzle-orm';
@@ -28,6 +28,20 @@ export interface IStorage {
     referralSource?: string;
   }): Promise<Order | undefined>;
   updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string | null): Promise<Order | undefined>;
+  
+  // Order Groups
+  createOrderGroup(orderGroup: InsertOrderGroup): Promise<OrderGroup>;
+  getOrderGroupById(id: string): Promise<OrderGroup | undefined>;
+  updateOrderGroupPayment(id: string, paymentData: {
+    paymentMethod?: string;
+    paymentStatus?: string;
+    payfastTransactionId?: string;
+    payfastPaymentId?: string;
+    paymentUrl?: string;
+    paymentCompletedAt?: string;
+  }): Promise<OrderGroup | undefined>;
+  updateOrderGroupGoHighLevelContactId(id: string, gohighlevelContactId: string): Promise<OrderGroup | undefined>;
+  getOrdersByGroupId(orderGroupId: string): Promise<Order[]>;
   
   // ITN tracking for idempotency
   isITNProcessed(itnId: string): Promise<boolean>;
@@ -578,6 +592,27 @@ export class MemStorage implements IStorage {
     return order;
   }
 
+  // Order Groups - stub implementations for MemStorage (not used in production)
+  async createOrderGroup(insertOrderGroup: InsertOrderGroup): Promise<OrderGroup> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
+  async getOrderGroupById(id: string): Promise<OrderGroup | undefined> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
+  async updateOrderGroupPayment(id: string, paymentData: any): Promise<OrderGroup | undefined> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
+  async updateOrderGroupGoHighLevelContactId(id: string, gohighlevelContactId: string): Promise<OrderGroup | undefined> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
+  async getOrdersByGroupId(orderGroupId: string): Promise<Order[]> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
   async isITNProcessed(itnId: string): Promise<boolean> {
     return this.processedITNs.has(itnId);
   }
@@ -832,6 +867,63 @@ export class DbStorage implements IStorage {
       .where(eq(orders.id, id))
       .returning();
     return updated;
+  }
+
+  // Order Groups
+  async createOrderGroup(insertOrderGroup: InsertOrderGroup): Promise<OrderGroup> {
+    const [newOrderGroup] = await db.insert(orderGroups).values(insertOrderGroup).returning();
+    return newOrderGroup;
+  }
+
+  async getOrderGroupById(id: string): Promise<OrderGroup | undefined> {
+    return await db.query.orderGroups.findFirst({
+      where: eq(orderGroups.id, id),
+    });
+  }
+
+  async updateOrderGroupPayment(id: string, paymentData: {
+    paymentMethod?: string;
+    paymentStatus?: string;
+    payfastTransactionId?: string;
+    payfastPaymentId?: string;
+    paymentUrl?: string;
+    paymentCompletedAt?: string;
+  }): Promise<OrderGroup | undefined> {
+    const updateData: any = {
+      updatedAt: new Date(),
+    };
+    
+    if (paymentData.paymentMethod !== undefined) updateData.paymentMethod = paymentData.paymentMethod;
+    if (paymentData.paymentStatus !== undefined) updateData.paymentStatus = paymentData.paymentStatus;
+    if (paymentData.payfastTransactionId !== undefined) updateData.payfastTransactionId = paymentData.payfastTransactionId;
+    if (paymentData.payfastPaymentId !== undefined) updateData.payfastPaymentId = paymentData.payfastPaymentId;
+    if (paymentData.paymentUrl !== undefined) updateData.paymentUrl = paymentData.paymentUrl;
+    if (paymentData.paymentCompletedAt !== undefined) updateData.paymentCompletedAt = new Date(paymentData.paymentCompletedAt);
+
+    const [updated] = await db
+      .update(orderGroups)
+      .set(updateData)
+      .where(eq(orderGroups.id, id))
+      .returning();
+    return updated;
+  }
+
+  async updateOrderGroupGoHighLevelContactId(id: string, gohighlevelContactId: string): Promise<OrderGroup | undefined> {
+    const [updated] = await db
+      .update(orderGroups)
+      .set({ 
+        gohighlevelContactId, 
+        updatedAt: new Date() 
+      })
+      .where(eq(orderGroups.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getOrdersByGroupId(orderGroupId: string): Promise<Order[]> {
+    return await db.query.orders.findMany({
+      where: eq(orders.orderGroupId, orderGroupId),
+    });
   }
 
   // ITN tracking (using in-memory for now - could be moved to DB if needed)
