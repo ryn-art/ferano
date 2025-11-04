@@ -552,6 +552,132 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create order group from cart (multiple orders in one transaction)
+  app.post("/api/order-groups", async (req, res) => {
+    try {
+      const { customerDetails, cartItems, paymentMethod, referralSource } = req.body;
+      
+      console.log("Order group creation request:", { 
+        customerCount: customerDetails ? 1 : 0, 
+        itemCount: cartItems?.length || 0,
+        paymentMethod 
+      });
+
+      // Validate input
+      if (!customerDetails || !cartItems || cartItems.length === 0) {
+        return res.status(400).json({ message: "Customer details and cart items are required" });
+      }
+
+      // Auto-detect supplier from domain
+      const supplierBranding = (req as any).supplierBranding;
+      let supplierId = null;
+      let supplierName = null;
+      
+      if (supplierBranding) {
+        supplierId = supplierBranding.supplierId;
+        supplierName = supplierBranding.supplierName;
+      }
+
+      // Calculate totals
+      const subtotal = cartItems.reduce((sum: number, item: any) => sum + item.pricing.totalPrice, 0);
+      const totalDeliveryFees = cartItems.reduce((sum: number, item: any) => sum + item.pricing.deliveryPrice, 0);
+      const totalDiscount = cartItems.reduce((sum: number, item: any) => sum + item.pricing.couponDiscount, 0);
+      const grandTotal = subtotal;
+
+      // Create order group
+      const orderGroup = await storage.createOrderGroup({
+        customerDetails,
+        pricing: {
+          subtotal,
+          totalDeliveryFees,
+          totalDiscount,
+          grandTotal,
+        },
+        paymentMethod: paymentMethod || null,
+        paymentStatus: "pending",
+        supplierId,
+        supplierName,
+        referralSource: referralSource || null,
+        itemCount: cartItems.length,
+      });
+
+      console.log(`Created order group ${orderGroup.id} with ${cartItems.length} items`);
+
+      // Create individual orders linked to this group
+      const createdOrders = [];
+      for (const item of cartItems) {
+        const order = await storage.createOrder({
+          designId: item.designId,
+          customerDetails,
+          memorialDetails: item.memorialDetails,
+          deliveryDetails: item.deliveryDetails,
+          customizations: item.customizations,
+          pricing: item.pricing,
+          status: "pending",
+          paymentMethod: paymentMethod || null,
+          paymentStatus: "pending",
+          supplierId,
+          supplierName,
+          referralSource: referralSource || null,
+          orderGroupId: orderGroup.id,
+        });
+        createdOrders.push(order);
+        console.log(`Created order ${order.id} for design ${item.designId}`);
+      }
+
+      // If using PayFast, create payment URL
+      if (paymentMethod === "payfast-card" || paymentMethod === "payfast-eft") {
+        const baseUrl = req.headers.origin || `http://localhost:${process.env.PORT || 5000}`;
+        
+        const paymentData = payfastService.createPaymentData({
+          orderId: orderGroup.id,
+          customerName: `${customerDetails.firstName} ${customerDetails.lastName}`,
+          customerEmail: customerDetails.email,
+          amount: grandTotal,
+          itemName: `Memorial Order Group - ${cartItems.length} items`,
+          itemDescription: `Order group containing ${cartItems.length} memorial designs`,
+          returnUrl: `${baseUrl}/payment/success?orderGroupId=${orderGroup.id}`,
+          cancelUrl: `${baseUrl}/payment/cancelled?orderGroupId=${orderGroup.id}`,
+          notifyUrl: `${baseUrl}/api/payment/payfast/notify`,
+          supplierId,
+          supplierName,
+          referralSource: referralSource || null,
+        });
+
+        // Update order group with payment URL
+        await storage.updateOrderGroupPayment(orderGroup.id, {
+          paymentMethod,
+          paymentUrl: paymentData.payment_url,
+        });
+
+        // Also update all child orders with payment method
+        for (const order of createdOrders) {
+          await storage.updateOrderPayment(order.id, { paymentMethod });
+        }
+
+        console.log(`PayFast payment URL generated for order group ${orderGroup.id}`);
+        
+        return res.status(201).json({
+          orderGroup: {
+            ...orderGroup,
+            paymentUrl: paymentData.payment_url,
+          },
+          orders: createdOrders,
+          paymentData,
+        });
+      }
+
+      // For bank transfer, just return the order group
+      res.status(201).json({
+        orderGroup,
+        orders: createdOrders,
+      });
+    } catch (error) {
+      console.error("Order group creation error:", error);
+      res.status(500).json({ message: "Failed to create order group" });
+    }
+  });
+
   // Get order by ID (admin only)
   app.get("/api/orders/:id", requireAdminAuth, async (req, res) => {
     try {

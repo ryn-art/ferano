@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
 import { ArrowLeft, CreditCard, Building2 } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,7 +36,8 @@ type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
 export default function CartCheckout() {
   const [, setLocation] = useLocation();
-  const { items, totals, itemCount } = useCart();
+  const { items, totals, itemCount, clearCart } = useCart();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
@@ -47,13 +51,69 @@ export default function CartCheckout() {
     },
   });
 
+  const createOrderGroupMutation = useMutation({
+    mutationFn: async (checkoutData: CheckoutFormData) => {
+      const response = await apiRequest("/api/order-groups", {
+        method: "POST",
+        body: JSON.stringify({
+          customerDetails: {
+            firstName: checkoutData.firstName,
+            lastName: checkoutData.lastName,
+            email: checkoutData.email,
+            phone: checkoutData.phone,
+          },
+          cartItems: items,
+          paymentMethod: checkoutData.paymentMethod,
+          referralSource: checkoutData.referralSource || null,
+        }),
+      });
+      return response.json();
+    },
+  });
+
   const onSubmit = async (data: CheckoutFormData) => {
-    // TODO: Task 6 - Submit order group to backend
-    console.log("Checkout data:", data);
-    console.log("Cart items:", items);
+    setIsSubmitting(true);
     
-    // For now, just show a message
-    alert("Cart checkout flow to be implemented in Task 6");
+    try {
+      const result = await createOrderGroupMutation.mutateAsync(data);
+      
+      console.log("Order group created:", result);
+      
+      // Clear cart after successful order creation
+      clearCart();
+      
+      // Handle payment redirect
+      if (data.paymentMethod === "payfast-card" || data.paymentMethod === "payfast-eft") {
+        // Redirect to PayFast payment
+        if (result.paymentData && result.paymentData.payment_url) {
+          // Create form and submit to PayFast
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = result.paymentData.payment_url;
+          
+          // Add all payment data as hidden fields
+          Object.entries(result.paymentData).forEach(([key, value]) => {
+            if (key !== 'payment_url' && value) {
+              const input = document.createElement('input');
+              input.type = 'hidden';
+              input.name = key;
+              input.value = String(value);
+              form.appendChild(input);
+            }
+          });
+          
+          document.body.appendChild(form);
+          form.submit();
+        }
+      } else {
+        // Bank transfer - redirect to success page
+        setLocation(`/payment/success?orderGroupId=${result.orderGroup.id}`);
+      }
+    } catch (error) {
+      console.error("Order group creation failed:", error);
+      alert("Failed to create order. Please try again.");
+      setIsSubmitting(false);
+    }
   };
 
   // Redirect if cart is empty
@@ -251,9 +311,10 @@ export default function CartCheckout() {
                         type="submit"
                         className="w-full bg-primary hover:bg-green-700 text-primary-foreground"
                         size="lg"
+                        disabled={isSubmitting}
                         data-testid="button-place-order"
                       >
-                        Place Order - {formatPrice(totals.grandTotal)}
+                        {isSubmitting ? "Processing..." : `Place Order - ${formatPrice(totals.grandTotal)}`}
                       </Button>
                     </form>
                   </Form>
