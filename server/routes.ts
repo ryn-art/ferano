@@ -605,7 +605,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Create individual orders linked to this group
       const createdOrders = [];
-      for (const item of cartItems) {
+      let sharedGhlContactId: string | null = null;
+      
+      for (let i = 0; i < cartItems.length; i++) {
+        const item = cartItems[i];
+        
+        // Create the order
         const order = await storage.createOrder({
           designId: item.designId,
           customerDetails,
@@ -621,8 +626,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
           referralSource: referralSource || null,
           orderGroupId: orderGroup.id,
         });
+        
+        console.log(`Created order ${order.id} for design ${item.designId} (${i+1}/${cartItems.length})`);
+        
+        // For the first order, sync to GoHighLevel to create contact
+        // For subsequent orders, update the order with the shared contact ID
+        if (i === 0) {
+          // First order: sync to GoHighLevel to create contact
+          if (goHighLevelService) {
+            try {
+              const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(order, 'pending');
+              if (ghlResult) {
+                sharedGhlContactId = ghlResult.contactId;
+                await storage.updateOrderGoHighLevelIds(order.id, ghlResult.contactId, ghlResult.opportunityId);
+                console.log(`✅ Order ${order.id} (1/${cartItems.length}) synced to GoHighLevel - CONTACT CREATED: ${ghlResult.contactId}`);
+              }
+            } catch (ghlError) {
+              console.error(`⚠️ Failed to sync order ${order.id} to GoHighLevel (non-blocking):`, ghlError);
+            }
+          }
+        } else {
+          // Subsequent orders: reuse the same contact ID
+          if (sharedGhlContactId) {
+            await storage.updateOrderGoHighLevelIds(order.id, sharedGhlContactId, null);
+            console.log(`✅ Order ${order.id} (${i+1}/${cartItems.length}) linked to shared GHL contact: ${sharedGhlContactId}`);
+          }
+        }
+        
         createdOrders.push(order);
-        console.log(`Created order ${order.id} for design ${item.designId}`);
       }
 
       // If using PayFast, create payment URL
