@@ -88,6 +88,15 @@ function App() {
                 <Footer />
               </div>
             </Route>
+            <Route path="/designs">
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <DesignSelection />
+                </main>
+                <Footer />
+              </div>
+            </Route>
             <Route path="/cart">
               <div className="min-h-screen flex flex-col">
                 <Header />
