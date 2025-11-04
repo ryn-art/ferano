@@ -59,9 +59,16 @@ export class GoHighLevelService {
   private async makeRequest<T>(
     endpoint: string,
     method: string,
-    data?: any
+    data?: any,
+    queryParams?: Record<string, string>
   ): Promise<T> {
-    const url = `${this.baseUrl}${endpoint}`;
+    let url = `${this.baseUrl}${endpoint}`;
+    
+    // Add query parameters if provided
+    if (queryParams && Object.keys(queryParams).length > 0) {
+      const params = new URLSearchParams(queryParams);
+      url += `?${params.toString()}`;
+    }
     
     try {
       const response = await fetch(url, {
@@ -286,37 +293,44 @@ export class GoHighLevelService {
   /**
    * Create an opportunity in GoHighLevel
    * Each memorial/order gets its own opportunity
+   * NOTE: locationId MUST be passed as a query parameter, not in the request body
    */
   async createOpportunity(opportunityData: GoHighLevelOpportunity): Promise<string> {
     try {
+      console.log(`Creating opportunity: ${opportunityData.title}`);
       const response = await this.makeRequest<OpportunityResponse>(
         '/opportunities/',
         'POST',
-        opportunityData
+        opportunityData,
+        { locationId: this.config.locationId } // locationId as query parameter
       );
+      console.log(`✅ Opportunity created successfully: ${response.opportunity.id}`);
       return response.opportunity.id;
     } catch (error) {
-      console.error('Failed to create opportunity:', error);
+      console.error('❌ Failed to create opportunity:', error);
       throw error;
     }
   }
 
   /**
    * Update an opportunity's stage (e.g., from pending to paid)
+   * NOTE: locationId MUST be passed as a query parameter
    */
   async updateOpportunityStage(opportunityId: string, stageId: string, status: 'open' | 'won' | 'lost' | 'abandoned'): Promise<void> {
     try {
+      console.log(`Updating opportunity ${opportunityId} to stage ${stageId} with status ${status}`);
       await this.makeRequest(
         `/opportunities/${opportunityId}`,
         'PUT',
         {
           pipelineStageId: stageId,
           status: status,
-        }
+        },
+        { locationId: this.config.locationId } // locationId as query parameter
       );
-      console.log(`Opportunity ${opportunityId} updated to stage ${stageId}`);
+      console.log(`✅ Opportunity ${opportunityId} updated to stage ${stageId}`);
     } catch (error) {
-      console.error(`Failed to update opportunity ${opportunityId}:`, error);
+      console.error(`❌ Failed to update opportunity ${opportunityId}:`, error);
       throw error;
     }
   }
