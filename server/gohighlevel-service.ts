@@ -751,7 +751,7 @@ export function createGoHighLevelService(): GoHighLevelService | null {
 
   const config: GoHighLevelConfig = {
     apiKey,
-    locationId,
+    locationId: 'RBZE9843Si5xxaqAEP87', // TEMPORARY: Force correct Location ID for testing
     // TEMPORARY: Force correct IDs for testing (ignoring env vars)
     pipelineId: 'Ph86PIDb33n65lzQlDzA', // Correct ID with lowercase "lz"
     pendingStageId: '46465d68-6fbd-46f4-9fd7-5562c70c7051',
