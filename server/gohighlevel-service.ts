@@ -752,9 +752,10 @@ export function createGoHighLevelService(): GoHighLevelService | null {
   const config: GoHighLevelConfig = {
     apiKey,
     locationId,
-    pipelineId: process.env.GOHIGHLEVEL_PIPELINE_ID,
-    pendingStageId: process.env.GOHIGHLEVEL_PENDING_STAGE_ID,
-    paidStageId: process.env.GOHIGHLEVEL_PAID_STAGE_ID,
+    // TEMPORARY: Force correct IDs for testing (ignoring env vars)
+    pipelineId: 'Ph86PIDb33n65lzQlDzA', // Correct ID with lowercase "lz"
+    pendingStageId: '46465d68-6fbd-46f4-9fd7-5562c70c7051',
+    paidStageId: '622fc87e-8ae0-473b-bbb2-8fe716ea9d22',
   };
 
   console.log('GoHighLevel CRM integration configured successfully');
