@@ -395,22 +395,56 @@ export class GoHighLevelService {
       };
       const paymentTag = tagMap[paymentStatus];
       
-      // If order already has contact, update tags and payment status only
+      // If order already has contact, add memorial-specific custom fields and trigger automation
       if (order.gohighlevelContactId) {
-        console.log(`Reusing existing GoHighLevel contact for order ${order.id} (stage: ${stage})...`);
+        console.log(`Adding memorial ${order.id} to existing contact ${order.gohighlevelContactId}...`);
         
-        // Build tags list: payment status tag + standard tags + supplier tag
-        const updateTags = [paymentTag, 'diy memorial', 'retail'];
+        // Build tags: payment status + standard tags + supplier tag + order-specific tag
+        const updateTags = [paymentTag, 'diy memorial', 'retail', `order-${order.id}`];
         if (order.supplierName) {
           updateTags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
         }
         
-        // Update only payment status - delivery details are memorial-specific and go in opportunity notes
+        // Build memorial-specific custom fields with order ID prefix
+        const orderPrefix = `order_${order.id}_`;
         const customFieldUpdate: Record<string, any> = {
           payment_status: paymentStatus,
+          // Memorial details for this specific order
+          [`${orderPrefix}deceased_name`]: order.memorialDetails.deceasedName,
+          [`${orderPrefix}design_id`]: order.designId,
+          [`${orderPrefix}birth_date`]: order.memorialDetails.birthDate,
+          [`${orderPrefix}death_date`]: order.memorialDetails.deathDate,
+          [`${orderPrefix}epitaph`]: order.memorialDetails.inscription || '',
+          [`${orderPrefix}engraved_name`]: order.customizations.engravedName ? 'Yes' : 'No',
+          [`${orderPrefix}engraving_color`]: order.customizations.engravingColor || 'N/A',
+          [`${orderPrefix}engraved_pillars`]: order.customizations.engravedPillars ? 'Yes' : 'No',
+          [`${orderPrefix}polished_back`]: order.customizations.polishedBack ? 'Yes' : 'No',
+          [`${orderPrefix}delivery_method`]: order.deliveryDetails.deliveryMethod,
+          [`${orderPrefix}total_amount`]: (order.pricing.totalPrice / 100).toString(),
         };
         
-        // Update contact with tags and payment_status only
+        // Add delivery address fields with order prefix
+        if (order.deliveryDetails.address) {
+          customFieldUpdate[`${orderPrefix}delivery_address`] = order.deliveryDetails.address;
+          customFieldUpdate[`${orderPrefix}delivery_city`] = order.deliveryDetails.city;
+          customFieldUpdate[`${orderPrefix}delivery_province`] = order.deliveryDetails.province;
+          customFieldUpdate[`${orderPrefix}delivery_postal_code`] = order.deliveryDetails.postalCode;
+        }
+        
+        // Add installation fields if applicable
+        if (order.deliveryDetails.deliveryMethod === 'installation') {
+          if (order.deliveryDetails.graveNumber) {
+            customFieldUpdate[`${orderPrefix}grave_number`] = order.deliveryDetails.graveNumber;
+          }
+          if (order.deliveryDetails.contactPersonName) {
+            customFieldUpdate[`${orderPrefix}installation_contact_name`] = order.deliveryDetails.contactPersonName;
+          }
+          if (order.deliveryDetails.contactPersonPhone) {
+            customFieldUpdate[`${orderPrefix}installation_contact_phone`] = order.deliveryDetails.contactPersonPhone;
+          }
+        }
+        
+        // Update contact with memorial data and order tag
         await this.makeRequest(
           `/contacts/${order.gohighlevelContactId}`,
           'PUT',
@@ -420,111 +454,62 @@ export class GoHighLevelService {
           }
         );
         
-        console.log(`Updated contact payment status to: ${paymentStatus}, tags: ${updateTags.join(', ')}`);
-        
-        // Create opportunity for this order if it doesn't have one yet
-        let opportunityId = order.gohighlevelOpportunityId;
-        if (!opportunityId && this.config.pipelineId && this.config.pendingStageId) {
-          try {
-            const opportunityTitle = `${order.memorialDetails.deceasedName} Memorial - ${order.designId}`;
-            
-            const notesLines = [
-              `Order ID: ${order.id}`,
-              `Deceased: ${order.memorialDetails.deceasedName}`,
-              `Birth Date: ${order.memorialDetails.birthDate}`,
-              `Death Date: ${order.memorialDetails.deathDate}`,
-              `Design: ${order.designId}`,
-              ``,
-              `Epitaph: ${order.memorialDetails.inscription || 'N/A'}`,
-              ``,
-              `Customizations:`,
-              `- Engraved Name: ${order.customizations.engravedName ? 'Yes (' + (order.customizations.engravingColor || 'N/A') + ')' : 'No'}`,
-              `- Engraved Pillars: ${order.customizations.engravedPillars ? 'Yes' : 'No'}`,
-              `- Polished Back: ${order.customizations.polishedBack ? 'Yes' : 'No'}`,
-              ``,
-              `Delivery: ${order.deliveryDetails.deliveryMethod}`,
-            ];
-            
-            if (order.deliveryDetails.address) {
-              notesLines.push(`Address: ${order.deliveryDetails.address}, ${order.deliveryDetails.city}, ${order.deliveryDetails.province} ${order.deliveryDetails.postalCode}`);
-            }
-            
-            if (order.deliveryDetails.deliveryMethod === 'installation' && order.deliveryDetails.graveNumber) {
-              notesLines.push(`Grave Number: ${order.deliveryDetails.graveNumber}`);
-              notesLines.push(`Contact: ${order.deliveryDetails.contactPersonName} (${order.deliveryDetails.contactPersonPhone})`);
-            }
-            
-            const opportunityData: GoHighLevelOpportunity = {
-              name: opportunityTitle,
-              pipelineId: this.config.pipelineId,
-              pipelineStageId: this.config.pendingStageId,
-              contactId: order.gohighlevelContactId,
-              status: 'open',
-              monetaryValue: order.pricing.totalPrice / 100,
-              notes: notesLines.join('\n'),
-            };
-            
-            opportunityId = await this.createOpportunity(opportunityData);
-            console.log(`✅ Opportunity created for existing contact: ${opportunityId} - "${opportunityTitle}" (R${(order.pricing.totalPrice / 100).toFixed(2)})`);
-          } catch (oppError) {
-            console.error('⚠️ Failed to create opportunity for existing contact (non-blocking):', oppError);
-          }
-        }
-        
-        // Upload memorial photo if available (for existing contacts too)
-        if (order.memorialDetails.uploadedImage) {
-          console.log('📸 [PHOTO UPLOAD] Memorial photo detected for EXISTING contact, attempting upload to GoHighLevel...');
-          console.log(`📸 [PHOTO UPLOAD] Order ID: ${order.id}, Contact ID: ${order.gohighlevelContactId}`);
-          try {
-            const customFieldId = this.getMemorialPhotoFieldId();
-            if (customFieldId) {
-              const uploadSuccess = await this.uploadMemorialPhoto(
-                order.gohighlevelContactId,
-                order.memorialDetails.uploadedImage,
-                customFieldId
-              );
-              if (uploadSuccess) {
-                console.log('📸 [PHOTO UPLOAD] ✅ Memorial photo uploaded successfully to GoHighLevel');
-              } else {
-                console.warn('📸 [PHOTO UPLOAD] ⚠️ Memorial photo upload failed, but order processing continues');
-              }
-            } else {
-              console.warn('📸 [PHOTO UPLOAD] ⚠️ GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID not set - skipping photo upload');
-            }
-          } catch (photoError) {
-            // Log error but don't fail the order sync
-            console.error('📸 [PHOTO UPLOAD] ❌ Memorial photo upload error (non-blocking):', photoError);
-          }
-        } else {
-          console.log('📸 [PHOTO UPLOAD] No memorial photo in order - skipping upload');
-        }
+        console.log(`✅ Added memorial ${order.id} to contact with tag 'order-${order.id}'`);
+        console.log(`   Deceased: ${order.memorialDetails.deceasedName}, Design: ${order.designId}, Value: R${(order.pricing.totalPrice / 100).toFixed(2)}`);
+        console.log(`   ⚡ GoHighLevel automation will create opportunity based on tag 'order-${order.id}'`);
         
         return {
           contactId: order.gohighlevelContactId,
-          opportunityId: opportunityId,
+          opportunityId: null, // Will be created by automation
           isNew: false
         };
       }
 
-      // Build initial tags: payment status tag + supplier tag + standard tags
-      const tags = [paymentTag, 'diy memorial', 'retail'];
+      // Build initial tags: payment status tag + supplier tag + standard tags + order-specific tag
+      const tags = [paymentTag, 'diy memorial', 'retail', `order-${order.id}`];
       if (order.supplierName) {
         tags.push(order.supplierName.toLowerCase().replace(/\s+/g, '-'));
       }
 
-      // Helper function to convert DD/MM/YYYY to YYYY-MM-DD
-      const convertDateFormat = (dateStr: string): string => {
-        if (!dateStr) return '';
-        const [day, month, year] = dateStr.split('/');
-        return `${year}-${month}-${day}`;
-      };
-
-      // Build custom fields object - CUSTOMER-LEVEL ONLY (not memorial-specific)
-      // Memorial-specific details go in opportunity notes
+      // Build custom fields with order-specific memorial data
+      const orderPrefix = `order_${order.id}_`;
       const customFields: Record<string, any> = {
         supplier_name: order.supplierName || 'Unknown',
         payment_status: paymentStatus,
+        // Memorial details for this specific order
+        [`${orderPrefix}deceased_name`]: order.memorialDetails.deceasedName,
+        [`${orderPrefix}design_id`]: order.designId,
+        [`${orderPrefix}birth_date`]: order.memorialDetails.birthDate,
+        [`${orderPrefix}death_date`]: order.memorialDetails.deathDate,
+        [`${orderPrefix}epitaph`]: order.memorialDetails.inscription || '',
+        [`${orderPrefix}engraved_name`]: order.customizations.engravedName ? 'Yes' : 'No',
+        [`${orderPrefix}engraving_color`]: order.customizations.engravingColor || 'N/A',
+        [`${orderPrefix}engraved_pillars`]: order.customizations.engravedPillars ? 'Yes' : 'No',
+        [`${orderPrefix}polished_back`]: order.customizations.polishedBack ? 'Yes' : 'No',
+        [`${orderPrefix}delivery_method`]: order.deliveryDetails.deliveryMethod,
+        [`${orderPrefix}total_amount`]: (order.pricing.totalPrice / 100).toString(),
       };
+      
+      // Add delivery address fields with order prefix
+      if (order.deliveryDetails.address) {
+        customFields[`${orderPrefix}delivery_address`] = order.deliveryDetails.address;
+        customFields[`${orderPrefix}delivery_city`] = order.deliveryDetails.city;
+        customFields[`${orderPrefix}delivery_province`] = order.deliveryDetails.province;
+        customFields[`${orderPrefix}delivery_postal_code`] = order.deliveryDetails.postalCode;
+      }
+      
+      // Add installation fields if applicable
+      if (order.deliveryDetails.deliveryMethod === 'installation') {
+        if (order.deliveryDetails.graveNumber) {
+          customFields[`${orderPrefix}grave_number`] = order.deliveryDetails.graveNumber;
+        }
+        if (order.deliveryDetails.contactPersonName) {
+          customFields[`${orderPrefix}installation_contact_name`] = order.deliveryDetails.contactPersonName;
+        }
+        if (order.deliveryDetails.contactPersonPhone) {
+          customFields[`${orderPrefix}installation_contact_phone`] = order.deliveryDetails.contactPersonPhone;
+        }
+      }
 
       const contactData: GoHighLevelContact = {
         firstName: order.customerDetails.firstName,
@@ -549,61 +534,9 @@ export class GoHighLevelService {
       console.log(`Creating GoHighLevel contact for order ${order.id}...`);
       console.log(`Contact tags: ${tags.join(', ')}`);
       const contactId = await this.createContact(contactData);
-      console.log(`GoHighLevel contact created: ${contactId}`);
-      
-      // Create opportunity for this specific memorial/order
-      let opportunityId: string | null = null;
-      if (this.config.pipelineId && this.config.pendingStageId) {
-        try {
-          // Build opportunity title with deceased name and design
-          const opportunityTitle = `${order.memorialDetails.deceasedName} Memorial - ${order.designId}`;
-          
-          // Build opportunity notes with memorial details
-          const notesLines = [
-            `Order ID: ${order.id}`,
-            `Deceased: ${order.memorialDetails.deceasedName}`,
-            `Birth Date: ${order.memorialDetails.birthDate}`,
-            `Death Date: ${order.memorialDetails.deathDate}`,
-            `Design: ${order.designId}`,
-            ``,
-            `Epitaph: ${order.memorialDetails.inscription || 'N/A'}`,
-            ``,
-            `Customizations:`,
-            `- Engraved Name: ${order.customizations.engravedName ? 'Yes (' + (order.customizations.engravingColor || 'N/A') + ')' : 'No'}`,
-            `- Engraved Pillars: ${order.customizations.engravedPillars ? 'Yes' : 'No'}`,
-            `- Polished Back: ${order.customizations.polishedBack ? 'Yes' : 'No'}`,
-            ``,
-            `Delivery: ${order.deliveryDetails.deliveryMethod}`,
-          ];
-          
-          if (order.deliveryDetails.address) {
-            notesLines.push(`Address: ${order.deliveryDetails.address}, ${order.deliveryDetails.city}, ${order.deliveryDetails.province} ${order.deliveryDetails.postalCode}`);
-          }
-          
-          if (order.deliveryDetails.deliveryMethod === 'installation' && order.deliveryDetails.graveNumber) {
-            notesLines.push(`Grave Number: ${order.deliveryDetails.graveNumber}`);
-            notesLines.push(`Contact: ${order.deliveryDetails.contactPersonName} (${order.deliveryDetails.contactPersonPhone})`);
-          }
-          
-          const opportunityData: GoHighLevelOpportunity = {
-            name: opportunityTitle,
-            pipelineId: this.config.pipelineId,
-            pipelineStageId: this.config.pendingStageId,
-            contactId: contactId,
-            status: 'open',
-            monetaryValue: order.pricing.totalPrice / 100, // Convert cents to rands
-            notes: notesLines.join('\n'),
-          };
-          
-          opportunityId = await this.createOpportunity(opportunityData);
-          console.log(`✅ Opportunity created: ${opportunityId} - "${opportunityTitle}" (R${(order.pricing.totalPrice / 100).toFixed(2)})`);
-        } catch (oppError) {
-          console.error('⚠️ Failed to create opportunity (non-blocking):', oppError);
-          // Don't fail the contact creation if opportunity fails
-        }
-      } else {
-        console.log('⚠️ Pipeline/Stage IDs not configured - skipping opportunity creation');
-      }
+      console.log(`✅ GoHighLevel contact created: ${contactId}`);
+      console.log(`   Deceased: ${order.memorialDetails.deceasedName}, Design: ${order.designId}, Value: R${(order.pricing.totalPrice / 100).toFixed(2)}`);
+      console.log(`   ⚡ GoHighLevel automation will create opportunity based on tag 'order-${order.id}'`);
 
       // Upload memorial photo if available (non-blocking)
       if (order.memorialDetails.uploadedImage) {
@@ -633,7 +566,7 @@ export class GoHighLevelService {
         console.log('📸 [PHOTO UPLOAD] No memorial photo in order - skipping upload');
       }
 
-      return { contactId, opportunityId, isNew: true };
+      return { contactId, opportunityId: null, isNew: true }; // Opportunity will be created by automation
     } catch (error) {
       console.error('Failed to sync order to GoHighLevel:', error);
       return null;
@@ -663,17 +596,17 @@ export function createGoHighLevelService(): GoHighLevelService | null {
 
   console.log('GoHighLevel CRM integration configured successfully');
   console.log(`- Location ID: ${locationId}`);
+  console.log('- Using AUTOMATION-BASED approach for multi-memorial orders');
+  console.log('- Each order gets a unique tag (order-EL-XXXXXX-NNNNN) to trigger automation');
+  console.log('- Memorial details stored in contact custom fields with order prefix');
+  console.log('- GoHighLevel automation creates opportunities from contact data');
   
   if (config.pipelineId && config.pendingStageId) {
-    console.log(`- Pipeline ID: ${config.pipelineId}`);
+    console.log(`- Pipeline ID (for automations): ${config.pipelineId}`);
     console.log(`- Pending Stage ID: ${config.pendingStageId}`);
     if (config.paidStageId) {
       console.log(`- Paid Stage ID: ${config.paidStageId}`);
     }
-    console.log('- Creating opportunities via API for each memorial/order');
-  } else {
-    console.log('- Pipeline/Stage IDs not set - opportunities will not be created automatically');
-    console.log('- Set GOHIGHLEVEL_PIPELINE_ID and GOHIGHLEVEL_PENDING_STAGE_ID to enable');
   }
 
   return new GoHighLevelService(config);
