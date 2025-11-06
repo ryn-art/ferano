@@ -299,7 +299,7 @@ export class GoHighLevelService {
   /**
    * Create an opportunity in GoHighLevel
    * Each memorial/order gets its own opportunity
-   * NOTE: locationId must be in the request body for v1 API
+   * NOTE: locationId MUST be passed as a query parameter for v1 API
    */
   async createOpportunity(opportunityData: GoHighLevelOpportunity): Promise<string> {
     try {
@@ -307,10 +307,8 @@ export class GoHighLevelService {
       const response = await this.makeRequest<OpportunityResponse>(
         '/opportunities/',
         'POST',
-        {
-          ...opportunityData,
-          locationId: this.config.locationId // locationId in request body
-        }
+        opportunityData,
+        { locationId: this.config.locationId } // locationId as query parameter
       );
       console.log(`✅ Opportunity created successfully: ${response.opportunity.id}`);
       return response.opportunity.id;
