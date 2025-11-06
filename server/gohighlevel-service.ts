@@ -32,12 +32,12 @@ interface ContactResponse {
 }
 
 interface GoHighLevelOpportunity {
-  title: string;
+  name: string;
   pipelineId: string;
   pipelineStageId: string;
   contactId: string;
   status: 'open' | 'won' | 'lost' | 'abandoned';
-  monetaryValue: number;
+  monetaryValue?: number;
   notes?: string;
 }
 
@@ -303,7 +303,7 @@ export class GoHighLevelService {
    */
   async createOpportunity(opportunityData: GoHighLevelOpportunity): Promise<string> {
     try {
-      console.log(`Creating opportunity: ${opportunityData.title}`);
+      console.log(`Creating opportunity: ${opportunityData.name}`);
       const response = await this.makeRequest<OpportunityResponse>(
         '/opportunities/',
         'POST',
@@ -516,7 +516,7 @@ export class GoHighLevelService {
             }
             
             const opportunityData: GoHighLevelOpportunity = {
-              title: opportunityTitle,
+              name: opportunityTitle,
               pipelineId: this.config.pipelineId,
               pipelineStageId: this.config.pendingStageId,
               contactId: order.gohighlevelContactId,
@@ -685,7 +685,7 @@ export class GoHighLevelService {
           }
           
           const opportunityData: GoHighLevelOpportunity = {
-            title: opportunityTitle,
+            name: opportunityTitle,
             pipelineId: this.config.pipelineId,
             pipelineStageId: this.config.pendingStageId,
             contactId: contactId,
