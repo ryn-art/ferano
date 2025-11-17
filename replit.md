@@ -17,6 +17,15 @@ The system automatically detects which supplier each order came from based on th
 
 ## Recent Changes
 
+### November 17, 2025
+- **GoHighLevel Multi-Memorial Architecture**: Refactored CRM integration to use custom fields approach
+  - Changed from API-created opportunities to automation-triggered opportunities
+  - Memorial data now stored in contact custom fields with order ID prefix (e.g., `order_{orderId}_deceased_name`)
+  - Supports multiple memorials per customer without data overwrites
+  - Memorial photo URLs stored in order-specific custom fields
+  - Opportunities should be created manually or via GoHighLevel automation based on contact tags
+  - Eliminated unreliable v1 API opportunity creation (was returning 404 but creating with wrong data)
+
 ### October 31, 2025
 - **Memorial Photo Upload to GoHighLevel**: Implemented automatic memorial photo upload to GoHighLevel CRM
   - Photos stored in Replit object storage (public/memorial-photos directory)
@@ -82,56 +91,48 @@ Preferred communication style: Simple, everyday language.
 
 ### GoHighLevel CRM Integration
 
-The system integrates with GoHighLevel CRM using v1 API for contact management and automation-based opportunity creation:
+The system integrates with GoHighLevel CRM using v1 API for contact management with custom fields approach for multi-memorial orders:
 
 **Integration Flow:**
-1. **Order Creation** → Creates contact in GoHighLevel with tags and custom fields
-2. **GoHighLevel Automation** → Automatically creates opportunity based on contact tags
-3. **Payment Completion** → Updates contact `payment_status` field to trigger automation
-4. **Payment Failure** → Updates contact `payment_status` field to "failed"
+1. **Order Creation** → Creates contact in GoHighLevel with tags and order-specific custom fields
+2. **Multiple Memorials** → Each memorial's data stored in custom fields with unique order ID prefix
+3. **Payment Status** → Updates contact `payment_status` field and tags
+4. **Opportunity Creation** → Manual or via GoHighLevel automation (webhook/tag-based triggers)
 
-**Contact Custom Fields:**
-The following custom fields are populated on contact creation and updated when payment status changes:
+**Multi-Memorial Architecture:**
+Each customer order creates/updates one contact with memorial data stored in custom fields using the pattern: `order_{orderId}_{fieldName}`
 
-**Order Information:**
-- `order_id`: Unique order identifier
-- `supplier_name`: Name of the supplier processing the order
-- `design_id`: Tombstone design code
-- `total_amount`: Total order amount in Rand
+Example for order EL-251117-00001:
+- `order_EL-251117-00001_deceased_name`: "John Doe"
+- `order_EL-251117-00001_design_id`: "TD-001"
+- `order_EL-251117-00001_total_amount`: "15000"
 
-**Memorial Details:**
+**Contact Custom Fields (Per Order):**
+
+**Customer-Level Fields:**
+- `supplier_name`: Name of the supplier processing the order (shared across orders)
+- `payment_status`: Current payment status ("pending", "paid", "failed")
+
+**Order-Specific Fields (with prefix `order_{orderId}_`):**
 - `deceased_name`: Name of the deceased for the memorial
+- `design_id`: Tombstone design code
 - `birth_date`: Birth date of the deceased
 - `death_date`: Death date of the deceased
 - `epitaph`: Memorial inscription text
-
-**Customization Options:**
 - `engraved_name`: "Yes" or "No" indicating if name engraving was selected
 - `engraving_color`: Color of engraving (gold, silver, etc.)
 - `engraved_pillars`: "Yes" or "No" for pillar engraving
 - `polished_back`: "Yes" or "No" for polished back
-
-**Delivery/Courier Information (Updated on payment status change):**
 - `delivery_method`: Delivery method selected (factory-pickup, delivery, installation)
-- `delivery_address`: Street address for delivery/installation
-- `delivery_city`: City for delivery/installation
-- `delivery_province`: Province for delivery/installation
-- `delivery_postal_code`: Postal code for delivery/installation
-
-**Installation-Specific Fields (Only for installation orders):**
-- `grave_number`: Grave/plot number for installation
-- `installation_contact_name`: On-site contact person name
-- `installation_contact_phone`: On-site contact person phone
-
-**Payment Status (Updated automatically):**
-- **`payment_status`**: Payment status ("pending", "paid", "failed") - updated when payment gateway processes payment
-
-**Memorial Photo (Uploaded automatically):**
-- **`memorial_photo`**: Public URL to memorial photo stored in Replit object storage
-  - Photos stored in: `public/memorial-photos` directory
-  - URL format: Signed Google Cloud Storage URL (7-day expiry)
-  - Accessible by GoHighLevel staff via the URL in the custom field
-  - Fallback: Photos also sent as email attachments to suppliers
+- `delivery_address`: Street address for delivery/installation (if applicable)
+- `delivery_city`: City for delivery/installation (if applicable)
+- `delivery_province`: Province for delivery/installation (if applicable)
+- `delivery_postal_code`: Postal code for delivery/installation (if applicable)
+- `grave_number`: Grave/plot number (installation only)
+- `installation_contact_name`: On-site contact person name (installation only)
+- `installation_contact_phone`: On-site contact person phone (installation only)
+- `total_amount`: Total order amount in Rand
+- `memorial_photo`: Public URL to memorial photo in Replit object storage (if uploaded)
 
 **Contact Tags:**
 - `payment pending`: Applied when order is created (payment not yet verified)
