@@ -101,6 +101,33 @@ export class GoHighLevelService {
   }
 
   /**
+   * Search for existing contacts by email
+   */
+  private async searchContactByEmail(email: string): Promise<string | null> {
+    try {
+      console.log(`[GHL] Searching for existing contact with email: ${email}`);
+      const response = await this.makeRequest<any>(
+        '/contacts/',
+        'GET',
+        undefined,
+        { email }
+      );
+      
+      if (response.contacts && response.contacts.length > 0) {
+        const contactId = response.contacts[0].id;
+        console.log(`[GHL] ✅ Found existing contact: ${contactId}`);
+        return contactId;
+      }
+      
+      console.log(`[GHL] No existing contact found for email: ${email}`);
+      return null;
+    } catch (error) {
+      console.error('[GHL] Error searching for contact:', error);
+      return null;
+    }
+  }
+
+  /**
    * Get memorial photo custom field ID from environment variable
    * The field ID is stored in GOHIGHLEVEL_MEMORIAL_PHOTO_FIELD_ID
    * This avoids API calls since GoHighLevel v1 API doesn't support custom fields listing
@@ -401,9 +428,15 @@ export class GoHighLevelService {
       };
       const paymentTag = tagMap[paymentStatus];
       
-      // If order already has contact, add this memorial's data to custom fields
-      if (order.gohighlevelContactId) {
-        console.log(`Adding memorial ${order.id} to existing contact ${order.gohighlevelContactId}...`);
+      // Search for existing contact by email (for multi-memorial orders)
+      let existingContactId = order.gohighlevelContactId;
+      if (!existingContactId) {
+        existingContactId = await this.searchContactByEmail(order.customerDetails.email);
+      }
+      
+      // If order already has contact or we found one, add this memorial's data to custom fields
+      if (existingContactId) {
+        console.log(`Adding memorial ${order.id} to existing contact ${existingContactId}...`);
         
         // Build tags: payment status + standard tags + supplier tag
         const updateTags = [paymentTag, 'diy memorial', 'retail'];
@@ -452,7 +485,7 @@ export class GoHighLevelService {
         
         // Update contact with memorial data
         await this.makeRequest(
-          `/contacts/${order.gohighlevelContactId}`,
+          `/contacts/${existingContactId}`,
           'PUT',
           {
             tags: updateTags,
@@ -465,7 +498,7 @@ export class GoHighLevelService {
         console.log(`   💾 All memorial data stored in contact custom fields with prefix: ${orderPrefix}`);
         
         return {
-          contactId: order.gohighlevelContactId,
+          contactId: existingContactId,
           opportunityId: null, // Opportunities should be created manually or via automation
           isNew: false
         };
