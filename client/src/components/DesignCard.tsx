@@ -46,7 +46,7 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   return (
     <Card 
       id={`design-${design.id}`}
-      className="flex-shrink-0 w-72 sm:w-80 md:w-80 min-w-[18rem] sm:min-w-[20rem] bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+      className="flex-shrink-0 w-80 bg-card border border-border shadow-lg hover:shadow-xl transition-shadow flex flex-col"
       style={{ scrollSnapAlign: "start", minHeight: "520px" }}
       data-testid={`card-design-${design.id}`}
     >
@@ -105,20 +105,19 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
           <div className="flex gap-2">
             <Button 
               onClick={() => onSelectDesign(design.id)}
-              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm md:text-base whitespace-nowrap px-2 sm:px-4"
+              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
               data-testid={`button-customize-${design.id}`}
             >
-              <span className="hidden sm:inline">Select Design</span>
-              <span className="sm:hidden">Select</span>
+              Select Design
             </Button>
             <Button 
               onClick={addToCart}
               variant="outline"
-              className="flex-1 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-xs sm:text-sm md:text-base whitespace-nowrap px-2 sm:px-4"
+              className="flex-1 border-primary text-primary hover:bg-primary hover:text-primary-foreground"
               data-testid={`button-add-to-cart-${design.id}`}
             >
-              <ShoppingCart className="h-4 w-4 sm:mr-2" />
-              <span className="hidden sm:inline">Add to Cart</span>
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Add to Cart
             </Button>
           </div>
         </div>
