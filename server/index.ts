@@ -3,6 +3,8 @@ import path from "path";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { setupAuth } from "./auth";
+import { storage } from "./storage";
+import { startReminderService } from "./reminder-service";
 
 const app = express();
 
@@ -87,6 +89,8 @@ app.use(express.urlencoded({ extended: false, limit: '50mb' }));
     
     server.listen(port, "0.0.0.0", () => {
       log(`serving on port ${port}`);
+      
+      startReminderService(storage);
     });
 
     server.on('error', (error: NodeJS.ErrnoException) => {

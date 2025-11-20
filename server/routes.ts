@@ -10,6 +10,7 @@ import { payFastAPI, type PayFastNotificationData } from "./payfast";
 import { sendOrderPlacedNotification, sendPaymentCompletedNotification } from "./notification-service";
 import { ObjectStorageService } from "./objectStorage";
 import { createGoHighLevelService } from "./gohighlevel-service";
+import { checkAndSendReminders } from "./reminder-service";
 import { z } from "zod";
 
 // Initialize GoHighLevel service
@@ -873,6 +874,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to fetch order:", error);
       res.status(500).json({ message: "Failed to fetch order" });
+    }
+  });
+
+  // Manually trigger reminder check (admin only)
+  app.post("/api/reminders/check", requireAdminAuth, async (req, res) => {
+    try {
+      console.log("🔔 Manual reminder check triggered");
+      const result = await checkAndSendReminders(storage);
+      
+      res.json({
+        success: true,
+        message: `Reminder check complete: ${result.sent} sent, ${result.failed} failed out of ${result.checked} checked`,
+        ...result
+      });
+    } catch (error) {
+      console.error("Failed to run reminder check:", error);
+      
+      if (error instanceof Error && error.message.includes("not implemented in MemStorage")) {
+        return res.status(501).json({ 
+          success: false,
+          message: "Reminder service not available with in-memory storage. Order groups require database storage.",
+          error: error.message
+        });
+      }
+      
+      res.status(500).json({ 
+        success: false,
+        message: "Failed to run reminder check",
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
     }
   });
 

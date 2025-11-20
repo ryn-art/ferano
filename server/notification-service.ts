@@ -590,3 +590,193 @@ export async function sendPaymentCompletedNotification(order: Order, transaction
     attachments: attachments.length > 0 ? attachments : undefined,
   });
 }
+
+export async function sendReminderEmailNotification(
+  orderGroup: { id: string; customerDetails: any },
+  pendingOrders: Array<{ id: string; designId: string }>,
+  supplierBranding?: SupplierBranding
+): Promise<boolean> {
+  const emailTemplate = generateReminderEmailTemplate(orderGroup, pendingOrders, supplierBranding);
+  
+  // Send reminder to customer (not supplier)
+  const customerEmail = orderGroup.customerDetails.email;
+  const customerName = `${orderGroup.customerDetails.firstName} ${orderGroup.customerDetails.lastName}`;
+  
+  console.log(`Sending reminder email to customer: ${customerEmail}`);
+  
+  return await sendEmail({
+    to: customerEmail,
+    from: FROM_EMAIL,
+    subject: `⏰ Complete Your Memorial Details - Order Group #${orderGroup.id}`,
+    html: emailTemplate,
+  });
+}
+
+function generateReminderEmailTemplate(
+  orderGroup: { id: string; customerDetails: any },
+  pendingOrders: Array<{ id: string; designId: string }>,
+  supplierBranding?: SupplierBranding
+): string {
+  const customerName = orderGroup.customerDetails.firstName;
+  const continueUrl = `${process.env.REPLIT_DEV_DOMAIN || 'https://d2dmemorial.co.za'}/memorial-wizard?orderGroupId=${orderGroup.id}`;
+  
+  const brandingColors = supplierBranding ? {
+    primary: supplierBranding.primaryColor,
+    secondary: supplierBranding.secondaryColor
+  } : {
+    primary: '#2c1810',
+    secondary: '#d4af37'
+  };
+  
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          line-height: 1.6;
+          color: #333333;
+          background-color: #f5f5f5;
+          margin: 0;
+          padding: 0;
+        }
+        .email-container {
+          max-width: 600px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 8px;
+          overflow: hidden;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+          background: linear-gradient(135deg, ${brandingColors.primary} 0%, ${brandingColors.secondary} 100%);
+          color: #ffffff;
+          padding: 30px 20px;
+          text-align: center;
+        }
+        .header h1 {
+          margin: 0;
+          font-size: 24px;
+          font-weight: 600;
+        }
+        .content {
+          padding: 30px 20px;
+        }
+        .greeting {
+          font-size: 18px;
+          color: ${brandingColors.primary};
+          margin-bottom: 20px;
+        }
+        .message {
+          margin-bottom: 25px;
+          color: #555555;
+        }
+        .pending-list {
+          background-color: #f9f9f9;
+          border-left: 4px solid ${brandingColors.secondary};
+          padding: 15px 20px;
+          margin: 20px 0;
+        }
+        .pending-list h3 {
+          margin: 0 0 10px 0;
+          color: ${brandingColors.primary};
+          font-size: 16px;
+        }
+        .pending-item {
+          padding: 8px 0;
+          border-bottom: 1px solid #e0e0e0;
+        }
+        .pending-item:last-child {
+          border-bottom: none;
+        }
+        .cta-button {
+          display: inline-block;
+          background: linear-gradient(135deg, ${brandingColors.primary} 0%, ${brandingColors.secondary} 100%);
+          color: #ffffff;
+          text-decoration: none;
+          padding: 14px 32px;
+          border-radius: 6px;
+          font-weight: 600;
+          font-size: 16px;
+          margin: 20px 0;
+          text-align: center;
+        }
+        .cta-container {
+          text-align: center;
+          margin: 30px 0;
+        }
+        .footer {
+          background-color: #f9f9f9;
+          padding: 20px;
+          text-align: center;
+          color: #777777;
+          font-size: 14px;
+          border-top: 1px solid #e0e0e0;
+        }
+        .note {
+          background-color: #fff9e6;
+          border-left: 4px solid ${brandingColors.secondary};
+          padding: 12px 16px;
+          margin: 20px 0;
+          color: #666666;
+          font-size: 14px;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="email-container">
+        <div class="header">
+          <h1>⏰ Memorial Details Reminder</h1>
+        </div>
+        
+        <div class="content">
+          <div class="greeting">
+            Hello ${customerName},
+          </div>
+          
+          <div class="message">
+            <p>Thank you for your recent order with us. We noticed that you haven't completed the memorial details for your order yet.</p>
+            
+            <p>To finalize your memorial order, we need you to provide the details for each design you've selected. This includes information about the deceased, customization options, and delivery preferences.</p>
+          </div>
+          
+          <div class="pending-list">
+            <h3>📋 Pending Memorial Details (${pendingOrders.length} ${pendingOrders.length === 1 ? 'design' : 'designs'})</h3>
+            ${pendingOrders.map((order, index) => `
+              <div class="pending-item">
+                <strong>Memorial ${index + 1}:</strong> Design ${order.designId}
+              </div>
+            `).join('')}
+          </div>
+          
+          <div class="cta-container">
+            <a href="${continueUrl}" class="cta-button">
+              Continue Memorial Details
+            </a>
+          </div>
+          
+          <div class="note">
+            <strong>💡 Why is this important?</strong><br>
+            We can only begin production on your memorial once all details are provided. The sooner you complete this step, the sooner we can start creating your beautiful tribute.
+          </div>
+          
+          <div class="message">
+            <p>If you need any assistance or have questions, please don't hesitate to reach out to us.</p>
+            
+            <p>With care and respect,<br>
+            <strong>${supplierBranding?.supplierName || 'Elite Memorials'} Team</strong></p>
+          </div>
+        </div>
+        
+        <div class="footer">
+          <p>Order Group ID: ${orderGroup.id}</p>
+          <p>This is an automated reminder to help you complete your memorial order.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+}

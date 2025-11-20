@@ -51,6 +51,8 @@ export interface IStorage {
   updateOrderGroupGoHighLevelContactId(id: string, gohighlevelContactId: string): Promise<OrderGroup | undefined>;
   updateOrderGroupOverallStatus(id: string, overallStatus: string): Promise<OrderGroup | undefined>;
   getOrdersByGroupId(orderGroupId: string): Promise<Order[]>;
+  getIncompleteOrderGroups(): Promise<OrderGroup[]>;
+  updateOrderGroupReminderSent(id: string): Promise<OrderGroup | undefined>;
   
   // ITN tracking for idempotency
   isITNProcessed(itnId: string): Promise<boolean>;
@@ -667,6 +669,14 @@ export class MemStorage implements IStorage {
     throw new Error("Order groups not implemented in MemStorage");
   }
 
+  async getIncompleteOrderGroups(): Promise<OrderGroup[]> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
+  async updateOrderGroupReminderSent(id: string): Promise<OrderGroup | undefined> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
   async getOrdersByGroupId(orderGroupId: string): Promise<Order[]> {
     throw new Error("Order groups not implemented in MemStorage");
   }
@@ -1028,6 +1038,38 @@ export class DbStorage implements IStorage {
       .update(orderGroups)
       .set({ 
         overallStatus, 
+        updatedAt: new Date() 
+      })
+      .where(eq(orderGroups.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getIncompleteOrderGroups(): Promise<OrderGroup[]> {
+    const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    
+    const incomplete = await db
+      .select()
+      .from(orderGroups)
+      .where(
+        and(
+          eq(orderGroups.overallStatus, "payment_successful"),
+          lt(orderGroups.createdAt, twentyFourHoursAgo),
+          or(
+            isNull(orderGroups.lastReminderSentAt),
+            lt(orderGroups.lastReminderSentAt, twentyFourHoursAgo)
+          )
+        )
+      );
+    
+    return incomplete;
+  }
+
+  async updateOrderGroupReminderSent(id: string): Promise<OrderGroup | undefined> {
+    const [updated] = await db
+      .update(orderGroups)
+      .set({ 
+        lastReminderSentAt: new Date(),
         updatedAt: new Date() 
       })
       .where(eq(orderGroups.id, id))
