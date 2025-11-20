@@ -210,9 +210,9 @@ export default function Homepage() {
           </div>
 
           {/* Design Gallery */}
-          <div className="relative px-4 sm:px-8 md:px-12 lg:px-20">
+          <div className="relative px-2 sm:px-8 md:px-12 lg:px-20">
             <div 
-              className="flex overflow-x-auto design-scroll pb-4 gap-3 sm:gap-4 md:gap-6" 
+              className="flex overflow-x-auto design-scroll pb-4 gap-2 sm:gap-4 md:gap-6" 
               style={{ scrollSnapType: "x mandatory" }}
               data-testid="design-gallery"
             >
