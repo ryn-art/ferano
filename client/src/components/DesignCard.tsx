@@ -105,19 +105,20 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
           <div className="flex gap-2">
             <Button 
               onClick={() => onSelectDesign(design.id)}
-              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-sm sm:text-base"
+              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm md:text-base whitespace-nowrap px-2 sm:px-4"
               data-testid={`button-customize-${design.id}`}
             >
-              Select Design
+              <span className="hidden sm:inline">Select Design</span>
+              <span className="sm:hidden">Select</span>
             </Button>
             <Button 
               onClick={addToCart}
               variant="outline"
-              className="flex-1 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-sm sm:text-base"
+              className="flex-1 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-xs sm:text-sm md:text-base whitespace-nowrap px-2 sm:px-4"
               data-testid={`button-add-to-cart-${design.id}`}
             >
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              Add to Cart
+              <ShoppingCart className="h-4 w-4 sm:mr-2" />
+              <span className="hidden sm:inline">Add to Cart</span>
             </Button>
           </div>
         </div>
