@@ -19,6 +19,7 @@ import OrderSummary from "@/pages/OrderSummary";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import PaymentCancelled from "@/pages/PaymentCancelled";
 import PaymentError from "@/pages/PaymentError";
+import MemorialDetailsWizard from "@/pages/MemorialDetailsWizard";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import AdminITNLogs from "@/pages/AdminITNLogs";
@@ -170,6 +171,17 @@ function App() {
                 </main>
                 <Footer />
               </div>
+            </Route>
+            <Route path="/order-group/:orderGroupId/details">
+              {(params) => (
+                <div className="min-h-screen flex flex-col">
+                  <Header />
+                  <main className="flex-1">
+                    <MemorialDetailsWizard />
+                  </main>
+                  <Footer />
+                </div>
+              )}
             </Route>
             <Route>
               <div className="min-h-screen flex flex-col">

@@ -740,6 +740,103 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get order group with orders (public - for wizard)
+  app.get("/api/order-groups/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      // Fetch order group
+      const orderGroup = await storage.getOrderGroupById(id);
+      if (!orderGroup) {
+        return res.status(404).json({ message: "Order group not found" });
+      }
+
+      // Fetch all orders in this group
+      const orders = await storage.getOrdersByGroupId(id);
+      
+      res.json({
+        orderGroup,
+        orders,
+      });
+    } catch (error) {
+      console.error("Failed to fetch order group:", error);
+      res.status(500).json({ message: "Failed to fetch order group" });
+    }
+  });
+
+  // Update order memorial details (public - for wizard)
+  app.patch("/api/orders/:id/details", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const detailsData = req.body;
+
+      // Get existing order
+      const order = await storage.getOrderById(id);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+
+      // Build updates object, only including provided fields
+      const updates: any = {};
+      
+      // Only update memorialDetails if core fields are provided
+      if (detailsData.deceasedName && detailsData.birthDate && detailsData.deathDate) {
+        updates.memorialDetails = {
+          deceasedName: detailsData.deceasedName,
+          birthDate: detailsData.birthDate,
+          deathDate: detailsData.deathDate,
+          ...(detailsData.inscription !== undefined && { inscription: detailsData.inscription }),
+        };
+      }
+      
+      // Only update customizations if at least one customization field is provided
+      if (detailsData.engravedName !== undefined || detailsData.engravedPillars !== undefined || detailsData.polishedBack !== undefined || detailsData.engravingColor !== undefined) {
+        updates.customizations = {
+          ...(detailsData.engravedName !== undefined && { engravedName: detailsData.engravedName }),
+          ...(detailsData.engravingColor !== undefined && { engravingColor: detailsData.engravingColor }),
+          ...(detailsData.engravedPillars !== undefined && { engravedPillars: detailsData.engravedPillars }),
+          ...(detailsData.polishedBack !== undefined && { polishedBack: detailsData.polishedBack }),
+        };
+      }
+      
+      // Only update deliveryDetails if deliveryMethod is provided
+      if (detailsData.deliveryMethod !== undefined) {
+        updates.deliveryDetails = {
+          ...(detailsData.deliveryMethod !== undefined && { deliveryMethod: detailsData.deliveryMethod }),
+          ...(detailsData.address !== undefined && { address: detailsData.address }),
+          ...(detailsData.city !== undefined && { city: detailsData.city }),
+          ...(detailsData.province !== undefined && { province: detailsData.province }),
+          ...(detailsData.postalCode !== undefined && { postalCode: detailsData.postalCode }),
+          ...(detailsData.graveNumber !== undefined && { graveNumber: detailsData.graveNumber }),
+          ...(detailsData.contactPersonName !== undefined && { contactPersonName: detailsData.contactPersonName }),
+          ...(detailsData.contactPersonPhone !== undefined && { contactPersonPhone: detailsData.contactPersonPhone }),
+        };
+      }
+      
+      // Mark as completed
+      updates.detailsStatus = "details_completed";
+      
+      const updatedOrder = await storage.updateOrderDetails(id, updates);
+
+      console.log(`Order ${id} details updated and marked as completed`);
+
+      // Sync to GoHighLevel after details are completed
+      if (goHighLevelService && updatedOrder) {
+        try {
+          await goHighLevelService.syncOrderToGoHighLevel(updatedOrder, 'pending');
+          console.log(`Order ${id} synced to GoHighLevel with complete details`);
+        } catch (ghlError) {
+          console.error(`Failed to sync order ${id} to GoHighLevel (non-blocking):`, ghlError);
+        }
+      }
+
+      res.json(updatedOrder);
+    } catch (error) {
+      console.error("Failed to update order details:", error);
+      res.status(500).json({ message: "Failed to update order details" });
+    }
+  });
+
   // Get order by ID (admin only)
   app.get("/api/orders/:id", requireAdminAuth, async (req, res) => {
     try {

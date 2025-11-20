@@ -621,9 +621,16 @@ export class MemStorage implements IStorage {
   }): Promise<Order | undefined> {
     const order = this.orders.get(id);
     if (order) {
-      if (details.memorialDetails) order.memorialDetails = details.memorialDetails;
-      if (details.deliveryDetails) order.deliveryDetails = details.deliveryDetails;
-      if (details.customizations) order.customizations = details.customizations;
+      // Deep merge nested objects to preserve existing fields
+      if (details.memorialDetails) {
+        order.memorialDetails = { ...(order.memorialDetails || {}), ...details.memorialDetails };
+      }
+      if (details.deliveryDetails) {
+        order.deliveryDetails = { ...(order.deliveryDetails || {}), ...details.deliveryDetails };
+      }
+      if (details.customizations) {
+        order.customizations = { ...(order.customizations || {}), ...details.customizations };
+      }
       if (details.pricing) order.pricing = details.pricing;
       if (details.detailsStatus) order.detailsStatus = details.detailsStatus;
       order.updatedAt = new Date();
@@ -922,10 +929,24 @@ export class DbStorage implements IStorage {
     pricing?: any;
     detailsStatus?: string;
   }): Promise<Order | undefined> {
+    // First get existing order to deep-merge nested objects
+    const existingOrder = await this.getOrderById(id);
+    if (!existingOrder) {
+      return undefined;
+    }
+
     const updates: any = { updatedAt: new Date() };
-    if (details.memorialDetails) updates.memorialDetails = details.memorialDetails;
-    if (details.deliveryDetails) updates.deliveryDetails = details.deliveryDetails;
-    if (details.customizations) updates.customizations = details.customizations;
+    
+    // Deep merge nested objects to preserve existing fields
+    if (details.memorialDetails) {
+      updates.memorialDetails = { ...(existingOrder.memorialDetails || {}), ...details.memorialDetails };
+    }
+    if (details.deliveryDetails) {
+      updates.deliveryDetails = { ...(existingOrder.deliveryDetails || {}), ...details.deliveryDetails };
+    }
+    if (details.customizations) {
+      updates.customizations = { ...(existingOrder.customizations || {}), ...details.customizations };
+    }
     if (details.pricing) updates.pricing = details.pricing;
     if (details.detailsStatus) updates.detailsStatus = details.detailsStatus;
 
