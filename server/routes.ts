@@ -552,6 +552,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Helper function to create canonical placeholder order data
+  function createPlaceholderOrderData(
+    designId: string,
+    basePrice: number,
+    customerDetails: any,
+    paymentMethod: string | null,
+    supplierId: string | null,
+    supplierName: string | null,
+    referralSource: string | null,
+    orderGroupId: string
+  ) {
+    return {
+      designId,
+      customerDetails,
+      memorialDetails: {
+        deceasedName: "PENDING",
+        birthDate: "PENDING",
+        deathDate: "PENDING",
+        inscription: "",
+      },
+      deliveryDetails: {
+        deliveryMethod: "factory-pickup" as const,
+        address: "",
+        city: "",
+        province: "",
+        postalCode: "",
+        graveNumber: "",
+        contactPersonName: "",
+        contactPersonPhone: "",
+      },
+      customizations: {
+        deliveryMethod: "factory-pickup" as const,
+        engravedName: false,
+        engravingColor: "gold" as const,
+        engravedPillars: false,
+        polishedBack: false,
+      },
+      pricing: {
+        basePrice,
+        engravedNamePrice: 0,
+        engravedPillarsPrice: 0,
+        polishedBackPrice: 0,
+        deliveryPrice: 0,
+        couponDiscount: 0,
+        totalPrice: basePrice,
+      },
+      status: "pending" as const,
+      paymentMethod,
+      paymentStatus: "pending" as const,
+      supplierId,
+      supplierName,
+      referralSource,
+      orderGroupId,
+      detailsStatus: "details_pending" as const,
+    };
+  }
+
   // Create order group from cart (multiple orders in one transaction)
   app.post("/api/order-groups", async (req, res) => {
     try {
@@ -578,10 +635,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         supplierName = supplierBranding.supplierName;
       }
 
-      // Calculate totals
-      const subtotal = cartItems.reduce((sum: number, item: any) => sum + item.pricing.totalPrice, 0);
-      const totalDeliveryFees = cartItems.reduce((sum: number, item: any) => sum + item.pricing.deliveryPrice, 0);
-      const totalDiscount = cartItems.reduce((sum: number, item: any) => sum + item.pricing.couponDiscount, 0);
+      // Calculate totals from SimpleCartItem (only basePrice available at this stage)
+      const subtotal = cartItems.reduce((sum: number, item: any) => sum + (item.basePrice || 0), 0);
       const grandTotal = subtotal;
 
       // Create order group
@@ -589,8 +644,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         customerDetails,
         pricing: {
           subtotal,
-          totalDeliveryFees,
-          totalDiscount,
+          totalDeliveryFees: 0, // Delivery fees calculated after details are filled
+          totalDiscount: 0,
           grandTotal,
         },
         paymentMethod: paymentMethod || null,
@@ -601,66 +656,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
         itemCount: cartItems.length,
       });
 
-      console.log(`Created order group ${orderGroup.id} with ${cartItems.length} items`);
+      console.log(`Created order group ${orderGroup.id} with ${cartItems.length} placeholder orders`);
 
-      // Create individual orders linked to this group
+      // Create placeholder orders linked to this group
+      // These orders will have details filled in the wizard after payment
       const createdOrders = [];
-      let sharedGhlContactId: string | null = null;
       
       for (let i = 0; i < cartItems.length; i++) {
         const item = cartItems[i];
         
-        // Create the order
-        const order = await storage.createOrder({
-          designId: item.designId,
+        // Create placeholder order with detailsStatus="details_pending"
+        // Memorial details, customizations, and delivery will be collected in wizard
+        const orderData = createPlaceholderOrderData(
+          item.designId,
+          item.basePrice || 0,
           customerDetails,
-          memorialDetails: item.memorialDetails,
-          deliveryDetails: item.deliveryDetails,
-          customizations: item.customizations,
-          pricing: item.pricing,
-          status: "pending",
-          paymentMethod: paymentMethod || null,
-          paymentStatus: "pending",
+          paymentMethod || null,
           supplierId,
           supplierName,
-          referralSource: referralSource || null,
-          orderGroupId: orderGroup.id,
-        });
+          referralSource || null,
+          orderGroup.id
+        );
         
-        console.log(`Created order ${order.id} for design ${item.designId} (${i+1}/${cartItems.length})`);
+        const order = await storage.createOrder(orderData);
         
-        // Sync ALL orders to GoHighLevel to create opportunities
-        // First order creates the contact, subsequent orders reuse it
-        if (goHighLevelService) {
-          try {
-            // If we already have a contact ID from the first order, set it before syncing
-            if (i > 0 && sharedGhlContactId) {
-              // Temporarily set the contact ID so syncOrderToGoHighLevel knows to reuse it
-              order.gohighlevelContactId = sharedGhlContactId;
-            }
-            
-            const ghlResult = await goHighLevelService.syncOrderToGoHighLevel(order, 'pending');
-            
-            if (ghlResult) {
-              // Save contact ID from first order
-              if (i === 0) {
-                sharedGhlContactId = ghlResult.contactId;
-                console.log(`✅ Order ${order.id} (1/${cartItems.length}) - CONTACT CREATED: ${ghlResult.contactId}`);
-              } else {
-                console.log(`✅ Order ${order.id} (${i+1}/${cartItems.length}) - Reused contact: ${ghlResult.contactId}`);
-              }
-              
-              // Store GHL IDs in database
-              await storage.updateOrderGoHighLevelIds(order.id, ghlResult.contactId, ghlResult.opportunityId);
-              
-              if (ghlResult.opportunityId) {
-                console.log(`   └─ Opportunity created: ${ghlResult.opportunityId} - "${item.memorialDetails.deceasedName} Memorial - ${item.designId}"`);
-              }
-            }
-          } catch (ghlError) {
-            console.error(`⚠️ Failed to sync order ${order.id} to GoHighLevel (non-blocking):`, ghlError);
-          }
-        }
+        console.log(`Created placeholder order ${order.id} for design ${item.designId} (${i+1}/${cartItems.length}) - details pending`);
+        
+        // DO NOT sync to GoHighLevel yet - sync will happen after details are filled in wizard
         
         createdOrders.push(order);
       }

@@ -1,11 +1,10 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import type { CartItem, CartTotals } from '@/lib/cart-types';
+import type { SimpleCartItem, CartTotals } from '@/lib/cart-types';
 
 interface CartContextType {
-  items: CartItem[];
+  items: SimpleCartItem[];
   totals: CartTotals;
-  addItem: (item: CartItem) => void;
-  updateItem: (itemId: string, updates: Partial<CartItem>) => void;
+  addItem: (item: SimpleCartItem) => void;
   removeItem: (itemId: string) => void;
   clearCart: () => void;
   itemCount: number;
@@ -13,24 +12,21 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const CART_STORAGE_KEY = 'elitememorials_cart';
+const CART_STORAGE_KEY = 'elitememorials_simple_cart';
 
-function calculateTotals(items: CartItem[]): CartTotals {
-  const subtotal = items.reduce((sum, item) => sum + item.pricing.totalPrice, 0);
-  const totalDeliveryFees = items.reduce((sum, item) => sum + item.pricing.deliveryPrice, 0);
-  const totalDiscount = items.reduce((sum, item) => sum + item.pricing.couponDiscount, 0);
-  const grandTotal = subtotal;
+function calculateTotals(items: SimpleCartItem[]): CartTotals {
+  const subtotal = items.reduce((sum, item) => sum + item.basePrice, 0);
 
   return {
     subtotal,
-    totalDeliveryFees,
-    totalDiscount,
-    grandTotal,
+    totalDeliveryFees: 0, // No delivery fees until details are filled
+    totalDiscount: 0, // No discounts at this stage
+    grandTotal: subtotal,
   };
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<SimpleCartItem[]>([]);
   const [totals, setTotals] = useState<CartTotals>({
     subtotal: 0,
     totalDeliveryFees: 0,
@@ -43,7 +39,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const savedCart = localStorage.getItem(CART_STORAGE_KEY);
       if (savedCart) {
-        const parsedCart = JSON.parse(savedCart) as CartItem[];
+        const parsedCart = JSON.parse(savedCart) as SimpleCartItem[];
         setItems(parsedCart);
         setTotals(calculateTotals(parsedCart));
       }
@@ -62,16 +58,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items]);
 
-  const addItem = (item: CartItem) => {
+  const addItem = (item: SimpleCartItem) => {
     setItems((prev) => [...prev, item]);
-  };
-
-  const updateItem = (itemId: string, updates: Partial<CartItem>) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === itemId ? { ...item, ...updates } : item
-      )
-    );
   };
 
   const removeItem = (itemId: string) => {
@@ -87,7 +75,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     items,
     totals,
     addItem,
-    updateItem,
     removeItem,
     clearCart,
     itemCount: items.length,

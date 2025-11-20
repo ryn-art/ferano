@@ -96,6 +96,7 @@ export const orders = pgTable("orders", {
     totalPrice: number;
   }>().notNull(),
   status: text("status").notNull().default("pending"), // pending, confirmed, in_production, shipped, completed
+  detailsStatus: text("details_status").notNull().default("details_pending"), // details_pending, details_completed
   paymentMethod: text("payment_method"), // bank-transfer, payfast-card, payfast-eft
   paymentStatus: text("payment_status").default("pending"), // pending, processing, completed, failed, cancelled
   payfastTransactionId: text("payfast_transaction_id"), // PayFast transaction reference

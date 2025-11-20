@@ -9,7 +9,7 @@ import { formatPrice } from "@/lib/pricing";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import type { CartItem } from "@/lib/cart-types";
+import type { SimpleCartItem } from "@/lib/cart-types";
 
 interface DesignCardProps {
   design: TombstoneDesign;
@@ -27,8 +27,20 @@ export function DesignCard({ design, onSelectDesign, onOpenModal }: DesignCardPr
   const designDescription = t(`designs.${design.id}.description`) || design.description;
   
   const addToCart = () => {
-    // Navigate to customization form in "add-to-cart" mode
-    window.location.href = `/customize/${design.id}?mode=cart`;
+    const cartItem: SimpleCartItem = {
+      id: crypto.randomUUID(),
+      designId: design.id,
+      designName,
+      basePrice: design.basePrice,
+      frontImageUrl: designImage,
+      addedAt: Date.now(),
+    };
+    
+    addItem(cartItem);
+    toast({
+      title: "Added to cart",
+      description: `${designName} has been added to your cart`,
+    });
   };
   
   return (

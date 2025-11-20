@@ -28,6 +28,14 @@ export interface IStorage {
     referralSource?: string;
   }): Promise<Order | undefined>;
   updateOrderGoHighLevelIds(id: string, gohighlevelContactId: string, gohighlevelOpportunityId: string | null): Promise<Order | undefined>;
+  updateOrderDetails(id: string, details: {
+    memorialDetails?: any;
+    deliveryDetails?: any;
+    customizations?: any;
+    pricing?: any;
+    detailsStatus?: string;
+  }): Promise<Order | undefined>;
+  getIncompleteOrdersByGroupId(orderGroupId: string): Promise<Order[]>;
   
   // Order Groups
   createOrderGroup(orderGroup: InsertOrderGroup): Promise<OrderGroup>;
@@ -156,6 +164,7 @@ export class MemStorage implements IStorage {
           totalPrice: 824700,
         },
         status: "confirmed",
+        detailsStatus: "details_completed",
         paymentMethod: "payfast-card",
         paymentStatus: "completed",
         payfastTransactionId: "TXN-001",
@@ -167,6 +176,7 @@ export class MemStorage implements IStorage {
         referralSource: "google-ads",
         gohighlevelContactId: null,
         gohighlevelOpportunityId: null,
+        orderGroupId: null,
         createdAt: new Date("2024-10-05T09:00:00"),
         updatedAt: new Date("2024-10-05T10:30:00"),
       },
@@ -219,6 +229,8 @@ export class MemStorage implements IStorage {
         referralSource: "facebook",
         gohighlevelContactId: null,
         gohighlevelOpportunityId: null,
+        orderGroupId: null,
+        detailsStatus: "details_completed",
         createdAt: new Date("2024-10-06T08:15:00"),
         updatedAt: new Date("2024-10-06T08:15:00"),
       },
@@ -276,6 +288,8 @@ export class MemStorage implements IStorage {
         referralSource: "website",
         gohighlevelContactId: null,
         gohighlevelOpportunityId: null,
+        orderGroupId: null,
+        detailsStatus: "details_completed",
         createdAt: new Date("2024-10-04T13:00:00"),
         updatedAt: new Date("2024-10-04T14:20:00"),
       },
@@ -324,6 +338,8 @@ export class MemStorage implements IStorage {
         referralSource: "referral",
         gohighlevelContactId: null,
         gohighlevelOpportunityId: null,
+        orderGroupId: null,
+        detailsStatus: "details_completed",
         createdAt: new Date("2024-10-01T10:00:00"),
         updatedAt: new Date("2024-10-01T11:45:00"),
       },
@@ -376,6 +392,8 @@ export class MemStorage implements IStorage {
         referralSource: null,
         gohighlevelContactId: null,
         gohighlevelOpportunityId: null,
+        orderGroupId: null,
+        detailsStatus: "details_pending",
         createdAt: new Date("2024-10-06T12:00:00"),
         updatedAt: new Date("2024-10-06T12:00:00"),
       },
@@ -511,6 +529,7 @@ export class MemStorage implements IStorage {
       ...insertOrder,
       id,
       status: insertOrder.status || "pending",
+      detailsStatus: "details_pending",
       paymentMethod: null,
       paymentStatus: "pending",
       payfastTransactionId: null,
@@ -522,6 +541,7 @@ export class MemStorage implements IStorage {
       referralSource: insertOrder.referralSource ?? null,
       gohighlevelContactId: null,
       gohighlevelOpportunityId: null,
+      orderGroupId: insertOrder.orderGroupId ?? null,
       createdAt: now,
       updatedAt: now,
     };
@@ -590,6 +610,32 @@ export class MemStorage implements IStorage {
       this.orders.set(id, order);
     }
     return order;
+  }
+
+  async updateOrderDetails(id: string, details: {
+    memorialDetails?: any;
+    deliveryDetails?: any;
+    customizations?: any;
+    pricing?: any;
+    detailsStatus?: string;
+  }): Promise<Order | undefined> {
+    const order = this.orders.get(id);
+    if (order) {
+      if (details.memorialDetails) order.memorialDetails = details.memorialDetails;
+      if (details.deliveryDetails) order.deliveryDetails = details.deliveryDetails;
+      if (details.customizations) order.customizations = details.customizations;
+      if (details.pricing) order.pricing = details.pricing;
+      if (details.detailsStatus) order.detailsStatus = details.detailsStatus;
+      order.updatedAt = new Date();
+      this.orders.set(id, order);
+    }
+    return order;
+  }
+
+  async getIncompleteOrdersByGroupId(orderGroupId: string): Promise<Order[]> {
+    return Array.from(this.orders.values()).filter(
+      order => order.orderGroupId === orderGroupId && order.detailsStatus === 'details_pending'
+    );
   }
 
   // Order Groups - stub implementations for MemStorage (not used in production)
@@ -867,6 +913,37 @@ export class DbStorage implements IStorage {
       .where(eq(orders.id, id))
       .returning();
     return updated;
+  }
+
+  async updateOrderDetails(id: string, details: {
+    memorialDetails?: any;
+    deliveryDetails?: any;
+    customizations?: any;
+    pricing?: any;
+    detailsStatus?: string;
+  }): Promise<Order | undefined> {
+    const updates: any = { updatedAt: new Date() };
+    if (details.memorialDetails) updates.memorialDetails = details.memorialDetails;
+    if (details.deliveryDetails) updates.deliveryDetails = details.deliveryDetails;
+    if (details.customizations) updates.customizations = details.customizations;
+    if (details.pricing) updates.pricing = details.pricing;
+    if (details.detailsStatus) updates.detailsStatus = details.detailsStatus;
+
+    const [updated] = await db
+      .update(orders)
+      .set(updates)
+      .where(eq(orders.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getIncompleteOrdersByGroupId(orderGroupId: string): Promise<Order[]> {
+    return await db.query.orders.findMany({
+      where: and(
+        eq(orders.orderGroupId, orderGroupId),
+        eq(orders.detailsStatus, 'details_pending')
+      ),
+    });
   }
 
   // Order Groups

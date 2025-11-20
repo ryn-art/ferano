@@ -53,21 +53,18 @@ export default function CartCheckout() {
 
   const createOrderGroupMutation = useMutation({
     mutationFn: async (checkoutData: CheckoutFormData) => {
-      const response = await apiRequest("/api/order-groups", {
-        method: "POST",
-        body: JSON.stringify({
-          customerDetails: {
-            firstName: checkoutData.firstName,
-            lastName: checkoutData.lastName,
-            email: checkoutData.email,
-            phone: checkoutData.phone,
-          },
-          cartItems: items,
-          paymentMethod: checkoutData.paymentMethod,
-          referralSource: checkoutData.referralSource || null,
-        }),
+      const response = await apiRequest("POST", "/api/order-groups", {
+        customerDetails: {
+          firstName: checkoutData.firstName,
+          lastName: checkoutData.lastName,
+          email: checkoutData.email,
+          phone: checkoutData.phone,
+        },
+        cartItems: items,
+        paymentMethod: checkoutData.paymentMethod,
+        referralSource: checkoutData.referralSource || null,
       });
-      return response.json();
+      return await response.json();
     },
   });
 
@@ -331,21 +328,24 @@ export default function CartCheckout() {
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <div className="text-sm font-medium">
-                      {itemCount} {itemCount === 1 ? "Item" : "Items"}
+                      {itemCount} {itemCount === 1 ? "Memorial" : "Memorials"}
                     </div>
                     {items.map((item) => (
                       <div key={item.id} className="flex justify-between text-sm py-2 border-b">
                         <div className="flex-1">
                           <div className="font-medium">{item.designName}</div>
                           <div className="text-xs text-muted-foreground">
-                            {item.memorialDetails.deceasedName || "Details incomplete"}
+                            Design {item.designId}
                           </div>
                         </div>
                         <div className="text-right font-medium">
-                          {formatPrice(item.pricing.totalPrice)}
+                          {formatPrice(item.basePrice)}
                         </div>
                       </div>
                     ))}
+                    <div className="text-xs text-muted-foreground mt-2">
+                      * Memorial details will be collected after payment
+                    </div>
                   </div>
 
                   <Separator />

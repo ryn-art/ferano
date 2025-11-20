@@ -1,36 +1,18 @@
-import { useState } from "react";
 import { useLocation } from "wouter";
-import { ShoppingCart, Trash2, Edit, ArrowLeft, ArrowRight } from "lucide-react";
+import { ShoppingCart, Trash2, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useCart } from "@/contexts/CartContext";
 import { formatPrice } from "@/lib/pricing";
-import type { CartItem } from "@/lib/cart-types";
-import CartItemEditForm from "@/components/CartItemEditForm";
 
 export default function Cart() {
   const [, setLocation] = useLocation();
   const { items, totals, removeItem, itemCount } = useCart();
-  const [editingItem, setEditingItem] = useState<CartItem | null>(null);
 
   const handleCheckout = () => {
     if (items.length === 0) return;
-    
-    // Check if all items have required memorial details
-    const incompleteItems = items.filter(item => 
-      !item.memorialDetails.deceasedName || 
-      !item.memorialDetails.birthDate || 
-      !item.memorialDetails.deathDate
-    );
-
-    if (incompleteItems.length > 0) {
-      alert(`Please complete memorial details for all items before checkout.`);
-      return;
-    }
-
     setLocation("/cart/checkout");
   };
 
@@ -73,13 +55,19 @@ export default function Cart() {
             </Button>
           </div>
           <h1 className="text-3xl font-bold text-foreground" data-testid="text-cart-title">
-            Shopping Cart ({itemCount} {itemCount === 1 ? "item" : "items"})
+            Shopping Cart ({itemCount} {itemCount === 1 ? "memorial" : "memorials"})
           </h1>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
+            <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-4">
+              <p className="text-sm text-blue-800 dark:text-blue-200">
+                <span className="font-semibold">Next Steps:</span> After payment, you'll provide memorial details for each design individually.
+              </p>
+            </div>
+            
             {items.map((item) => (
               <Card key={item.id} className="overflow-hidden" data-testid={`cart-item-${item.id}`}>
                 <CardContent className="p-6">
@@ -106,77 +94,22 @@ export default function Cart() {
                           </Badge>
                         </div>
                         <div className="text-right">
+                          <div className="text-sm text-muted-foreground mb-1">Base Price</div>
                           <div className="text-2xl font-bold text-primary" data-testid={`text-item-price-${item.id}`}>
-                            {formatPrice(item.pricing.totalPrice)}
+                            {formatPrice(item.basePrice)}
                           </div>
                         </div>
                       </div>
 
-                      {/* Memorial Details Summary */}
-                      <div className="space-y-2 mb-4">
-                        {item.memorialDetails.deceasedName ? (
-                          <>
-                            <p className="text-sm text-foreground">
-                              <span className="font-medium">In Memory of:</span> {item.memorialDetails.deceasedName}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                              {item.memorialDetails.birthDate} - {item.memorialDetails.deathDate}
-                            </p>
-                            {item.memorialDetails.inscription && (
-                              <p className="text-sm text-muted-foreground italic">
-                                "{item.memorialDetails.inscription}"
-                              </p>
-                            )}
-                          </>
-                        ) : (
-                          <p className="text-sm text-amber-600 font-medium" data-testid={`text-incomplete-${item.id}`}>
-                            ⚠️ Memorial details required - Click "Edit Details" to complete
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Customizations Summary */}
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {item.customizations.engravedName && (
-                          <Badge variant="secondary">
-                            Engraved Name ({item.customizations.engravingColor})
-                          </Badge>
-                        )}
-                        {item.customizations.engravedPillars && (
-                          <Badge variant="secondary">Engraved Pillars</Badge>
-                        )}
-                        {item.customizations.polishedBack && (
-                          <Badge variant="secondary">Polished Back</Badge>
-                        )}
-                        <Badge variant="outline">
-                          {item.deliveryDetails.deliveryMethod === "factory-pickup" && "Factory Pickup"}
-                          {item.deliveryDetails.deliveryMethod === "delivery" && "Delivery"}
-                          {item.deliveryDetails.deliveryMethod === "installation" && "Installation"}
-                        </Badge>
+                      {/* Info Message */}
+                      <div className="bg-muted/50 rounded-lg p-3 mb-4">
+                        <p className="text-sm text-muted-foreground">
+                          Memorial details, customizations, and delivery options will be collected after payment.
+                        </p>
                       </div>
 
                       {/* Action Buttons */}
                       <div className="flex gap-2">
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setEditingItem(item)}
-                              data-testid={`button-edit-${item.id}`}
-                            >
-                              <Edit className="mr-2 h-4 w-4" />
-                              Edit Details
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
-                            <DialogHeader>
-                              <DialogTitle>Edit Cart Item</DialogTitle>
-                            </DialogHeader>
-                            {editingItem && <CartItemEditForm item={editingItem} />}
-                          </DialogContent>
-                        </Dialog>
-                        
                         <Button
                           variant="destructive"
                           size="sm"
@@ -203,31 +136,20 @@ export default function Cart() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Subtotal</span>
+                    <span className="text-muted-foreground">Subtotal ({itemCount} {itemCount === 1 ? "memorial" : "memorials"})</span>
                     <span className="font-medium" data-testid="text-subtotal">
                       {formatPrice(totals.subtotal)}
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Delivery Fees</span>
-                    <span className="font-medium" data-testid="text-delivery-fees">
-                      {formatPrice(totals.totalDeliveryFees)}
-                    </span>
+                  <div className="text-xs text-muted-foreground">
+                    * Additional costs for customizations and delivery will be calculated after you provide details for each memorial.
                   </div>
-                  {totals.totalDiscount > 0 && (
-                    <div className="flex justify-between text-sm text-green-600">
-                      <span>Discount</span>
-                      <span className="font-medium" data-testid="text-discount">
-                        -{formatPrice(totals.totalDiscount)}
-                      </span>
-                    </div>
-                  )}
                 </div>
 
                 <Separator />
 
                 <div className="flex justify-between text-lg font-bold">
-                  <span>Total</span>
+                  <span>Estimated Total</span>
                   <span className="text-primary" data-testid="text-grand-total">
                     {formatPrice(totals.grandTotal)}
                   </span>
@@ -239,7 +161,7 @@ export default function Cart() {
                   size="lg"
                   data-testid="button-proceed-checkout"
                 >
-                  Proceed to Checkout
+                  Proceed to Payment
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
 

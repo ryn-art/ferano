@@ -24,8 +24,22 @@ export default function PaymentSuccess() {
   const [loading, setLoading] = useState(true);
 
   const orderId = new URLSearchParams(window.location.search).get("orderId");
+  const orderGroupId = new URLSearchParams(window.location.search).get("orderGroupId");
 
   useEffect(() => {
+    // New flow: Order group redirects to wizard for detail collection
+    if (orderGroupId) {
+      toast({
+        title: "Payment Successful!",
+        description: "Redirecting to memorial detail collection...",
+      });
+      setTimeout(() => {
+        setLocation(`/order-group/${orderGroupId}/details`);
+      }, 2000);
+      return;
+    }
+    
+    // Old flow: Single order shows payment confirmation
     if (!orderId) {
       toast({
         title: "Invalid Payment Link",
