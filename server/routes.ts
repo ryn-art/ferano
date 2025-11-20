@@ -214,6 +214,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         console.log(`✅ Order ${orderId} marked as PAID`);
         
+        // Update order group overall status to payment_successful (if this order is part of a group)
+        if (order.orderGroupId) {
+          try {
+            await storage.updateOrderGroupOverallStatus(order.orderGroupId, "payment_successful");
+            console.log(`✅ Order group ${order.orderGroupId} overallStatus updated to payment_successful`);
+          } catch (groupError) {
+            console.error(`⚠️ Failed to update order group status (non-blocking):`, groupError);
+          }
+        }
+        
         // Sync payment completion to GoHighLevel
         if (order.gohighlevelContactId && goHighLevelService) {
           try {
@@ -827,6 +837,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log(`Order ${id} synced to GoHighLevel with complete details`);
         } catch (ghlError) {
           console.error(`Failed to sync order ${id} to GoHighLevel (non-blocking):`, ghlError);
+        }
+      }
+
+      // Check if all orders in the order group are now completed (only for grouped orders)
+      if (updatedOrder && updatedOrder.orderGroupId) {
+        const allOrders = await storage.getOrdersByGroupId(updatedOrder.orderGroupId);
+        const allCompleted = allOrders.every(o => o.detailsStatus === "details_completed");
+        
+        if (allCompleted) {
+          console.log(`Order group ${updatedOrder.orderGroupId} is now fully completed - all ${allOrders.length} memorials have details`);
+          await storage.updateOrderGroupOverallStatus(updatedOrder.orderGroupId, "fully_completed");
+          console.log(`Order group ${updatedOrder.orderGroupId} overallStatus updated to fully_completed`);
         }
       }
 

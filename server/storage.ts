@@ -49,6 +49,7 @@ export interface IStorage {
     paymentCompletedAt?: string;
   }): Promise<OrderGroup | undefined>;
   updateOrderGroupGoHighLevelContactId(id: string, gohighlevelContactId: string): Promise<OrderGroup | undefined>;
+  updateOrderGroupOverallStatus(id: string, overallStatus: string): Promise<OrderGroup | undefined>;
   getOrdersByGroupId(orderGroupId: string): Promise<Order[]>;
   
   // ITN tracking for idempotency
@@ -662,6 +663,10 @@ export class MemStorage implements IStorage {
     throw new Error("Order groups not implemented in MemStorage");
   }
 
+  async updateOrderGroupOverallStatus(id: string, overallStatus: string): Promise<OrderGroup | undefined> {
+    throw new Error("Order groups not implemented in MemStorage");
+  }
+
   async getOrdersByGroupId(orderGroupId: string): Promise<Order[]> {
     throw new Error("Order groups not implemented in MemStorage");
   }
@@ -1011,6 +1016,18 @@ export class DbStorage implements IStorage {
       .update(orderGroups)
       .set({ 
         gohighlevelContactId, 
+        updatedAt: new Date() 
+      })
+      .where(eq(orderGroups.id, id))
+      .returning();
+    return updated;
+  }
+
+  async updateOrderGroupOverallStatus(id: string, overallStatus: string): Promise<OrderGroup | undefined> {
+    const [updated] = await db
+      .update(orderGroups)
+      .set({ 
+        overallStatus, 
         updatedAt: new Date() 
       })
       .where(eq(orderGroups.id, id))

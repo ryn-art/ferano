@@ -139,6 +139,7 @@ export const orderGroups = pgTable("order_groups", {
   referralSource: text("referral_source"),
   gohighlevelContactId: text("gohighlevel_contact_id"), // Single contact for all orders in group
   itemCount: integer("item_count").notNull().default(1), // Number of orders in this group
+  overallStatus: text("overall_status").notNull().default("payment_pending"), // payment_pending, payment_successful, fully_completed
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
