@@ -1,4 +1,4 @@
-modules = ["nodejs-20", "web", "postgresql-16", "python-3.11"]
+modules = ["nodejs-20", "web", "python-3.11", "postgresql-16"]
 run = "npm run dev"
 hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
 
@@ -41,6 +41,10 @@ integrations = ["javascript_mem_db:1.0.0", "javascript_stripe:1.0.0", "javascrip
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 34455
+externalPort = 3003
 
 [[ports]]
 localPort = 42619
