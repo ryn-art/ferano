@@ -17,6 +17,13 @@ The system automatically detects which supplier each order came from based on th
 
 ## Recent Changes
 
+### November 21, 2025
+- **Production Database Configuration**: Configured production deployment to use shared PostgreSQL database
+  - Development and production environments now share the same DATABASE_URL
+  - All 146 migrated orders accessible in both environments
+  - ADMIN_TOKEN secret properly configured for production admin access
+  - Admin dashboard displays helpful empty states and debugging information
+
 ### November 17, 2025
 - **GoHighLevel Multi-Memorial Architecture**: Refactored CRM integration to use custom fields approach
   - Changed from API-created opportunities to automation-triggered opportunities
@@ -64,13 +71,17 @@ Preferred communication style: Simple, everyday language.
 
 ### Data Layer
 - **ORM**: Drizzle ORM for type-safe database interactions
-- **Database**: PostgreSQL with Neon serverless hosting
+- **Database**: PostgreSQL with Neon serverless hosting (shared between development and production)
 - **Schema Design**: 
   - Tombstone designs with categories, pricing, and features
   - Order management with customer details, memorial information, customizations, and supplier tracking
   - Supplier branding with domain, colors, contact info, and notification emails
   - Pricing structure with base prices and add-on costs
 - **Migrations**: Drizzle Kit for database schema management
+- **Production Configuration**: 
+  - DATABASE_URL secret automatically available in deployed environments
+  - Same database used for both development and production to ensure data consistency
+  - Production database contains 146 migrated orders from shop.elitememorials.co.za
 
 ### Design System
 - **Color Palette**: Granite-inspired theme with professional grays and gold accents
