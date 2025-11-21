@@ -360,7 +360,13 @@ export default function AdminDashboard() {
     queryKey: ['/api/orders'],
     queryFn: async () => {
       const response = await adminApiRequest('/api/orders');
-      return await response.json() as Order[];
+      const data = await response.json() as Order[];
+      console.log('📊 Admin Dashboard - Orders fetched:', {
+        count: data.length,
+        firstOrder: data[0]?.id || 'none',
+        environment: import.meta.env.MODE
+      });
+      return data;
     },
   });
 
@@ -610,12 +616,25 @@ export default function AdminDashboard() {
                 <p className="text-muted-foreground">Loading orders...</p>
               </div>
             ) : filteredOrders.length === 0 ? (
-              <div className="text-center py-8">
-                <p className="text-muted-foreground">
+              <div className="text-center py-12">
+                <Package className="w-16 h-16 mx-auto text-muted-foreground/30 mb-4" />
+                <p className="text-lg font-semibold text-foreground mb-2">
                   {searchQuery || statusFilter !== "all" || paymentFilter !== "all" || supplierFilter !== "all"
                     ? "No orders match your search criteria."
-                    : "No orders found."}
+                    : "No Orders Yet"}
                 </p>
+                <p className="text-sm text-muted-foreground mb-4">
+                  {searchQuery || statusFilter !== "all" || paymentFilter !== "all" || supplierFilter !== "all"
+                    ? "Try adjusting your filters to see more results."
+                    : orders?.length === 0 
+                      ? "Orders will appear here once customers complete their purchases."
+                      : ""}
+                </p>
+                {orders && orders.length > 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Total orders in database: {orders.length}
+                  </p>
+                )}
               </div>
             ) : (
               <div className="overflow-x-auto">
