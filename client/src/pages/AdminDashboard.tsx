@@ -408,6 +408,21 @@ export default function AdminDashboard() {
     totalRevenue: orders?.reduce((sum, order) => sum + order.pricing.totalPrice, 0) || 0,
   };
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-granite-50 flex items-center justify-center p-4">
+        <Card className="max-w-md">
+          <CardContent className="p-6 text-center">
+            <div className="flex flex-col items-center space-y-4">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+              <p className="text-muted-foreground">Loading admin dashboard...</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   if (error) {
     return (
       <div className="min-h-screen bg-granite-50 flex items-center justify-center p-4">
