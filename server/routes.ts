@@ -48,15 +48,6 @@ function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
     return res.status(401).json({ message: "Admin authentication required" });
   }
   
-  // Debug: Log token lengths and exact values
-  console.log('🔍 Token comparison debug:', {
-    providedLength: providedToken.length,
-    expectedLength: adminToken.length,
-    providedValue: providedToken,
-    expectedValue: adminToken,
-    match: providedToken === adminToken
-  });
-  
   if (providedToken !== adminToken) {
     console.log('❌ Admin token mismatch');
     return res.status(401).json({ message: "Invalid admin token" });
