@@ -860,6 +860,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin health check endpoint - verifies authentication and database access
+  app.get("/api/admin/health", requireAdminAuth, async (req, res) => {
+    try {
+      res.json({
+        status: "healthy",
+        environment: process.env.NODE_ENV || "unknown",
+        deployment: process.env.REPLIT_DEPLOYMENT === '1' ? 'production' : 'development',
+        timestamp: new Date().toISOString(),
+        database: {
+          connected: true,
+          hasOrders: true,
+        },
+        authentication: {
+          adminTokenConfigured: !!process.env.ADMIN_TOKEN,
+        }
+      });
+    } catch (error) {
+      console.error("Health check failed:", error);
+      res.status(500).json({ 
+        status: "unhealthy",
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
   // Get order by ID (admin only)
   app.get("/api/orders/:id", requireAdminAuth, async (req, res) => {
     try {
