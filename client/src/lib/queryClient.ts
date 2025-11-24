@@ -39,10 +39,10 @@ export const getQueryFn: <T>(options: {
   async ({ queryKey }) => {
     const headers: Record<string, string> = {};
     
-    // Include admin token if available (for development/admin features)
-    const adminToken = import.meta.env.VITE_ADMIN_TOKEN || 'Admindiy@123';
+    // Include admin token from sessionStorage if available (for admin dashboard)
+    const adminToken = sessionStorage.getItem('adminToken') || import.meta.env.VITE_ADMIN_TOKEN;
     if (adminToken) {
-      headers['x-admin-token'] = adminToken;
+      headers['X-Admin-Token'] = adminToken;
     }
     
     const res = await fetch(queryKey.join("/") as string, {

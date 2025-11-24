@@ -2258,12 +2258,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     
     try {
       const supplier = req.user as any;
-      console.log('Fetching orders for supplier:', supplier.supplierId);
+      console.log('🔍 Supplier orders request - Full supplier object:', JSON.stringify(supplier, null, 2));
+      console.log('🔍 Supplier ID being used for query:', supplier.supplierId);
       const supplierOrders = await storage.getOrdersBySupplierId(supplier.supplierId);
-      console.log(`Found ${supplierOrders.length} orders for ${supplier.supplierId}`);
+      console.log(`✅ Found ${supplierOrders.length} orders for supplier ID: ${supplier.supplierId}`);
       res.json(supplierOrders);
     } catch (error) {
-      console.error('Error fetching supplier orders:', error);
+      console.error('❌ Error fetching supplier orders:', error);
       res.status(500).json({ message: "Failed to fetch orders" });
     }
   });
