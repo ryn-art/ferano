@@ -345,6 +345,22 @@ export default function AdminDashboard() {
   // Check admin authentication IMMEDIATELY (before any rendering)
   const adminToken = sessionStorage.getItem('adminToken');
   
+  // Fetch orders with admin authentication - MUST BE BEFORE CONDITIONAL RETURN (React Rules of Hooks)
+  const { data: orders, isLoading, error } = useQuery({
+    queryKey: ['/api/orders'],
+    queryFn: async () => {
+      const response = await adminApiRequest('/api/orders');
+      const data = await response.json() as Order[];
+      console.log('📊 Admin Dashboard - Orders fetched:', {
+        count: data.length,
+        firstOrder: data[0]?.id || 'none',
+        environment: import.meta.env.MODE
+      });
+      return data;
+    },
+    enabled: !!adminToken, // Only fetch if authenticated
+  });
+  
   // If no token, redirect to login immediately
   useEffect(() => {
     if (!adminToken) {
@@ -375,21 +391,6 @@ export default function AdminDashboard() {
       </div>
     );
   }
-
-  // Fetch orders with admin authentication
-  const { data: orders, isLoading, error } = useQuery({
-    queryKey: ['/api/orders'],
-    queryFn: async () => {
-      const response = await adminApiRequest('/api/orders');
-      const data = await response.json() as Order[];
-      console.log('📊 Admin Dashboard - Orders fetched:', {
-        count: data.length,
-        firstOrder: data[0]?.id || 'none',
-        environment: import.meta.env.MODE
-      });
-      return data;
-    },
-  });
 
   // Handle logout
   const handleLogout = () => {
