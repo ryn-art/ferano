@@ -28,9 +28,29 @@ export default function SupplierDashboard() {
   }, [supplier, supplierLoading, setLocation]);
 
   // Get orders for this supplier
-  const { data: supplierOrders = [], isLoading: ordersLoading } = useQuery<Order[]>({
+  const { data: supplierOrders = [], isLoading: ordersLoading, error: ordersError } = useQuery<Order[]>({
     queryKey: ['/api/supplier/orders'],
+    queryFn: async () => {
+      try {
+        const response = await fetch('/api/supplier/orders', { credentials: 'include' });
+        if (!response.ok) {
+          console.error('❌ Supplier orders fetch failed:', response.status);
+          throw new Error(`Failed to fetch orders: ${response.status}`);
+        }
+        const data = await response.json();
+        console.log('✅ Supplier Dashboard - Orders fetched:', {
+          count: data.length,
+          supplierId: supplier?.supplierId,
+          supplierName: supplier?.supplierName
+        });
+        return data;
+      } catch (err) {
+        console.error('❌ Supplier Dashboard - Error:', err);
+        return [];
+      }
+    },
     enabled: !!supplier,
+    retry: 1,
   });
 
   // Logout mutation

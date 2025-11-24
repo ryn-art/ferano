@@ -349,16 +349,27 @@ export default function AdminDashboard() {
   const { data: orders, isLoading, error } = useQuery({
     queryKey: ['/api/orders'],
     queryFn: async () => {
-      const response = await adminApiRequest('/api/orders');
-      const data = await response.json() as Order[];
-      console.log('📊 Admin Dashboard - Orders fetched:', {
-        count: data.length,
-        firstOrder: data[0]?.id || 'none',
-        environment: import.meta.env.MODE
-      });
-      return data;
+      try {
+        const response = await adminApiRequest('/api/orders');
+        if (!response.ok) {
+          console.error('❌ Admin orders fetch failed:', response.status, response.statusText);
+          throw new Error(`Failed to fetch orders: ${response.status}`);
+        }
+        const data = await response.json() as Order[];
+        console.log('✅ Admin Dashboard - Orders fetched successfully:', {
+          count: data.length,
+          firstOrderId: data[0]?.id || 'none',
+          environment: import.meta.env.MODE,
+          hasToken: !!sessionStorage.getItem('adminToken')
+        });
+        return data;
+      } catch (err) {
+        console.error('❌ Admin Dashboard - Error fetching orders:', err);
+        throw err;
+      }
     },
     enabled: !!adminToken, // Only fetch if authenticated
+    retry: 1,
   });
   
   // If no token, redirect to login immediately
