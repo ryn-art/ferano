@@ -230,9 +230,9 @@ const OrderDetailDialog = ({ order }: { order: Order }) => {
               <CardTitle className="text-lg">Customer Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
-              <div><strong>Name:</strong> {order.customerDetails.firstName} {order.customerDetails.lastName}</div>
-              <div><strong>Email:</strong> {order.customerDetails.email}</div>
-              <div><strong>Phone:</strong> {order.customerDetails.phone}</div>
+              <div><strong>Name:</strong> {order.customerDetails?.firstName || 'N/A'} {order.customerDetails?.lastName || ''}</div>
+              <div><strong>Email:</strong> {order.customerDetails?.email || 'N/A'}</div>
+              <div><strong>Phone:</strong> {order.customerDetails?.phone || 'N/A'}</div>
             </CardContent>
           </Card>
         </div>
@@ -248,13 +248,13 @@ const OrderDetailDialog = ({ order }: { order: Order }) => {
             <CardTitle className="text-lg">Memorial Information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
-            <div><strong>Deceased Name:</strong> {order.memorialDetails.deceasedName}</div>
-            <div><strong>Birth Date:</strong> {order.memorialDetails.birthDate}</div>
-            <div><strong>Death Date:</strong> {order.memorialDetails.deathDate}</div>
-            {order.memorialDetails.inscription && (
+            <div><strong>Deceased Name:</strong> {order.memorialDetails?.deceasedName || 'N/A'}</div>
+            <div><strong>Birth Date:</strong> {order.memorialDetails?.birthDate || 'N/A'}</div>
+            <div><strong>Death Date:</strong> {order.memorialDetails?.deathDate || 'N/A'}</div>
+            {order.memorialDetails?.inscription && (
               <div><strong>Inscription:</strong> "{order.memorialDetails.inscription}"</div>
             )}
-            {(order.memorialDetails as any).baseblockText && (
+            {(order.memorialDetails as any)?.baseblockText && (
               <div><strong>Baseblock Text:</strong> "{(order.memorialDetails as any).baseblockText}"</div>
             )}
           </CardContent>
@@ -405,10 +405,10 @@ export default function AdminDashboard() {
   const filteredOrders = orders?.filter(order => {
     const matchesSearch = searchQuery === "" || 
       order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      order.customerDetails.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      order.customerDetails.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      order.customerDetails.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      order.memorialDetails.deceasedName.toLowerCase().includes(searchQuery.toLowerCase());
+      (order.customerDetails?.firstName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (order.customerDetails?.lastName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (order.customerDetails?.email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (order.memorialDetails?.deceasedName || '').toLowerCase().includes(searchQuery.toLowerCase());
     
     const matchesStatus = statusFilter === "all" || order.status === statusFilter;
     const matchesPayment = paymentFilter === "all" || order.paymentStatus === paymentFilter;
@@ -682,12 +682,12 @@ export default function AdminDashboard() {
                         </td>
                         <td className="py-3 px-2 text-sm">
                           <div>
-                            <div className="font-medium">{order.customerDetails.firstName} {order.customerDetails.lastName}</div>
-                            <div className="text-muted-foreground">{order.customerDetails.email}</div>
+                            <div className="font-medium">{order.customerDetails?.firstName || 'N/A'} {order.customerDetails?.lastName || ''}</div>
+                            <div className="text-muted-foreground">{order.customerDetails?.email || 'N/A'}</div>
                           </div>
                         </td>
                         <td className="py-3 px-2 text-sm font-medium">
-                          {order.memorialDetails.deceasedName}
+                          {order.memorialDetails?.deceasedName || 'N/A'}
                         </td>
                         <td className="py-3 px-2 text-sm">
                           {order.designId}
