@@ -342,18 +342,39 @@ export default function AdminDashboard() {
   const [paymentFilter, setPaymentFilter] = useState<string>("all");
   const [supplierFilter, setSupplierFilter] = useState<string>("all");
 
-  // Check admin authentication on component mount
+  // Check admin authentication IMMEDIATELY (before any rendering)
+  const adminToken = sessionStorage.getItem('adminToken');
+  
+  // If no token, redirect to login immediately
   useEffect(() => {
-    const adminToken = sessionStorage.getItem('adminToken');
     if (!adminToken) {
+      console.log('❌ No admin token found - redirecting to login');
       toast({
         title: "Access Denied",
         description: "Please log in to access the admin panel.",
         variant: "destructive",
       });
       setLocation('/admin/login');
+    } else {
+      console.log('✅ Admin token found - staying on dashboard');
     }
-  }, [setLocation, toast]);
+  }, [adminToken, setLocation, toast]);
+
+  // Don't render dashboard if no token - show loading while redirecting
+  if (!adminToken) {
+    return (
+      <div className="min-h-screen bg-granite-50 flex items-center justify-center p-4">
+        <Card className="max-w-md">
+          <CardContent className="p-6 text-center">
+            <div className="flex flex-col items-center space-y-4">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+              <p className="text-muted-foreground">Checking authentication...</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   // Fetch orders with admin authentication
   const { data: orders, isLoading, error } = useQuery({

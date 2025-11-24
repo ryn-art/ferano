@@ -39,11 +39,21 @@ export default function AdminLogin() {
       if (response.ok) {
         // Store the admin token for future requests
         sessionStorage.setItem('adminToken', password);
+        
+        // Verify token was stored
+        const storedToken = sessionStorage.getItem('adminToken');
+        console.log('✅ Login successful - Token stored:', !!storedToken);
+        
         toast({
           title: "Login Successful",
           description: "Welcome to the Elite Memorials admin panel.",
         });
-        setLocation('/admin/dashboard');
+        
+        // Small delay to ensure sessionStorage persists before navigation
+        setTimeout(() => {
+          console.log('🚀 Navigating to dashboard');
+          setLocation('/admin/dashboard');
+        }, 100);
       } else if (response.status === 401) {
         toast({
           title: "Login Failed",
