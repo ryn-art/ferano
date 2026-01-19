@@ -615,12 +615,8 @@ export default function CustomerDetails() {
                       </h5>
                       <div className="text-sm text-blue-700">
                         <p><strong>{t('deliveryDetails.factoryName')}</strong></p>
-                        <p>7 Bantjes Road, City Deep</p>
-                        <p>Johannesburg, Gauteng 2197</p>
-                        <p>South Africa</p>
                         <div className="mt-3 p-2 bg-blue-100 rounded">
-                          <strong>{t('deliveryDetails.collectionHours')}:</strong> {t('deliveryDetails.collectionHoursTime')}<br />
-                          <strong>{t('deliveryDetails.contact')}:</strong> 078 095 5187
+                          <strong>{t('deliveryDetails.collectionHours')}:</strong> {t('deliveryDetails.collectionHoursTime')}
                         </div>
                       </div>
                     </div>

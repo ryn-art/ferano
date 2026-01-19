@@ -52,10 +52,10 @@ export default function Contact() {
   const contactInfo = [
     {
       icon: MapPin,
-      title: "Visit Our Showroom",
+      title: "Visit Us",
       details: [
-        "7 Bantjes Road, City Deep",
-        "Johannesburg, South Africa",
+        "Your nearest store",
+        "South Africa",
         "By appointment preferred"
       ]
     },
@@ -63,7 +63,7 @@ export default function Contact() {
       icon: Phone,
       title: "Call Us",
       details: [
-        "078 095 5187",
+        "Contact your local store",
         "Available 7 days a week",
         "Professional consultation"
       ]
@@ -288,8 +288,8 @@ export default function Contact() {
                   <div className="bg-granite-100 h-64 rounded-lg flex items-center justify-center mb-6" data-testid="map-placeholder">
                     <div className="text-center">
                       <MapPin className="text-primary mx-auto mb-2" size={48} />
-                      <p className="text-muted-foreground">Interactive Map</p>
-                      <p className="text-sm text-muted-foreground">7 Bantjes Road, City Deep, Johannesburg</p>
+                      <p className="text-muted-foreground">Find Your Nearest Store</p>
+                      <p className="text-sm text-muted-foreground">Visit your local store for assistance</p>
                     </div>
                   </div>
                   
@@ -297,14 +297,14 @@ export default function Contact() {
                     <div className="flex items-center gap-3">
                       <MapPin className="text-primary flex-shrink-0" size={20} />
                       <div>
-                        <p className="font-medium text-foreground">7 Bantjes Road, City Deep</p>
-                        <p className="text-muted-foreground text-sm">Johannesburg, South Africa</p>
+                        <p className="font-medium text-foreground">Your nearest store</p>
+                        <p className="text-muted-foreground text-sm">South Africa</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="text-primary flex-shrink-0" size={20} />
                       <div>
-                        <p className="font-medium text-foreground">078 095 5187</p>
+                        <p className="font-medium text-foreground">Contact your local store</p>
                         <p className="text-muted-foreground text-sm">Call for appointment</p>
                       </div>
                     </div>
