@@ -217,12 +217,8 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
             ${order.deliveryDetails.deliveryMethod === 'factory-pickup' ? `
                 <div class="alert">
                     <h4>🏭 Factory Pickup Selected</h4>
-                    <p><strong>Memorial Factory Collection Point</strong><br>
-                    123 Industrial Road, Business Park<br>
-                    City Central, 2000<br>
-                    South Africa</p>
-                    <p><strong>Collection Hours:</strong> Monday - Friday, 8:00 AM - 4:30 PM<br>
-                    <strong>Contact:</strong> 012 345 6789</p>
+                    <p><strong>Your nearest store</strong></p>
+                    <p><strong>Collection Hours:</strong> Monday - Friday, 8:00 AM - 4:30 PM</p>
                     <p><strong>Timeline:</strong> 5-6 working days from order confirmation</p>
                 </div>
             ` : `

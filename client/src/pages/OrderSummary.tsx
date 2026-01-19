@@ -370,16 +370,10 @@ export default function OrderSummary() {
                           {t('orderSummaryPage.factoryPickup')}
                         </p>
                         <div className="bg-muted/30 p-4 rounded-lg border">
-                          <p className="text-foreground font-medium">Memorial Factory Collection Point</p>
-                          <p className="text-muted-foreground">123 Industrial Road, Business Park</p>
-                          <p className="text-muted-foreground">City Central, 2000</p>
-                          <p className="text-muted-foreground">South Africa</p>
+                          <p className="text-foreground font-medium">Your nearest store</p>
                           <div className="mt-3 space-y-1">
                             <p className="text-muted-foreground">
                               <span className="font-medium">{t('orderSummaryPage.collectionHours')}</span> {t('orderSummaryPage.mondayFriday')}
-                            </p>
-                            <p className="text-muted-foreground">
-                              <span className="font-medium">{t('orderSummaryPage.contact')}</span> 012 345 6789
                             </p>
                           </div>
                         </div>
