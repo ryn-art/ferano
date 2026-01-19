@@ -87,7 +87,7 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
     <html>
     <head>
         <meta charset="utf-8">
-        <title>New Order Placed - Elite Memorials</title>
+        <title>New Order Placed - Memorial Services</title>
         <style>
             body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
             .header { background-color: #2c5530; color: white; padding: 20px; text-align: center; margin-bottom: 30px; }
@@ -104,7 +104,7 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
     </head>
     <body>
         <div class="header">
-            <h1>🏛️ New Order Received - Elite Memorials</h1>
+            <h1>🏛️ New Order Received</h1>
             <p>Order #${order.id} has been placed</p>
         </div>
 
@@ -217,12 +217,12 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
             ${order.deliveryDetails.deliveryMethod === 'factory-pickup' ? `
                 <div class="alert">
                     <h4>🏭 Factory Pickup Selected</h4>
-                    <p><strong>Elite Memorials Factory</strong><br>
-                    7 Bantjes Road, City Deep<br>
-                    Johannesburg, Gauteng 2197<br>
+                    <p><strong>Memorial Factory Collection Point</strong><br>
+                    123 Industrial Road, Business Park<br>
+                    City Central, 2000<br>
                     South Africa</p>
                     <p><strong>Collection Hours:</strong> Monday - Friday, 8:00 AM - 4:30 PM<br>
-                    <strong>Contact:</strong> 087 806 1678</p>
+                    <strong>Contact:</strong> 012 345 6789</p>
                     <p><strong>Timeline:</strong> 5-6 working days from order confirmation</p>
                 </div>
             ` : `
@@ -282,9 +282,8 @@ function generateOrderPlacedEmailTemplate(order: Order): string {
         </div>
 
         <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
-            <p><strong>Elite Memorials</strong><br>
-            Premium Memorial Services<br>
-            📞 078 095 5187 | 📧 info@elitememorials.co.za</p>
+            <p><strong>Memorial Services</strong><br>
+            Premium Memorial Services</p>
         </div>
     </body>
     </html>
@@ -297,7 +296,7 @@ function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: str
     <html>
     <head>
         <meta charset="utf-8">
-        <title>Payment Confirmed - Elite Memorials</title>
+        <title>Payment Confirmed - Memorial Services</title>
         <style>
             body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
             .header { background-color: #28a745; color: white; padding: 20px; text-align: center; margin-bottom: 30px; }
@@ -312,7 +311,7 @@ function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: str
     </head>
     <body>
         <div class="header">
-            <h1>✅ Payment Confirmed - Elite Memorials</h1>
+            <h1>✅ Payment Confirmed</h1>
             <p>Order #${order.id} Payment Received</p>
         </div>
 
@@ -488,9 +487,8 @@ function generatePaymentCompletedEmailTemplate(order: Order, transactionId?: str
         </div>
 
         <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
-            <p><strong>Elite Memorials</strong><br>
-            Premium Memorial Services<br>
-            📞 078 095 5187 | 📧 info@elitememorials.co.za</p>
+            <p><strong>Memorial Services</strong><br>
+            Premium Memorial Services</p>
         </div>
     </body>
     </html>
@@ -767,7 +765,7 @@ function generateReminderEmailTemplate(
             <p>If you need any assistance or have questions, please don't hesitate to reach out to us.</p>
             
             <p>With care and respect,<br>
-            <strong>${supplierBranding?.supplierName || 'Elite Memorials'} Team</strong></p>
+            <strong>${supplierBranding?.supplierName || 'Memorial Services'} Team</strong></p>
           </div>
         </div>
         

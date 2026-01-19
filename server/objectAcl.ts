@@ -1,5 +1,5 @@
 // FILEPATH: server/objectAcl.ts
-// Object Access Control List (ACL) for Elite Memorials
+// Object Access Control List (ACL) for Memorial Services
 // Reference: blueprint:javascript_object_storage
 
 import { File } from "@google-cloud/storage";

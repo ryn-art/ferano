@@ -492,7 +492,7 @@ export default function AdminDashboard() {
               <Shield className="w-8 h-8 text-primary" />
               <div>
                 <h1 className="text-2xl font-bold text-foreground" data-testid="text-admin-title">
-                  Elite Memorials Admin
+                  Memorial Orders Admin
                 </h1>
                 <p className="text-sm text-muted-foreground">Order Management Dashboard</p>
               </div>

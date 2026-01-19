@@ -1304,7 +1304,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         amount: order.pricing.totalPrice, // Amount is already in cents
         currency: 'ZAR',
         reference: order.id,
-        bankReference: `Elite Memorial - Order ${order.id.slice(-6)}`,
+        bankReference: `Memorial Order ${order.id.slice(-6)}`,
         customer: {
           email: order.customerDetails.email,
           firstName: order.customerDetails.firstName,

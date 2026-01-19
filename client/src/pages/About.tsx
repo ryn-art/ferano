@@ -29,7 +29,7 @@ export default function About() {
     {
       year: "1995",
       title: "Foundation",
-      description: "Elite Memorials founded with a commitment to exceptional memorial craftsmanship."
+      description: "Founded with a commitment to exceptional memorial craftsmanship."
     },
     {
       year: "2000",
@@ -55,7 +55,7 @@ export default function About() {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6">
-              About <span className="text-primary">Elite Memorials</span>
+              About <span className="text-primary">Us</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               For over 25 years, we have been honored to help families create lasting memorials 
@@ -76,18 +76,17 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Elite Memorials was founded in 1995 by master craftsman Johannes van der Merwe, 
-                  who recognized the need for dignified, high-quality memorial services in South Africa. 
-                  What began as a small family workshop in Johannesburg has grown into one of the 
+                  We were founded with a vision to provide dignified, high-quality memorial services 
+                  across South Africa. What began as a small family workshop has grown into one of the 
                   country's most respected memorial companies.
                 </p>
                 <p>
-                  Our founder's vision was simple: to create beautiful, lasting memorials that honor 
+                  Our vision is simple: to create beautiful, lasting memorials that honor 
                   the memory of loved ones while providing families with compassionate, professional 
                   service during their time of need. This vision continues to guide everything we do today.
                 </p>
                 <p>
-                  Today, Elite Memorials combines traditional stone-working techniques with modern 
+                  Today, we combine traditional stone-working techniques with modern 
                   technology to offer families a comprehensive range of memorial options. From classic 
                   designs to contemporary styles, each memorial is crafted with the same attention 
                   to detail and respect that has defined our company for over two decades.
@@ -98,7 +97,7 @@ export default function About() {
             <div className="relative">
               <img 
                 src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                alt="Elite Memorials workshop"
+                alt="Memorial workshop"
                 className="rounded-lg shadow-lg w-full"
                 data-testid="img-workshop"
               />

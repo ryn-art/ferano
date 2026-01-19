@@ -46,7 +46,7 @@ export default function AdminLogin() {
         
         toast({
           title: "Login Successful",
-          description: "Welcome to the Elite Memorials admin panel.",
+          description: "Welcome to the admin panel.",
         });
         
         // Small delay to ensure sessionStorage persists before navigation
@@ -86,7 +86,7 @@ export default function AdminLogin() {
             Admin Login
           </CardTitle>
           <p className="text-muted-foreground">
-            Enter your admin password to access the Elite Memorials management dashboard
+            Enter your admin password to access the management dashboard
           </p>
         </CardHeader>
         <CardContent>

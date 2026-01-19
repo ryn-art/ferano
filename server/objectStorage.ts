@@ -1,5 +1,5 @@
 // FILEPATH: server/objectStorage.ts
-// Object storage service for Elite Memorials
+// Object storage service for Memorial Services
 // Reference: blueprint:javascript_object_storage
 
 import { Storage, File } from "@google-cloud/storage";

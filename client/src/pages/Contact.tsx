@@ -95,7 +95,7 @@ export default function Contact() {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground font-serif mb-6">
-              Contact <span className="text-primary">Elite Memorials</span>
+              Contact <span className="text-primary">Us</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               We're here to help you create a beautiful memorial that honors your loved one's memory. 

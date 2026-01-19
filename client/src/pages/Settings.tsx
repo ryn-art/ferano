@@ -360,7 +360,7 @@ export default function Settings() {
                         <FormLabel>Supplier Name</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="Elite Memorials - Cape Town"
+                            placeholder="Memorial Services - Your City"
                             {...field}
                             data-testid="input-supplier-name"
                           />
